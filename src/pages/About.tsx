@@ -3,11 +3,12 @@ import CloudHeader from '../components/CloudHeader';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Send, ArrowRight, Mail, MapPin, Scale, FileText, ShieldCheck } from 'lucide-react';
+import { Send, ArrowRight, ArrowUpRight, Mail, MapPin, Scale, FileText, ShieldCheck } from 'lucide-react';
 import { EyebrowMark, SectionSeam } from '../components/MongolianDesign';
 import margadPic from '../assets/media/margadpic.jpg';
 import berniPic from '../assets/media/bernipic.jpg';
 import chinggisPic from '../assets/media/chinggiskhan1.png';
+import delgerPic from '../assets/media/delgerpic.jpg';
 
 const reveal = {
   initial: { opacity: 0, y: 24 },
@@ -80,10 +81,18 @@ export default function About() {
     desc: t(`about.benefitsSection.items.${k}.desc`),
   }));
 
-  const team = [
+  // Members with a `company` have no profile page here: their job line links out to their company's website instead
+  const team: { id: string; name: string; role: string; image: string; company?: { name: string; url: string } }[] = [
     { id: 'margad-erdene-ganbold', name: 'Margad-Erdene Ganbold', role: t('about.team.roles.director'), image: margadPic },
     { id: 'bernadette-konig', name: 'Bernadette König', role: t('about.team.roles.manager'), image: berniPic },
     { id: 'batmunkh-unenbaatar', name: 'Batmunkh Unenbaatar', role: t('about.team.roles.outreach'), image: chinggisPic },
+    {
+      id: 'delger-bold-erdene',
+      name: 'Delger Bold-Erdene',
+      role: t('about.team.roles.delger'),
+      image: delgerPic,
+      company: { name: 'Delger Mongolian Placement', url: 'https://www.delger-placement.at/' },
+    },
   ];
 
   const governance = [
@@ -195,25 +204,53 @@ export default function About() {
       <section className="py-16 md:py-24 bg-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <SectionHeader tag={t('about.team.tag')} title={t('about.team.title')} intro={t('about.team.quote').replace(/^"|"$/g, '')} />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {team.map((m, i) => (
-              <motion.div key={m.id} {...reveal} transition={{ ...reveal.transition, delay: i * 0.1 }}>
-                <Link to={`/team/${m.id}`} className="group block">
-                  <div className="aspect-[4/5] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-                    <img
-                      src={m.image}
-                      alt={m.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
-                    />
-                  </div>
-                  <div className="pt-5">
-                    <h3 className="text-2xl font-serif text-brand-ink group-hover:text-brand-blue transition-colors">{m.name}</h3>
-                    <p className="mt-1 text-xs uppercase tracking-[0.14em] font-semibold text-brand-gold-deep">{m.role}</p>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 xl:gap-8">
+            {team.map((m, i) => {
+              const portrait = (
+                <div className="aspect-[4/5] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+                  <img
+                    src={m.image}
+                    alt={m.name}
+                    loading="lazy"
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
+                  />
+                </div>
+              );
+              return (
+                <motion.div key={m.id} {...reveal} transition={{ ...reveal.transition, delay: i * 0.1 }}>
+                  {m.company ? (
+                    <div>
+                      {portrait}
+                      <div className="pt-5">
+                        <h3 className="text-2xl font-serif text-brand-ink">{m.name}</h3>
+                        <a
+                          href={m.company.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/job mt-1 inline-block"
+                        >
+                          <span className="block text-xs uppercase tracking-[0.14em] font-semibold text-brand-gold-deep group-hover/job:text-brand-blue transition-colors">
+                            {m.role}
+                          </span>
+                          <span className="mt-1 inline-flex items-center gap-1 text-sm text-brand-ink/75 underline decoration-brand-gold/50 underline-offset-4 group-hover/job:text-brand-blue group-hover/job:decoration-brand-blue transition-colors">
+                            {m.company.name}
+                            <ArrowUpRight size={14} aria-hidden="true" className="shrink-0" />
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  ) : (
+                    <Link to={`/team/${m.id}`} className="group block">
+                      {portrait}
+                      <div className="pt-5">
+                        <h3 className="text-2xl font-serif text-brand-ink group-hover:text-brand-blue transition-colors">{m.name}</h3>
+                        <p className="mt-1 text-xs uppercase tracking-[0.14em] font-semibold text-brand-gold-deep">{m.role}</p>
+                      </div>
+                    </Link>
+                  )}
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>

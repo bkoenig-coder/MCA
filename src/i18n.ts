@@ -205,7 +205,8 @@ const resources = {
           roles: {
             director: 'Co-founder',
             manager: 'Co-founder',
-            outreach: 'Community Outreach'
+            outreach: 'Community Outreach',
+            delger: 'Founder & Managing Director'
           }
         },
         benefitsSection: {
@@ -956,7 +957,8 @@ const resources = {
           roles: {
             director: 'Gründungsmitglied',
             manager: 'Gründungsmitglied',
-            outreach: 'Community-Arbeit'
+            outreach: 'Community-Arbeit',
+            delger: 'Gründerin & Geschäftsführerin'
           }
         },
         benefitsSection: {
@@ -1707,7 +1709,8 @@ const resources = {
           roles: {
             director: 'Үүсгэн байгуулагч',
             manager: 'Үүсгэн байгуулагч',
-            outreach: 'Олон нийтийн харилцаа'
+            outreach: 'Олон нийтийн харилцаа',
+            delger: 'Үүсгэн байгуулагч, гүйцэтгэх захирал'
           }
         },
         benefitsSection: {
@@ -2458,7 +2461,8 @@ const resources = {
           roles: {
             director: 'Kurucu Ortak',
             manager: 'Kurucu Ortak',
-            outreach: 'Topluluk İlişkileri'
+            outreach: 'Topluluk İlişkileri',
+            delger: 'Kurucu ve Genel Müdür'
           }
         },
         benefitsSection: {
