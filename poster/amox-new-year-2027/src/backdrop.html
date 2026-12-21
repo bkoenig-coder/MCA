@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>AMOX – photo wall / stage backdrop 300 × 200 cm – Шинэ оны мэнд хүргэе! 2027</title>
+<link rel="stylesheet" href="fonts/local-fonts.css">
+<style>
+  @page { size: 300cm 200cm; margin: 0; }
+  html, body { margin: 0; background: #1b1b1f; }
+  /* 1 unit = 1 mm: the artboard is 3000 x 2000 units = 300 x 200 cm */
+  #backdrop { width: 3000px; height: 2000px; position: relative; overflow: hidden; }
+  #backdrop > svg { position: absolute; left: 0; top: 0; width: 3000px; height: 2000px; display: block; }
+  .print #backdrop, .print #backdrop > svg { width: 300cm; height: 200cm; }
+  .mult { mix-blend-mode: multiply; }
+  .grain { mix-blend-mode: overlay; }
+</style>
+</head>
+<body>
+<div id="backdrop"><svg id="svg" viewBox="0 0 3000 2000" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<script src="lib.js"></script>
+<script>
+/* Photo-wall layout for people standing in front of a 2 m tall backdrop:
+   - the greeting runs along the top band (about 1.7-1.9 m from the floor), above most heads;
+   - the AMOX logo (left) and 20/27 (right) sit beside the people, so they stay visible in photos;
+   - the middle is the people zone: a big firework "halo" behind their heads, no words;
+   - the bottom half-metre (often hidden by bodies) is the steppe with gers.
+   ?art=riso (cream risograph) or ?art=night (night sky, gold fireworks). ?guides shows the 10 cm safe area
+   and the people zone. ?print sizes the page at 300 x 200 cm for PDF export.
+   No SVG filters are used: Chrome renders them unreliably at this size, so grain and ink specks are
+   seamless texture tiles (make-textures.py) and glows are layered strokes and gradients. */
+const COPY = { mn: 'Шинэ оны мэнд хүргэе!', en: 'HAPPY NEW YEAR', de: 'FROHES NEUES JAHR' };
+const LOGO = 'amox-logo.png';
+const W = 3000, H = 2000, SAFE = 100;
+const params = new URLSearchParams(location.search);
+const ART = params.get('art') || 'riso';
+if (params.has('print')) document.documentElement.classList.add('print');
+
+// shared layout (mm)
+const L = {
+  logo: { x: 600, y: 930, r: 330 },
+  years: { cx: 2410, top: 560, width: 800, rowH: 360, gap: 50 },
+  halo: { x: 1500, y: 640 },
+};
+
+function layoutType(svg, greetFont) {
+  const gF = fitSize(svg, COPY.mn, 2560, greetFont.attrs);
+  const gInk = inkBox(COPY.mn, `${greetFont.css} ${gF}px ${greetFont.family}`);
+  const gBase = 115 + gInk.ascent;
+  const subBase = gBase + gInk.descent + 115;
+  return { gF, gBase, subBase };
+}
+function yearRows(svg, font) {
+  const Fw = fitSize(svg, '20', L.years.width, font.attrs);
+  const p = inkBox('20', `${font.css} 200px ${font.family}`);
+  const F = Math.min(Fw, 200 * L.years.rowH / (p.ascent + p.descent));
+  const a = inkBox('20', `${font.css} ${F}px ${font.family}`), b = inkBox('27', `${font.css} ${F}px ${font.family}`);
+  const h = a.ascent + a.descent;
+  const base1 = L.years.top + a.ascent, base2 = L.years.top + h + L.years.gap + b.ascent;
+  const x1 = L.years.cx - (a.right - a.left) / 2 + a.left, x2 = L.years.cx - (b.right - b.left) / 2 + b.left;
+  return { F, base1, base2, x1, x2, bottom: L.years.top + 2 * h + L.years.gap };
+}
+function guides() {
+  if (!params.has('guides')) return '';
+  return `<rect x="${SAFE}" y="${SAFE}" width="${W - 2 * SAFE}" height="${H - 2 * SAFE}" fill="none" stroke="#00B3FF" stroke-width="5" stroke-dasharray="30 20"/>
+    <rect x="1080" y="350" width="840" height="1650" fill="#00B3FF" opacity=".12"/>
+    <text x="1500" y="1300" text-anchor="middle" font-family="Montserrat" font-size="40" fill="#00B3FF">people zone</text>
+    ${[1500, 1700].map(h => `<line x1="0" x2="${W}" y1="${H - h}" y2="${H - h}" stroke="#00B3FF" stroke-width="3" stroke-dasharray="12 12"/><text x="20" y="${H - h - 12}" font-family="Montserrat" font-size="34" fill="#00B3FF">${h / 1000} m</text>`).join('')}`;
+}
+function confetti(seed, n, colors, avoid) {
+  const R = rng(seed); let s = '';
+  for (let i = 0; i < n; i++) {
+    const x = R() * W, y = 60 + R() * 1500;
+    const c = colors[Math.floor(R() * colors.length)], rot = R() * 180, k = R();
+    const sz = 14 + R() * 22;
+    if (avoid.some(([x0, y0, x1, y1]) => x > x0 && x < x1 && y > y0 && y < y1)) continue;
+    if (k < 0.4) s += `<rect x="${f(x - sz / 2)}" y="${f(y - sz / 4)}" width="${f(sz)}" height="${f(sz / 2)}" fill="${c}" transform="rotate(${f(rot)} ${f(x)} ${f(y)})"/>`;
+    else if (k < 0.65) s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(sz / 3)}" fill="${c}"/>`;
+    else if (k < 0.85) s += `<path d="M${f(x)} ${f(y - sz / 2)} L${f(x + sz / 2)} ${f(y + sz / 2)} L${f(x - sz / 2)} ${f(y + sz / 2)} Z" fill="${c}" transform="rotate(${f(rot)} ${f(x)} ${f(y)})"/>`;
+    else s += `<path d="M${f(x - sz)} ${f(y)} q ${f(sz / 2)} ${f(-sz / 2)} ${f(sz)} 0 t ${f(sz)} 0" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round" transform="rotate(${f(rot)} ${f(x)} ${f(y)})"/>`;
+  }
+  return s;
+}
+const groundAt = X => 1500 + 45 * Math.sin(X / 420) - 35 * Math.cos(X / 230) + 22 * Math.sin(X / 97);
+
+/* Shared defs: texture patterns and a feathered "keep clear" mask over the words and the logo */
+function sharedDefs(t, yr, { logoPad, speckle }) {
+  const { x: LX, y: LY, r: LR } = L.logo;
+  const band = t.subBase + 40, R0 = LR + logoPad, R1 = R0 + 130;
+  const yx0 = L.years.cx - 440, yy0 = L.years.top - 60, yh = yr.bottom - L.years.top + 120;
+  return `
+    <pattern id="grainpat" patternUnits="userSpaceOnUse" width="520" height="520"><image href="grain.png" width="520" height="520"/></pattern>
+    ${speckle ? `<pattern id="specklepat" patternUnits="userSpaceOnUse" width="600" height="600"><image href="speckle-riso.png" width="600" height="600"/></pattern>` : ''}
+    <linearGradient id="featherDown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="featherRight" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <radialGradient id="featherRound"><stop offset="${f(R0 / R1)}" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
+    <mask id="clear" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}">
+      <rect width="${W}" height="${H}" fill="#fff"/>
+      <rect x="0" y="0" width="${W}" height="${f(band)}" fill="#000"/>
+      <rect x="0" y="${f(band)}" width="${W}" height="130" fill="url(#featherDown)"/>
+      <circle cx="${LX}" cy="${LY}" r="${R1}" fill="url(#featherRound)"/>
+      <rect x="${yx0 - 140}" y="${yy0}" width="140" height="${f(yh)}" fill="url(#featherRight)"/>
+      <rect x="${yx0}" y="${yy0}" width="${W - yx0}" height="${f(yh)}" fill="#000"/>
+    </mask>`;
+}
+/* Same keep-clear zones as a 0..1 factor, for halftone dots: they shrink smoothly instead of being cut */
+function clearFade(t, yr, pad = 40, ramp = 170) {
+  const { x: LX, y: LY, r: LR } = L.logo;
+  const band = t.subBase + 40, bx0 = L.years.cx - 440, by0 = L.years.top - 60, by1 = yr.bottom + 60;
+  const ss = v => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); };
+  return (x, y) => {
+    const dLogo = Math.hypot(x - LX, y - LY) - (LR + pad);
+    const inYears = x >= bx0 && y >= by0 && y <= by1;
+    const dYears = inYears ? -1 : Math.hypot(Math.max(bx0 - x, 0), Math.max(by0 - y, y - by1, 0));
+    return ss(Math.min(y - band, dLogo, dYears) / ramp);
+  };
+}
+function logoBlock(ring, ringW, shadow) {
+  const { x: LX, y: LY, r: LR } = L.logo;
+  return `
+  ${shadow ? `<circle cx="${LX}" cy="${LY + 14}" r="${LR + 70}" fill="url(#logoShadow)"/>` : ''}
+  <circle cx="${LX}" cy="${LY}" r="${LR + 26}" fill="none" stroke="${ring}" stroke-width="${ringW}"/>
+  <circle cx="${LX}" cy="${LY}" r="${LR + 10}" fill="#FFFFFF"/>
+  <clipPath id="logoclip"><circle cx="${LX}" cy="${LY}" r="${LR}"/></clipPath>
+  <image href="${LOGO}" x="${LX - LR}" y="${LY - LR}" width="${LR * 2}" height="${LR * 2}" clip-path="url(#logoclip)"/>`;
+}
+
+/* ---------------- RISO ---------------- */
+function riso(svg) {
+  const PAPER = '#F3EDDF', BLUE = '#3157B7', RED = '#F2545B', YEL = '#FFD23C';
+  const t = layoutType(svg, { attrs: { 'font-family': 'Montserrat', 'font-weight': 900 }, css: '900', family: 'Montserrat' });
+  const yr = yearRows(svg, { attrs: { 'font-family': 'Unbounded', 'font-weight': 900 }, css: '900', family: 'Unbounded' });
+  const { x: LX, y: LY, r: LR } = L.logo;
+
+  let hill = ''; const pitch = 46;
+  for (let y = 1400; y < H + pitch; y += pitch) for (let x = -pitch; x < W + pitch; x += pitch) {
+    const X = x + (Math.round(y / pitch) % 2) * pitch / 2, top = groundAt(X);
+    if (y < top) continue;
+    hill += `<circle cx="${f(X)}" cy="${f(y)}" r="${f(Math.min(24, 4 + (y - top) / 20))}" fill="${BLUE}"/>`;
+  }
+  const gers = [[330, 1.25], [1170, 1.55], [1830, 1.4], [2720, 1.2]].map(([x, s]) =>
+    ger(x, groundAt(x) + 44 * s, s, { wall: RED, roof: RED, red: BLUE, blue: BLUE, door: YEL, pipe: BLUE })).join('');
+  const C = { x: 1490, y: 900 }, fade = clearFade(t, yr, 30, 110);
+  const textZones = [[100, 90, 2900, t.subBase + 40], [LX - LR - 60, LY - LR - 60, LX + LR + 60, LY + LR + 60], [L.years.cx - 460, L.years.top - 40, L.years.cx + 460, yr.bottom + 40]];
+
+  return `
+  <defs>${sharedDefs(t, yr, { logoPad: 40, speckle: true })}</defs>
+  <rect width="${W}" height="${H}" fill="${PAPER}"/>
+  <g class="mult">${halftoneDisk(C.x, C.y + 40, 480, YEL, { pitch: 46, maxDot: 28, fade })}</g>
+  <g class="mult">${burstHalftone(C.x, C.y, 440, RED, 36, { seed: 2, maxDot: 18, step: 27, inner: 0.1, fade, soft: true })}</g>
+  <g class="mult">${burstHalftone(1090, 620, 160, BLUE, 18, { seed: 3, maxDot: 11, step: 24, fade, soft: true })}</g>
+  <g class="mult">${burstHalftone(1900, 640, 150, RED, 18, { seed: 4, maxDot: 11, step: 24, fade, soft: true })}</g>
+  <g class="mult">${burstHalftone(1120, 1130, 150, RED, 16, { seed: 9, maxDot: 10, step: 24, fade, soft: true })}</g>
+  <g class="mult">${burstHalftone(1880, 1120, 150, BLUE, 16, { seed: 10, maxDot: 10, step: 24, fade, soft: true })}</g>
+  <g class="mult">${burstHalftone(300, 500, 110, BLUE, 14, { seed: 5, maxDot: 9, step: 22, fade, soft: true })}</g>
+  <g class="mult">${burstHalftone(2740, 460, 80, RED, 12, { seed: 11, maxDot: 8, step: 20, fade, soft: true })}</g>
+  <g class="mult">${burstHalftone(250, 1330, 170, RED, 16, { seed: 6, maxDot: 10, step: 24, fade, soft: true })}</g>
+  <g class="mult">${confetti(31, 260, [RED, BLUE, YEL], textZones)}</g>
+  <g class="mult">${hill}</g>
+  <g class="mult">${gers}</g>
+  <text class="mult" x="${f(yr.x1 + 26)}" y="${f(yr.base1 + 20)}" font-family="Unbounded" font-weight="900" font-size="${f(yr.F)}" fill="${BLUE}">20</text>
+  <text class="mult" x="${f(yr.x2 + 26)}" y="${f(yr.base2 + 20)}" font-family="Unbounded" font-weight="900" font-size="${f(yr.F)}" fill="${BLUE}">27</text>
+  <text x="${f(yr.x1)}" y="${f(yr.base1)}" font-family="Unbounded" font-weight="900" font-size="${f(yr.F)}" fill="${RED}">20</text>
+  <text x="${f(yr.x2)}" y="${f(yr.base2)}" font-family="Unbounded" font-weight="900" font-size="${f(yr.F)}" fill="${RED}">27</text>
+  <text class="mult" x="1500" y="${f(t.gBase)}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="${f(t.gF)}" fill="${BLUE}">${esc(COPY.mn)}</text>
+  <text class="mult" x="1500" y="${f(t.subBase)}" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="62" letter-spacing="12" fill="${RED}">${COPY.en}  ·  ${COPY.de}</text>
+  <circle class="mult" cx="${LX + 22}" cy="${LY + 18}" r="${LR + 24}" fill="none" stroke="${RED}" stroke-width="12"/>
+  <rect width="${W}" height="${H}" fill="url(#specklepat)"/>
+  <rect width="${W}" height="${H}" fill="url(#grainpat)" class="grain" opacity=".4"/>
+  <circle cx="${LX}" cy="${LY}" r="${LR + 8}" fill="#FFFFFF"/>
+  <clipPath id="logoclip"><circle cx="${LX}" cy="${LY}" r="${LR}"/></clipPath>
+  <image href="${LOGO}" x="${LX - LR}" y="${LY - LR}" width="${LR * 2}" height="${LR * 2}" clip-path="url(#logoclip)"/>
+  ${guides()}`;
+}
+
+/* ---------------- NIGHT ---------------- */
+function glowBurst(x, y, r, c, n, w, s) {
+  const core = o => burstTrails(x, y, r, c, n, { w, seed: s, droop: 0.18, ...o });
+  return `${core({ w: w * 5.5, op: 0.06, tip: false })}${core({ w: w * 3, op: 0.12, tip: false })}${core({})}
+    ${burstTrails(x, y, r * 0.5, '#FFFFFF', Math.round(n * 0.55), { w: w * 0.7, seed: s + 40, droop: 0.1, op: 0.85 })}
+    <circle cx="${x}" cy="${y}" r="${f(r * 0.35)}" fill="url(#burstGlow)" opacity=".8"/><circle cx="${x}" cy="${y}" r="${f(r * 0.06)}" fill="#FFF6DA"/>`;
+}
+function night(svg) {
+  const GOLD = '#F2CC6B', CREAM = '#FFF1D6';
+  const t = layoutType(svg, { attrs: { 'font-family': 'Cormorant Garamond', 'font-weight': 700 }, css: '700', family: '"Cormorant Garamond"' });
+  const yr = yearRows(svg, { attrs: { 'font-family': 'Yeseva One' }, css: '400', family: '"Yeseva One"' });
+  const R = rng(5);
+
+  let stars = '';
+  for (let i = 0; i < 1100; i++) { const x = R() * W, y = R() * 1420; stars += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(1.2 + Math.pow(R(), 3) * 5.5)}" fill="#FFF7E2" opacity="${f(0.3 + 0.7 * R())}"/>`; }
+  let sparkles = '';
+  for (let i = 0; i < 46; i++) sparkles += fourPointStar(R() * W, 60 + R() * 1380, 12 + R() * 22, '#FFF1C9', 0.9);
+  let snowSpark = '';
+  for (let i = 0; i < 260; i++) { const x = R() * W, y = 1520 + R() * 480; snowSpark += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(1.5 + R() * 3.5)}" fill="#FFFFFF" opacity="${f(0.4 + 0.5 * R())}"/>`; }
+  for (let i = 0; i < 14; i++) snowSpark += fourPointStar(R() * W, 1560 + R() * 400, 8 + R() * 10, '#FFFFFF', 0.85);
+  let dust = '';
+  for (let i = 0; i < 520; i++) { const x = R() * W, y = 80 + R() * 1450; dust += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(1.5 + R() * 4)}" fill="${R() < 0.75 ? GOLD : '#FFFFFF'}" opacity="${f(0.35 + 0.6 * R())}"/>`; }
+
+  // Fireworks are not masked: each burst is placed so it clears the words, the logo and the years.
+  const C = { x: 1500, y: 840 };
+  const fw = [
+    [C.x, C.y, 330, GOLD, 40, 7, 1], [C.x, C.y, 190, '#FFFFFF', 28, 5.5, 2], [C.x, C.y, 95, '#FF8C7A', 18, 4.5, 3],
+    [1060, 660, 150, '#FFE6B0', 22, 4.5, 4], [1935, 670, 150, '#FF8C7A', 22, 4.5, 5],
+    [1120, 1130, 150, GOLD, 20, 4.2, 8], [1880, 1120, 150, '#FFE6B0', 20, 4.2, 9],
+    [300, 500, 105, GOLD, 18, 4, 6], [2740, 455, 75, '#FFE6B0', 16, 3.6, 7],
+  ].map(a => glowBurst(...a)).join('') +
+    // a willow below the main burst: long gold trails falling sideways and down, behind the people
+    [[0.06, 5.5], [0.12, 3], [0.75, 1]].map(([op, k]) => burstTrails(C.x, C.y, 520, GOLD, 26, { w: 2.6 * k, seed: 12, droop: 0.42, inner: 0.55, op, tip: k === 1, from: -0.15, to: Math.PI + 0.15 })).join('');
+
+  const ridge = [[-20, 1380], [120, 1340], [260, 1290], [390, 1345], [540, 1260], [660, 1330], [790, 1290], [950, 1360], [1110, 1270], [1260, 1335], [1390, 1295], [1540, 1360], [1700, 1275], [1850, 1340], [1990, 1290], [2150, 1355], [2300, 1280], [2440, 1340], [2590, 1300], [2740, 1350], [2880, 1295], [3020, 1340]];
+  const lerp = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+  let caps = '';
+  for (let i = 1; i < ridge.length - 1; i++) {
+    const [A, P, B] = [ridge[i - 1], ridge[i], ridge[i + 1]];
+    if (!(P[1] < A[1] && P[1] < B[1])) continue;
+    const a1 = lerp(P, A, 0.42), a2 = lerp(P, A, 0.26), b1 = lerp(P, B, 0.26), b2 = lerp(P, B, 0.42);
+    const pts = [P, b2, [b1[0] - 6, b1[1] + 16], [P[0] + 8, P[1] + 30], [P[0] - 10, P[1] + 22], [a2[0] + 4, a2[1] + 18], a1];
+    caps += `<path d="M${pts.map(q => f(q[0]) + ' ' + f(q[1])).join(' L')} Z" fill="#9FB4E0" opacity=".9"/>`;
+  }
+  const mountains = `<path d="M-20 1470 L${ridge.map(q => q.join(' ')).join(' L')} L3020 1470 Z" fill="#172B5E"/>${caps}`;
+  const snow = `<path d="M-20 1470 C 400 1430, 800 1470, 1200 1452 C 1700 1430, 2300 1475, 3020 1445 L3020 2000 L-20 2000 Z" fill="#9AB0DD"/>
+    <path d="M-20 ${f(groundAt(0) + 30)} ${Array.from({ length: 31 }, (_, i) => `L${i * 100} ${f(groundAt(i * 100) + 30)}`).join(' ')} L3020 2000 L-20 2000 Z" fill="url(#snowgrad)"/>`;
+  let pools = '', smoke = '', gersS = '';
+  [[330, 1.35], [1170, 1.6], [1830, 1.45], [2720, 1.3]].forEach(([x, s]) => {
+    const y = groundAt(x) + 44 * s;
+    pools += `<ellipse cx="${f(x)}" cy="${f(y + 10 * s)}" rx="${f(80 * s)}" ry="${f(22 * s)}" fill="url(#pool)"/>`;
+    const px = x - 100 * s + 98.5 * s, py = y - 120 * s + 12 * s;
+    smoke += `<path d="M${f(px)} ${f(py)} c -18 -40 26 -70 4 -110 c -16 -30 26 -50 12 -95" stroke="#DCE5F6" stroke-width="${f(22 * s)}" stroke-linecap="round" fill="none" opacity=".08"/>
+      <path d="M${f(px)} ${f(py)} c -18 -40 26 -70 4 -110 c -16 -30 26 -50 12 -95" stroke="#DCE5F6" stroke-width="${f(9 * s)}" stroke-linecap="round" fill="none" opacity=".18"/>`;
+    gersS += ger(x, y, s, { shadow: '#8FA4D3' });
+  });
+  const goldText = (x, y, size, family, weight, txt, anchor = 'start') => {
+    const a = `x="${f(x)}" y="${f(y)}" font-family="${family}" ${weight ? `font-weight="${weight}"` : ''} font-size="${f(size)}" text-anchor="${anchor}"`;
+    return `<text ${a} fill="none" stroke="#F7C969" stroke-opacity=".07" stroke-width="${f(size * 0.16)}" stroke-linejoin="round">${txt}</text>
+      <text ${a} fill="none" stroke="#F7C969" stroke-opacity=".12" stroke-width="${f(size * 0.07)}" stroke-linejoin="round">${txt}</text>
+      <text ${a} fill="url(#gold)">${txt}</text>`;
+  };
+
+  return `
+  <defs>
+    ${sharedDefs(t, yr, { logoPad: 60, speckle: false })}
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="${H}" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#050A22"/><stop offset=".35" stop-color="#0C1A49"/><stop offset=".6" stop-color="#1B3577"/><stop offset=".74" stop-color="#2E4F98"/>
+    </linearGradient>
+    <linearGradient id="snowgrad" x1="0" y1="1450" x2="0" y2="${H}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D5E0F3"/><stop offset=".5" stop-color="#9DB2DC"/><stop offset="1" stop-color="#6F88C2"/></linearGradient>
+    <radialGradient id="halo" cx="${L.halo.x}" cy="${L.halo.y}" r="900" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F7C969" stop-opacity=".32"/><stop offset=".45" stop-color="#C98B3A" stop-opacity=".12"/><stop offset="1" stop-color="#C98B3A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="burstGlow"><stop offset="0" stop-color="#FFE9B0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9B0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="milky"><stop offset="0" stop-color="#C8D6FF" stop-opacity=".12"/><stop offset="1" stop-color="#C8D6FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pool"><stop offset="0" stop-color="#FFC46B" stop-opacity=".75"/><stop offset="1" stop-color="#FFC46B" stop-opacity="0"/></radialGradient>
+    <radialGradient id="logoShadow"><stop offset=".8" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0C2"/><stop offset=".45" stop-color="#F2CC6B"/><stop offset=".7" stop-color="#D8A443"/><stop offset="1" stop-color="#F6DA8E"/></linearGradient>
+  </defs>
+  <rect width="${W}" height="${H}" fill="url(#sky)"/>
+  <ellipse cx="1500" cy="700" rx="2000" ry="260" transform="rotate(-14 1500 700)" fill="url(#milky)"/>
+  ${stars}<g mask="url(#clear)">${sparkles}</g>
+  <circle cx="${L.halo.x}" cy="${L.halo.y}" r="900" fill="url(#halo)"/>
+  <g>${fw}</g>
+  ${mountains}${snow}
+  ${pools}${smoke}
+  ${gersS}
+  ${snowSpark}
+  <g mask="url(#clear)">${dust}</g>
+  <rect width="${W}" height="${H}" fill="url(#grainpat)" class="grain" opacity=".22"/>
+  ${goldText(1500, t.gBase, t.gF, 'Cormorant Garamond', 700, esc(COPY.mn), 'middle')}
+  ${goldText(yr.x1, yr.base1, yr.F, 'Yeseva One', 0, '20')}
+  ${goldText(yr.x2, yr.base2, yr.F, 'Yeseva One', 0, '27')}
+  <text x="1500" y="${f(t.subBase)}" text-anchor="middle" font-family="Montserrat" font-weight="600" font-size="60" letter-spacing="14" fill="${CREAM}">${COPY.en}  ·  ${COPY.de}</text>
+  ${logoBlock(GOLD, 6, true)}
+  ${guides()}`;
+}
+
+(async () => {
+  await Promise.all([
+    document.fonts.load('900 100px Unbounded', '2027'),
+    document.fonts.load('900 100px Montserrat', COPY.mn),
+    document.fonts.load('700 100px Montserrat', COPY.en + COPY.de),
+    document.fonts.load('600 100px Montserrat', COPY.en + COPY.de),
+    document.fonts.load('700 100px "Cormorant Garamond"', COPY.mn),
+    document.fonts.load('100px "Yeseva One"', '2027'),
+  ]);
+  await document.fonts.ready;
+  const svg = document.getElementById('svg');
+  svg.innerHTML = ART === 'night' ? night(svg) : riso(svg);
+  await Promise.all([LOGO, 'grain.png', 'speckle-riso.png'].map(src => new Promise(res => { const i = new Image(); i.onload = i.onerror = res; i.src = src; })));
+  window.__ready = true;
+})();
+</script>
+</body>
+</html>
