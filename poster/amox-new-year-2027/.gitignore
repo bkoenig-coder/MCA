@@ -1,0 +1,3 @@
+# Full-size print JPEGs duplicate the print PDFs (same image); re-create them with src/render-backdrop.cjs + src/stitch.py
+stage-backdrop/*-print-100dpi.jpg
+stage-backdrop/.tiles-*/
