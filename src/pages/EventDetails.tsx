@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { db, doc, getDoc, OperationType, handleFirestoreError, signInWithGoogle, addDoc, collection, serverTimestamp, writeBatch, increment } from '../firebase';
+import { db, doc, getDoc, OperationType, handleFirestoreError, signInWithGoogle } from '../firebase';
 import { useAuth } from '../contexts/AuthContext';
+import { toast } from 'sonner';
+import { registerForEvent } from '../services/registrations';
 import { Calendar, MapPin, Clock, ArrowLeft, CheckCircle2, Loader2, AlertCircle, X, ChevronLeft, ChevronRight, Check, Facebook, Twitter, Linkedin, Link as LinkIcon } from 'lucide-react';
 import { UlziiSymbol, SoyomboSymbol, ArcherSymbol, MongolianLine } from '../components/MongolianDesign';
 import { useTranslation } from 'react-i18next';
@@ -80,8 +82,6 @@ export default function EventDetails() {
              headers: { 'Content-Type': 'application/json' },
              body: JSON.stringify({
                 eventId: event.id,
-                eventTitle: event.title,
-                price: event.price,
                 userId: user ? user.uid : 'guest',
                 userEmail: registrationForm.email,
                 returnUrl: window.location.origin
@@ -98,7 +98,7 @@ export default function EventDetails() {
              throw new Error(data.error || t('common.error.checkout'));
           }
        } catch (err: any) {
-          setError(err.message || t('common.error.unexpected'));
+          toast.error(err.message || t('common.error.unexpected'));
        } finally {
           setRegistering(false);
           setShowRegistrationModal(false);
@@ -108,29 +108,12 @@ export default function EventDetails() {
 
     setIsRegisteringFree(true);
     try {
-      const batch = writeBatch(db);
-      
-      const regRef = doc(collection(db, 'registrations'));
-      batch.set(regRef, {
-        eventId: event.id,
-        eventTitle: event.title,
-        userId: user ? user.uid : 'guest',
-        userEmail: registrationForm.email,
-        name: registrationForm.name,
-        email: registrationForm.email,
-        phone: registrationForm.phone,
-        notes: registrationForm.notes,
-        status: 'completed',
-        amount: 0,
-        createdAt: serverTimestamp(),
-      });
-
-      const eventRef = doc(db, 'events', event.id);
-      batch.update(eventRef, {
-        registeredCount: increment(1)
-      });
-
-      await batch.commit();
+      const result = await registerForEvent({ event: event, userId: user?.uid, ...registrationForm });
+      if (result === 'full') {
+        toast.error(t('pagesMisc.events.soldOut'));
+        setShowRegistrationModal(false);
+        return;
+      }
 
       setRegistrationSuccess(true);
       setTimeout(() => {
@@ -140,7 +123,7 @@ export default function EventDetails() {
       }, 3000);
     } catch (err) {
       console.error("Error registering:", err);
-      setError(t('pagesMisc.eventReg.failed'));
+      toast.error(t('pagesMisc.eventReg.failed'));
     } finally {
       setIsRegisteringFree(false);
     }
