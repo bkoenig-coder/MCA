@@ -172,19 +172,5 @@ alter table public.registrations enable row level security;
 alter table public.game_scores enable row level security;
 alter table public.analytics enable row level security;
 
--- Public READ access for public tables
-create policy "Allow public read on posts" on public.posts for select using (true);
-create policy "Allow public read on events" on public.events for select using (true);
-create policy "Allow public read on gallery" on public.gallery for select using (true);
-create policy "Allow public read on game_scores" on public.game_scores for select using (true);
-create policy "Allow public read on registrations" on public.registrations for select using (true);
-
--- Allow authenticated / service users full access
-create policy "Allow all on posts for service/authenticated" on public.posts for all using (true) with check (true);
-create policy "Allow all on events for service/authenticated" on public.events for all using (true) with check (true);
-create policy "Allow all on gallery for service/authenticated" on public.gallery for all using (true) with check (true);
-create policy "Allow all on users for service/authenticated" on public.users for all using (true) with check (true);
-create policy "Allow all on membership_applications for service/authenticated" on public.membership_applications for all using (true) with check (true);
-create policy "Allow all on registrations for service/authenticated" on public.registrations for all using (true) with check (true);
-create policy "Allow all on game_scores for service/authenticated" on public.game_scores for all using (true) with check (true);
-create policy "Allow all on analytics for service/authenticated" on public.analytics for all using (true) with check (true);
+-- With row level security on and no rules, nobody can read or change anything yet.
+-- Next, run supabase-careers.sql and then supabase-access-rules.sql, which holds the rules.

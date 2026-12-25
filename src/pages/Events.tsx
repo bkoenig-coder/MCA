@@ -3,7 +3,9 @@ import CloudHeader from '../components/CloudHeader';
 import { Calendar, CalendarPlus, MapPin, Clock, ArrowRight, Loader2, Info, X, CheckCircle2 } from 'lucide-react';
 import { downloadEventIcs } from '../lib/calendar';
 import { useAuth } from '../contexts/AuthContext';
-import { signInWithGoogle, db, collection, onSnapshot, query, orderBy, addDoc, serverTimestamp, writeBatch, doc, increment, getDocs, where, handleFirestoreError, OperationType } from '../firebase';
+import { toast } from 'sonner';
+import { registerForEvent } from '../services/registrations';
+import { signInWithGoogle, db, collection, onSnapshot, query, orderBy, getDocs, where, handleFirestoreError, OperationType } from '../firebase';
 import { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -34,11 +36,12 @@ export default function Events() {
     const handleSuccessRedirect = async () => {
       const isSuccess = searchParams.get('success') === 'true';
       const eventId = searchParams.get('event_id');
+      const stripeSessionId = searchParams.get('session_id');
       
       const guestDataRaw = localStorage.getItem('guest_registration');
       const guestData = guestDataRaw ? JSON.parse(guestDataRaw) : { name: 'Guest', email: 'guest@example.com' };
       
-      if (isSuccess && eventId) {
+      if (isSuccess && eventId && stripeSessionId) {
         try {
           const uid = user ? user.uid : 'guest';
           const email = user ? user.email : guestData.email;
@@ -57,29 +60,15 @@ export default function Events() {
             const event = events.find(e => e.id === eventId);
             if (event) {
               setSelectedEvent(event);
-              const batch = writeBatch(db);
-              
-              const regRef = doc(collection(db, 'registrations'));
-              batch.set(regRef, {
-                eventId: event.id,
-                eventTitle: event.title,
-                userId: uid,
-                userEmail: email || '',
+              await registerForEvent({
+                event,
+                userId: user?.uid,
                 name: name || '',
                 email: email || '',
-                phone: guestData.phone || '',
-                notes: guestData.notes || '',
-                status: 'paid',
-                amount: event.price,
-                createdAt: serverTimestamp(),
+                phone: guestData.phone,
+                notes: guestData.notes,
+                stripeSessionId,
               });
-
-              const eventRef = doc(db, 'events', event.id);
-              batch.update(eventRef, {
-                registeredCount: increment(1)
-              });
-
-              await batch.commit();
             }
           } else {
              const event = events.find(e => e.id === eventId);
@@ -98,6 +87,7 @@ export default function Events() {
           }, 5000);
         } catch (error) {
           console.error("Error processing successful registration:", error);
+          toast.error(t('pagesMisc.eventReg.failed'));
         }
       }
     };
@@ -153,8 +143,6 @@ export default function Events() {
           },
           body: JSON.stringify({
             eventId: selectedEvent.id,
-            eventTitle: selectedEvent.title,
-            price: selectedEvent.price,
             userId: user ? user.uid : 'guest',
             userEmail: registrationForm.email,
             returnUrl: window.location.origin
@@ -177,7 +165,7 @@ export default function Events() {
           throw new Error(t('common.error.checkout'));
         }
       } catch (err: any) {
-        setError(err.message || t('common.error.unexpected'));
+        toast.error(err.message || t('common.error.unexpected'));
       } finally {
         setLoadingId(null);
         setIsRegistering(false);
@@ -188,29 +176,12 @@ export default function Events() {
 
     setIsRegistering(true);
     try {
-      const batch = writeBatch(db);
-      
-      const regRef = doc(collection(db, 'registrations'));
-      batch.set(regRef, {
-        eventId: selectedEvent.id,
-        eventTitle: selectedEvent.title,
-        userId: user ? user.uid : 'guest',
-        userEmail: registrationForm.email,
-        name: registrationForm.name,
-        email: registrationForm.email,
-        phone: registrationForm.phone,
-        notes: registrationForm.notes,
-        status: 'completed',
-        amount: 0,
-        createdAt: serverTimestamp(),
-      });
-
-      const eventRef = doc(db, 'events', selectedEvent.id);
-      batch.update(eventRef, {
-        registeredCount: increment(1)
-      });
-
-      await batch.commit();
+      const result = await registerForEvent({ event: selectedEvent, userId: user?.uid, ...registrationForm });
+      if (result === 'full') {
+        toast.error(t('pagesMisc.events.soldOut'));
+        setShowRegistrationModal(false);
+        return;
+      }
 
       setRegistrationSuccess(true);
       setTimeout(() => {
@@ -221,7 +192,7 @@ export default function Events() {
       }, 3000);
     } catch (err) {
       console.error("Error registering:", err);
-      setError(t('pagesMisc.eventReg.failed'));
+      toast.error(t('pagesMisc.eventReg.failed'));
     } finally {
       setIsRegistering(false);
     }
