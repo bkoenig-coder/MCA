@@ -2,7 +2,8 @@
 // only after analytics has been accepted.
 
 const KEY = 'cookie-consent';
-const GA_ID = 'G-D264BN5C9S';
+// First ID: current Analytics stream. Second: the earlier property, kept so its history continues.
+const GA_IDS = ['G-F0XK5DYMN6', 'G-D264BN5C9S'];
 
 export const CONSENT_EVENT = 'mca-consent-change';
 export const OPEN_SETTINGS_EVENT = 'mca-open-cookie-settings';
@@ -29,7 +30,7 @@ export function loadGoogleAnalytics() {
   if (gaStarted || typeof document === 'undefined') return;
   gaStarted = true;
   const w = window as any;
-  w[`ga-disable-${GA_ID}`] = false;
+  GA_IDS.forEach((id) => { w[`ga-disable-${id}`] = false; });
   w.dataLayer = w.dataLayer || [];
   w.gtag = function () {
     // gtag.js reads the `arguments` object, so a rest parameter will not do here
@@ -37,10 +38,10 @@ export function loadGoogleAnalytics() {
     w.dataLayer.push(arguments);
   };
   w.gtag('js', new Date());
-  w.gtag('config', GA_ID);
+  GA_IDS.forEach((id) => w.gtag('config', id));
   const script = document.createElement('script');
   script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_IDS[0]}`;
   document.head.appendChild(script);
 }
 
@@ -54,7 +55,7 @@ export function saveConsent(choice: ConsentChoice) {
   if (choice.analytics) {
     loadGoogleAnalytics();
   } else {
-    (window as any)[`ga-disable-${GA_ID}`] = true;
+    GA_IDS.forEach((id) => { (window as any)[`ga-disable-${id}`] = true; });
   }
   window.dispatchEvent(new Event(CONSENT_EVENT));
 }
