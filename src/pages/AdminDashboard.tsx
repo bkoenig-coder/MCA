@@ -1202,6 +1202,16 @@ export default function AdminDashboard() {
     }
   };
 
+  const markRegistrationPaid = async (id: string) => {
+    try {
+      await updateDoc(doc(db, 'registrations', id), { status: 'paid' });
+      toast.success('Marked as paid');
+    } catch (error) {
+      toast.error('Failed to update registration');
+      handleFirestoreError(error, OperationType.WRITE, 'registrations');
+    }
+  };
+
   const handleMembershipTierChange = async (userId: string, newTier: string) => {
     try {
       await updateDoc(doc(db, 'users', userId), {
@@ -1676,6 +1686,15 @@ export default function AdminDashboard() {
                           }`}>
                             {reg.status || 'confirmed'}
                           </span>
+                          {reg.status === 'pending' && (
+                            <button
+                              onClick={() => markRegistrationPaid(reg.id)}
+                              title="Check the payment in Stripe first"
+                              className="block mt-1.5 text-[11px] font-semibold text-slate-600 underline hover:text-slate-900 cursor-pointer"
+                            >
+                              Mark as paid
+                            </button>
+                          )}
                         </td>
                         <td className="px-6 py-4 text-slate-500 text-xs font-mono">
                           {reg.createdAt ? (typeof reg.createdAt?.toDate === 'function' ? reg.createdAt.toDate() : new Date(reg.createdAt)).toLocaleDateString() : 'N/A'}

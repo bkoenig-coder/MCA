@@ -26,6 +26,18 @@ function getStripe() {
   return stripe;
 }
 
+// Public read access to the live database (same as api/server.ts)
+const SB_URL = process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || "https://jfmpjkptjfjolnbuahiq.supabase.co";
+const SB_KEY = process.env.VITE_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY || "sb_publishable_vIKfeLyEYMX7Svm5eto-cg_9P3jlUaK";
+
+async function sbRow(table: string, column: string, value: string): Promise<any | null> {
+  const url = `${SB_URL}/rest/v1/${table}?${column}=eq.${encodeURIComponent(value)}&select=*&limit=1`;
+  const r = await fetch(url, { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } });
+  if (!r.ok) return null;
+  const rows = await r.json();
+  return Array.isArray(rows) && rows.length ? rows[0] : null;
+}
+
 async function startServer() {
   const app = express();
   const PORT = 3000;
@@ -391,11 +403,19 @@ Keep responses concise, polite, helpful, and respond in the language the user as
   app.post("/api/create-checkout-session", async (req, res) => {
     console.log("Received checkout request:", req.body);
     try {
-      const { eventId, eventTitle, price, userId, userEmail, returnUrl } = req.body;
-      
-      if (!eventId || !price || !userId) {
-        return res.status(400).json({ error: "Missing required fields: eventId, price, or userId" });
+      const { eventId, userId, userEmail, returnUrl } = req.body || {};
+
+      if (typeof eventId !== "string" || !eventId || !userId) {
+        return res.status(400).json({ error: "Missing required fields: eventId or userId" });
       }
+
+      // The title and price come from the database, never from the visitor's browser
+      const event = await sbRow("events", "id", eventId);
+      if (!event) return res.status(404).json({ error: "Event not found" });
+      const price = Math.round(Number(event.price));
+      if (!(price > 0)) return res.status(400).json({ error: "This event is free" });
+      if (event.capacity > 0 && event.registered_count >= event.capacity) return res.status(409).json({ error: "This event is full" });
+      const eventTitle = event.title_en || event.title;
 
       // Use APP_URL from env, fallback to origin header if absolutely necessary for dev
       const baseUrl = returnUrl || process.env.APP_URL || req.headers.origin || `http://localhost:${PORT}`;
@@ -405,8 +425,8 @@ Keep responses concise, polite, helpful, and respond in the language the user as
       try {
         stripeClient = getStripe();
       } catch (e) {
-        console.warn("Stripe is not configured. Mocking event checkout session...", e);
-        return res.status(200).json({ url: `${baseUrl}/events?success=true&event_id=${eventId}` });
+        console.error("Stripe is not configured:", e);
+        return res.status(503).json({ error: "Online payment is not available right now. Please contact us." });
       }
 
       console.log("Creating Stripe session for:", eventTitle);
@@ -426,7 +446,7 @@ Keep responses concise, polite, helpful, and respond in the language the user as
           },
         ],
         mode: "payment",
-        success_url: `${baseUrl}/events?success=true&event_id=${eventId}`,
+        success_url: `${baseUrl}/events?success=true&event_id=${encodeURIComponent(eventId)}&session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${baseUrl}/events?cancelled=true`,
         customer_email: userEmail,
         metadata: {

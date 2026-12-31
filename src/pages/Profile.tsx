@@ -65,20 +65,7 @@ export default function Profile() {
     const query = new URLSearchParams(location.search);
     if (query.get('success') === 'true' && query.get('membership')) {
       const membership = query.get('membership');
-      const sessionId = query.get('session_id');
       toast.success(t('pagesMisc.profile.subscribed', { membership: tierName(membership || '') }));
-      
-      // Update user doc with membership info
-      if (user) {
-        updateDoc(doc(db, 'users', user.uid), {
-          membershipTier: membership,
-          membershipStatus: 'active',
-          ...(sessionId ? { stripeSessionId: sessionId } : {}),
-          membershipUpdatedAt: serverTimestamp()
-        }).catch(err => {
-          console.error("Failed to update membership in firestore", err);
-        });
-      }
       
       // Remove query params
       navigate('/profile', { replace: true });

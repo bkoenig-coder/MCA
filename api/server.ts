@@ -236,23 +236,31 @@ app.post("/api/create-donation-session", async (req, res) => {
 
 app.post("/api/create-checkout-session", async (req, res) => {
   try {
-    const { eventId, eventTitle, price, userId, userEmail } = req.body;
-    if (!eventId || !price || !userId) return res.status(400).json({ error: "Missing fields" });
+    const { eventId, userId, userEmail } = req.body || {};
+    if (typeof eventId !== "string" || !eventId || !userId) return res.status(400).json({ error: "Missing fields" });
+
+    // The title and price come from the database, never from the visitor's browser
+    const event = await sbRow("events", "id", eventId);
+    if (!event) return res.status(404).json({ error: "Event not found" });
+    const price = Math.round(Number(event.price));
+    if (!(price > 0)) return res.status(400).json({ error: "This event is free" });
+    if (event.capacity > 0 && event.registered_count >= event.capacity) return res.status(409).json({ error: "This event is full" });
+    const eventTitle = event.title_en || event.title;
 
     const baseUrl = process.env.APP_URL || req.headers.origin;
     let stripeClient;
     try {
       stripeClient = getStripe();
     } catch (e) {
-      console.warn("Stripe missing. Mocking...", e);
-      return res.status(200).json({ url: `${baseUrl}/events?success=true&event_id=${eventId}` });
+      console.error("Stripe is not configured:", e);
+      return res.status(503).json({ error: "Online payment is not available right now. Please contact us." });
     }
 
     const session = await stripeClient.checkout.sessions.create({
       payment_method_types: ["card"],
       line_items: [{ price_data: { currency: "eur", product_data: { name: eventTitle, description: `Ticket for ${eventTitle}` }, unit_amount: price }, quantity: 1 }],
       mode: "payment",
-      success_url: `${baseUrl}/events?success=true&event_id=${eventId}`,
+      success_url: `${baseUrl}/events?success=true&event_id=${encodeURIComponent(eventId)}&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${baseUrl}/events?cancelled=true`,
       customer_email: userEmail,
       metadata: { eventId, userId },
