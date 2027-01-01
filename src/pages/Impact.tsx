@@ -133,7 +133,7 @@ export default function Impact() {
   const filteredInitiatives = initiatives.filter(item => activeFundFilter === 'All' || item.category === activeFundFilter);
 
   return (
-    <div className="pt-[140px] md:pt-[152px] bg-white text-slate-900 min-h-screen">
+    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white text-slate-900 min-h-screen">
       {/* Success Notification */}
       <AnimatePresence>
         {showSuccess && (
@@ -173,7 +173,7 @@ export default function Impact() {
               </div>
 
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-brand-ink leading-[1.08] tracking-tight">
-                {t('impact.donation.title1')} <span className="italic text-brand-gold">{t('impact.donation.title2')}</span>{' '}
+                {t('impact.donation.title1')} <span className="italic text-brand-gold-rich">{t('impact.donation.title2')}</span>{' '}
                 {t('impact.donation.title3')} <span className="italic">{t('impact.donation.title4')}</span>
               </h2>
 
@@ -340,7 +340,7 @@ export default function Impact() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       referrerPolicy="no-referrer"
                     />
-                    <div className="absolute top-4 left-4 bg-slate-950/90 text-brand-gold px-3 py-1 rounded-lg text-[11px] uppercase tracking-widest font-semibold border border-brand-gold/40">
+                    <div className="absolute top-4 left-4 bg-slate-950/90 text-brand-gold px-3 py-1 rounded-lg text-xs uppercase tracking-widest font-semibold border border-brand-gold/40">
                       0{idx + 1}
                     </div>
                   </div>
@@ -353,7 +353,7 @@ export default function Impact() {
 
                 <Link 
                   to={`/initiative/${item.id}`} 
-                  className="inline-flex items-center justify-between text-[11px] uppercase tracking-[0.18em] font-semibold text-slate-900 hover:text-brand-gold transition-colors pt-4 border-t border-slate-100"
+                  className="inline-flex items-center justify-between text-xs uppercase tracking-[0.18em] font-semibold text-slate-900 hover:text-brand-gold transition-colors pt-4 border-t border-slate-100"
                 >
                   <span>{t('impact.more.explore')}</span>
                   <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform text-brand-gold" />

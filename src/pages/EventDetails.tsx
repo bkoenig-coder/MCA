@@ -171,7 +171,7 @@ export default function EventDetails() {
       {/* Background Graphic */}
 
       <div className="max-w-5xl mx-auto relative z-10">
-        <Link to="/events" className="inline-flex items-center gap-2 text-brand-ink/50 hover:text-brand-gold transition-colors mb-8 md:mb-10 font-bold uppercase tracking-widest text-xs group">
+        <Link to="/events" className="inline-flex items-center gap-2 text-brand-ink/65 hover:text-brand-gold transition-colors mb-8 md:mb-10 font-bold uppercase tracking-widest text-xs group">
           <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" /> {t('events.details.back')}
         </Link>
 
@@ -185,19 +185,19 @@ export default function EventDetails() {
             <div className="flex items-center justify-center gap-4 mb-6">
               <span className="text-xs uppercase tracking-[0.18em] font-semibold text-[#b82736] bg-[#b82736]/10 px-3 py-1 rounded-sm">{dCat || t('events.details.category')}</span>
               <div className="h-px w-6 bg-brand-ink/20" />
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-ink/50">
+              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-ink/65">
                 {new Date(event.date).toLocaleDateString(t('common.locale'), { day: 'numeric', month: 'long', year: 'numeric' })}
               </span>
             </div>
             
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.1] mb-8 text-brand-ink px-4 tracking-tight drop-shadow-sm">
-              {titleStart} <span className="italic text-brand-gold">{titleEnd}</span>
+              {titleStart} <span className="italic text-brand-gold-rich">{titleEnd}</span>
             </h1>
             
             <div className="flex items-center gap-4 mt-2">
               <div className="flex flex-col text-center">
                 <span className="text-sm font-bold text-brand-ink leading-tight">{t('pagesMisc.eventDetails.organizer')}</span>
-                <span className="text-xs text-brand-ink/50 uppercase tracking-widest font-bold">{dLocation || t('events.vienna')} • {event.time || t('events.tba')}</span>
+                <span className="text-xs text-brand-ink/65 uppercase tracking-widest font-bold">{dLocation || t('events.vienna')} • {event.time || t('events.tba')}</span>
               </div>
             </div>
           </header>
@@ -286,7 +286,7 @@ export default function EventDetails() {
               
               {/* Registration Card */}
               <div className="bg-white p-6 rounded-2xl md:rounded-[4px] border border-brand-ink/10 shadow-sm flex flex-col items-center text-center">
-                 <p className="text-xs uppercase tracking-widest font-bold text-brand-ink/50 mb-2">{t('events.details.fee')}</p>
+                 <p className="text-xs uppercase tracking-widest font-bold text-brand-ink/65 mb-2">{t('events.details.fee')}</p>
                  <p className="text-3xl md:text-4xl font-serif text-brand-ink mb-6">
                    {event.price === 0 ? t('pagesMisc.events.free') : `€${(event.price / 100).toFixed(2)}`}
                  </p>
@@ -307,21 +307,21 @@ export default function EventDetails() {
                {/* Event Details snippet */}
               <div className="flex flex-col gap-4 px-2">
                  <div className="flex gap-4 items-start text-brand-ink/80">
-                    <Calendar size={18} className="text-brand-ink/40 mt-0.5" />
+                    <Calendar size={18} className="text-brand-ink/65 mt-0.5" />
                     <div className="flex flex-col">
                        <span className="text-xs font-bold uppercase tracking-widest text-[#b82736]">{t('events.details.date')}</span>
                        <span className="text-sm">{new Date(event.date).toLocaleDateString(t('common.locale'), { day: 'numeric', month: 'long', year: 'numeric' })}</span>
                     </div>
                  </div>
                  <div className="flex gap-4 items-start text-brand-ink/80">
-                    <Clock size={18} className="text-brand-ink/40 mt-0.5" />
+                    <Clock size={18} className="text-brand-ink/65 mt-0.5" />
                     <div className="flex flex-col">
                        <span className="text-xs font-bold uppercase tracking-widest text-[#b82736]">{t('events.details.time')}</span>
                        <span className="text-sm">{event.time || t('events.tba')}</span>
                     </div>
                  </div>
                  <div className="flex gap-4 items-start text-brand-ink/80">
-                    <MapPin size={18} className="text-brand-ink/40 mt-0.5" />
+                    <MapPin size={18} className="text-brand-ink/65 mt-0.5" />
                     <div className="flex flex-col">
                        <span className="text-xs font-bold uppercase tracking-widest text-[#b82736]">{t('events.details.location')}</span>
                        <span className="text-sm">{dLocation || t('events.vienna')}</span>
@@ -331,7 +331,7 @@ export default function EventDetails() {
 
                {/* Share snippet */}
                <div className="flex flex-col gap-4 px-2 mt-8 mb-4 border-t border-brand-ink/10 pt-8">
-                 <span className="text-xs font-bold uppercase tracking-widest text-brand-ink/50">{t('pagesMisc.eventDetails.shareEvent')}</span>
+                 <span className="text-xs font-bold uppercase tracking-widest text-brand-ink/65">{t('pagesMisc.eventDetails.shareEvent')}</span>
                  <div className="flex gap-2">
                    <button
                      onClick={() => handleShare("facebook")}
@@ -373,34 +373,34 @@ export default function EventDetails() {
 
               {/* Mobile Share Snippet */}
               <div className="flex lg:hidden items-center justify-between border-b border-brand-ink/10 pb-10 mb-10">
-                <span className="text-xs uppercase tracking-widest font-bold text-brand-ink/50">
+                <span className="text-xs uppercase tracking-widest font-bold text-brand-ink/65">
                   {t('pagesMisc.eventDetails.shareEvent')}
                 </span>
                 <div className="flex gap-2">
                   <button
                      onClick={() => handleShare("facebook")}
-                     className="w-8 h-8 rounded-full border border-brand-ink/10 flex items-center justify-center text-brand-ink/50 hover:bg-[#1877F2] hover:text-white transition-colors"
+                     className="w-8 h-8 rounded-full border border-brand-ink/10 flex items-center justify-center text-brand-ink/65 hover:bg-[#1877F2] hover:text-white transition-colors"
                      aria-label={t('pagesMisc.common.shareFacebook')}
                   >
                     <Facebook size={14} />
                   </button>
                   <button
                      onClick={() => handleShare("twitter")}
-                     className="w-8 h-8 rounded-full border border-brand-ink/10 flex items-center justify-center text-brand-ink/50 hover:bg-[#1DA1F2] hover:text-white transition-colors"
+                     className="w-8 h-8 rounded-full border border-brand-ink/10 flex items-center justify-center text-brand-ink/65 hover:bg-[#1DA1F2] hover:text-white transition-colors"
                      aria-label={t('pagesMisc.common.shareTwitter')}
                   >
                     <Twitter size={14} />
                   </button>
                   <button
                      onClick={() => handleShare("linkedin")}
-                     className="w-8 h-8 rounded-full border border-brand-ink/10 flex items-center justify-center text-brand-ink/50 hover:bg-[#0A66C2] hover:text-white transition-colors"
+                     className="w-8 h-8 rounded-full border border-brand-ink/10 flex items-center justify-center text-brand-ink/65 hover:bg-[#0A66C2] hover:text-white transition-colors"
                      aria-label={t('pagesMisc.common.shareLinkedIn')}
                   >
                     <Linkedin size={14} />
                   </button>
                   <button
                      onClick={handleCopyLink}
-                     className="w-8 h-8 rounded-full border border-brand-ink/10 flex items-center justify-center text-brand-ink/50 hover:bg-brand-ink hover:text-white transition-colors"
+                     className="w-8 h-8 rounded-full border border-brand-ink/10 flex items-center justify-center text-brand-ink/65 hover:bg-brand-ink hover:text-white transition-colors"
                      aria-label={t('pagesMisc.common.copyLink')}
                   >
                     {copied ? <Check size={14} /> : <LinkIcon size={14} />}
@@ -466,7 +466,7 @@ export default function EventDetails() {
               <button 
                 onClick={closeRegistration}
                 aria-label={t('pagesMisc.eventReg.close')}
-                className="absolute top-8 right-8 text-brand-ink/40 hover:text-brand-ink transition-colors"
+                className="absolute top-8 right-8 text-brand-ink/65 hover:text-brand-ink transition-colors"
               >
                 <X size={24} />
               </button>

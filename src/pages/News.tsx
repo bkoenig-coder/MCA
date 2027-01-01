@@ -52,7 +52,7 @@ export default function News() {
   }, []);
 
   return (
-    <div className="pt-[140px] md:pt-[152px] bg-white min-h-screen">
+    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white min-h-screen">
       {/* Header */}
       <CloudHeader tag={t('news.tag')} title={t('news.title')} italic={t('news.titleItalic')} subtitle={t('news.subtitle')} />
 
@@ -112,7 +112,7 @@ export default function News() {
                     <Link to={linkUrl}>
                       <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 leading-[1.15] hover:text-[#0066B3] transition-colors">{dTitle}</h2>
                     </Link>
-                    <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs uppercase tracking-[0.12em] font-semibold text-slate-500">
+                    <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs uppercase tracking-[0.12em] font-semibold text-slate-600">
                       <span className="flex items-center gap-1.5">
                         <Calendar size={12} className="text-brand-gold" />
                         {formatNewsDate(p.createdAt, t('common.locale'), { month: 'long', day: 'numeric', year: 'numeric' })}
@@ -145,7 +145,7 @@ export default function News() {
                             <img loading="lazy" decoding="async" src={post.imageUrl} alt={dTitle} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerPolicy="no-referrer" />
                           </div>
                         </Link>
-                        <p className="text-xs uppercase tracking-[0.14em] font-semibold text-slate-500 mb-2">
+                        <p className="text-xs uppercase tracking-[0.14em] font-semibold text-slate-600 mb-2">
                           {formatNewsDate(post.createdAt, t('common.locale'), { month: 'long', day: 'numeric', year: 'numeric' })}
                         </p>
                         <Link to={linkUrl}>

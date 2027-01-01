@@ -242,7 +242,7 @@ export default function AIAssistant() {
               className="relative z-10 flex items-center gap-2 px-5 py-3 bg-brand-ink text-white shadow-[0_10px_20px_rgba(0,0,0,0.15)] transition-all duration-300 border border-brand-ink/20 hover:bg-white hover:text-brand-ink hover:border-brand-ink"
             >
               <MessageSquare className="w-4 h-4 text-brand-gold" />
-              <span className="font-bold text-[10px] uppercase tracking-widest">{t('siteUi.assistant.support')}</span>
+              <span className="hidden sm:inline font-bold text-xs uppercase tracking-widest">{t('siteUi.assistant.support')}</span>
             </motion.button>
           </motion.div>
         )}

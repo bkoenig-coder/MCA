@@ -202,14 +202,14 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
             <User size={28} />
           </div>
           <h1 className="text-3xl font-serif text-brand-ink mb-3">{t('membershipPage.form.signInRequired')}</h1>
-          <p className="text-brand-ink/50 text-sm leading-relaxed mb-8">
+          <p className="text-brand-ink/65 text-sm leading-relaxed mb-8">
             {t('membershipPage.form.loginDesc', { tier: title })}
           </p>
           <button onClick={handleLogin} disabled={loading} className="w-full flex items-center justify-center gap-3 py-5 bg-brand-gold text-brand-ink rounded-full text-xs uppercase tracking-widest font-bold hover:bg-brand-ink hover:text-white transition-all duration-300 disabled:opacity-50 shadow-lg shadow-brand-gold/20">
             {loading ? <Loader2 size={16} className="animate-spin" /> : null}
             {t('membershipPage.form.signInBtn')}
           </button>
-          <Link to="/membership" className="mt-6 text-xs uppercase tracking-widest font-bold text-brand-ink/40 hover:text-brand-ink">
+          <Link to="/membership" className="mt-6 text-xs uppercase tracking-widest font-bold text-brand-ink/65 hover:text-brand-ink">
             {t('membershipPage.form.backBtn')}
           </Link>
         </motion.div>
@@ -239,20 +239,20 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
           </div>
 
           <div className="bg-brand-paper rounded-3xl p-6 border border-brand-ink/5 space-y-4 mb-8">
-            <h4 className="text-xs uppercase tracking-widest font-bold text-brand-ink/40">{t('membershipPage.form.appSummary')}</h4>
+            <h4 className="text-xs uppercase tracking-widest font-bold text-brand-ink/65">{t('membershipPage.form.appSummary')}</h4>
             <div className="grid grid-cols-2 gap-4 text-sm font-medium">
               <div>
-                <span className="block text-brand-ink/40 text-[10px] uppercase font-bold tracking-wider">{t('membershipPage.form.requestedTier')}</span>
+                <span className="block text-brand-ink/65 text-xs uppercase font-bold tracking-wider">{t('membershipPage.form.requestedTier')}</span>
                 <span className="text-brand-ink">{t('pagesMisc.membership.tierMembership', { tier: t(`pagesMisc.tiers.${existingApp.tier}`, { defaultValue: existingApp.tier }) })}</span>
               </div>
               <div>
-                <span className="block text-brand-ink/40 text-[10px] uppercase font-bold tracking-wider">{t('membershipPage.form.submittedOn')}</span>
+                <span className="block text-brand-ink/65 text-xs uppercase font-bold tracking-wider">{t('membershipPage.form.submittedOn')}</span>
                 <span className="text-brand-ink">
                   {existingApp.createdAt ? (typeof existingApp.createdAt?.toDate === 'function' ? existingApp.createdAt.toDate() : new Date(existingApp.createdAt)).toLocaleDateString(t('common.locale')) : t('pagesMisc.membership.notAvailable')}
                 </span>
               </div>
               <div className="col-span-2">
-                <span className="block text-brand-ink/40 text-[10px] uppercase font-bold tracking-wider">{t('membershipPage.form.applicantName')}</span>
+                <span className="block text-brand-ink/65 text-xs uppercase font-bold tracking-wider">{t('membershipPage.form.applicantName')}</span>
                 <span className="text-brand-ink">{existingApp.firstName} {existingApp.lastName} ({existingApp.userEmail})</span>
               </div>
             </div>
@@ -282,7 +282,7 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
           <p className="text-brand-ink/60 text-sm leading-relaxed mb-8 max-w-sm mx-auto">
             {t('membershipPage.form.submittedDesc')}
           </p>
-          <p className="text-brand-ink/50 text-xs leading-relaxed mb-10 max-w-sm mx-auto">
+          <p className="text-brand-ink/65 text-xs leading-relaxed mb-10 max-w-sm mx-auto">
             {t('membershipPage.form.submittedStudentTip')}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -301,7 +301,7 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
   return (
     <div className="pt-32 pb-24 bg-brand-paper min-h-screen">
       <div className="max-w-3xl mx-auto px-6">
-        <Link to="/membership" className="inline-flex items-center gap-2 text-brand-ink/40 text-[10px] font-bold uppercase tracking-widest hover:text-brand-ink mb-8 transition-colors">
+        <Link to="/membership" className="inline-flex items-center gap-2 text-brand-ink/65 text-xs font-bold uppercase tracking-widest hover:text-brand-ink mb-8 transition-colors">
           <ArrowLeft size={12} /> {t('membershipPage.form.backToMemberships')}
         </Link>
         
@@ -312,7 +312,7 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
             </div>
             <div>
               <h1 className="text-3xl font-serif text-brand-ink">{t('membershipPage.form.applyTitle', { tier: title })}</h1>
-              <p className="text-brand-ink/40 text-[10px] uppercase font-bold tracking-widest mt-1">
+              <p className="text-brand-ink/65 text-xs uppercase font-bold tracking-widest mt-1">
                 {t('membershipPage.form.subtitleText')}
               </p>
             </div>
@@ -323,35 +323,35 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
               <h3 className="text-xs uppercase tracking-widest font-bold text-brand-gold-deep">{t('membershipPage.form.secContact')}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-brand-ink/40 mb-2">{t('membershipPage.form.labelFirstName')}</label>
+                  <label className="block text-xs font-bold uppercase tracking-widest text-brand-ink/65 mb-2">{t('membershipPage.form.labelFirstName')}</label>
                   <div className="relative">
                     <User size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-gold/80" />
                     <input type="text" required value={firstName} onChange={e => setFirstName(e.target.value)} className="w-full pl-11 pr-4 py-3.5 bg-white rounded-xl border border-brand-ink/5 font-medium text-sm text-brand-ink focus:outline-none focus:ring-1 focus:ring-brand-gold" />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-brand-ink/40 mb-2">{t('membershipPage.form.labelLastName')}</label>
+                  <label className="block text-xs font-bold uppercase tracking-widest text-brand-ink/65 mb-2">{t('membershipPage.form.labelLastName')}</label>
                   <div className="relative">
                     <User size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-gold/80" />
                     <input type="text" required value={lastName} onChange={e => setLastName(e.target.value)} className="w-full pl-11 pr-4 py-3.5 bg-white rounded-xl border border-brand-ink/5 font-medium text-sm text-brand-ink focus:outline-none focus:ring-1 focus:ring-brand-gold" />
                   </div>
                 </div>
                 <div className="col-span-1 md:col-span-2">
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-brand-ink/40 mb-2">{t('membershipPage.form.labelEmail')}</label>
+                  <label className="block text-xs font-bold uppercase tracking-widest text-brand-ink/65 mb-2">{t('membershipPage.form.labelEmail')}</label>
                   <div className="relative">
-                    <Mail size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-ink/30" />
-                    <input type="email" disabled value={user.email || ''} className="w-full pl-11 pr-4 py-3.5 bg-brand-paper text-brand-ink/40 rounded-xl border border-brand-ink/5 font-medium text-sm cursor-not-allowed" />
+                    <Mail size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-ink/65" />
+                    <input type="email" disabled value={user.email || ''} className="w-full pl-11 pr-4 py-3.5 bg-brand-paper text-brand-ink/65 rounded-xl border border-brand-ink/5 font-medium text-sm cursor-not-allowed" />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-brand-ink/40 mb-2">{t('membershipPage.form.labelPhone')}</label>
+                  <label className="block text-xs font-bold uppercase tracking-widest text-brand-ink/65 mb-2">{t('membershipPage.form.labelPhone')}</label>
                   <div className="relative">
                     <Phone size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-gold/80" />
                     <input type="text" required value={phone} onChange={e => setPhone(e.target.value)} className="w-full pl-11 pr-4 py-3.5 bg-white rounded-xl border border-brand-ink/5 font-medium text-sm text-brand-ink focus:outline-none focus:ring-1 focus:ring-brand-gold" placeholder="+43 660..." />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-brand-ink/40 mb-2">{t('membershipPage.form.labelGender')}</label>
+                  <label className="block text-xs font-bold uppercase tracking-widest text-brand-ink/65 mb-2">{t('membershipPage.form.labelGender')}</label>
                   <select value={gender} onChange={e => setGender(e.target.value)} className="w-full px-4 py-3.5 bg-white rounded-xl border border-brand-ink/5 font-medium text-sm text-brand-ink focus:outline-none focus:ring-1 focus:ring-brand-gold">
                     <option value="male">{t('membershipPage.form.genderMale')}</option>
                     <option value="female">{t('membershipPage.form.genderFemale')}</option>
@@ -360,7 +360,7 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-brand-ink/40 mb-2">{t('membershipPage.form.labelDob')}</label>
+                  <label className="block text-xs font-bold uppercase tracking-widest text-brand-ink/65 mb-2">{t('membershipPage.form.labelDob')}</label>
                   <div className="relative">
                     <Calendar size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-gold/80" />
                     <input type="date" required value={dob} onChange={e => setDob(e.target.value)} className="w-full pl-11 pr-4 py-3.5 bg-white rounded-xl border border-brand-ink/5 font-medium text-sm text-brand-ink focus:outline-none focus:ring-1 focus:ring-brand-gold" />
@@ -368,7 +368,7 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
                   {ageError && <span className="block mt-1.5 text-xs text-red-500 font-medium leading-relaxed">{ageError}</span>}
                 </div>
                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-brand-ink/40 mb-2">{t('membershipPage.form.labelNationality')}</label>
+                  <label className="block text-xs font-bold uppercase tracking-widest text-brand-ink/65 mb-2">{t('membershipPage.form.labelNationality')}</label>
                   <input type="text" required value={nationality} onChange={e => setNationality(e.target.value)} className="w-full px-4 py-3.5 bg-white rounded-xl border border-brand-ink/5 font-medium text-sm text-brand-ink focus:outline-none focus:ring-1 focus:ring-brand-gold" placeholder={t('pagesMisc.membership.placeholderNationality')} />
                 </div>
               </div>
@@ -381,11 +381,11 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
               {tier === 'student' && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-brand-ink/40 mb-2">{t('membershipPage.form.labelSchool')}</label>
+                    <label className="block text-xs font-bold uppercase tracking-widest text-brand-ink/65 mb-2">{t('membershipPage.form.labelSchool')}</label>
                     <input type="text" required value={school} onChange={e => setSchool(e.target.value)} className="w-full px-4 py-3.5 bg-white rounded-xl border border-brand-ink/5 font-medium text-sm text-brand-ink focus:outline-none focus:ring-1 focus:ring-brand-gold" placeholder={t('pagesMisc.membership.placeholderSchool')} />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-brand-ink/40 mb-2">{t('membershipPage.form.labelStudentId')}</label>
+                    <label className="block text-xs font-bold uppercase tracking-widest text-brand-ink/65 mb-2">{t('membershipPage.form.labelStudentId')}</label>
                     <input type="text" required value={studentId} onChange={e => setStudentId(e.target.value)} className="w-full px-4 py-3.5 bg-white rounded-xl border border-brand-ink/5 font-medium text-sm text-brand-ink focus:outline-none focus:ring-1 focus:ring-brand-gold" placeholder={t('pagesMisc.membership.placeholderStudentId')} />
                   </div>
                 </div>
@@ -394,15 +394,15 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
               {tier === 'professional' && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-brand-ink/40 mb-2">{t('membershipPage.form.labelOrgName')}</label>
+                    <label className="block text-xs font-bold uppercase tracking-widest text-brand-ink/65 mb-2">{t('membershipPage.form.labelOrgName')}</label>
                     <input type="text" required value={orgName} onChange={e => setOrgName(e.target.value)} className="w-full px-4 py-3.5 bg-white rounded-xl border border-brand-ink/5 font-medium text-sm text-brand-ink focus:outline-none focus:ring-1 focus:ring-brand-gold" placeholder={t('pagesMisc.membership.placeholderOrg')} />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-brand-ink/40 mb-2">{t('membershipPage.form.labelPosition')}</label>
+                    <label className="block text-xs font-bold uppercase tracking-widest text-brand-ink/65 mb-2">{t('membershipPage.form.labelPosition')}</label>
                     <input type="text" required value={position} onChange={e => setPosition(e.target.value)} className="w-full px-4 py-3.5 bg-white rounded-xl border border-brand-ink/5 font-medium text-sm text-brand-ink focus:outline-none focus:ring-1 focus:ring-brand-gold" placeholder={t('pagesMisc.membership.placeholderPosition')} />
                   </div>
                   <div className="col-span-2">
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-brand-ink/40 mb-2">{t('membershipPage.form.labelLinkedin')}</label>
+                    <label className="block text-xs font-bold uppercase tracking-widest text-brand-ink/65 mb-2">{t('membershipPage.form.labelLinkedin')}</label>
                     <div className="relative">
                       <Globe size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-gold/80" />
                       <input type="url" required value={website} onChange={e => setWebsite(e.target.value)} className="w-full pl-11 pr-4 py-3.5 bg-white rounded-xl border border-brand-ink/5 font-medium text-sm text-brand-ink focus:outline-none focus:ring-1 focus:ring-brand-gold" placeholder="https://linkedin.com/in/username" />
@@ -414,11 +414,11 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
               {tier === 'institutional' && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="col-span-2">
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-brand-ink/40 mb-2">{t('membershipPage.form.labelInstName')}</label>
+                    <label className="block text-xs font-bold uppercase tracking-widest text-brand-ink/65 mb-2">{t('membershipPage.form.labelInstName')}</label>
                     <input type="text" required value={orgName} onChange={e => setOrgName(e.target.value)} className="w-full px-4 py-3.5 bg-white rounded-xl border border-brand-ink/5 font-medium text-sm text-brand-ink focus:outline-none focus:ring-1 focus:ring-brand-gold" placeholder={t('pagesMisc.membership.placeholderInstitution')} />
                   </div>
                   <div className="col-span-2">
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-brand-ink/40 mb-2">{t('membershipPage.form.labelWebsite')}</label>
+                    <label className="block text-xs font-bold uppercase tracking-widest text-brand-ink/65 mb-2">{t('membershipPage.form.labelWebsite')}</label>
                     <div className="relative">
                       <Globe size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-gold/80" />
                       <input type="url" required value={website} onChange={e => setWebsite(e.target.value)} className="w-full pl-11 pr-4 py-3.5 bg-white rounded-xl border border-brand-ink/5 font-medium text-sm text-brand-ink focus:outline-none focus:ring-1 focus:ring-brand-gold" placeholder="https://www.example.org" />
@@ -431,7 +431,7 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
             <div className="bg-brand-paper p-6 rounded-3xl border border-brand-ink/5 space-y-4">
               <h3 className="text-xs uppercase tracking-widest font-bold text-brand-gold-deep">{t('membershipPage.form.secMotivation')}</h3>
               <div>
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-brand-ink/40 mb-2">
+                <label className="block text-xs font-bold uppercase tracking-widest text-brand-ink/65 mb-2">
                   {t('membershipPage.form.labelMotivation')}
                 </label>
                 <div className="relative">

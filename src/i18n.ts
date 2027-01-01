@@ -138,9 +138,9 @@ const resources = {
         cta: 'View All Events'
       },
       impactCta: {
-        title: 'Drive Global Impact',
-        desc: 'Partner with us to sustain this vital cultural bridge and sponsor bilateral social initiatives that generate measurable results.',
-        cta: 'Donate Now'
+        title: 'Help us keep our culture alive',
+        desc: 'Your time, your skills or your support help us pass on the language, celebrate our festivals and bring people together in Vienna.',
+        cta: 'How you can help'
       },
       homeMembership: {
         tag: 'Official Membership',
@@ -255,7 +255,7 @@ const resources = {
       },
       events: {
         tag: 'Calendar',
-        title: 'Upcoming',
+        title: 'Our',
         titleItalic: 'Events',
         subtitle: 'From cultural festivals to educational workshops, join us in celebrating and experiencing Mongolian heritage.',
         register: 'Register Now',
@@ -896,9 +896,9 @@ const resources = {
         cta: 'Alle Veranstaltungen ansehen'
       },
       impactCta: {
-        title: 'Gemeinsam Wirkung erzielen',
-        desc: 'Werden Sie Partner, um diese wichtige kulturelle Brücke zu erhalten und bilaterale soziale Initiativen mit messbaren Ergebnissen zu fördern.',
-        cta: 'Jetzt spenden'
+        title: 'Halten wir unsere Kultur gemeinsam lebendig',
+        desc: 'Mit Ihrer Zeit, Ihrem Können oder Ihrer Unterstützung können wir die Sprache weitergeben, Feste feiern und Menschen in Wien zusammenbringen.',
+        cta: 'So können Sie helfen'
       },
       homeMembership: {
         tag: 'Offizielle Mitgliedschaft',
@@ -1013,7 +1013,7 @@ const resources = {
       },
       events: {
         tag: 'Kalender',
-        title: 'Kommende',
+        title: 'Unsere',
         titleItalic: 'Veranstaltungen',
         subtitle: 'Von Kulturfestivals bis hin zu Bildungs-Workshops – feiern und erleben Sie mit uns das mongolische Erbe.',
         register: 'Jetzt anmelden',
@@ -1654,9 +1654,9 @@ const resources = {
         cta: 'Бүх арга хэмжээг үзэх'
       },
       impactCta: {
-        title: 'Хамтдаа бодит өөрчлөлтийг бүтээцгээе',
-        desc: 'Энэхүү соёлын гүүрийг улам бэхжүүлж, хоёр орны нийгэмд бодит үр өгөөжөө өгөх төслүүдийг хамтран хэрэгжүүлэх урилга.',
-        cta: 'Хандив өгөх'
+        title: 'Соёлоо хамтдаа өвлүүлье',
+        desc: 'Таны цаг, ур чадвар, дэмжлэг нь хэлээ өвлүүлэх, баяраа тэмдэглэх, Вена дахь хүмүүсийг ойртуулахад тусална.',
+        cta: 'Хэрхэн туслах вэ'
       },
       homeMembership: {
         tag: 'Албан ёсны гишүүнчлэл',
@@ -1771,8 +1771,8 @@ const resources = {
       },
       events: {
         tag: 'Хуанли',
-        title: 'Удахгүй болох',
-        titleItalic: 'Арга хэмжээ',
+        title: 'Манай',
+        titleItalic: 'арга хэмжээ',
         subtitle: 'Соёлын наадмаас эхлээд сургалт семинар хүртэл монгол өв соёлыг тэмдэглэх, мэдрэх арга хэмжээнд нэгдээрэй.',
         register: 'Одоо бүртгүүлэх',
         nextUpcoming: 'Дараагийн арга хэмжээ',
@@ -2412,9 +2412,9 @@ const resources = {
         cta: 'Tüm Etkinlikleri Görüntüle'
       },
       impactCta: {
-        title: 'Küresel Etki Yaratın',
-        desc: 'Bu hayati kültürel köprüyü sürdürmek ve ölçülebilir sonuçlar üreten ikili sosyal girişimlere sponsor olmak için bizimle ortak olun.',
-        cta: 'Bağış Yapın'
+        title: 'Kültürümüzü birlikte yaşatalım',
+        desc: 'Zamanınız, becerileriniz ya da desteğiniz; dilimizi aktarmamıza, bayramlarımızı kutlamamıza ve Viyana’da insanları bir araya getirmemize yardım eder.',
+        cta: 'Nasıl yardım edebilirsiniz'
       },
       homeMembership: {
         tag: 'Resmi Üyelik',
@@ -2529,8 +2529,8 @@ const resources = {
       },
       events: {
         tag: 'Takvim',
-        title: 'Yaklaşan',
-        titleItalic: 'Etkinlikler',
+        title: 'Etkinliklerimiz',
+        titleItalic: '',
         subtitle: 'Kültür festivallerinden eğitici çalıştaylara kadar, Moğol mirasını kutlamak ve deneyimlemek için bize katılın.',
         register: 'Şimdi Kaydol',
         nextUpcoming: 'Sıradaki Etkinlik',

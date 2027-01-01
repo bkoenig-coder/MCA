@@ -14,7 +14,7 @@ export default function Governance() {
   const { t } = useTranslation();
 
   return (
-    <div className="pt-[140px] md:pt-[152px]">
+    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px]">
       <section className="relative py-16 md:py-24 px-6 bg-white overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10">
           <motion.div
@@ -29,7 +29,7 @@ export default function Governance() {
               </span>
             </div>
             <h1 className="text-5xl md:text-6xl font-serif mb-12 tracking-tight text-brand-ink">
-              {t('legalPages.governance.title')} <span className="italic text-brand-gold">{t('legalPages.governance.titleAccent')}</span>
+              {t('legalPages.governance.title')} <span className="italic text-brand-gold-rich">{t('legalPages.governance.titleAccent')}</span>
             </h1>
             
             <div className="prose prose-lg prose-brand max-w-none text-brand-ink/70 font-normal leading-relaxed space-y-12">

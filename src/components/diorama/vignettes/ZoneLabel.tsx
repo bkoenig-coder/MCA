@@ -12,7 +12,7 @@ interface ZoneLabelProps {
 export function ZoneLabel({ title, description, position, hide }: ZoneLabelProps) {
   if (hide) return null;
   return (
-    <Html position={position} center distanceFactor={15} zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
+    <Html position={position} center distanceFactor={32} zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
       <motion.div 
         animate={{ y: [0, -4, 0] }} 
         transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}

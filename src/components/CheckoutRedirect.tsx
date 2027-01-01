@@ -120,10 +120,10 @@ export default function CheckoutRedirect({ tier, title: titleProp }: CheckoutRed
               )}
               {error && <span className="block mt-2 text-brand-gold font-bold">{error}</span>}
             </p>
-            <a href={checkoutUrl} className="w-full flex items-center justify-center py-4 bg-brand-gold text-brand-ink rounded-full text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-brand-ink hover:text-white transition-colors duration-300">
+            <a href={checkoutUrl} className="w-full flex items-center justify-center py-4 bg-brand-gold text-brand-ink rounded-full text-xs uppercase tracking-[0.3em] font-bold hover:bg-brand-ink hover:text-white transition-colors duration-300">
               {tier === 'student' ? t('pagesMisc.checkout.activateBtn') : t('pagesMisc.checkout.payBtn')}
             </a>
-            <Link to="/membership" className="mt-6 block text-[10px] uppercase tracking-[0.2em] font-bold text-brand-ink/40 hover:text-brand-ink">
+            <Link to="/membership" className="mt-6 block text-xs uppercase tracking-[0.2em] font-bold text-brand-ink/65 hover:text-brand-ink">
                 {t('pagesMisc.checkout.cancelBack')}
             </Link>
           </motion.div>
@@ -133,10 +133,10 @@ export default function CheckoutRedirect({ tier, title: titleProp }: CheckoutRed
               {tier === 'student' ? t('pagesMisc.checkout.failedActivation') : t('pagesMisc.checkout.failedSubscription')}
             </h2>
             <p className="text-red-500 mb-6 font-light">{error}</p>
-            <button onClick={() => { setError(''); setNeedsLogin(!user); if(user) handleCheckout(user); }} disabled={loading} className="w-full flex items-center justify-center py-4 bg-brand-gold text-brand-ink rounded-full text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-brand-ink hover:text-white transition-colors duration-300 disabled:opacity-50">
+            <button onClick={() => { setError(''); setNeedsLogin(!user); if(user) handleCheckout(user); }} disabled={loading} className="w-full flex items-center justify-center py-4 bg-brand-gold text-brand-ink rounded-full text-xs uppercase tracking-[0.3em] font-bold hover:bg-brand-ink hover:text-white transition-colors duration-300 disabled:opacity-50">
               {loading ? <Loader2 size={16} className="animate-spin" /> : t('pagesMisc.checkout.tryAgain')}
             </button>
-            <Link to="/membership" className="mt-6 block text-[10px] uppercase tracking-[0.2em] font-bold text-brand-ink/40 hover:text-brand-ink">
+            <Link to="/membership" className="mt-6 block text-xs uppercase tracking-[0.2em] font-bold text-brand-ink/65 hover:text-brand-ink">
                 {t('pagesMisc.checkout.cancelBack')}
             </Link>
           </motion.div>
@@ -146,11 +146,11 @@ export default function CheckoutRedirect({ tier, title: titleProp }: CheckoutRed
             <p className="text-brand-ink/60 text-sm leading-relaxed mb-8">
               <Trans i18nKey="pagesMisc.checkout.signInDesc" values={{ title }} components={{ b: <span className="font-bold text-brand-ink" /> }} />
             </p>
-            <button onClick={handleLoginAndCheckout} disabled={loading} className="w-full flex items-center justify-center py-4 bg-brand-gold text-brand-ink rounded-full text-[10px] uppercase tracking-[0.3em] font-bold hover:bg-brand-ink hover:text-white transition-colors duration-300 disabled:opacity-50">
+            <button onClick={handleLoginAndCheckout} disabled={loading} className="w-full flex items-center justify-center py-4 bg-brand-gold text-brand-ink rounded-full text-xs uppercase tracking-[0.3em] font-bold hover:bg-brand-ink hover:text-white transition-colors duration-300 disabled:opacity-50">
               {loading ? <Loader2 size={16} className="animate-spin mr-2" /> : null}
               {loading ? t('pagesMisc.checkout.signingIn') : t('pagesMisc.checkout.signInGoogle')}
             </button>
-            <Link to="/membership" className="mt-6 block text-[10px] uppercase tracking-[0.2em] font-bold text-brand-ink/40 hover:text-brand-ink">
+            <Link to="/membership" className="mt-6 block text-xs uppercase tracking-[0.2em] font-bold text-brand-ink/65 hover:text-brand-ink">
                 {t('pagesMisc.checkout.cancelBack')}
             </Link>
           </motion.div>

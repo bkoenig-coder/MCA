@@ -51,7 +51,7 @@ export default function Careers() {
   const locale = t('common.locale', { defaultValue: 'en-GB' });
 
   return (
-    <div className="pt-[140px] md:pt-[152px] bg-white min-h-screen text-slate-900 font-sans">
+    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white min-h-screen text-slate-900 font-sans">
       {/* Header */}
       <section className="relative border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-14 md:py-20">

@@ -68,7 +68,7 @@ export default function Contact() {
   const infoLabel = 'text-xs uppercase tracking-[0.14em] font-semibold text-slate-500 mb-1.5';
 
   return (
-    <div className="pt-[140px] md:pt-[152px] bg-white text-slate-900 font-sans">
+    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white text-slate-900 font-sans">
       {/* Header */}
       <CloudHeader tag={t('contactPage.tag')} title={t('contactPage.title')} italic={t('contactPage.titleItalic')} subtitle={t('contactPage.intro')} />
 

@@ -114,7 +114,7 @@ export default function GalleryDetails() {
       <div className="max-w-7xl mx-auto relative z-10">
         <Link
           to="/gallery"
-          className="inline-flex items-center gap-2 text-brand-ink/50 hover:text-brand-gold transition-colors mb-8 md:mb-10 font-bold uppercase tracking-widest text-xs group"
+          className="inline-flex items-center gap-2 text-brand-ink/65 hover:text-brand-gold transition-colors mb-8 md:mb-10 font-bold uppercase tracking-widest text-xs group"
         >
           <ArrowLeft
             size={16}
@@ -135,7 +135,7 @@ export default function GalleryDetails() {
                 {dCat || t("pagesMisc.gallery.category")}
               </span>
               <div className="h-px w-6 bg-brand-ink/20" />
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-ink/50">
+              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-ink/65">
                 {item.year || ""}
               </span>
             </div>
@@ -149,7 +149,7 @@ export default function GalleryDetails() {
                 <span className="text-sm font-bold text-brand-ink leading-tight">
                   {dArtist || t("pagesMisc.gallery.anonymous")}
                 </span>
-                <span className="text-xs text-brand-ink/50 uppercase tracking-widest font-bold">
+                <span className="text-xs text-brand-ink/65 uppercase tracking-widest font-bold">
                   {t("pagesMisc.gallery.featured")}
                 </span>
               </div>
@@ -178,9 +178,9 @@ export default function GalleryDetails() {
 
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_8fr_1fr] gap-12 lg:gap-8 max-w-[1100px] mx-auto w-full px-4 md:px-0">
             {/* Left Sidebar (Meta/Social) */}
-            <aside className="hidden lg:flex flex-col gap-4 sticky top-32 h-fit items-center text-brand-ink/40 pt-2">
+            <aside className="hidden lg:flex flex-col gap-4 sticky top-32 h-fit items-center text-brand-ink/65 pt-2">
               <span
-                className="text-[11px] uppercase tracking-widest font-bold text-brand-ink/30 mb-2 rotate-180"
+                className="text-xs uppercase tracking-widest font-bold text-brand-ink/65 mb-2 rotate-180"
                 style={{ writingMode: "vertical-rl" }}
               >
                 {t("pagesMisc.gallery.shareArtwork")}
@@ -237,7 +237,7 @@ export default function GalleryDetails() {
                   });
                 })()
               ) : (
-                <p className="text-center italic text-brand-ink/50 mt-12 mb-12">
+                <p className="text-center italic text-brand-ink/65 mt-12 mb-12">
                   {t("pagesMisc.gallery.noDesc")}
                 </p>
               )}
@@ -261,7 +261,7 @@ export default function GalleryDetails() {
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                           />
                         </div>
-                        <p className="font-serif italic text-[11px] text-slate-600 pt-2 text-center border-t border-slate-100 mt-2">
+                        <p className="font-serif italic text-xs text-slate-600 pt-2 text-center border-t border-slate-100 mt-2">
                           {t("pagesMisc.gallery.detail", { n: gIdx + 1 })}
                         </p>
                       </div>

@@ -1,115 +1,61 @@
-import React, { useState, Suspense, lazy } from 'react';
+import { useEffect, useState, Suspense, lazy } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { ArrowRight, Compass, Info, Loader, Maximize2 } from 'lucide-react';
 import CloudHeader from '../components/CloudHeader';
-import { motion, AnimatePresence } from 'motion/react';
-import { Link } from 'react-router-dom';
-import { useTranslation, Trans } from 'react-i18next';
-import { 
-  Compass, 
-  ArrowRight, 
-  BookOpen, 
-  Award, 
-  Calendar, 
-  Search, 
-  FileText, 
-  Maximize2,
-  Gamepad2,
-  CheckCircle2,
-  Loader,
-  Sparkles,
-  Info,
-  Clock,
-  Landmark,
-  ShieldCheck
-} from 'lucide-react';
 import { Overlay } from '../components/diorama/Overlay';
 import LazyMount from '../components/LazyMount';
 import CultureShowcase from '../components/CultureShowcase';
 import GameBanner from '../components/GameBanner';
+import Traditions from '../components/heritage/Traditions';
+import ScriptSection from '../components/heritage/ScriptSection';
+import WorldHeritage from '../components/heritage/WorldHeritage';
+import heritagePage from '../locales/heritagePage';
+import heritageShowcase from '../locales/heritageShowcase';
+import heritageTraditions from '../locales/heritageTraditions';
+import { registerTranslations } from '../locales/register';
 
 // Heavy parts load only when the visitor scrolls to them
 const DioramaCanvas = lazy(() => import('../components/diorama/DioramaCanvas'));
-import { SoyomboSymbol, UlziiSymbol } from '../components/MongolianDesign';
-import heritagePage from '../locales/heritagePage';
-import heritageShowcase from '../locales/heritageShowcase';
-import { registerTranslations } from '../locales/register';
 
 // The heritage text is downloaded with this page, not with the whole site
 registerTranslations(heritagePage);
 registerTranslations(heritageShowcase);
+registerTranslations(heritageTraditions);
 
-type HeritageCategory = 'intangible' | 'material' | 'calligraphy' | 'ceremony';
-
-interface HeritageArtifact {
-  id: string;
-  category: HeritageCategory;
-  /** Leave empty until there is a fitting photo: the card then shows an ornament instead of a wrong picture. */
-  imageUrl?: string;
-  /** Where the photo should stay centred when it is cropped. */
-  focus?: string;
-  /** Photo credit shown on the card, e.g. 'Photo: Name / Source, licence'. Leave empty to show none. */
-  credit?: string;
-}
-
-// Display texts come from the translation keys heritagePage.items.<id>.*
-const HERITAGE_COLLECTIONS: HeritageArtifact[] = [
-  { id: 'mongolian-ger', category: 'material', imageUrl: '/media/heritage/ger.jpg', credit: '' },
-  { id: 'bichig-script', category: 'calligraphy' },
-  { id: 'naadam-festival', category: 'ceremony', imageUrl: '/media/heritage/naadam-wrestling.jpg', focus: '40% 45%', credit: '' },
-  { id: 'khoomei-throat-singing', category: 'intangible', imageUrl: '/media/heritage/khuurch.jpg', focus: '50% 40%', credit: '' },
-  { id: 'urtiin-duu', category: 'intangible', imageUrl: '/media/heritage/morin-khuur.jpg', focus: '50% 20%', credit: '' },
-  { id: 'shagai-shooting', category: 'ceremony' },
-  { id: 'biyelgee-dance', category: 'intangible' }
-];
-
-const CATEGORY_LABEL_KEYS: Record<HeritageCategory, string> = {
-  intangible: 'heritagePage.modal.categoryIntangible',
-  material: 'heritagePage.modal.categoryMaterial',
-  calligraphy: 'heritagePage.modal.categoryCalligraphy',
-  ceremony: 'heritagePage.modal.categoryCeremony',
-};
-
-/** Stands in for a missing photo: the Ulzii knot, or the words "Mongol bichig" written in the script itself. */
-function OrnamentTile({ script }: { script: boolean }) {
-  return (
-    <div aria-hidden="true" className={`w-full h-full flex ${script ? 'items-start justify-end pt-4 pr-7' : 'items-center justify-center'} bg-[radial-gradient(ellipse_at_50%_35%,#16295a_0%,#0A1128_75%)]`}>
-      {script ? (
-        <span className="text-2xl text-[#D4AF37] leading-none whitespace-nowrap select-none" style={{ writingMode: 'vertical-lr', fontFamily: '"Noto Sans Mongolian", "Mongolian Baiti", serif' }}>
-          ᠮᠣᠩᠭᠣᠯ ᠪᠢᠴᠢᠭ
-        </span>
-      ) : (
-        <UlziiSymbol className="w-20 h-20 text-[#D4AF37]" color="#D4AF37" />
-      )}
-    </div>
-  );
-}
+const JUMPS = ['traditions', 'script', 'places', 'settlement'];
 
 export default function Heritage() {
   const { t } = useTranslation();
-  const [activeCategory, setActiveCategory] = useState<'all' | 'intangible' | 'material' | 'calligraphy' | 'ceremony'>('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedArtifact, setSelectedArtifact] = useState<HeritageArtifact | null>(null);
   const [activeDioramaPopup, setActiveDioramaPopup] = useState<string | null>(null);
+  const { hash } = useLocation();
 
-  const itemKey = (id: string, field: string) => `heritagePage.items.${id}.${field}`;
-  const q = searchQuery.trim().toLowerCase();
-
-  const filteredArtifacts = HERITAGE_COLLECTIONS.filter(item => {
-    const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
-    const matchesSearch = !q ||
-      ['title', 'summary', 'region', 'period', 'materials'].some(field =>
-        t(itemKey(item.id, field)).toLowerCase().includes(q)
-      );
-    return matchesCategory && matchesSearch;
-  });
+  // A link such as /heritage#traditions opens the page at that section
+  useEffect(() => {
+    if (!JUMPS.includes(hash.slice(1))) return;
+    const timer = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView(), 100);
+    return () => clearTimeout(timer);
+  }, [hash]);
 
   return (
-    <div className="pt-[140px] md:pt-[152px] bg-white min-h-screen text-slate-900 font-sans selection:bg-brand-gold/30 selection:text-slate-900">
-      
-      {/* Header */}
-      <CloudHeader tag={t('heritagePage.heroBadge')} title={t('heritagePage.heroTitle1')} italic={t('heritagePage.heroTitle2')} subtitle={t('heritagePage.heroIntro')} />
+    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white min-h-screen text-slate-900 font-sans selection:bg-brand-gold/30 selection:text-slate-900">
+      <CloudHeader tag={t('heritagePage.heroBadge')} title={t('heritagePage.heroTitle1')} italic={t('heritagePage.heroTitle2')} subtitle={t('heritagePage.heroIntro')}>
+        <nav aria-label={t('heritagePage.jump.label')} className="flex flex-wrap gap-2 mt-6">
+          {JUMPS.map((id) => (
+            <a key={id} href={`#${id}`} className="inline-flex items-center min-h-11 px-4 rounded-full bg-white/90 border border-slate-300 text-sm font-medium text-brand-ink hover:border-brand-blue hover:text-brand-blue transition-colors">
+              {t(`heritagePage.jump.${id}`)}
+            </a>
+          ))}
+        </nav>
+      </CloudHeader>
 
-      {/* 2. Interactive 3D Nomadic Diorama Live Preview (AT THE TOP) */}
-      <section className="py-16 px-6 lg:px-8 max-w-7xl mx-auto">
+      <CultureShowcase />
+      <Traditions />
+      <ScriptSection />
+      <WorldHeritage />
+
+      {/* The steppe settlement in 3D */}
+      <section id="settlement" className="scroll-mt-36 pt-16 md:pt-24 pb-4 px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm text-slate-900">
           
           <div className="p-6 sm:p-8 bg-slate-50 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -123,7 +69,7 @@ export default function Heritage() {
                 <span className="text-xs text-slate-600 font-sans">{t('heritagePage.diorama.tag')}</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-serif font-normal text-slate-900">
-                {t('heritagePage.diorama.title1')} <span className="italic text-[#C5A059] font-light">{t('heritagePage.diorama.title2')}</span>
+                {t('heritagePage.diorama.title1')} <span className="italic text-brand-gold-rich">{t('heritagePage.diorama.title2')}</span>
               </h2>
             </div>
 
@@ -157,7 +103,7 @@ export default function Heritage() {
 
             <Overlay activePopup={activeDioramaPopup} onClose={() => setActiveDioramaPopup(null)} />
 
-            <div className="absolute bottom-4 left-4 z-10 flex items-center gap-2 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-slate-200 text-[11px] text-slate-700 font-sans shadow-sm pointer-events-none">
+            <div className="absolute bottom-4 left-4 z-10 flex items-center gap-2 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-slate-200 text-xs text-slate-700 font-sans shadow-sm pointer-events-none">
               <Info className="w-3.5 h-3.5 text-[#D4AF37]" />
               <span>{t('heritagePage.diorama.hint')}</span>
             </div>
@@ -165,286 +111,23 @@ export default function Heritage() {
         </div>
       </section>
 
-      {/* 3. Steppe Runner: a banner that opens the game page */}
       <GameBanner />
 
-      {/* 4. Classical Vertical Script (Bichig) Archival Corner */}
-      <section className="py-16 px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200">
-        <div className="bg-white text-slate-900 rounded-2xl p-8 md:p-12 border border-slate-200 shadow-sm relative overflow-hidden">
-          <div className="grid lg:grid-cols-12 gap-10 items-center relative z-10">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-50 rounded border border-amber-200/80 text-xs uppercase tracking-[0.14em] font-mono text-amber-900 font-bold">
-                <FileText className="w-3.5 h-3.5 text-[#D4AF37]" />
-                {t('heritagePage.script.badge')}
-              </div>
-
-              <h2 className="text-3xl md:text-4xl font-serif text-slate-900 font-normal leading-tight">
-                {t('heritagePage.script.title1')} <br />
-                <span className="italic text-[#C5A059] font-light">{t('heritagePage.script.title2')}</span>
-              </h2>
-
-              <p className="text-sm text-slate-600 font-normal leading-relaxed">
-                {t('heritagePage.script.body')}
-              </p>
-
-              <div className="grid sm:grid-cols-3 gap-4 pt-2">
-                {[
-                  { mn: t('heritagePage.script.phrase1Mn'), script: t('heritagePage.script.phrase1Latin'), en: t('heritagePage.script.phrase1Text') },
-                  { mn: t('heritagePage.script.phrase2Mn'), script: t('heritagePage.script.phrase2Latin'), en: t('heritagePage.script.phrase2Text') },
-                  { mn: t('heritagePage.script.phrase3Mn'), script: t('heritagePage.script.phrase3Latin'), en: t('heritagePage.script.phrase3Text') },
-                ].map(phrase => (
-                  <div key={phrase.mn} className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-center">
-                    <span className="text-xs font-serif text-slate-900 font-bold block">{phrase.mn}</span>
-                    <span className="text-xs text-slate-500 font-mono block mb-1">({phrase.script})</span>
-                    <span className="text-[11px] text-slate-600 uppercase tracking-wider">{phrase.en}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 flex items-center justify-center">
-              <div className="bg-slate-50 rounded-xl p-8 border border-slate-200 text-center flex flex-col items-center max-w-xs w-full shadow-sm">
-                <UlziiSymbol className="w-8 h-8 text-[#D4AF37] mb-6" color="#D4AF37" />
-                
-                <div className="flex items-center justify-center gap-6 bg-white border border-[#D4AF37]/40 rounded-lg px-6 py-8 shadow-sm">
-                  <div 
-                    className="font-serif text-[#0A1128] text-2xl font-semibold tracking-widest select-none drop-shadow-sm"
-                    style={{ writingMode: 'vertical-lr', textOrientation: 'mixed' }}
-                  >
-                    ᠮᠣᠩᠭᠣᠯ ᠪᠢᠴᠢᠭ
-                  </div>
-                  <div className="w-px bg-slate-200 h-28" />
-                  <div 
-                    className="font-serif text-amber-800 text-lg font-medium tracking-widest select-none"
-                    style={{ writingMode: 'vertical-lr', textOrientation: 'mixed' }}
-                  >
-                    ᠥᠪ ᠰᠣᠶᠣᠯ
-                  </div>
-                </div>
-
-                <span className="text-xs uppercase font-mono tracking-widest text-[#C5A059] font-bold mt-6">
-                  {t('heritagePage.script.caption')}
-                </span>
-              </div>
-            </div>
+      {/* An invitation to people who keep a tradition alive */}
+      <section className="bg-brand-paper border-t border-[#E6D9B5] py-16 md:py-20">
+        <div className="max-w-3xl mx-auto px-6 text-center">
+          <h2 className="text-3xl md:text-4xl font-serif text-brand-ink leading-tight text-balance">{t('heritagePage.invite.title')}</h2>
+          <p className="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">{t('heritagePage.invite.text')}</p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+            <Link to="/contact" className="inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-lg bg-brand-indigo text-white font-semibold hover:bg-brand-blue transition-colors">
+              {t('heritagePage.invite.write')} <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link to="/events" className="inline-flex items-center justify-center min-h-12 px-7 rounded-lg border border-brand-indigo text-brand-indigo font-semibold hover:bg-white transition-colors">
+              {t('heritagePage.invite.events')}
+            </Link>
           </div>
         </div>
       </section>
-
-      {/* 5. Our culture: a showcase of cultural items */}
-      <CultureShowcase />
-
-      {/* 6. Registered Living Heritage & Material Collections (AT THE BOTTOM BEFORE GAME) */}
-      <section className="py-16 px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200">
-        
-        <div className="mb-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-[#D4AF37] font-bold">{t('heritagePage.collection.label')}</span>
-              <span className="text-slate-300">•</span>
-              <span className="text-xs text-slate-500">{t('heritagePage.collection.count', { count: filteredArtifacts.length })}</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-serif text-slate-900 font-medium">
-              {t('heritagePage.collection.title')}
-            </h2>
-            <p className="text-xs text-slate-500 font-normal mt-1">
-              {t('heritagePage.collection.subtitle')}
-            </p>
-          </div>
-
-          <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={t('heritagePage.collection.searchPlaceholder')}
-              aria-label={t('heritagePage.collection.searchLabel')}
-              className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-[#D4AF37] text-slate-800 placeholder:text-slate-400 transition-colors"
-            />
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2 overflow-x-auto w-full pb-4 mb-8 custom-scrollbar">
-          {[
-            { id: 'all', label: t('heritagePage.collection.tabAll'), count: HERITAGE_COLLECTIONS.length },
-            { id: 'intangible', label: t('heritagePage.collection.tabIntangible'), count: HERITAGE_COLLECTIONS.filter(x => x.category === 'intangible').length },
-            { id: 'material', label: t('heritagePage.collection.tabMaterial'), count: HERITAGE_COLLECTIONS.filter(x => x.category === 'material').length },
-            { id: 'calligraphy', label: t('heritagePage.collection.tabCalligraphy'), count: HERITAGE_COLLECTIONS.filter(x => x.category === 'calligraphy').length },
-            { id: 'ceremony', label: t('heritagePage.collection.tabCeremony'), count: HERITAGE_COLLECTIONS.filter(x => x.category === 'ceremony').length }
-          ].map(tab => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveCategory(tab.id as any)}
-              className={`px-3.5 py-2 rounded-lg text-xs uppercase tracking-wider font-semibold whitespace-nowrap transition-all duration-200 flex items-center gap-2 ${
-                activeCategory === tab.id
-                  ? 'bg-[#0A1128] text-white shadow-sm'
-                  : 'bg-slate-100/80 text-slate-600 hover:bg-slate-200/80'
-              }`}
-            >
-              <span>{tab.label}</span>
-              <span className={`text-xs px-1.5 py-0.5 rounded-full ${
-                activeCategory === tab.id ? 'bg-[#D4AF37] text-[#0A1128] font-bold' : 'bg-slate-200 text-slate-500'
-              }`}>
-                {tab.count}
-              </span>
-            </button>
-          ))}
-        </div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredArtifacts.map((artifact) => (
-            <motion.article 
-              key={artifact.id}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
-              className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col h-full group"
-            >
-              <div className="relative h-56 overflow-hidden bg-slate-900 border-b border-slate-100">
-                {artifact.imageUrl ? (
-                  <img 
-                    src={artifact.imageUrl}
-                    style={artifact.focus ? { objectPosition: artifact.focus } : undefined}
-                    alt={t(itemKey(artifact.id, 'title'))}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                ) : (
-                  <OrnamentTile script={artifact.category === 'calligraphy'} />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                
-                <div className="absolute top-3 left-3 flex items-center gap-2">
-                  <span className="px-2.5 py-1 bg-amber-500/90 text-slate-900 font-bold rounded text-xs font-mono">
-                    {t('heritagePage.collection.unesco', { year: t(itemKey(artifact.id, 'unesco')) })}
-                  </span>
-                </div>
-
-                <div className="absolute bottom-3 left-3 right-3">
-                  <h3 className="text-lg font-serif font-medium text-white leading-snug">
-                    {t(itemKey(artifact.id, 'title'))}
-                  </h3>
-                </div>
-                {artifact.credit && (
-                  <span className="absolute top-3 right-3 max-w-[60%] truncate text-[10px] text-white/80 bg-black/45 backdrop-blur px-2 py-1 rounded">
-                    {artifact.credit}
-                  </span>
-                )}
-              </div>
-
-              <div className="p-6 flex flex-col flex-grow justify-between">
-                <div className="space-y-4">
-                  <p className="text-xs text-slate-600 font-normal leading-relaxed">
-                    {t(itemKey(artifact.id, 'summary'))}
-                  </p>
-
-                  <div className="bg-slate-50 rounded-lg p-3.5 border border-slate-100 space-y-2 text-[11px]">
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="text-slate-400 uppercase text-xs">{t('heritagePage.collection.period')}</span>
-                      <span className="font-medium text-slate-700 text-right">{t(itemKey(artifact.id, 'period'))}</span>
-                    </div>
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="text-slate-400 uppercase text-xs">{t('heritagePage.collection.region')}</span>
-                      <span className="font-medium text-slate-700 text-right">{t(itemKey(artifact.id, 'region'))}</span>
-                    </div>
-                    <div className="flex items-start justify-between gap-2 border-t border-slate-200/60 pt-1.5">
-                      <span className="text-slate-400 uppercase text-xs">{t('heritagePage.collection.materials')}</span>
-                      <span className="text-slate-600 text-right text-xs max-w-[180px] truncate" title={t(itemKey(artifact.id, 'materials'))}>{t(itemKey(artifact.id, 'materials'))}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                  <button 
-                    onClick={() => setSelectedArtifact(artifact)}
-                    className="text-xs font-semibold text-[#0A1128] hover:text-[#D4AF37] flex items-center gap-1.5 transition-colors"
-                  >
-                    <BookOpen className="w-3.5 h-3.5 text-[#D4AF37]" />
-                    <span>{t('heritagePage.collection.readMore')}</span>
-                  </button>
-                  <SoyomboSymbol className="w-4 h-4 text-slate-300 group-hover:text-[#D4AF37] transition-colors" />
-                </div>
-              </div>
-            </motion.article>
-          ))}
-        </div>
-      </section>
-
-      {/* Artifact Record Modal Detail */}
-      <AnimatePresence>
-        {selectedArtifact && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
-            onClick={() => setSelectedArtifact(null)}
-          >
-            <motion.div
-              initial={{ scale: 0.95, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 20 }}
-              onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-lg border border-slate-200 flex flex-col max-h-[90vh]"
-            >
-              <div className="bg-[#0A1128] text-white p-6 relative border-b border-[#D4AF37]/30">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs text-[#D4AF37] font-mono">
-                    {t('heritagePage.modal.unescoRecognized', { year: t(itemKey(selectedArtifact.id, 'unesco')) })}
-                  </span>
-                </div>
-                <h3 className="text-2xl font-serif font-normal text-white">
-                  {t(itemKey(selectedArtifact.id, 'title'))}
-                </h3>
-              </div>
-
-              <div className="p-6 overflow-y-auto space-y-6 text-xs text-slate-700">
-                <div className="space-y-2">
-                  <h4 className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold">{t('heritagePage.modal.background')}</h4>
-                  <p className="text-slate-700 leading-relaxed font-normal text-sm">
-                    {t(itemKey(selectedArtifact.id, 'significance'))}
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  <h4 className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold">{t('heritagePage.modal.goodToKnow')}</h4>
-                  <ul className="space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-100">
-                    {['d1', 'd2', 'd3'].map((field) => (
-                      <li key={field} className="flex items-start gap-2 text-slate-600 font-normal">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] mt-1.5 shrink-0" />
-                        <span>{t(itemKey(selectedArtifact.id, field))}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4 pt-2 border-t border-slate-100">
-                  <div>
-                    <span className="text-slate-400 uppercase text-xs block">{t('heritagePage.modal.materials')}</span>
-                    <span className="font-medium text-slate-800 text-xs">{t(itemKey(selectedArtifact.id, 'materials'))}</span>
-                  </div>
-                  <div>
-                    <span className="text-slate-400 uppercase text-xs block">{t('heritagePage.modal.category')}</span>
-                    <span className="font-medium text-slate-800 text-xs">{t(CATEGORY_LABEL_KEYS[selectedArtifact.category])}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
-                <button
-                  onClick={() => setSelectedArtifact(null)}
-                  className="px-5 py-2 bg-[#0A1128] text-white text-xs font-semibold rounded-lg hover:bg-slate-800 transition-colors"
-                >
-                  {t('heritagePage.modal.close')}
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
     </div>
   );
 }

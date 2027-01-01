@@ -43,7 +43,7 @@ export default function Gallery() {
   const filteredArt = artworks.filter(art => filter === 'All' || art.category === filter);
 
   return (
-    <div className="pt-[140px] md:pt-[152px]">
+    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px]">
       {/* Header */}
       <CloudHeader tag={t('gallery.tag')} title={t('gallery.title')} italic={t('gallery.titleItalic')} subtitle={t('gallery.subtitle')}>
         <div className="flex flex-wrap gap-3">
@@ -52,7 +52,7 @@ export default function Gallery() {
               key={cat.id}
               onClick={() => setFilter(cat.id)}
               className={cn(
-                'px-5 md:px-6 py-2.5 rounded-full text-[11px] uppercase tracking-widest font-semibold transition-colors border',
+                'px-5 md:px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-semibold transition-colors border',
                 filter === cat.id
                   ? 'bg-brand-ink text-white border-brand-ink'
                   : 'bg-white/70 text-brand-ink/70 border-brand-ink/20 hover:border-brand-blue hover:text-brand-blue'
@@ -72,7 +72,7 @@ export default function Gallery() {
               <div className="w-12 h-12 border-4 border-brand-gold border-t-transparent rounded-full animate-spin" />
             </div>
           ) : filteredArt.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12 md:gap-y-16">
               <AnimatePresence mode="popLayout">
                 {filteredArt.map((art) => {
                   const lang = i18n.language;
@@ -96,15 +96,11 @@ export default function Gallery() {
                           className="w-full h-full object-cover bg-brand-paper/20 transition-transform duration-500 group-hover:scale-105"
                           referrerPolicy="no-referrer"
                         />
-                        <div className="absolute inset-0 bg-brand-ink/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
-                          <div className="text-center text-white p-6 md:p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                            <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold mb-4 block">
-                              {dCat}
-                            </span>
-                            <h3 className="text-3xl md:text-4xl font-serif mb-4">{dTitle}</h3>
-                            <p className="text-sm md:text-base text-white/60 font-light italic">{[dArtist && `${t('gallery.by')} ${dArtist}`, art.year].filter(Boolean).join(' • ')}</p>
-                          </div>
-                        </div>
+                      </div>
+                      <div className="pt-5 px-1">
+                        <span className="text-sm font-medium text-brand-gold-deep">{dCat}</span>
+                        <h3 className="mt-1 text-2xl md:text-3xl font-serif text-brand-ink group-hover:text-brand-blue transition-colors">{dTitle}</h3>
+                        <p className="mt-1.5 text-sm text-slate-600">{[dArtist && `${t('gallery.by')} ${dArtist}`, art.year].filter(Boolean).join(' • ')}</p>
                       </div>
                     </Link>
                   </motion.div>
@@ -114,7 +110,7 @@ export default function Gallery() {
             </div>
           ) : (
             <div className="text-center py-20 bg-white rounded-2xl border border-brand-ink/5">
-              <p className="text-brand-ink/40 italic">No artworks found in this category.</p>
+              <p className="text-brand-ink/65 italic">{t('siteUi.gallery.empty')}</p>
             </div>
           )}
         </div>
@@ -128,7 +124,7 @@ export default function Gallery() {
             <SoyomboSymbol className="w-8 h-8 md:w-10 md:h-10" />
           </div>
           <h2 className="text-4xl md:text-5xl font-serif text-brand-ink mb-8 md:mb-10 tracking-tight">
-            {t('gallery.submission.title')} <span className="italic text-brand-gold">{t('gallery.submission.titleItalic')}</span>
+            {t('gallery.submission.title')} <span className="italic text-brand-gold-rich">{t('gallery.submission.titleItalic')}</span>
           </h2>
           <p className="text-lg md:text-xl text-brand-ink/60 font-normal leading-relaxed mb-10 md:mb-12 max-w-2xl mx-auto">
             {t('gallery.submission.desc')}
