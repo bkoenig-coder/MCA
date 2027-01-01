@@ -6,6 +6,7 @@ import { signInWithGoogle, db, collection, addDoc, serverTimestamp, query, where
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import SEO from './SEO';
+import { BANK_TRANSFER_READY } from '../config/donations';
 import { useTranslation } from 'react-i18next';
 
 interface MembershipApplicationFormProps {
@@ -439,6 +440,10 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
                 </div>
               </div>
             </div>
+
+            {tier !== 'student' && !BANK_TRANSFER_READY && (
+              <p className="text-sm text-brand-ink/70 leading-relaxed bg-brand-gold/10 border border-brand-gold/30 rounded-2xl p-5">{t('membershipPage.tiers.payLater')}</p>
+            )}
 
             <button type="submit" disabled={loading || !!ageError} className="w-full py-5 bg-brand-gold text-brand-ink rounded-full text-xs font-bold uppercase tracking-widest hover:bg-brand-ink hover:text-white transition-colors flex items-center justify-center gap-3 disabled:opacity-50 h-14 shadow-lg shadow-brand-gold/20">
               {loading && <Loader2 size={16} className="animate-spin" />}

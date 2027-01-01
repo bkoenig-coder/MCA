@@ -3,7 +3,7 @@ import CloudHeader from '../components/CloudHeader';
 import { useSearchParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Users, HandHeart, Handshake, Landmark, Heart, Globe, ShieldCheck, TrendingUp, ArrowRight, Loader2, CheckCircle2, AlertCircle, Sparkles, Clock } from 'lucide-react';
-import { DONATION_PAYPAL_ACCOUNT } from '../config/donations';
+import { BANK_TRANSFER_READY, DONATION_PAYPAL_ACCOUNT } from '../config/donations';
 import { useTranslation } from 'react-i18next';
 import { UlziiSymbol, SoyomboSymbol, ArcherSymbol, MongolianLine, MongolianFormalFrame, MongolianKhasDivider, EyebrowMark, SectionSeam } from '../components/MongolianDesign';
 
@@ -379,12 +379,12 @@ export default function Impact() {
             <p className="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">{t('impact.more.desc')}</p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className={`grid gap-6 ${BANK_TRANSFER_READY ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}>
             {[
               { key: 'w1', icon: <Users className="w-6 h-6" />, to: '/membership' },
               { key: 'w2', icon: <HandHeart className="w-6 h-6" />, to: '/careers' },
               { key: 'w3', icon: <Handshake className="w-6 h-6" />, to: '/contact' },
-              { key: 'w4', icon: <Landmark className="w-6 h-6" />, href: 'mailto:info@mongoliancenter.org?subject=Donation%20by%20bank%20transfer' },
+              ...(BANK_TRANSFER_READY ? [{ key: 'w4', icon: <Landmark className="w-6 h-6" />, href: 'mailto:info@mongoliancenter.org?subject=Donation%20by%20bank%20transfer' }] : []),
             ].map((w, i) => {
               const body = (
                 <>
