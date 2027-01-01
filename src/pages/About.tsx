@@ -109,7 +109,7 @@ export default function About() {
   const labelClass = 'block mb-2 text-xs uppercase tracking-[0.12em] font-semibold text-slate-600';
 
   return (
-    <div className="pt-[140px] md:pt-[152px] bg-white min-h-screen text-slate-900 font-sans selection:bg-brand-gold/30 selection:text-slate-900">
+    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white min-h-screen text-slate-900 font-sans selection:bg-brand-gold/30 selection:text-slate-900">
       {/* Header */}
       <CloudHeader tag={t('about.tag')} title={t('about.bridging')} italic={t('about.cultures')} subtitle={t('siteUi.about.heroLead')} />
 
@@ -163,7 +163,7 @@ export default function About() {
                 transition={{ ...reveal.transition, delay: i * 0.08 }}
                 className={`py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0 ${i > 0 ? 'md:border-l border-slate-200' : ''} border-b md:border-b-0 border-slate-200`}
               >
-                <span className="font-serif text-3xl text-brand-gold">{p.n}</span>
+                <span className="font-serif text-3xl text-brand-gold-rich">{p.n}</span>
                 <h3 className="mt-4 mb-3 text-2xl font-serif text-brand-ink">{p.title}</h3>
                 <p className="text-sm md:text-base text-slate-600 leading-relaxed">{p.desc}</p>
               </motion.div>
@@ -308,7 +308,7 @@ export default function About() {
           <SectionHeader
             center
             tag={t('about.join.tag')}
-            title={<>{t('about.join.title')} <span className="italic text-brand-gold">{t('about.join.titleItalic')}</span></>}
+            title={<>{t('about.join.title')} <span className="italic text-brand-gold-rich">{t('about.join.titleItalic')}</span></>}
             intro={t('about.join.desc')}
           />
           <div className="border border-slate-200 rounded-xl p-6 md:p-10 bg-white">

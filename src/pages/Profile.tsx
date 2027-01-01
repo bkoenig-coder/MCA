@@ -105,7 +105,7 @@ export default function Profile() {
               <h1 className="text-3xl md:text-4xl font-serif text-brand-ink mb-2">
                 {profile?.displayName || t('pagesMisc.profile.welcome')}
               </h1>
-              <p className="text-brand-ink/40 text-sm font-medium uppercase tracking-widest flex items-center justify-center md:justify-start gap-2">
+              <p className="text-brand-ink/65 text-sm font-medium uppercase tracking-widest flex items-center justify-center md:justify-start gap-2">
                 <Mail size={14} />
                 {user.email}
               </p>
@@ -162,10 +162,10 @@ export default function Profile() {
                 <div>
                   <p className="font-bold text-brand-ink">{t('pagesMisc.profile.memberBadge', { tier: tierName(profile.membershipTier) })}</p>
                   <p className="text-sm font-medium text-brand-ink/60 mt-1">
-                    {t('pagesMisc.profile.status')} <span className={profile.membershipStatus === 'canceled' ? 'text-brand-ink/40' : 'text-green-600'}>{profile.membershipStatus === 'canceled' ? t('pagesMisc.profile.canceled') : t('pagesMisc.profile.active')}</span>
+                    {t('pagesMisc.profile.status')} <span className={profile.membershipStatus === 'canceled' ? 'text-brand-ink/65' : 'text-green-600'}>{profile.membershipStatus === 'canceled' ? t('pagesMisc.profile.canceled') : t('pagesMisc.profile.active')}</span>
                   </p>
                   {profile.membershipTier !== 'student' && (
-                    <p className="text-xs text-brand-ink/40 mt-2 max-w-sm">
+                    <p className="text-xs text-brand-ink/65 mt-2 max-w-sm">
                       {t('pagesMisc.profile.refundNote')}
                     </p>
                   )}
@@ -175,7 +175,7 @@ export default function Profile() {
           )}
 
           <div className="mt-12 pt-12 border-t border-brand-ink/5">
-            <div className="flex items-center gap-4 text-brand-ink/40">
+            <div className="flex items-center gap-4 text-brand-ink/65">
               <Calendar size={16} />
               <span className="text-xs font-medium uppercase tracking-widest">
                 {profile?.createdAt ? t('pagesMisc.profile.memberSince', { date: formatDate(profile.createdAt) }) : t('pagesMisc.profile.memberSinceRecent')}

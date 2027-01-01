@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { EyebrowMark, MeanderBand, MongolianKhasDivider, UlziiSymbol } from './MongolianDesign';
+import { MeanderBand, UlziiSymbol } from './MongolianDesign';
+import SectionHeading from './heritage/SectionHeading';
 
 const SCRIPT = 'ᠮᠣᠩᠭᠣᠯ ᠪᠢᠴᠢᠭ'; // "Mongol bichig" (Mongolian script)
 
@@ -65,12 +66,8 @@ export default function CultureShowcase() {
       <div aria-hidden="true" className="absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[320px] rounded-full bg-brand-gold/10 blur-3xl pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-        <motion.div {...reveal()} className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
-          <div className="inline-flex items-center gap-3 mb-4 text-brand-gold">
-            <EyebrowMark />
-            <span className="text-xs uppercase tracking-[0.2em] font-semibold">{s('badge')}</span>
-          </div>
-          <MongolianKhasDivider className="my-5" />
+        <motion.div {...reveal()} className="mb-10 md:mb-12">
+          <SectionHeading eyebrow={s('eyebrow')} title={s('title')} />
         </motion.div>
 
         <div className="grid md:grid-cols-5 md:grid-rows-2 gap-5 md:gap-6 md:h-[760px]">

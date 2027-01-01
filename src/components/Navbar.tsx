@@ -202,12 +202,12 @@ export default function Navbar() {
                 >
                   <div className="flex items-center gap-3">
                     <Calendar size={12} className="text-[#0A1128] opacity-90" />
-                    <span className="text-[9px] uppercase tracking-[0.3em] font-extrabold text-[#0A1128]/90">
+                    <span className="text-xs uppercase tracking-[0.3em] font-extrabold text-[#0A1128]/90">
                       {t('events.nextUpcoming')}: <span className="text-black font-black italic">{nextEvent.title}</span>
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-[9px] uppercase tracking-[0.3em] font-extrabold text-[#0A1128]/80">
+                    <span className="text-xs uppercase tracking-[0.3em] font-extrabold text-[#0A1128]/80">
                       {new Date(nextEvent.date).toLocaleDateString(t('common.locale'), { day: 'numeric', month: 'long', year: 'numeric' })}
                     </span>
                     <ArrowRight size={10} className="group-hover:translate-x-1.5 transition-transform text-[#0A1128]" />
@@ -227,7 +227,7 @@ export default function Navbar() {
       )}>
         <span aria-hidden="true" className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-brand-gold/70 to-transparent" />
         <MeanderBand tone="ghost" className="absolute inset-x-0 top-1/2 -translate-y-1/2 bg-white/[0.04] pointer-events-none" />
-        <div className="max-w-[1600px] w-full mx-auto px-4 md:px-10 2xl:px-16 grid grid-cols-[1fr_auto_1fr] items-center h-full text-[11px] uppercase tracking-[0.18em] font-sans font-bold select-none min-w-0 relative">
+        <div className="max-w-[1600px] w-full mx-auto px-4 md:px-10 2xl:px-16 grid grid-cols-[1fr_auto_1fr] items-center h-full text-xs uppercase tracking-[0.18em] font-sans font-bold select-none min-w-0 relative">
           <div aria-hidden="true" />
 
           {/* Centre: the banner. Austria | title | Mongolia */}
@@ -261,7 +261,7 @@ export default function Navbar() {
                 className="flex items-center gap-2 text-white/85 hover:text-[#C5A059] transition-all py-1"
               >
                 <span><currentLang.Flag className="w-5 h-auto rounded-[2px] shadow-sm" aria-hidden="true" /></span>
-                <span className="font-extrabold text-[11px]">{currentLang.code}</span>
+                <span className="font-extrabold text-xs">{currentLang.code}</span>
                 <ChevronDown size={10} className={cn('transition-all text-[#C5A059] opacity-70', isLangOpen && 'rotate-180')} />
               </button>
 
@@ -282,7 +282,7 @@ export default function Navbar() {
                           setIsLangOpen(false);
                         }}
                         className={cn(
-                          'w-full flex items-center justify-between px-3.5 py-2.5 rounded text-[11px] uppercase tracking-widest hover:bg-white/5 transition-all text-left',
+                          'w-full flex items-center justify-between px-3.5 py-2.5 rounded text-xs uppercase tracking-widest hover:bg-white/5 transition-all text-left',
                           i18n.language?.startsWith(lang.code) ? 'text-[#C5A059] font-black bg-white/10' : 'text-white/70'
                         )}
                       >
@@ -307,7 +307,7 @@ export default function Navbar() {
                     ) : (
                       <UserIcon size={11} className="text-[#C5A059]" />
                     )}
-                    <span className="text-[11px] normal-case truncate max-w-[80px]">{user.displayName || t('nav.member')}</span>
+                    <span className="text-xs normal-case truncate max-w-[80px]">{user.displayName || t('nav.member')}</span>
                   </Link>
                   <button onClick={() => logOut()} aria-label={t('siteUi.nav.logOut')} className="text-white/40 hover:text-red-400 transition-all">
                     <LogOut size={11} />
@@ -325,7 +325,7 @@ export default function Navbar() {
                     }
                   }}
                   aria-label={t('siteUi.nav.memberPortalAria')}
-                  className="flex items-center gap-1.5 text-white/85 hover:text-[#C5A059] transition-all font-bold text-[11px]"
+                  className="flex items-center gap-1.5 text-white/85 hover:text-[#C5A059] transition-all font-bold text-xs"
                 >
                   <LogIn size={10} className="text-[#C5A059]" />
                   <span>{t('siteUi.nav.memberPortal')}</span>
@@ -525,7 +525,7 @@ export default function Navbar() {
                       ref={closeBtnRef}
                       onClick={() => setIsOpen(false)}
                       aria-label={t('siteUi.nav.closeMenu')}
-                      className="group flex items-center gap-2 min-h-10 text-[10px] md:text-[11px] uppercase tracking-[0.18em] font-sans font-black text-white bg-[#0A1128] hover:bg-[#0066B3] transition-all py-2.5 px-3.5 sm:px-4.5 rounded shadow-sm hover:shadow active:scale-95"
+                      className="group flex items-center gap-2 min-h-10 text-xs md:text-xs uppercase tracking-[0.18em] font-sans font-black text-white bg-[#0A1128] hover:bg-[#0066B3] transition-all py-2.5 px-3.5 sm:px-4.5 rounded shadow-sm hover:shadow active:scale-95"
                     >
                       <X size={13} className="text-[#C5A059]" />
                       <span className="hidden min-[400px]:inline">{t('siteUi.nav.close')}</span>
@@ -580,17 +580,17 @@ export default function Navbar() {
                                  </div>
                                  <div className="flex items-center gap-2">
                                    {item.path === '/events' && (
-                                     <span className="text-[11px] bg-[#C5A059]/15 text-[#8a6b2a] px-2 py-0.5 rounded uppercase tracking-[0.1em] font-sans font-semibold">
+                                     <span className="text-xs bg-[#C5A059]/15 text-[#8a6b2a] px-2 py-0.5 rounded uppercase tracking-[0.1em] font-sans font-semibold">
                                        {t('siteUi.nav.badgeUpcoming')}
                                      </span>
                                    )}
                                    {item.path === '/membership' && (
-                                     <span className="text-[11px] bg-[#0066B3]/10 text-[#0066B3] px-2 py-0.5 rounded uppercase tracking-[0.1em] font-sans font-semibold whitespace-nowrap">
+                                     <span className="text-xs bg-[#0066B3]/10 text-[#0066B3] px-2 py-0.5 rounded uppercase tracking-[0.1em] font-sans font-semibold whitespace-nowrap">
                                         {t('siteUi.nav.badgeJoin')}
                                      </span>
                                    )}
                                    {item.path === '/impact' && (
-                                     <span className="text-[11px] bg-[#DA2032]/10 text-[#DA2032] px-2 py-0.5 rounded uppercase tracking-[0.1em] font-sans font-semibold whitespace-nowrap">
+                                     <span className="text-xs bg-[#DA2032]/10 text-[#DA2032] px-2 py-0.5 rounded uppercase tracking-[0.1em] font-sans font-semibold whitespace-nowrap">
                                         {t('siteUi.nav.badgeGive')}
                                       </span>
                                    )}                                 </div>
@@ -638,7 +638,7 @@ export default function Navbar() {
                           transition={{ duration: 0.6, delay: 0.1 }}
                           className="mb-3"
                         >
-                          <span className="bg-[#0A1128] text-white px-2.5 py-1 rounded-md text-[9px] uppercase tracking-[0.18em] font-sans font-black shadow-sm inline-block">
+                          <span className="bg-[#0A1128] text-white px-2.5 py-1 rounded-md text-xs uppercase tracking-[0.18em] font-sans font-black shadow-sm inline-block">
                             {t('siteUi.nav.featuredBadge')}
                           </span>
                         </motion.div>
@@ -672,7 +672,7 @@ export default function Navbar() {
                   className="w-full pt-3 sm:pt-5 border-t border-brand-ink/10 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 relative z-10 shrink-0 mt-2 sm:mt-4"
                 >
                   {/* Left: Quick Portal links */}
-                  <div className="flex flex-wrap justify-center sm:justify-start gap-x-4 sm:gap-x-6 text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-brand-ink/60">
+                  <div className="flex flex-wrap justify-center sm:justify-start gap-x-4 sm:gap-x-6 text-xs font-sans font-bold uppercase tracking-[0.2em] text-brand-ink/60">
                      <Link to="/membership/apply-student" onClick={() => setIsOpen(false)} className="inline-block py-2 hover:text-[#0066B3] transition-colors">{t('siteUi.nav.forStudents')}</Link>
                      <Link to="/membership/apply-professional" onClick={() => setIsOpen(false)} className="inline-block py-2 hover:text-[#0066B3] transition-colors">{t('siteUi.nav.forCompanies')}</Link>
                      <Link to="/contact" onClick={() => setIsOpen(false)} className="inline-block py-2 hover:text-[#0066B3] transition-colors">{t('siteUi.nav.forInstitutions')}</Link>
@@ -681,13 +681,13 @@ export default function Navbar() {
                   {/* Right: Social icons & Sign in */}
                   <div className="flex flex-wrap items-center justify-center sm:justify-end gap-5">
                      <div className="flex gap-4 items-center">
-                        <a href="https://www.linkedin.com/company/mongolian-center-in-austria/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-2 -m-2 text-brand-ink/50 hover:text-brand-gold transition-colors">
+                        <a href="https://www.linkedin.com/company/mongolian-center-in-austria/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-2 -m-2 text-brand-ink/65 hover:text-brand-gold transition-colors">
                            <Linkedin size={14} />
                         </a>
-                        <a href="https://www.instagram.com/mncenteraustria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-2 -m-2 text-brand-ink/50 hover:text-brand-gold transition-colors">
+                        <a href="https://www.instagram.com/mncenteraustria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-2 -m-2 text-brand-ink/65 hover:text-brand-gold transition-colors">
                            <Instagram size={14} />
                         </a>
-                        <a href="https://www.facebook.com/profile.php?id=61568045031863" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="p-2 -m-2 text-brand-ink/50 hover:text-brand-gold transition-colors">
+                        <a href="https://www.facebook.com/profile.php?id=61568045031863" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="p-2 -m-2 text-brand-ink/65 hover:text-brand-gold transition-colors">
                            <Facebook size={14} />
                         </a>
                      </div>
@@ -696,12 +696,12 @@ export default function Navbar() {
 
                      <div>
                         {user ? (
-                          <div className="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em]">
+                          <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em]">
                              <Link to="/profile" onClick={() => setIsOpen(false)} className="text-brand-ink hover:text-brand-gold transition-colors">
                                {user.displayName}
                              </Link>
                              <div className="h-2 w-px bg-brand-ink/20" />
-                             <button onClick={() => { logOut(); setIsOpen(false); }} className="text-brand-ink/50 hover:text-brand-gold transition-colors">
+                             <button onClick={() => { logOut(); setIsOpen(false); }} className="text-brand-ink/65 hover:text-brand-gold transition-colors">
                                {t('nav.signOut')}
                              </button>
                           </div>
@@ -717,7 +717,7 @@ export default function Navbar() {
                                  }
                                }
                             }}
-                            className="py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-ink hover:text-brand-gold transition-colors flex items-center gap-1.5"
+                            className="py-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-ink hover:text-brand-gold transition-colors flex items-center gap-1.5"
                           >
                             <LogIn size={11} /> {t('siteUi.nav.memberAccess')}
                           </button>

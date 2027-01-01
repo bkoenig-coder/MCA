@@ -76,7 +76,7 @@ export default function NewsletterForm({ variant = 'dark' }: NewsletterFormProps
         </button>
       </form>
 
-      <p className={`mt-3 text-xs text-center leading-relaxed ${isDark ? 'text-white/45' : 'text-brand-ink/50'}`}>
+      <p className={`mt-3 text-xs text-center leading-relaxed ${isDark ? 'text-white/65' : 'text-brand-ink/65'}`}>
         {t('siteUi.newsletter.consent')}{' '}
         <Link to="/privacy" className="underline hover:text-brand-gold transition-colors">{t('footer.privacy')}</Link>
       </p>

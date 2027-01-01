@@ -11,7 +11,7 @@ const LetsPlayGame = lazy(() => import('../components/game/LetsPlayGame'));
 export default function Game() {
   const { t } = useTranslation();
   return (
-    <div className="pt-[140px] md:pt-[152px] bg-white min-h-screen">
+    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white min-h-screen">
       <CloudHeader tag={t('heritagePage.game.badge')} title={t('heritagePage.game.title')} italic={t('heritagePage.game.titleNative')} subtitle={t('heritagePage.game.blurb')} />
 
       <section className="px-4 sm:px-6 lg:px-8 py-10 md:py-14 max-w-6xl mx-auto">

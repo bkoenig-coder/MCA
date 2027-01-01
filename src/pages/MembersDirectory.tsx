@@ -96,7 +96,7 @@ export default function MembersDirectory() {
             transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
             className="text-4xl md:text-6xl font-serif text-brand-ink mb-6 tracking-tight"
           >
-            Our <span className="italic text-brand-gold">Members</span>
+            Our <span className="italic text-brand-gold-rich">Members</span>
           </motion.h1>
 
           <motion.p 
@@ -113,7 +113,7 @@ export default function MembersDirectory() {
         {/* Filters and Search */}
         <div className="bg-white rounded-2xl p-6 mb-12 shadow-sm border border-brand-ink/5 flex flex-col md:flex-row gap-6">
           <div className="relative flex-grow">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-ink/40 w-5 h-5" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-ink/65 w-5 h-5" />
             <input 
               type="text" 
               placeholder="Search members by name or industry..." 
@@ -153,10 +153,10 @@ export default function MembersDirectory() {
                 <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center text-2xl font-serif text-brand-gold border border-brand-ink/5 shadow-sm group-hover:scale-110 transition-transform duration-300">
                   {member.logo}
                 </div>
-                <span className={`px-3 py-1 rounded-lg text-[11px] uppercase tracking-[0.14em] font-bold ${
+                <span className={`px-3 py-1 rounded-lg text-xs uppercase tracking-[0.14em] font-bold ${
                   member.type === 'Institutional' ? 'bg-brand-ink/5 text-brand-ink' : 
                   member.type === 'Professional' ? 'bg-brand-gold/10 text-brand-gold' : 
-                  'bg-white text-brand-ink/50 border border-brand-ink/10'
+                  'bg-white text-brand-ink/65 border border-brand-ink/10'
                 }`}>
                   {member.type}
                 </span>
@@ -186,7 +186,7 @@ export default function MembersDirectory() {
           ))}
 
           {filteredMembers.length === 0 && (
-            <div className="col-span-full py-20 text-center text-brand-ink/40">
+            <div className="col-span-full py-20 text-center text-brand-ink/65">
               <p className="text-lg font-normal">No members found matching your criteria.</p>
             </div>
           )}

@@ -10,6 +10,8 @@
   --color-brand-gold: #D4AF37;
   /* Gold for small text on white and cream (about 5.5:1). Plain brand gold is only about 2.1:1 there. */
   --color-brand-gold-deep: #7F5F10;
+  /* Gold for large headings on white and cream (about 3.7:1). On dark backgrounds use plain brand gold. */
+  --color-brand-gold-rich: #A67C14;
   --color-brand-blue: #0066B3;
   --color-brand-bronze: #C5A059;
   --color-brand-cream: #FAF8F5;

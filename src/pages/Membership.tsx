@@ -35,7 +35,7 @@ export default function Membership() {
   };
 
   return (
-    <div className="min-h-screen bg-white pt-[140px] md:pt-[152px]">
+    <div className="min-h-screen bg-white pt-[78px] sm:pt-[126px] xl:pt-[152px]">
       {/* Header */}
       <CloudHeader
         align="center"
@@ -71,7 +71,7 @@ export default function Membership() {
                 {t('membershipPage.benefits.tag')}
               </span>
               <h2 className="text-4xl md:text-5xl font-serif text-brand-ink mb-6">
-                {t('membershipPage.benefits.titleNormal')}<span className="italic text-brand-gold">{t('membershipPage.benefits.titleItalic')}</span>{t('membershipPage.benefits.titleSuffix')}
+                {t('membershipPage.benefits.titleNormal')}<span className="italic text-brand-gold-rich">{t('membershipPage.benefits.titleItalic')}</span>{t('membershipPage.benefits.titleSuffix')}
               </h2>
               <p className="text-xl text-brand-ink/60 font-normal mb-8">
                 {t('membershipPage.benefits.desc')}
@@ -140,7 +140,7 @@ export default function Membership() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-serif text-brand-ink mb-6">
-              {t('membershipPage.process.titleNormal')}<span className="italic text-brand-gold">{t('membershipPage.process.titleItalic')}</span>
+              {t('membershipPage.process.titleNormal')}<span className="italic text-brand-gold-rich">{t('membershipPage.process.titleItalic')}</span>
             </h2>
             <p className="text-lg text-brand-ink/60 font-normal max-w-2xl mx-auto">
               {t('membershipPage.process.desc')}
@@ -201,7 +201,7 @@ export default function Membership() {
                 {t('membershipPage.tiers.desc')}
               </p>
             </div>
-            <div className="flex items-center gap-4 text-xs uppercase tracking-[0.18em] font-semibold text-white/40">
+            <div className="flex items-center gap-4 text-xs uppercase tracking-[0.18em] font-semibold text-white/60">
               <span>{t('membershipPage.tiers.annual')}</span>
               <div className="w-12 h-6 bg-brand-gold/20 rounded-full relative shadow-inner">
                 <div className="absolute right-1 top-1 w-4 h-4 bg-brand-gold rounded-full shadow-[0_0_10px_rgba(212,175,55,0.8)]" />
@@ -237,7 +237,7 @@ export default function Membership() {
                 <p className="text-white/50 font-normal text-sm mb-8 h-12 relative z-10">{t('membershipPage.tiers.student.desc')}</p>
                 <div className="mb-10 relative z-10">
                   <span className="text-5xl font-serif text-brand-gold">{t('membershipPage.tiers.free')}</span>
-                  <span className="text-white/40 font-normal ml-1">{t('membershipPage.tiers.under25')}</span>
+                  <span className="text-white/60 font-normal ml-1">{t('membershipPage.tiers.under25')}</span>
                 </div>
                 
                 <div className="h-[1px] w-full bg-gradient-to-r from-white/10 to-transparent mb-8" />
@@ -268,7 +268,7 @@ export default function Membership() {
               <div className="absolute inset-0 border-[4px] border-double border-brand-gold/10 pointer-events-none rounded-2xl m-1 z-30"></div>
               
               <div className="absolute top-6 right-6 z-30 shadow-lg">
-                <span className="bg-gradient-to-r from-brand-gold to-amber-500 shadow-[0_0_20px_rgba(212,175,55,0.4)] text-brand-ink px-4 py-1.5 rounded-lg text-[11px] uppercase tracking-[0.14em] font-bold">{t('membershipPage.tiers.recommended')}</span>
+                <span className="bg-gradient-to-r from-brand-gold to-amber-500 shadow-[0_0_20px_rgba(212,175,55,0.4)] text-brand-ink px-4 py-1.5 rounded-lg text-xs uppercase tracking-[0.14em] font-bold">{t('membershipPage.tiers.recommended')}</span>
               </div>
 
               {/* Card Image Header */}
@@ -290,7 +290,7 @@ export default function Membership() {
                 <p className="text-white/60 font-normal text-sm mb-8 h-12">{t('membershipPage.tiers.professional.desc')}</p>
                 <div className="mb-10">
                   <span className="text-6xl font-serif text-white">€80</span>
-                  <span className="text-white/40 font-normal ml-2">{t('membershipPage.tiers.hours')}</span>
+                  <span className="text-white/60 font-normal ml-2">{t('membershipPage.tiers.hours')}</span>
                   {!BANK_TRANSFER_READY && <p className="mt-4 text-sm text-white/70 leading-relaxed">{t('membershipPage.tiers.payLater')}</p>}
                 </div>
                 
@@ -443,7 +443,7 @@ export default function Membership() {
             viewport={{ once: true }}
             className="text-5xl md:text-7xl font-serif text-brand-ink mb-8"
           >
-            {t('membershipPage.finalCta.titleNormal')}<span className="italic text-brand-gold">{t('membershipPage.finalCta.titleItalic')}</span>
+            {t('membershipPage.finalCta.titleNormal')}<span className="italic text-brand-gold-rich">{t('membershipPage.finalCta.titleItalic')}</span>
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}

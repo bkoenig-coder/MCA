@@ -107,7 +107,7 @@ export default function Events() {
   const pastEvents = events.filter((e) => isPastEvent(e) && inCategory(e));
 
   return (
-    <div className="pt-[140px] md:pt-[152px]">
+    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px]">
       {/* Header */}
       <CloudHeader tag={t('events.tag')} title={t('events.title')} italic={t('events.titleItalic')} subtitle={t('events.subtitle')} />
 
@@ -145,7 +145,12 @@ export default function Events() {
                 )}
                 <div className="space-y-8 md:space-y-12">
                   {upcomingEvents.length === 0 ? (
-                    <p className="text-brand-ink/60 font-medium">{t('pagesMisc.events.noUpcoming')}</p>
+                    <div className="rounded-2xl bg-[#FBF6EA] border border-brand-gold/30 p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                      <p className="text-lg text-brand-ink">{t('siteUi.events.none')}</p>
+                      <Link to="/contact" className="inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-lg bg-brand-indigo text-white font-semibold hover:bg-brand-blue transition-colors shrink-0">
+                        {t('siteUi.events.ask')} <ArrowRight size={16} aria-hidden="true" />
+                      </Link>
+                    </div>
                   ) : upcomingEvents.map((event, idx) => {
                     const lang = i18n.language;
                     const dTitle = lang === 'mn' ? (event.titleMn || event.title) : lang === 'de' ? (event.titleDe || event.title) : lang === 'tr' ? (event.titleTr || event.titleEn || event.title) : (event.titleEn || event.title);
@@ -202,19 +207,19 @@ export default function Events() {
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
                           <div className="flex items-center gap-3 text-brand-ink/60">
                             <Calendar size={16} className="text-brand-gold" />
-                            <span className="text-[11px] uppercase tracking-widest font-medium">
+                            <span className="text-xs uppercase tracking-widest font-medium">
                               {new Date(event.date).toLocaleDateString(t('common.locale'), { day: 'numeric', month: 'short', year: 'numeric' })}
                             </span>
                           </div>
                           <div className="flex items-center gap-3 text-brand-ink/60">
                             <Clock size={16} className="text-brand-gold" />
-                            <span className="text-[11px] uppercase tracking-widest font-medium">
+                            <span className="text-xs uppercase tracking-widest font-medium">
                               {event.time || t('events.tba')}
                             </span>
                           </div>
                           <div className="flex items-center gap-3 text-brand-ink/60">
                             <MapPin size={16} className="text-brand-gold" />
-                            <span className="text-[11px] uppercase tracking-widest font-medium truncate">
+                            <span className="text-xs uppercase tracking-widest font-medium truncate">
                               {dLocation || t('events.vienna')}
                             </span>
                           </div>
@@ -303,7 +308,7 @@ export default function Events() {
                                 {dCat || t('events.defaultCategory')}
                               </span>
                             </div>
-                            <span className="font-serif text-xs uppercase tracking-widest font-bold text-brand-ink/40">
+                            <span className="font-serif text-xs uppercase tracking-widest font-bold text-brand-ink/65">
                               {t('pagesMisc.events.completed')}
                             </span>
                           </div>
@@ -319,19 +324,19 @@ export default function Events() {
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
                             <div className="flex items-center gap-3 text-brand-ink/60">
                               <Calendar size={16} className="text-brand-gold border border-brand-gold rounded-full p-0.5" />
-                              <span className="text-[11px] uppercase tracking-widest font-medium">
+                              <span className="text-xs uppercase tracking-widest font-medium">
                                 {new Date(event.date).toLocaleDateString(t('common.locale'), { day: 'numeric', month: 'short', year: 'numeric' })}
                               </span>
                             </div>
                             <div className="flex items-center gap-3 text-brand-ink/60">
                               <Clock size={16} className="text-brand-gold border border-brand-gold rounded-full p-0.5" />
-                              <span className="text-[11px] uppercase tracking-widest font-medium">
+                              <span className="text-xs uppercase tracking-widest font-medium">
                                 {event.time || t('events.tba')}
                               </span>
                             </div>
                             <div className="flex items-center gap-3 text-brand-ink/60">
                               <MapPin size={16} className="text-brand-gold border border-brand-gold rounded-full p-0.5" />
-                              <span className="text-[11px] uppercase tracking-widest font-medium truncate">
+                              <span className="text-xs uppercase tracking-widest font-medium truncate">
                                 {dLocation || t('events.vienna')}
                               </span>
                             </div>
@@ -365,7 +370,7 @@ export default function Events() {
             <UlziiSymbol className="w-8 h-8 md:w-10 md:h-10" />
           </div>
           <h2 className="text-4xl md:text-5xl font-serif text-brand-ink mb-8 md:mb-10 tracking-tight">
-            {t('events.bespoke.title')} <span className="italic text-brand-gold">{t('events.bespoke.titleItalic')}</span>
+            {t('events.bespoke.title')} <span className="italic text-brand-gold-rich">{t('events.bespoke.titleItalic')}</span>
           </h2>
           <p className="text-lg md:text-xl text-brand-ink/60 font-normal leading-relaxed mb-10 md:mb-12 max-w-2xl mx-auto">
             {t('events.bespoke.desc')}
@@ -396,7 +401,7 @@ export default function Events() {
               <button 
                 onClick={closeRegistration}
                 aria-label={t('pagesMisc.eventReg.close')}
-                className="absolute top-8 right-8 text-brand-ink/40 hover:text-brand-ink transition-colors"
+                className="absolute top-8 right-8 text-brand-ink/65 hover:text-brand-ink transition-colors"
               >
                 <X size={24} />
               </button>

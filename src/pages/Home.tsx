@@ -5,7 +5,7 @@ import { cn, plain } from '../lib/utils';
 import { ArrowRight, Calendar, Palette, Heart, Users, Shield, Sword, Clock, MapPin, Loader2, Info, Star, Handshake, Lightbulb, ArrowRightLeft, TrendingUp, Instagram, ChevronLeft, ChevronRight, Award, CheckCircle2, Landmark, Briefcase } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { UlziiSymbol, MongolianLine, SoyomboSymbol, ArcherSymbol, MongolianFormalFrame, MongolianKhasDivider, MeanderBand, EyebrowMark, SectionSeam, CloudDrift, CloudSky } from '../components/MongolianDesign';
+import { UlziiSymbol, MongolianLine, SoyomboSymbol, ArcherSymbol, MongolianFormalFrame, MongolianKhasDivider, MeanderBand, EyebrowMark, CloudDrift, CloudSky } from '../components/MongolianDesign';
 import { db, collection, onSnapshot, query, orderBy, limit, where, handleFirestoreError, OperationType } from '../firebase';
 import deutschotekLogo from '../assets/media/deutschoteklogo.jpg';
 import euActiveLogo from '../assets/media/euactivelogo.png';
@@ -18,6 +18,7 @@ import BridgeMap, { BRIDGE_DISTANCE_KM } from '../components/BridgeMap';
 
 import HeroScroll, { useHeroScrollSize } from '../components/HeroScroll';
 import GameBanner from '../components/GameBanner';
+import SectionHeading from '../components/heritage/SectionHeading';
 
 export default function Home() {
   const { t, i18n } = useTranslation();
@@ -218,14 +219,14 @@ export default function Home() {
                 transition={{ delay: 0.8, duration: 0.5 }}
                 className="flex flex-col sm:flex-row flex-wrap xl:flex-nowrap gap-3 md:gap-4 relative z-20 pointer-events-auto"
               >
-                <Link to="/events" className="btn-shimmer w-full sm:w-auto flex-1 text-center bg-brand-gold text-slate-950 px-7 py-3.5 md:py-4 rounded-lg text-[11px] md:text-xs uppercase tracking-[0.14em] font-semibold hover:bg-amber-400 hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all shadow-lg group whitespace-nowrap flex items-center justify-center gap-2">
+                <Link to="/events" className="btn-shimmer w-full sm:w-auto flex-1 text-center bg-brand-gold text-slate-950 px-7 py-3.5 md:py-4 rounded-lg text-xs md:text-xs uppercase tracking-[0.14em] font-semibold hover:bg-amber-400 hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all shadow-lg group whitespace-nowrap flex items-center justify-center gap-2">
                   <span>{t('hero.ctaEvents')}</span>
                   <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                 </Link>
-                <Link to="/membership" className="w-full sm:w-auto flex-1 text-center border border-brand-gold/60 text-white hover:text-brand-gold hover:border-brand-gold px-7 py-3.5 md:py-4 rounded-lg text-[11px] md:text-xs uppercase tracking-[0.14em] font-semibold transition-all whitespace-nowrap bg-slate-950/45 flex items-center justify-center">
+                <Link to="/membership" className="w-full sm:w-auto flex-1 text-center border border-brand-gold/60 text-white hover:text-brand-gold hover:border-brand-gold px-7 py-3.5 md:py-4 rounded-lg text-xs md:text-xs uppercase tracking-[0.14em] font-semibold transition-all whitespace-nowrap bg-slate-950/45 flex items-center justify-center">
                   {t('homeMembership.btnApply')}
                 </Link>
-                <Link to="/diorama" className="w-full sm:w-auto flex-1 text-center border border-white/20 text-white/90 hover:text-white hover:border-white/40 px-6 py-3.5 md:py-4 rounded-lg text-[11px] md:text-xs uppercase tracking-[0.14em] font-semibold transition-all shadow-sm flex items-center justify-center gap-2 group whitespace-nowrap bg-slate-950/45">
+                <Link to="/diorama" className="w-full sm:w-auto flex-1 text-center border border-white/20 text-white/90 hover:text-white hover:border-white/40 px-6 py-3.5 md:py-4 rounded-lg text-xs md:text-xs uppercase tracking-[0.14em] font-semibold transition-all shadow-sm flex items-center justify-center gap-2 group whitespace-nowrap bg-slate-950/45">
                   <SoyomboSymbol className="w-3.5 h-3.5 text-brand-gold group-hover:rotate-12 transition-transform duration-300" />
                   <span>{t('siteUi.home.tour')}</span>
                 </Link>
@@ -260,13 +261,13 @@ export default function Home() {
                 <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('siteUi.home.bridge.tag')}</span>
               </div>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif leading-tight text-brand-ink mb-5">
-                {t('siteUi.home.bridge.titleNormal')}<span className="italic text-brand-gold">{t('siteUi.home.bridge.titleItalic')}</span>
+                {t('siteUi.home.bridge.titleNormal')}<span className="italic text-brand-gold-rich">{t('siteUi.home.bridge.titleItalic')}</span>
               </h2>
               <p className="text-base md:text-lg text-brand-ink/80 leading-relaxed mb-8">
                 {t('siteUi.home.bridge.desc')}
               </p>
               <div className="flex items-baseline gap-3 border-t border-slate-200 pt-6">
-                <span className="text-4xl font-serif text-brand-blue">{'≈ ' + BRIDGE_DISTANCE_KM.toLocaleString('en')}</span>
+                <span className="text-4xl font-serif text-brand-blue whitespace-nowrap">{'≈ ' + BRIDGE_DISTANCE_KM.toLocaleString('en')}</span>
                 <span className="text-sm text-slate-600">{t('siteUi.home.bridge.km')}</span>
               </div>
             </motion.div>
@@ -277,134 +278,9 @@ export default function Home() {
         </div>
       </section>
 
-      <SectionSeam />
-      {/* Steppe Runner game banner, above the partners */}
-      <GameBanner />
-      {/* Partners Marquee Section - Corporate Refactor */}
-      <section className="py-10 md:py-12 bg-white relative overflow-hidden border-y border-gray-200">
-        <div className="text-center mb-6 relative z-20">
-          <h3 className="text-xs md:text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
-            {t('siteUi.home.partnersTitle')}
-          </h3>
-          <div className="w-8 h-0.5 bg-[#760000] mx-auto mt-2.5" />
-        </div>
-
-        {/* Gradient Fades for Smooth Edges */}
-        <div className="absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
-        
-        <div className="flex overflow-hidden relative">
-          <motion.div 
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ duration: isMobile ? 8 : 20, ease: "linear", repeat: Infinity }}
-            className="flex w-max relative z-20"
-          >
-            {[...Array(2)].map((_, groupIndex) => (
-              <div key={groupIndex} className="flex items-center gap-12 md:gap-20 px-6 md:px-10">
-                {[
-                  { name: 'Embassy of Mongolia in Vienna', src: '/embassy logo.png', url: 'https://vienna.embassy.mn/' },
-                  { name: 'Deutschothek Sprachschule', src: deutschotekLogo, url: 'https://deutschothek.com/' },
-                  { name: 'Verein für aktiv Leben und Bildung', src: euActiveLogo, url: 'https://www.euactive.org/' },
-                  { name: 'Verein der mongolischen StudentInnen in Österreich', src: amoxLogo, url: 'https://www.facebook.com/MongolianStudentAssociationInAustria' },
-                  { name: 'Gmax Mongolischer Kinder-und Jugendverein', src: '/gmax logo.jpg', url: 'https://www.facebook.com/gmax.gmax.9406' },
-                  { name: 'Delger Mongolian Placement', src: delgerLogo, url: 'https://www.delger-placement.at/' },
-                  { name: 'ISCA – International Sport and Culture Association', src: '/media/isca-logo.svg', mark: 'ISCA', url: 'https://www.isca.org/' }
-                ].map((partner: { name: string; src: string; url: string; mark?: string }, idx) => (
-                  <a 
-                    key={`${groupIndex}-${idx}`} 
-                    href={partner.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={partner.name}
-                    className="flex flex-col items-center justify-center gap-2.5 group cursor-pointer opacity-75 hover:opacity-100 transition-all duration-300 hover:scale-105"
-                  >
-                    <div className="flex items-center justify-center h-14 md:h-16 min-w-[150px] md:min-w-[180px] group-hover:-translate-y-0.5 transition-transform duration-300 will-change-transform">
-                      {partner.src ? (
-                        <img 
-                          src={partner.src} 
-                          alt={partner.name} 
-                          loading="lazy"
-                          className="h-full w-auto max-h-[56px] md:max-h-[64px] object-contain transition-all duration-300" 
-                        />
-                      ) : (
-                        <span className="font-serif text-3xl md:text-4xl font-semibold tracking-[0.12em] text-brand-blue">{partner.mark}</span>
-                      )}
-                    </div>
-                    <span className="font-sans font-medium text-[11px] md:text-[11px] tracking-widest uppercase text-center text-gray-500 group-hover:text-[#760000] transition-colors duration-300 max-w-[140px] md:max-w-[180px] truncate">
-                      {partner.name}
-                    </span>
-                  </a>
-                ))}
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      <SectionSeam />
-      {/* Membership Highlights CTA Section - Simplified NGO grid */}
-      <section className="py-10 md:py-14 bg-white relative overflow-hidden border-b border-brand-ink/5">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col lg:flex-row lg:items-center justify-between gap-6"
-          >
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-4 mb-2">
-                <EyebrowMark />
-                <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('homeMembership.tag')}</span>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-serif text-brand-ink mb-2 leading-tight">
-                {t('homeMembership.titleNormal')}<span className="italic text-brand-gold">{t('homeMembership.titleItalic')}</span>
-              </h2>
-              <p className="text-sm md:text-base text-brand-ink/80 leading-relaxed">
-                {t('homeMembership.desc')}
-              </p>
-            </div>
-            <Link to="/membership" className="group shrink-0 inline-flex items-center justify-center gap-3 bg-brand-ink text-white px-6 py-3 rounded-lg text-xs uppercase tracking-[0.14em] font-semibold hover:bg-brand-blue transition-colors duration-300">
-              {t('homeMembership.btnExplore')}
-              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-300" />
-            </Link>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-4 mt-6">
-            {membershipSlides.map((slide, i) => {
-              const Icon = slide.icon;
-              return (
-                <motion.div
-                  key={slide.title}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <Link
-                    to={slide.path}
-                    className="group flex items-center gap-4 bg-white border border-slate-200 hover:border-brand-blue/40 rounded-xl px-5 py-4 transition-colors duration-300"
-                  >
-                    <div className="w-10 h-10 rounded-lg bg-brand-blue/10 flex items-center justify-center text-brand-blue shrink-0">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-lg font-serif text-brand-ink leading-tight">{slide.title}</h3>
-                      <p className="text-sm text-slate-500 truncate">{slide.benefits[0]}</p>
-                    </div>
-                    <ArrowRight size={16} className="text-brand-blue shrink-0 group-hover:translate-x-1 transition-transform duration-300" />
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {news.length > 0 && (<>
-      <SectionSeam />
       {/* Featured News Carousel */}
-      <section className="py-12 md:py-24 bg-white relative overflow-hidden">
+      <section className="py-12 md:py-24 bg-[#FBF6EA] relative overflow-hidden">
         <CloudDrift variant="b" className="top-8 right-[4%] w-36 md:w-60 opacity-[0.2]" delay={2} duration={30} />
         <div className="max-w-7xl mx-auto px-6 lg:px-8 mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-10">
           <div>
@@ -419,14 +295,14 @@ export default function Home() {
                 const first = parts.join(' ');
                 return (
                   <>
-                    {first} <span className="italic text-brand-gold">{last}</span>
+                    {first} <span className="italic text-brand-gold-rich">{last}</span>
                   </>
                 );
               })()}
             </h2>
           </div>
           <div className="flex gap-4 sm:gap-6">
-            <Link to="/news" className="relative text-[11px] md:text-xs uppercase tracking-[0.2em] font-bold text-brand-ink hover:text-brand-blue transition-colors flex items-center gap-2 border-b border-brand-ink/10 pb-1 after:content-[''] after:absolute after:inset-x-0 after:-inset-y-3">{t('news.allNews')} <ArrowRight size={12}/></Link>
+            <Link to="/news" className="relative text-xs md:text-xs uppercase tracking-[0.2em] font-bold text-brand-ink hover:text-brand-blue transition-colors flex items-center gap-2 border-b border-brand-ink/10 pb-1 after:content-[''] after:absolute after:inset-x-0 after:-inset-y-3">{t('news.allNews')} <ArrowRight size={12}/></Link>
           </div>
         </div>
 
@@ -481,92 +357,9 @@ export default function Home() {
       </section>
       </>)}
 
-      {gallery.length > 0 && (<>
-      <SectionSeam />
-      {/* Featured Gallery Carousel */}
-      <section className="py-12 md:py-24 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-10">
-          <div>
-            <div className="flex items-center gap-4 mb-3">
-              <EyebrowMark />
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('gallery.ourVision')}</span>
-            </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif leading-tight text-brand-ink">
-              {(() => {
-                const parts = t('gallery.featuredGallery').split(' ');
-                const last = parts.pop();
-                const first = parts.join(' ');
-                return (
-                  <>
-                    {first} <span className="italic text-brand-gold">{last}</span>
-                  </>
-                );
-              })()}
-            </h2>
-          </div>
-          <div className="flex gap-4 sm:gap-6">
-              <Link to="/gallery" className="relative text-[11px] md:text-xs uppercase tracking-[0.2em] font-bold text-brand-ink hover:text-brand-blue transition-colors flex items-center gap-2 border-b border-brand-ink/10 pb-1 after:content-[''] after:absolute after:inset-x-0 after:-inset-y-3">{t('gallery.allGallery')} <ArrowRight size={12}/></Link>
-          </div>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
-          <div 
-            ref={galleryScrollRef}
-            className="flex gap-6 overflow-x-auto pb-8 hide-scrollbar"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          >
-            {gallery.map((item, index) => {
-              const lang = i18n.language;
-              const dTitle = lang === 'mn' ? (item.titleMn || item.title) : lang === 'de' ? (item.titleDe || item.title) : lang === 'tr' ? (item.titleTr || item.titleEn || item.title) : (item.titleEn || item.title);
-              return (
-              <motion.div 
-                key={item.id} 
-                className="min-w-[85vw] md:min-w-[350px] shrink-0"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.4, delay: index * 0.05, ease: "easeOut" }}
-              >
-                  <Link to={`/gallery/${item.id}`} className="group relative rounded-2xl overflow-hidden h-[340px] md:h-[450px] block bg-brand-ink shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-[0_40px_60px_-20px_rgba(0,0,0,0.25)] ring-1 ring-black/5 hover:ring-white/20 transition-all duration-300">
-                    {item.imageUrl && (
-                      <motion.img 
-                        initial={{ scale: 1.1, opacity: 0 }}
-                        whileInView={{ scale: 1, opacity: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, ease: "easeOut" }}
-                        src={item.imageUrl} alt={dTitle} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80" referrerPolicy="no-referrer" />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/90 via-black/20 to-transparent transition-opacity duration-300 group-hover:opacity-80" />
-                    
-                    {/* Subtle Border Glow */}
-                    <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10 group-hover:ring-white/20 transition-colors duration-300 pointer-events-none" />
-
-                    <div className="absolute bottom-6 left-6 right-6 z-10 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                      <h3 className="text-xl font-serif text-white mb-2 line-clamp-2 drop-shadow-md">{dTitle}</h3>
-                      <div className="flex items-center gap-2 text-brand-gold font-bold text-[11px] uppercase tracking-widest group-hover:translate-x-2 transition-transform duration-300 drop-shadow-sm">{t('gallery.viewCapture')} <ArrowRight size={12}/></div>
-                    </div>
-                  </Link>
-              </motion.div>
-              );
-            })}
-          </div>
-
-          <div className="flex justify-center gap-4 mt-4">
-             <button type="button" aria-label={t('pagesMisc.common.previous')} onClick={() => scrollLeft(galleryScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
-                <ChevronLeft className="w-5 h-5" />
-             </button>
-             <button type="button" aria-label={t('pagesMisc.common.next')} onClick={() => scrollRight(galleryScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
-                <ChevronRight className="w-5 h-5" />
-             </button>
-          </div>
-        </div>
-      </section>
-      </>)}
-
       {(loading || events.length > 0) && (
         <>
-        <SectionSeam />
-        {/* Featured Events Preview - Dynamic List */}
+          {/* Featured Events Preview - Dynamic List */}
         <section className="py-12 md:py-24 bg-white relative overflow-hidden">
           <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
@@ -576,10 +369,10 @@ export default function Home() {
                   <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{showingPastEvents ? t('siteUi.home.pastEvents') : t('highlight.tag')}</span>
                 </div>
                 <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif leading-tight text-brand-ink">
-                  {t('highlight.title')} <span className="italic text-brand-gold">{t('highlight.titleItalic')}</span>
+                  {showingPastEvents ? t('siteUi.home.pastTitle') : <>{t('highlight.title')} <span className="italic text-brand-gold-rich">{t('highlight.titleItalic')}</span></>}
                 </h2>
               </div>
-              <Link to="/events" className="relative text-[11px] md:text-xs uppercase tracking-[0.2em] font-bold text-brand-ink hover:text-brand-blue transition-colors flex items-center gap-2 border-b border-brand-ink/10 pb-1 after:content-[''] after:absolute after:inset-x-0 after:-inset-y-3">
+              <Link to="/events" className="relative text-xs md:text-xs uppercase tracking-[0.2em] font-bold text-brand-ink hover:text-brand-blue transition-colors flex items-center gap-2 border-b border-brand-ink/10 pb-1 after:content-[''] after:absolute after:inset-x-0 after:-inset-y-3">
                 {t('highlight.cta')} <ArrowRight size={14} />
               </Link>
             </div>
@@ -617,7 +410,7 @@ export default function Home() {
                               <img src={event.imageUrl} alt={dTitle} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" referrerPolicy="no-referrer" />
                             )}
                             <div className="absolute top-4 left-4 bg-white text-brand-ink rounded-lg shadow-sm px-3 py-2 flex flex-col items-center min-w-[52px] leading-none">
-                              <span className="text-[11px] uppercase tracking-wider font-semibold text-brand-gold-deep">
+                              <span className="text-xs uppercase tracking-wider font-semibold text-brand-gold-deep">
                                 {new Date(event.date).toLocaleDateString(t('common.locale'), { month: 'short' })}
                               </span>
                               <span className="text-xl font-serif font-semibold mt-1">{new Date(event.date).getDate()}</span>
@@ -660,7 +453,173 @@ export default function Home() {
         </>
       )}
 
-      <SectionSeam />
+      {/* Heritage: a first look at the traditions */}
+      <section className="relative bg-brand-indigo text-white">
+        <MeanderBand />
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-14 md:py-24 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-5">
+            <SectionHeading dark eyebrow={t('siteUi.home.heritage.tag')} title={t('siteUi.home.heritage.title')} intro={t('siteUi.home.heritage.text')} />
+            <Link to="/heritage" className="group mt-8 inline-flex items-center justify-center gap-3 min-h-12 px-7 rounded-lg bg-brand-gold text-brand-ink font-semibold hover:bg-white transition-colors">
+              {t('siteUi.home.heritage.cta')} <ArrowRight size={16} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+          <div className="lg:col-span-7 grid grid-cols-2 gap-4 md:gap-5">
+            {[
+              { key: 'naadam', src: '/media/heritage/traditions/naadam-festival.jpg', pos: '80% 50%' },
+              { key: 'eagles', src: '/media/heritage/traditions/falconry.jpg', pos: '50% 50%' },
+              { key: 'khoomei', src: '/media/heritage/traditions/khoomei-throat-singing.jpg', pos: '50% 20%' },
+              { key: 'ger', src: '/media/heritage/traditions/mongolian-ger.jpg', pos: '50% 50%' },
+            ].map(({ key, src, pos }) => (
+              <Link key={key} to="/heritage#traditions" className="group relative overflow-hidden rounded-2xl aspect-[4/3] bg-black">
+                <img src={src} alt="" loading="lazy" style={{ objectPosition: pos }} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <span className="absolute inset-x-0 bottom-0 pt-14 pb-3 px-4 md:pb-4 md:px-5 bg-gradient-to-t from-black/85 to-transparent font-serif text-xl md:text-2xl leading-tight">{t(`siteUi.home.heritage.${key}`)}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+        <MeanderBand />
+      </section>
+
+      {/* Membership Highlights CTA Section - Simplified NGO grid */}
+      <section className="py-10 md:py-14 bg-white relative overflow-hidden border-b border-brand-ink/5">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+          >
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-4 mb-2">
+                <EyebrowMark />
+                <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('homeMembership.tag')}</span>
+              </div>
+              <h2 className="text-2xl md:text-3xl font-serif text-brand-ink mb-2 leading-tight">
+                {t('homeMembership.titleNormal')}<span className="italic text-brand-gold-rich">{t('homeMembership.titleItalic')}</span>
+              </h2>
+              <p className="text-sm md:text-base text-brand-ink/80 leading-relaxed">
+                {t('homeMembership.desc')}
+              </p>
+            </div>
+            <Link to="/membership" className="group shrink-0 inline-flex items-center justify-center gap-3 bg-brand-ink text-white px-6 py-3 rounded-lg text-xs uppercase tracking-[0.14em] font-semibold hover:bg-brand-blue transition-colors duration-300">
+              {t('homeMembership.btnExplore')}
+              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-300" />
+            </Link>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-4 mt-6">
+            {membershipSlides.map((slide, i) => {
+              const Icon = slide.icon;
+              return (
+                <motion.div
+                  key={slide.title}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <Link
+                    to={slide.path}
+                    className="group flex items-center gap-4 bg-white border border-slate-200 hover:border-brand-blue/40 rounded-xl px-5 py-4 transition-colors duration-300"
+                  >
+                    <div className="w-10 h-10 rounded-lg bg-brand-blue/10 flex items-center justify-center text-brand-blue shrink-0">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-lg font-serif text-brand-ink leading-tight">{slide.title}</h3>
+                      <p className="text-sm text-slate-500 truncate">{slide.benefits[0]}</p>
+                    </div>
+                    <ArrowRight size={16} className="text-brand-blue shrink-0 group-hover:translate-x-1 transition-transform duration-300" />
+                  </Link>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {gallery.length > 0 && (<>
+      {/* Featured Gallery Carousel */}
+      <section className="py-12 md:py-24 bg-[#FBF6EA] relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-10">
+          <div>
+            <div className="flex items-center gap-4 mb-3">
+              <EyebrowMark />
+              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('gallery.ourVision')}</span>
+            </div>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif leading-tight text-brand-ink">
+              {(() => {
+                const parts = t('gallery.featuredGallery').split(' ');
+                const last = parts.pop();
+                const first = parts.join(' ');
+                return (
+                  <>
+                    {first} <span className="italic text-brand-gold-rich">{last}</span>
+                  </>
+                );
+              })()}
+            </h2>
+          </div>
+          <div className="flex gap-4 sm:gap-6">
+              <Link to="/gallery" className="relative text-xs md:text-xs uppercase tracking-[0.2em] font-bold text-brand-ink hover:text-brand-blue transition-colors flex items-center gap-2 border-b border-brand-ink/10 pb-1 after:content-[''] after:absolute after:inset-x-0 after:-inset-y-3">{t('gallery.allGallery')} <ArrowRight size={12}/></Link>
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
+          <div 
+            ref={galleryScrollRef}
+            className="flex gap-6 overflow-x-auto pb-8 hide-scrollbar"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          >
+            {gallery.map((item, index) => {
+              const lang = i18n.language;
+              const dTitle = lang === 'mn' ? (item.titleMn || item.title) : lang === 'de' ? (item.titleDe || item.title) : lang === 'tr' ? (item.titleTr || item.titleEn || item.title) : (item.titleEn || item.title);
+              return (
+              <motion.div 
+                key={item.id} 
+                className="min-w-[85vw] md:min-w-[350px] shrink-0"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.4, delay: index * 0.05, ease: "easeOut" }}
+              >
+                  <Link to={`/gallery/${item.id}`} className="group relative rounded-2xl overflow-hidden h-[340px] md:h-[450px] block bg-brand-ink shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-[0_40px_60px_-20px_rgba(0,0,0,0.25)] ring-1 ring-black/5 hover:ring-white/20 transition-all duration-300">
+                    {item.imageUrl && (
+                      <motion.img 
+                        initial={{ scale: 1.1, opacity: 0 }}
+                        whileInView={{ scale: 1, opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.6, ease: "easeOut" }}
+                        src={item.imageUrl} alt={dTitle} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80" referrerPolicy="no-referrer" />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/90 via-black/20 to-transparent transition-opacity duration-300 group-hover:opacity-80" />
+                    
+                    {/* Subtle Border Glow */}
+                    <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10 group-hover:ring-white/20 transition-colors duration-300 pointer-events-none" />
+
+                    <div className="absolute bottom-6 left-6 right-6 z-10 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                      <h3 className="text-xl font-serif text-white mb-2 line-clamp-2 drop-shadow-md">{dTitle}</h3>
+                      <div className="flex items-center gap-2 text-brand-gold font-bold text-xs uppercase tracking-widest group-hover:translate-x-2 transition-transform duration-300 drop-shadow-sm">{t('gallery.viewCapture')} <ArrowRight size={12}/></div>
+                    </div>
+                  </Link>
+              </motion.div>
+              );
+            })}
+          </div>
+
+          <div className="flex justify-center gap-4 mt-4">
+             <button type="button" aria-label={t('pagesMisc.common.previous')} onClick={() => scrollLeft(galleryScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
+                <ChevronLeft className="w-5 h-5" />
+             </button>
+             <button type="button" aria-label={t('pagesMisc.common.next')} onClick={() => scrollRight(galleryScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
+                <ChevronRight className="w-5 h-5" />
+             </button>
+          </div>
+        </div>
+      </section>
+      </>)}
+
       {/* Pillars Section - Redesigned for Prestige & Impact */}
       <section className="py-12 md:py-24 bg-white relative overflow-hidden">
         <CloudDrift variant="a" className="bottom-10 left-[3%] w-36 md:w-64 opacity-[0.2]" duration={26} />
@@ -676,7 +635,7 @@ export default function Home() {
               <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('siteUi.home.foundation.tag')}</span>
             </div>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif leading-tight text-brand-ink">
-              {t('siteUi.home.foundation.titleNormal')}<span className="italic text-brand-gold">{t('siteUi.home.foundation.titleItalic')}</span>
+              {t('siteUi.home.foundation.titleNormal')}<span className="italic text-brand-gold-rich">{t('siteUi.home.foundation.titleItalic')}</span>
             </h2>
           </motion.div>
 
@@ -713,7 +672,7 @@ export default function Home() {
                 className="group flex flex-col justify-between bg-white border border-brand-ink/5 md:border-r md:border-y-0 md:border-l-0 last:border-r-0 p-6 md:p-12 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 relative block md:min-h-[380px]"
               >
                 <div>
-                  <span className="font-serif text-4xl md:text-6xl text-brand-gold/30 group-hover:text-brand-gold transition-colors duration-300 font-bold block mb-3 md:mb-6">
+                  <span className="font-serif text-4xl md:text-6xl text-brand-gold-rich transition-colors duration-300 font-bold block mb-3 md:mb-6">
                     {pillar.number}
                   </span>
 
@@ -737,43 +696,8 @@ export default function Home() {
       </section>
 
 
-      <SectionSeam />
-      {/* Key Metrics / Impact Section */}
-      <section className="py-12 md:py-24 bg-white border-y border-brand-ink/5 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
-            {[
-              { label: t('siteUi.home.stats.yearLabel'), value: '2026', desc: t('siteUi.home.stats.yearDesc') },
-              { label: t('siteUi.home.stats.membersLabel'), value: '100+', desc: t('siteUi.home.stats.membersDesc') },
-              { label: t('siteUi.home.stats.partnersLabel'), value: '5+', desc: t('siteUi.home.stats.partnersDesc') },
-              { label: t('siteUi.home.stats.projectsLabel'), value: '4+', desc: t('siteUi.home.stats.projectsDesc') }
-            ].map((stat, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
-                className="text-center md:text-left flex flex-col items-center md:items-start"
-              >
-                <span className="text-4xl md:text-5xl lg:text-6xl font-serif text-brand-gold font-bold mb-2">
-                  {stat.value}
-                </span>
-                <h4 className="text-sm font-semibold uppercase tracking-wider text-brand-ink mb-1">
-                  {stat.label}
-                </h4>
-                <p className="text-xs text-brand-ink/50 font-normal leading-relaxed max-w-[200px]">
-                  {stat.desc}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <SectionSeam />
       {/* Impact CTA - Immersive & Urgent */}
-      <section className="py-12 md:py-24 bg-white relative overflow-hidden">
+      <section className="py-12 md:py-24 bg-[#FBF6EA] relative overflow-hidden">
         {/* Subtle Background Accents */}
         
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
@@ -842,38 +766,81 @@ export default function Home() {
                 className="absolute inset-0"
               >
                 <img 
-                  src="https://plus.unsplash.com/premium_photo-1734713079348-ea48690b11b1?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                  src="/media/heritage-stage.jpg" 
                   alt={t('siteUi.home.impactAlt')} 
                   loading="lazy"
                   className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-brand-ink/40 md:mix-blend-multiply" />
-                <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-brand-ink via-brand-ink/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-brand-ink via-brand-ink/10 to-transparent" />
               </motion.div>
               
-              {/* Floating Stat Card */}
-              <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 1, duration: 1, ease: "easeOut" }}
-                className="absolute bottom-10 right-10 left-10 lg:left-auto lg:w-80 bg-[#151a25]/90 md:bg-white/10 md:backdrop-blur-md border border-white/10 p-8 rounded-2xl text-white z-20 shadow-xl md:shadow-lg"
-              >
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="w-12 h-12 rounded-full bg-brand-gold flex items-center justify-center text-brand-ink shadow-lg">
-                    <Users size={20} />
-                  </div>
-                  <span className="text-xs uppercase tracking-[0.2em] font-semibold text-brand-gold">{t('siteUi.home.reach.label')}</span>
-                </div>
-                <div className="font-serif text-5xl mb-4 font-bold">+500</div>
-                <p className="text-sm text-white/70 font-normal leading-relaxed">{t('siteUi.home.reach.text')}</p>
-              </motion.div>
             </div>
           </motion.div>
         </div>
       </section>
-      <SectionSeam />
+      {/* Steppe Runner game banner, above the partners */}
+      <GameBanner />
+      {/* Partners Marquee Section - Corporate Refactor */}
+      <section className="py-10 md:py-12 bg-white relative overflow-hidden border-y border-gray-200">
+        <div className="text-center mb-6 relative z-20">
+          <h3 className="text-xs md:text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
+            {t('siteUi.home.partnersTitle')}
+          </h3>
+          <div className="w-8 h-0.5 bg-[#760000] mx-auto mt-2.5" />
+        </div>
+
+        {/* Gradient Fades for Smooth Edges */}
+        <div className="absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+        <div className="absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+        
+        <div className="flex overflow-hidden relative">
+          <motion.div 
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ duration: isMobile ? 8 : 20, ease: "linear", repeat: Infinity }}
+            className="flex w-max relative z-20"
+          >
+            {[...Array(2)].map((_, groupIndex) => (
+              <div key={groupIndex} className="flex items-start gap-12 md:gap-20 px-6 md:px-10">
+                {[
+                  { name: 'Embassy of Mongolia in Vienna', src: '/embassy logo.png', url: 'https://vienna.embassy.mn/' },
+                  { name: 'Deutschothek Sprachschule', src: deutschotekLogo, url: 'https://deutschothek.com/' },
+                  { name: 'Verein für aktiv Leben und Bildung', src: euActiveLogo, url: 'https://www.euactive.org/' },
+                  { name: 'Verein der mongolischen StudentInnen in Österreich', src: amoxLogo, url: 'https://www.facebook.com/MongolianStudentAssociationInAustria' },
+                  { name: 'Gmax Mongolischer Kinder-und Jugendverein', src: '/gmax logo.jpg', url: 'https://www.facebook.com/gmax.gmax.9406' },
+                  { name: 'Delger Mongolian Placement', src: delgerLogo, url: 'https://www.delger-placement.at/' },
+                  { name: 'ISCA – International Sport and Culture Association', src: '/media/isca-logo.svg', mark: 'ISCA', url: 'https://www.isca.org/' }
+                ].map((partner: { name: string; src: string; url: string; mark?: string }, idx) => (
+                  <a 
+                    key={`${groupIndex}-${idx}`} 
+                    href={partner.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={partner.name}
+                    className="flex flex-col items-center justify-center gap-2.5 group cursor-pointer opacity-75 hover:opacity-100 transition-all duration-300 hover:scale-105"
+                  >
+                    <div className="flex items-center justify-center h-14 md:h-16 min-w-[150px] md:min-w-[180px] group-hover:-translate-y-0.5 transition-transform duration-300 will-change-transform">
+                      {partner.src ? (
+                        <img 
+                          src={partner.src} 
+                          alt={partner.name} 
+                          loading="lazy"
+                          className="h-full w-auto max-h-[56px] md:max-h-[64px] object-contain transition-all duration-300" 
+                        />
+                      ) : (
+                        <span className="font-serif text-3xl md:text-4xl font-semibold tracking-[0.12em] text-brand-blue">{partner.mark}</span>
+                      )}
+                    </div>
+                    <span className="font-sans font-medium text-sm leading-snug text-center text-gray-600 group-hover:text-[#760000] transition-colors duration-300 max-w-[190px]">
+                      {partner.name}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
 {/* Partnership invitation */}
       <section className="relative overflow-hidden bg-[#0A1128] text-white py-14 md:py-28">
         {/* Gold frame and meander borders */}

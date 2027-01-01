@@ -30,7 +30,7 @@ export default function EasterEgg() {
 
       <Overlay activePopup={activePopup} onClose={() => setActivePopup(null)} />
 
-      <MoodPicker mood={mood} onChange={setMood} className="absolute top-36 right-6 z-10" />
+      <MoodPicker mood={mood} onChange={setMood} className="absolute top-24 sm:top-36 xl:top-44 right-6 z-10" />
 
       <div className="absolute bottom-6 left-6 text-slate-800 text-sm font-serif pointer-events-none drop-shadow-md bg-white/60 px-3 py-1 rounded-full backdrop-blur-sm">
         {t('diorama.instructions')}

@@ -75,7 +75,7 @@ export default function CareerDetails() {
   };
 
   return (
-    <div className="pt-[140px] md:pt-[152px] bg-white min-h-screen text-slate-900 font-sans">
+    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white min-h-screen text-slate-900 font-sans">
       {job && <SEO title={job.title} />}
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10 md:py-14">
         <Link to="/careers" className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-semibold text-slate-600 hover:text-brand-blue transition-colors mb-8">

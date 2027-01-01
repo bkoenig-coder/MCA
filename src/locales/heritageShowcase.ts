@@ -2,7 +2,6 @@
 type Row = [path: string, en: string, de: string, mn: string, tr: string];
 
 const rows: Row[] = [
-  ['badge', 'Our culture', 'Unsere Kultur', 'Манай соёл', 'Kültürümüz'],
   ['deel.title', 'The deel', 'Der Deel', 'Дээл', 'Deel'],
   [
     'deel.text',

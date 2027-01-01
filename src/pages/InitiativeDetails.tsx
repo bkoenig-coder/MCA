@@ -55,7 +55,7 @@ export default function InitiativeDetails() {
       <div className="max-w-6xl mx-auto px-6">
         <Link 
           to="/impact" 
-          className="inline-flex items-center gap-2 text-brand-ink/50 hover:text-brand-gold transition-colors font-sans uppercase tracking-[0.2em] text-xs font-bold mb-12"
+          className="inline-flex items-center gap-2 text-brand-ink/65 hover:text-brand-gold transition-colors font-sans uppercase tracking-[0.2em] text-xs font-bold mb-12"
         >
           <ArrowLeft size={14} /> 
           {t('pagesMisc.initiative.back')}

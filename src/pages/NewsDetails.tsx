@@ -256,7 +256,7 @@ export default function NewsDetails() {
             </h1>
 
             {/* Newspaper Dateline Strip */}
-            <div className="border-t-2 border-b-2 border-slate-900 my-4 py-2 flex flex-wrap items-center justify-between text-[11px] md:text-xs uppercase tracking-[0.2em] font-sans font-semibold text-slate-800 gap-2">
+            <div className="border-t-2 border-b-2 border-slate-900 my-4 py-2 flex flex-wrap items-center justify-between text-xs md:text-xs uppercase tracking-[0.2em] font-sans font-semibold text-slate-800 gap-2">
               <div>{t("pagesMisc.newsDetails.byline")}</div>
               <div>{t("pagesMisc.newsDetails.place")}</div>
               <div>
