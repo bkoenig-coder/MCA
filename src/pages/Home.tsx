@@ -465,10 +465,10 @@ export default function Home() {
           </div>
           <div className="lg:col-span-7 grid grid-cols-2 gap-4 md:gap-5">
             {[
-              { key: 'naadam', src: '/media/heritage/naadam-wrestling.jpg', pos: '40% 45%' },
-              { key: 'eagles', src: '/media/heritage/eagle-hunters.jpg', pos: '50% 30%' },
-              { key: 'khoomei', src: '/media/heritage/khuurch.jpg', pos: '30% 40%' },
-              { key: 'ger', src: '/media/heritage/ger.jpg', pos: '50% 50%' },
+              { key: 'naadam', src: '/media/heritage/traditions/naadam-festival.jpg', pos: '80% 50%' },
+              { key: 'eagles', src: '/media/heritage/traditions/falconry.jpg', pos: '50% 50%' },
+              { key: 'khoomei', src: '/media/heritage/traditions/khoomei-throat-singing.jpg', pos: '50% 20%' },
+              { key: 'ger', src: '/media/heritage/traditions/mongolian-ger.jpg', pos: '50% 50%' },
             ].map(({ key, src, pos }) => (
               <Link key={key} to="/heritage#traditions" className="group relative overflow-hidden rounded-2xl aspect-[4/3] bg-black">
                 <img src={src} alt="" loading="lazy" style={{ objectPosition: pos }} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />

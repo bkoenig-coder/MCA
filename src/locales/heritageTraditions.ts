@@ -13,6 +13,11 @@ const rows: Row[] = [
   ['showcase.title', 'Our culture', 'Unsere Kultur', 'Манай соёл', 'Kültürümüz'],
   ['showcase.eyebrow', 'In our community', 'In unserer Gemeinschaft', 'Манай нийгэмлэгт', 'Topluluğumuzda'],
 
+  ['photo.label', 'Photo', 'Foto', 'Гэрэл зураг', 'Fotoğraf'],
+  ['photo.publicDomain', 'public domain', 'gemeinfrei', 'нийтийн өмч', 'kamu malı'],
+  ['photo.credits', 'Photo credits', 'Bildnachweise', 'Гэрэл зургийн эх сурвалж', 'Fotoğraf kaynakları'],
+  ['photo.source', 'All photos are from Wikimedia Commons. We have cropped them.', 'Alle Fotos stammen von Wikimedia Commons. Wir haben sie zugeschnitten.', 'Бүх зургийг Викимедиа сангаас авч, хэмжээг нь тааруулан тайрсан.', 'Tüm fotoğraflar Wikimedia Commons’tan alınmış ve kırpılmıştır.'],
+
   ['trad.eyebrow', 'UNESCO intangible heritage', 'Immaterielles Kulturerbe der UNESCO', 'ЮНЕСКО-гийн биет бус өв', 'UNESCO somut olmayan miras'],
   ['trad.title', 'Nineteen living traditions', 'Neunzehn lebendige Traditionen', 'Арван есөн амьд уламжлал', 'On dokuz yaşayan gelenek'],
   [

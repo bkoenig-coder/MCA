@@ -3,31 +3,18 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, ExternalLink, X } from 'lucide-react';
 import SectionHeading from './SectionHeading';
-import TraditionArt from './TraditionArt';
+import PhotoCredits, { Credit } from './PhotoCredits';
+import { PHOTOS, photoSrc } from './photos';
 import { TRADITIONS, Tradition, TraditionCategory } from './traditions';
 
 const CATEGORIES: ('all' | TraditionCategory)[] = ['all', 'music', 'feast', 'craft', 'steppe'];
 /** One wide card and two rows of three; the rest opens with the button. */
 const FIRST_SHOWN = 7;
 
-/** The photo of a tradition, a drawing, or for the calligraphy the words "Mongol bichig" in the script itself. */
-function Picture({ tradition, className = '' }: { tradition: Tradition; className?: string }) {
-  const { id, photo, focus } = tradition;
+function Picture({ id, className = '' }: { id: string; className?: string }) {
   return (
     <div className={`overflow-hidden bg-brand-indigo ${className}`}>
-      {photo ? (
-        <img src={photo} alt="" loading="lazy" style={{ objectPosition: focus }} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-      ) : id === 'bichig-script' ? (
-        <div aria-hidden="true" className="w-full h-full flex items-center justify-center bg-[radial-gradient(ellipse_at_50%_35%,#1d377a_0%,#0A1128_80%)]">
-          <span lang="mn-Mong" className="font-mongolian text-[56px] leading-[1.15] text-[#F0D98A] select-none" style={{ writingMode: 'vertical-lr' }}>
-            ᠮᠣᠩᠭᠣᠯ<br />ᠪᠢᠴᠢᠭ
-          </span>
-        </div>
-      ) : (
-        <div className="w-full h-full transition-transform duration-700 group-hover:scale-105">
-          <TraditionArt id={id} />
-        </div>
-      )}
+      <img src={photoSrc(id)} alt="" loading="lazy" style={{ objectPosition: PHOTOS[id].focus ?? '50% 35%' }} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
     </div>
   );
 }
@@ -58,7 +45,7 @@ function Card({ tradition, wide, onOpen }: { tradition: Tradition; wide: boolean
         wide ? 'sm:col-span-2 lg:col-span-3 lg:flex-row' : ''
       }`}
     >
-      <Picture tradition={tradition} className={wide ? 'aspect-[16/10] sm:aspect-[2/1] lg:aspect-auto lg:w-3/5 lg:h-[380px]' : 'aspect-[16/10] w-full'} />
+      <Picture id={tradition.id} className={wide ? 'aspect-[16/10] sm:aspect-[2/1] lg:aspect-auto lg:w-3/5 lg:h-[380px]' : 'aspect-[16/10] w-full'} />
       <span className={`flex flex-col flex-1 ${wide ? 'p-6 md:p-10 lg:justify-center' : 'p-6'}`}>
         <span className="text-sm font-medium text-brand-gold-deep mb-1.5">{t(`heritagePage.trad.cat.${tradition.category}`)}</span>
         <span role="heading" aria-level={3} className={`font-serif font-medium text-brand-ink leading-tight group-hover:text-brand-blue transition-colors ${wide ? 'text-4xl md:text-5xl' : 'text-2xl'}`}>
@@ -132,8 +119,10 @@ function Details({ tradition, onClose }: { tradition: Tradition; onClose: () => 
         </button>
         <div className="overflow-y-auto">
           <div className="relative">
-            <Picture tradition={tradition} className="h-52 sm:h-72 w-full" />
-            {tradition.credit && <span className="absolute bottom-3 right-3 text-xs text-white bg-black/55 px-2 py-1 rounded">{tradition.credit}</span>}
+            <Picture id={tradition.id} className="h-56 sm:h-80 w-full" />
+            <span className="absolute bottom-2 right-2 max-w-[calc(100%-1rem)] text-xs text-white bg-black/65 px-2.5 py-1 rounded">
+              <Credit id={tradition.id} />
+            </span>
           </div>
           <div className="p-6 sm:p-9">
             <p className="text-sm font-medium text-brand-gold-deep mb-1.5">{t(`heritagePage.trad.cat.${tradition.category}`)}</p>
@@ -209,6 +198,7 @@ export default function Traditions() {
             </button>
           </div>
         )}
+        <PhotoCredits />
       </div>
 
       <AnimatePresence>{selected && <Details key={selected.id} tradition={selected} onClose={() => setSelected(null)} />}</AnimatePresence>
