@@ -42,7 +42,8 @@ type HeritageCategory = 'intangible' | 'material' | 'calligraphy' | 'ceremony';
 interface HeritageArtifact {
   id: string;
   category: HeritageCategory;
-  imageUrl: string;
+  /** Leave empty until there is a fitting photo: the card then shows an ornament instead of a wrong picture. */
+  imageUrl?: string;
   /** Where the photo should stay centred when it is cropped. */
   focus?: string;
   /** Photo credit shown on the card, e.g. 'Photo: Name / Source, licence'. Leave empty to show none. */
@@ -52,12 +53,12 @@ interface HeritageArtifact {
 // Display texts come from the translation keys heritagePage.items.<id>.*
 const HERITAGE_COLLECTIONS: HeritageArtifact[] = [
   { id: 'mongolian-ger', category: 'material', imageUrl: '/media/heritage/ger.jpg', credit: '' },
-  { id: 'bichig-script', category: 'calligraphy', imageUrl: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=800&auto=format&fit=crop' },
+  { id: 'bichig-script', category: 'calligraphy' },
   { id: 'naadam-festival', category: 'ceremony', imageUrl: '/media/heritage/naadam-wrestling.jpg', focus: '40% 45%', credit: '' },
   { id: 'khoomei-throat-singing', category: 'intangible', imageUrl: '/media/heritage/khuurch.jpg', focus: '50% 40%', credit: '' },
   { id: 'urtiin-duu', category: 'intangible', imageUrl: '/media/heritage/morin-khuur.jpg', focus: '50% 20%', credit: '' },
-  { id: 'shagai-shooting', category: 'ceremony', imageUrl: 'https://images.unsplash.com/photo-1511193311914-0346f16efe90?q=80&w=800&auto=format&fit=crop' },
-  { id: 'biyelgee-dance', category: 'intangible', imageUrl: 'https://images.unsplash.com/photo-1605509818829-ac62b9142944?q=80&w=800&auto=format&fit=crop' }
+  { id: 'shagai-shooting', category: 'ceremony' },
+  { id: 'biyelgee-dance', category: 'intangible' }
 ];
 
 const CATEGORY_LABEL_KEYS: Record<HeritageCategory, string> = {
@@ -66,6 +67,21 @@ const CATEGORY_LABEL_KEYS: Record<HeritageCategory, string> = {
   calligraphy: 'heritagePage.modal.categoryCalligraphy',
   ceremony: 'heritagePage.modal.categoryCeremony',
 };
+
+/** Stands in for a missing photo: the Ulzii knot, or the words "Mongol bichig" written in the script itself. */
+function OrnamentTile({ script }: { script: boolean }) {
+  return (
+    <div aria-hidden="true" className={`w-full h-full flex ${script ? 'items-start justify-end pt-4 pr-7' : 'items-center justify-center'} bg-[radial-gradient(ellipse_at_50%_35%,#16295a_0%,#0A1128_75%)]`}>
+      {script ? (
+        <span className="text-2xl text-[#D4AF37] leading-none whitespace-nowrap select-none" style={{ writingMode: 'vertical-lr', fontFamily: '"Noto Sans Mongolian", "Mongolian Baiti", serif' }}>
+          ᠮᠣᠩᠭᠣᠯ ᠪᠢᠴᠢᠭ
+        </span>
+      ) : (
+        <UlziiSymbol className="w-20 h-20 text-[#D4AF37]" color="#D4AF37" />
+      )}
+    </div>
+  );
+}
 
 export default function Heritage() {
   const { t } = useTranslation();
@@ -287,13 +303,17 @@ export default function Heritage() {
               className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col h-full group"
             >
               <div className="relative h-56 overflow-hidden bg-slate-900 border-b border-slate-100">
-                <img 
-                  src={artifact.imageUrl}
-                  style={artifact.focus ? { objectPosition: artifact.focus } : undefined}
-                  alt={t(itemKey(artifact.id, 'title'))}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
+                {artifact.imageUrl ? (
+                  <img 
+                    src={artifact.imageUrl}
+                    style={artifact.focus ? { objectPosition: artifact.focus } : undefined}
+                    alt={t(itemKey(artifact.id, 'title'))}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                ) : (
+                  <OrnamentTile script={artifact.category === 'calligraphy'} />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 
                 <div className="absolute top-3 left-3 flex items-center gap-2">

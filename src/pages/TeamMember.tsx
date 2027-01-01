@@ -5,6 +5,7 @@ import { ArrowLeft, Mail, Linkedin } from 'lucide-react';
 import margadPic from '../assets/media/margadpic.jpg';
 import berniPic from '../assets/media/bernipic.jpg';
 import chinggisPic from '../assets/media/chinggiskhan1.png';
+import SEO from '../components/SEO';
 import { useTranslation } from 'react-i18next';
 
 export default function MemberDetails() {
@@ -53,6 +54,7 @@ export default function MemberDetails() {
 
   return (
     <div className="pt-[110px] pb-24 bg-white min-h-screen">
+      <SEO title={member.name} />
       <div className="max-w-6xl mx-auto px-6">
         <Link 
           to="/about" 

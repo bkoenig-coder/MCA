@@ -31,8 +31,13 @@ const ROUTE_TITLES: Record<string, string> = {
   '/imprint': 'footer.imprint',
   '/governance': 'footer.governance',
   '/admin': 'nav.admin',
+  '/profile': 'siteUi.nav.memberPortal',
 };
 
+/**
+ * Sets the browser title and share tags. App.tsx renders it once for every page; a page that shows one
+ * item (an article, an event ...) renders it again with that item's own title, which then wins.
+ */
 export default function SEO({ title, description, image, type = 'website' }: SEOProps) {
   const { pathname } = useLocation();
   const { t, i18n } = useTranslation();
@@ -40,7 +45,7 @@ export default function SEO({ title, description, image, type = 'website' }: SEO
   useEffect(() => {
     // Determine title
     const siteName = t('siteUi.org.name');
-    let pageTitle = title;
+    let pageTitle = title ? `${title} | ${siteName}` : '';
     if (!pageTitle) {
       const key = ROUTE_TITLES[pathname];
       pageTitle = key ? `${t(key)} | ${siteName}` : siteName;

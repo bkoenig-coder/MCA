@@ -102,7 +102,7 @@ export default function Gallery() {
                               {dCat}
                             </span>
                             <h3 className="text-3xl md:text-4xl font-serif mb-4">{dTitle}</h3>
-                            <p className="text-sm md:text-base text-white/60 font-light italic">{t('gallery.by')} {dArtist} • {art.year}</p>
+                            <p className="text-sm md:text-base text-white/60 font-light italic">{[dArtist && `${t('gallery.by')} ${dArtist}`, art.year].filter(Boolean).join(' • ')}</p>
                           </div>
                         </div>
                       </div>

@@ -1218,23 +1218,21 @@ export default function AdminDashboard() {
 
   const handleReviewApplication = async (appId: string, userId: string, tier: string, newStatus: 'approved' | 'rejected') => {
     try {
-      await updateDoc(doc(db, 'membership_applications', appId), {
-        status: newStatus,
-        updatedAt: serverTimestamp()
-      });
-
+      // The membership is switched on first, so an application never says "approved" without a real membership
       if (newStatus === 'approved') {
         await updateDoc(doc(db, 'users', userId), {
           membershipTier: tier,
           membershipStatus: 'active',
           membershipUpdatedAt: serverTimestamp()
         });
-        toast.success(`Application approved! User tier set to ${tier}.`);
-      } else {
-        toast.success('Application rejected.');
       }
+      await updateDoc(doc(db, 'membership_applications', appId), {
+        status: newStatus,
+        updatedAt: serverTimestamp()
+      });
+      toast.success(newStatus === 'approved' ? `Application approved! User tier set to ${tier}.` : 'Application rejected.');
     } catch (error) {
-      toast.error('Failed to update application');
+      toast.error(newStatus === 'approved' ? 'The membership could not be activated. Nothing was approved.' : 'Failed to update application');
       handleFirestoreError(error, OperationType.WRITE, 'membership_applications');
     }
   };
@@ -1660,7 +1658,7 @@ export default function AdminDashboard() {
                       <tr key={reg.id} className="hover:bg-slate-50/60 transition-colors">
                         <td className="px-6 py-4">
                           <p className="text-sm font-bold text-slate-900">{reg.name || 'Anonymous'}</p>
-                          <p className="text-[10px] text-slate-400 font-mono">UID: {reg.userId?.slice(0, 8)}...</p>
+                          <p className="text-[10px] text-slate-400 font-mono">{reg.userId && reg.userId !== 'guest' ? `UID: ${reg.userId.slice(0, 8)}…` : 'Guest (not signed in)'}</p>
                         </td>
                         <td className="px-6 py-4">
                           <p className="text-sm font-serif text-slate-900">{getEventTitle(reg.eventId)}</p>

@@ -4,6 +4,8 @@ const pagesMisc = {
     pagesMisc: {
       common: {
         close: "Close",
+        previous: "Previous",
+        next: "Next",
         prevImage: "Previous image",
         nextImage: "Next image",
         goToSlide: "Go to image {{n}}",
@@ -55,7 +57,13 @@ const pagesMisc = {
         phone: "Phone Number (Optional)",
         notes: "Additional Notes (Optional)",
         submit: "Complete Registration",
-        failed: "Failed to register. Please try again.",
+        errors: {
+          full: "Sorry, this event is now fully booked.",
+          payment: "Online payment is not available right now. Please write to info@mongoliancenter.org to get a ticket.",
+          invalid: "Please check your name and email address.",
+          failed: "Your registration could not be saved. Please try again or write to info@mongoliancenter.org.",
+          ticket: "We could not confirm your payment. If you were charged, please write to info@mongoliancenter.org and we will sort it out.",
+        },
       },
       eventDetails: {
         organizer: "Mongolian Center",
@@ -223,6 +231,8 @@ const pagesMisc = {
     pagesMisc: {
       common: {
         close: "Schließen",
+        previous: "Zurück",
+        next: "Weiter",
         prevImage: "Vorheriges Bild",
         nextImage: "Nächstes Bild",
         goToSlide: "Zu Bild {{n}}",
@@ -274,7 +284,13 @@ const pagesMisc = {
         phone: "Telefonnummer (optional)",
         notes: "Weitere Anmerkungen (optional)",
         submit: "Anmeldung abschließen",
-        failed: "Die Anmeldung ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+        errors: {
+          full: "Leider ist diese Veranstaltung inzwischen ausgebucht.",
+          payment: "Die Online-Zahlung ist derzeit nicht möglich. Bitte schreiben Sie an info@mongoliancenter.org, um ein Ticket zu erhalten.",
+          invalid: "Bitte überprüfen Sie Ihren Namen und Ihre E-Mail-Adresse.",
+          failed: "Ihre Anmeldung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@mongoliancenter.org.",
+          ticket: "Wir konnten Ihre Zahlung nicht bestätigen. Falls Ihnen Geld abgebucht wurde, schreiben Sie bitte an info@mongoliancenter.org.",
+        },
       },
       eventDetails: {
         organizer: "Mongolisches Zentrum",
@@ -442,6 +458,8 @@ const pagesMisc = {
     pagesMisc: {
       common: {
         close: "Хаах",
+        previous: "Өмнөх",
+        next: "Дараах",
         prevImage: "Өмнөх зураг",
         nextImage: "Дараагийн зураг",
         goToSlide: "{{n}}-р зураг руу очих",
@@ -493,7 +511,13 @@ const pagesMisc = {
         phone: "Утасны дугаар (заавал биш)",
         notes: "Нэмэлт тайлбар (заавал биш)",
         submit: "Бүртгэлийг дуусгах",
-        failed: "Бүртгүүлж чадсангүй. Дахин оролдоно уу.",
+        errors: {
+          full: "Уучлаарай, энэ арга хэмжээний суудал дүүрсэн байна.",
+          payment: "Онлайн төлбөр одоогоор боломжгүй байна. Тасалбар авах бол info@mongoliancenter.org хаягаар бичнэ үү.",
+          invalid: "Нэр болон и-мэйл хаягаа шалгана уу.",
+          failed: "Таны бүртгэлийг хадгалж чадсангүй. Дахин оролдох эсвэл info@mongoliancenter.org хаягаар бичнэ үү.",
+          ticket: "Таны төлбөрийг баталгаажуулж чадсангүй. Хэрэв мөнгө хасагдсан бол info@mongoliancenter.org хаягаар бичнэ үү.",
+        },
       },
       eventDetails: {
         organizer: "Монгол Төв",
@@ -661,6 +685,8 @@ const pagesMisc = {
     pagesMisc: {
       common: {
         close: "Kapat",
+        previous: "Önceki",
+        next: "Sonraki",
         prevImage: "Önceki görsel",
         nextImage: "Sonraki görsel",
         goToSlide: "{{n}}. görsele git",
@@ -712,7 +738,13 @@ const pagesMisc = {
         phone: "Telefon Numarası (isteğe bağlı)",
         notes: "Ek Notlar (isteğe bağlı)",
         submit: "Kaydı Tamamla",
-        failed: "Kayıt başarısız oldu. Lütfen tekrar deneyin.",
+        errors: {
+          full: "Üzgünüz, bu etkinlik artık dolu.",
+          payment: "Çevrimiçi ödeme şu anda kullanılamıyor. Bilet için lütfen info@mongoliancenter.org adresine yazın.",
+          invalid: "Lütfen adınızı ve e-posta adresinizi kontrol edin.",
+          failed: "Kaydınız kaydedilemedi. Lütfen tekrar deneyin veya info@mongoliancenter.org adresine yazın.",
+          ticket: "Ödemenizi doğrulayamadık. Ücret alındıysa lütfen info@mongoliancenter.org adresine yazın.",
+        },
       },
       eventDetails: {
         organizer: "Moğol Merkezi",

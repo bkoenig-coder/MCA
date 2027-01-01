@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Gamepad2 } from 'lucide-react';
 
-/** A banner that opens the Steppe Runner game page. The whole picture is shown, never cropped. */
+/** A banner that opens the Steppe Runner game page. */
 export default function GameBanner() {
   const { t } = useTranslation();
   return (
@@ -11,15 +11,14 @@ export default function GameBanner() {
         to="/game"
         className="group grid md:grid-cols-5 overflow-hidden rounded-3xl bg-brand-ink border border-brand-gold/30 shadow-[0_30px_70px_-30px_rgba(10,17,40,0.65)] hover:shadow-[0_40px_80px_-30px_rgba(212,175,55,0.45)] transition-shadow"
       >
-        {/* the full picture (2000 x 1116): no cropping at any screen size */}
         <div className="md:col-span-3 md:order-2 bg-black">
           <img
-            src="/media/steppe-runner.jpg"
+            src="/media/steppe-rider-scene.jpg"
             alt={t('heritagePage.game.previewAlt')}
-            width={2000}
-            height={1116}
+            width={1600}
+            height={679}
             loading="lazy"
-            className="block w-full h-auto"
+            className="block w-full h-full object-cover"
           />
         </div>
 

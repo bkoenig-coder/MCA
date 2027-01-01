@@ -1,4 +1,4 @@
-import { supabase, normalizePost, normalizeEvent, normalizeGalleryItem, toTimestamp } from './supabase';
+import { supabase, normalizePost, normalizeEvent, normalizeGalleryItem, toTimestamp, withCamelCase } from './supabase';
 
 export enum OperationType {
   CREATE = 'create',
@@ -43,7 +43,7 @@ function normalizeDocumentData(tableName: string, data: any): any {
   if (tableName === 'posts') normalized = normalizePost(data);
   else if (tableName === 'events') normalized = normalizeEvent(data);
   else if (tableName === 'gallery') normalized = normalizeGalleryItem(data);
-  else normalized = { ...data };
+  else normalized = withCamelCase(data);
 
   // Ensure createdAt, updatedAt, timestamp always have .toDate() for backward compatibility
   if (normalized.created_at && !normalized.createdAt) normalized.createdAt = normalized.created_at;
@@ -193,10 +193,6 @@ export function serverTimestamp(): string {
   return new Date().toISOString();
 }
 
-export function increment(n: number) {
-  return n;
-}
-
 // ----------------------------------------------------------------------------
 // CRUD Operations
 // ----------------------------------------------------------------------------
@@ -308,11 +304,18 @@ export async function updateDoc(docRef: DocRef, data: any) {
   const table = mapTableName(docRef.collectionName);
   const payload = transformToSupabasePayload(table, data);
 
-  const { error } = await writeWithTurkishFallback(p => supabase.from(table).update(p).eq('id', docRef.id), payload);
+  let changed = 0;
+  const { error } = await writeWithTurkishFallback(async p => {
+    const result = await supabase.from(table).update(p).eq('id', docRef.id).select('id');
+    changed = result.data?.length || 0;
+    return result;
+  }, payload);
   if (error) {
     console.error(`Error in updateDoc (${table}):`, error);
     throw error;
   }
+  // The database answers "no error" when the row does not exist or may not be changed: that is not a success
+  if (changed === 0) throw new Error(`Nothing was saved: ${table}/${docRef.id} was not found or may not be changed.`);
 }
 
 export async function deleteDoc(docRef: DocRef) {
@@ -367,27 +370,6 @@ export function onSnapshot(
   };
 }
 
-// Batch write helper
-export function writeBatch(dbInstance?: any) {
-  const operations: Array<() => Promise<any>> = [];
-  return {
-    set(docRef: DocRef, data: any) {
-      operations.push(() => setDoc(docRef, data));
-    },
-    update(docRef: DocRef, data: any) {
-      operations.push(() => updateDoc(docRef, data));
-    },
-    delete(docRef: DocRef) {
-      operations.push(() => deleteDoc(docRef));
-    },
-    async commit() {
-      for (const op of operations) {
-        await op();
-      }
-    },
-  };
-}
-
 // ----------------------------------------------------------------------------
 // Authentication Wrapper
 // ----------------------------------------------------------------------------
@@ -425,7 +407,25 @@ class AuthWrapper {
 
 export const auth = new AuthWrapper();
 
+const RETURN_KEY = 'mca-return-to';
+
+/** The page to go back to after signing in (Google always returns people to the home page). Can be read once. */
+export function takeReturnPath(): string | null {
+  try {
+    const path = sessionStorage.getItem(RETURN_KEY);
+    sessionStorage.removeItem(RETURN_KEY);
+    return path && /^\/(?!\/)/.test(path) ? path : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function signInWithGoogle() {
+  try {
+    sessionStorage.setItem(RETURN_KEY, window.location.pathname + window.location.search);
+  } catch {
+    /* Storage is switched off: people then simply land on the home page */
+  }
   try {
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: 'google',

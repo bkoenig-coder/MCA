@@ -1,6 +1,8 @@
 import { motion } from "motion/react";
 import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
+import SEO from '../components/SEO';
+import { plain } from '../lib/utils';
 import { useTranslation } from "react-i18next";
 import { ArrowLeft, Calendar, User, Tag, Share2 } from "lucide-react";
 import {
@@ -106,6 +108,7 @@ export default function GalleryDetails() {
 
   return (
     <div className="pt-24 md:pt-32 pb-16 md:pb-20 px-6 relative overflow-hidden bg-white">
+      <SEO title={dTitle} description={plain(dDesc).slice(0, 160)} />
       {/* Background Graphic */}
 
       <div className="max-w-7xl mx-auto relative z-10">

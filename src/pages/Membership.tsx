@@ -374,11 +374,11 @@ export default function Membership() {
           {/* Partner & Corporate Logos Marquee */}
           <div className="relative w-full overflow-hidden flex bg-white/5 py-12 rounded-2xl border border-white/10">
             {/* Gradient masks for smooth fade on edges */}
-            <div className="absolute top-0 bottom-0 left-0 w-24 bg-gradient-to-r from-brand-ink to-transparent z-10" />
-            <div className="absolute top-0 bottom-0 right-0 w-24 bg-gradient-to-l from-brand-ink to-transparent z-10" />
+            <div className="absolute top-0 bottom-0 left-0 w-8 md:w-24 bg-gradient-to-r from-brand-ink to-transparent z-10" />
+            <div className="absolute top-0 bottom-0 right-0 w-8 md:w-24 bg-gradient-to-l from-brand-ink to-transparent z-10" />
             
             <motion.div 
-              className="flex items-center gap-16 md:gap-32 w-max px-8"
+              className="flex items-center gap-6 md:gap-10 w-max px-8"
               animate={{ x: ["0%", "-50%"] }}
               transition={{
                 repeat: Infinity,
@@ -394,7 +394,7 @@ export default function Membership() {
                   target={partner.url.startsWith('http') ? "_blank" : undefined}
                   rel={partner.url.startsWith('http') ? "noopener noreferrer" : undefined}
                   title={partner.name}
-                  className="flex items-center justify-center w-40 md:w-56 h-24 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-500 cursor-pointer"
+                  className="flex items-center justify-center w-40 md:w-56 h-24 p-4 rounded-xl bg-white shadow-sm hover:shadow-lg transition-shadow duration-300"
                 >
                   <img loading="lazy" decoding="async" src={partner.logo} alt={partner.name} className="max-w-full max-h-full object-contain" />
                 </a>
@@ -407,7 +407,7 @@ export default function Membership() {
                   target={partner.url.startsWith('http') ? "_blank" : undefined}
                   rel={partner.url.startsWith('http') ? "noopener noreferrer" : undefined}
                   title={partner.name}
-                  className="flex items-center justify-center w-40 md:w-56 h-24 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-500 cursor-pointer"
+                  className="flex items-center justify-center w-40 md:w-56 h-24 p-4 rounded-xl bg-white shadow-sm hover:shadow-lg transition-shadow duration-300"
                 >
                   <img loading="lazy" decoding="async" src={partner.logo} alt={partner.name} className="max-w-full max-h-full object-contain" />
                 </a>
@@ -420,7 +420,7 @@ export default function Membership() {
                   target={partner.url.startsWith('http') ? "_blank" : undefined}
                   rel={partner.url.startsWith('http') ? "noopener noreferrer" : undefined}
                   title={partner.name}
-                  className="flex items-center justify-center w-40 md:w-56 h-24 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-500 cursor-pointer"
+                  className="flex items-center justify-center w-40 md:w-56 h-24 p-4 rounded-xl bg-white shadow-sm hover:shadow-lg transition-shadow duration-300"
                 >
                   <img loading="lazy" decoding="async" src={partner.logo} alt={partner.name} className="max-w-full max-h-full object-contain" />
                 </a>

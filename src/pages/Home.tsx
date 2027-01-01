@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from 'motion/react';
 import HeroVideo from '../components/HeroVideo';
 import React, { lazy, Suspense, useState, useEffect, useRef } from 'react';
-import { cn } from '../lib/utils';
+import { cn, plain } from '../lib/utils';
 import { ArrowRight, Calendar, Palette, Heart, Users, Shield, Sword, Clock, MapPin, Loader2, Info, Star, Handshake, Lightbulb, ArrowRightLeft, TrendingUp, Instagram, ChevronLeft, ChevronRight, Award, CheckCircle2, Landmark, Briefcase } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -438,7 +438,7 @@ export default function Home() {
           >
             {news.map((item, index) => {
               const lang = i18n.language;
-              const dTitle = lang === 'mn' ? (item.titleMn || item.title) : lang === 'de' ? (item.titleDe || item.title) : lang === 'tr' ? (item.titleTr || item.titleEn || item.title) : (item.titleEn || item.title);
+              const dTitle = plain(lang === 'mn' ? (item.titleMn || item.title) : lang === 'de' ? (item.titleDe || item.title) : lang === 'tr' ? (item.titleTr || item.titleEn || item.title) : (item.titleEn || item.title));
               const dContent = lang === 'mn' ? (item.contentMn || item.content) : lang === 'de' ? (item.contentDe || item.content) : lang === 'tr' ? (item.contentTr || item.contentEn || item.content) : (item.contentEn || item.content);
               return (
               <motion.div 
@@ -458,7 +458,7 @@ export default function Home() {
                     <div className="flex flex-col flex-1 p-6">
                       <span className="text-xs uppercase tracking-[0.14em] font-semibold text-brand-gold-deep mb-3">{t('news.featuredTag')}</span>
                       <h3 className="text-xl font-serif text-brand-ink mb-3 line-clamp-2 leading-snug">{dTitle}</h3>
-                      <p className="text-sm text-slate-600 leading-relaxed line-clamp-3 mb-6">{item.excerpt || dContent}</p>
+                      <p className="text-sm text-slate-600 leading-relaxed line-clamp-3 mb-6">{plain(item.excerpt || dContent)}</p>
                       <span className="mt-auto inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-semibold text-brand-ink group-hover:text-brand-blue transition-colors">
                         {t('news.readStory')} <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                       </span>
@@ -470,10 +470,10 @@ export default function Home() {
           </div>
           
           <div className="flex justify-center gap-4 mt-4">
-             <button onClick={() => scrollLeft(newsScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
+             <button type="button" aria-label={t('pagesMisc.common.previous')} onClick={() => scrollLeft(newsScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
                 <ChevronLeft className="w-5 h-5" />
              </button>
-             <button onClick={() => scrollRight(newsScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
+             <button type="button" aria-label={t('pagesMisc.common.next')} onClick={() => scrollRight(newsScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
                 <ChevronRight className="w-5 h-5" />
              </button>
           </div>
@@ -552,10 +552,10 @@ export default function Home() {
           </div>
 
           <div className="flex justify-center gap-4 mt-4">
-             <button onClick={() => scrollLeft(galleryScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
+             <button type="button" aria-label={t('pagesMisc.common.previous')} onClick={() => scrollLeft(galleryScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
                 <ChevronLeft className="w-5 h-5" />
              </button>
-             <button onClick={() => scrollRight(galleryScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
+             <button type="button" aria-label={t('pagesMisc.common.next')} onClick={() => scrollRight(galleryScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
                 <ChevronRight className="w-5 h-5" />
              </button>
           </div>
@@ -626,7 +626,7 @@ export default function Home() {
                           <div className="flex flex-col flex-1 p-6">
                             <span className="text-xs uppercase tracking-[0.14em] font-semibold text-brand-gold-deep mb-3">{dCat || t('events.defaultCategory')}</span>
                             <h3 className="text-xl font-serif text-brand-ink mb-3 line-clamp-2 leading-snug">{dTitle}</h3>
-                            <p className="text-sm text-slate-600 leading-relaxed line-clamp-2 mb-5">{dDesc}</p>
+                            <p className="text-sm text-slate-600 leading-relaxed line-clamp-2 mb-5">{plain(dDesc)}</p>
                             <div className="flex flex-col gap-1.5 text-[13px] text-slate-500 mb-6">
                               <div className="flex items-center gap-2"><Clock size={14} className="shrink-0 text-brand-blue" /> {event.time || t('events.tba')}</div>
                               <div className="flex items-center gap-2 min-w-0"><MapPin size={14} className="shrink-0 text-brand-blue" /> <span className="truncate">{dLocation || t('events.vienna')}</span></div>
@@ -646,10 +646,10 @@ export default function Home() {
                   })}
                 </div>
                 <div className="flex justify-center gap-4 mt-4">
-                  <button onClick={() => scrollLeft(eventsScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
+                  <button type="button" aria-label={t('pagesMisc.common.previous')} onClick={() => scrollLeft(eventsScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
                     <ChevronLeft className="w-5 h-5" />
                   </button>
-                  <button onClick={() => scrollRight(eventsScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
+                  <button type="button" aria-label={t('pagesMisc.common.next')} onClick={() => scrollRight(eventsScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
                     <ChevronRight className="w-5 h-5" />
                   </button>
                 </div>

@@ -35,6 +35,8 @@ import {
   SoyomboSymbol,
   MongolianLine,
 } from "../components/MongolianDesign";
+import SEO from '../components/SEO';
+import { plain } from '../lib/utils';
 import { useTranslation } from "react-i18next";
 import mcaLogo from "../assets/media/mcalogo-1.png";
 
@@ -172,14 +174,15 @@ export default function NewsDetails() {
   }
 
   const lang = i18n.language;
-  const dTitle =
+  const dTitle = plain(
     lang === "mn"
       ? post.titleMn || post.title
       : lang === "de"
         ? post.titleDe || post.title
         : lang === "tr"
           ? post.titleTr || post.titleEn || post.title
-          : post.titleEn || post.title;
+          : post.titleEn || post.title
+  );
   const dContent =
     lang === "mn"
       ? post.contentMn || post.content
@@ -218,6 +221,7 @@ export default function NewsDetails() {
 
   return (
     <div className="pt-24 md:pt-32 pb-20 px-6 relative overflow-hidden bg-white min-h-screen">
+      <SEO title={dTitle} description={plain(dContent).slice(0, 160)} type="article" />
       <div className="max-w-4xl mx-auto relative z-10">
         {/* Return Button */}
         <Link

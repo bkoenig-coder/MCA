@@ -95,10 +95,22 @@ export default function PrivacyPolicy() {
               </section>
 
               <section>
+                <h2 className="text-3xl font-serif text-brand-ink mb-6">{t('legalPages.privacy.providersTitle')}</h2>
+                <p>{t('legalPages.privacy.providersIntro')}</p>
+                <ul className="list-disc pl-6 space-y-3 my-4">
+                  {['hosting', 'database', 'events', 'jobs', 'newsletter', 'chat'].map((k) => (
+                    <li key={k}>{t(`legalPages.privacy.providers.${k}`)}</li>
+                  ))}
+                </ul>
+                <p>{t('legalPages.privacy.providersUsa')}</p>
+              </section>
+
+              <section>
                 <h2 className="text-3xl font-serif text-brand-ink mb-6">{t('legalPages.privacy.s6Title')}</h2>
                 <p>
-{t('legalPages.privacy.s6Text')}
+                  {t('legalPages.privacy.s6Text')}
                 </p>
+                <p>{t('legalPages.privacy.complaint')}</p>
               </section>
 
               <section className="pt-12 border-t border-brand-ink/10">

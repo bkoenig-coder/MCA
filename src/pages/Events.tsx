@@ -3,19 +3,20 @@ import CloudHeader from '../components/CloudHeader';
 import { Calendar, CalendarPlus, MapPin, Clock, ArrowRight, Loader2, Info, X, CheckCircle2 } from 'lucide-react';
 import { downloadEventIcs } from '../lib/calendar';
 import { useAuth } from '../contexts/AuthContext';
-import { signInWithGoogle, db, collection, onSnapshot, query, orderBy, addDoc, serverTimestamp, writeBatch, doc, increment, getDocs, where, handleFirestoreError, OperationType } from '../firebase';
-import { useState, useEffect } from 'react';
+import { db, collection, onSnapshot, query, orderBy, handleFirestoreError, OperationType } from '../firebase';
+import { registerForEvent, confirmTicket, isFullEvent, isPastEvent } from '../services/registrations';
+import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
 import { UlziiSymbol, MongolianLine, SoyomboSymbol, ArcherSymbol, SectionSeam } from '../components/MongolianDesign';
-import { cn } from '@/src/lib/utils';
+import { cn, plain } from '@/src/lib/utils';
 
 export default function Events() {
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
   const [events, setEvents] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [loadingId, setLoadingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showRegistrationModal, setShowRegistrationModal] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState<any>(null);
@@ -30,82 +31,24 @@ export default function Events() {
     return lang === 'mn' ? (ev[`${field}Mn`] || ev[field]) : lang === 'de' ? (ev[`${field}De`] || ev[field]) : lang === 'tr' ? (ev[`${field}Tr`] || ev[`${field}En`] || ev[field]) : (ev[`${field}En`] || ev[field]);
   };
 
+  // Back from Stripe: the server checks the payment before anything is shown as paid
+  const ticket = searchParams.get('ticket');
   useEffect(() => {
-    const handleSuccessRedirect = async () => {
-      const isSuccess = searchParams.get('success') === 'true';
-      const eventId = searchParams.get('event_id');
-      
-      const guestDataRaw = localStorage.getItem('guest_registration');
-      const guestData = guestDataRaw ? JSON.parse(guestDataRaw) : { name: 'Guest', email: 'guest@example.com' };
-      
-      if (isSuccess && eventId) {
-        try {
-          const uid = user ? user.uid : 'guest';
-          const email = user ? user.email : guestData.email;
-          const name = user ? user.displayName : guestData.name;
-
-          // Check if already registered
-          let isAlreadyRegistered = false;
-          if (uid !== 'guest') {
-             const q = query(collection(db, 'registrations'), where('eventId', '==', eventId), where('userId', '==', uid));
-             const snapshot = await getDocs(q);
-             isAlreadyRegistered = !snapshot.empty;
-          }
-          
-          if (!isAlreadyRegistered) {
-            // Find event details
-            const event = events.find(e => e.id === eventId);
-            if (event) {
-              setSelectedEvent(event);
-              const batch = writeBatch(db);
-              
-              const regRef = doc(collection(db, 'registrations'));
-              batch.set(regRef, {
-                eventId: event.id,
-                eventTitle: event.title,
-                userId: uid,
-                userEmail: email || '',
-                name: name || '',
-                email: email || '',
-                phone: guestData.phone || '',
-                notes: guestData.notes || '',
-                status: 'paid',
-                amount: event.price,
-                createdAt: serverTimestamp(),
-              });
-
-              const eventRef = doc(db, 'events', event.id);
-              batch.update(eventRef, {
-                registeredCount: increment(1)
-              });
-
-              await batch.commit();
-            }
-          } else {
-             const event = events.find(e => e.id === eventId);
-             if (event) setSelectedEvent(event);
-          }
-          
-          // Clear URL params
-          setSearchParams({});
-          setShowRegistrationModal(true);
-          setRegistrationSuccess(true);
-          localStorage.removeItem('guest_registration');
-          setTimeout(() => {
-             setRegistrationSuccess(false);
-             setShowRegistrationModal(false);
-             setSelectedEvent(null);
-          }, 5000);
-        } catch (error) {
-          console.error("Error processing successful registration:", error);
-        }
+    if (!ticket || events.length === 0) return;
+    setSearchParams({}, { replace: true });
+    confirmTicket(ticket).then((eventId) => {
+      const event = events.find((e) => e.id === eventId);
+      if (!eventId) {
+        toast.error(t('pagesMisc.eventReg.errors.ticket'), { duration: 15000 });
+      } else if (event) {
+        setSelectedEvent(event);
+        setRegistrationSuccess(true);
+        setShowRegistrationModal(true);
+      } else {
+        toast.success(t('pagesMisc.eventReg.complete'));
       }
-    };
-
-    if (events.length > 0) {
-      handleSuccessRedirect();
-    }
-  }, [searchParams, user, events, setSearchParams]);
+    });
+  }, [ticket, events.length]);
 
   useEffect(() => {
     const q = query(collection(db, 'events'), orderBy('createdAt', 'desc'));
@@ -131,100 +74,27 @@ export default function Events() {
     setShowRegistrationModal(true);
   };
 
+  const closeRegistration = () => {
+    setShowRegistrationModal(false);
+    setRegistrationSuccess(false);
+    setError(null);
+  };
+
   const submitRegistration = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedEvent) return;
+    if (!selectedEvent || isRegistering) return;
 
-    if (selectedEvent.price > 0) {
-      setLoadingId(selectedEvent.id);
-      setIsRegistering(true);
-      try {
-        localStorage.setItem('guest_registration', JSON.stringify({
-          name: registrationForm.name,
-          email: registrationForm.email,
-          phone: registrationForm.phone,
-          notes: registrationForm.notes,
-        }));
-
-        const response = await fetch('/api/create-checkout-session', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            eventId: selectedEvent.id,
-            eventTitle: selectedEvent.title,
-            price: selectedEvent.price,
-            userId: user ? user.uid : 'guest',
-            userEmail: registrationForm.email,
-            returnUrl: window.location.origin
-          }),
-        });
-
-        const data = await response.json();
-        
-        if (!response.ok) {
-          throw new Error(data.error || t('common.error.server'));
-        }
-
-        if (data.url) {
-          if (window !== window.top) {
-             window.open(data.url, '_blank');
-          } else {
-             window.location.href = data.url;
-          }
-        } else {
-          throw new Error(t('common.error.checkout'));
-        }
-      } catch (err: any) {
-        setError(err.message || t('common.error.unexpected'));
-      } finally {
-        setLoadingId(null);
-        setIsRegistering(false);
-        setShowRegistrationModal(false);
-      }
+    setError(null);
+    setIsRegistering(true);
+    const problem = await registerForEvent(selectedEvent, registrationForm, user?.uid);
+    setIsRegistering(false);
+    if (problem) {
+      setError(t(`pagesMisc.eventReg.errors.${problem}`));
       return;
     }
-
-    setIsRegistering(true);
-    try {
-      const batch = writeBatch(db);
-      
-      const regRef = doc(collection(db, 'registrations'));
-      batch.set(regRef, {
-        eventId: selectedEvent.id,
-        eventTitle: selectedEvent.title,
-        userId: user ? user.uid : 'guest',
-        userEmail: registrationForm.email,
-        name: registrationForm.name,
-        email: registrationForm.email,
-        phone: registrationForm.phone,
-        notes: registrationForm.notes,
-        status: 'completed',
-        amount: 0,
-        createdAt: serverTimestamp(),
-      });
-
-      const eventRef = doc(db, 'events', selectedEvent.id);
-      batch.update(eventRef, {
-        registeredCount: increment(1)
-      });
-
-      await batch.commit();
-
-      setRegistrationSuccess(true);
-      setTimeout(() => {
-        setShowRegistrationModal(false);
-        setRegistrationSuccess(false);
-        setSelectedEvent(null);
-        setRegistrationForm({ name: '', email: '', phone: '', notes: '' });
-      }, 3000);
-    } catch (err) {
-      console.error("Error registering:", err);
-      setError(t('pagesMisc.eventReg.failed'));
-    } finally {
-      setIsRegistering(false);
-    }
+    if (selectedEvent.price > 0) return; // on the way to Stripe
+    setRegistrationSuccess(true);
+    setRegistrationForm({ name: '', email: '', phone: '', notes: '' });
   };
 
   // Category filter (the labels are the event categories in the visitor's language)
@@ -233,9 +103,8 @@ export default function Events() {
   const categoryOf = (ev: any): string => loc(ev, 'category') || t('events.defaultCategory');
   const categories = Array.from(new Set(events.map(categoryOf)));
   const inCategory = (ev: any) => category === 'all' || categoryOf(ev) === category;
-  const startOfToday = new Date().setHours(0, 0, 0, 0);
-  const upcomingEvents = events.filter((e) => new Date(e.date).getTime() >= startOfToday && inCategory(e));
-  const pastEvents = events.filter((e) => new Date(e.date).getTime() < startOfToday && inCategory(e));
+  const upcomingEvents = events.filter((e) => !isPastEvent(e) && inCategory(e));
+  const pastEvents = events.filter((e) => isPastEvent(e) && inCategory(e));
 
   return (
     <div className="pt-[140px] md:pt-[152px]">
@@ -295,12 +164,12 @@ export default function Events() {
                     >
                       {/* Image Section */}
                       <div className="md:w-[40%] relative overflow-hidden aspect-[16/10] md:aspect-auto md:min-h-[350px]">
-                        <img loading="lazy" decoding="async" 
-                          src={event.imageUrl} 
+                        {event.imageUrl ? <img loading="lazy" decoding="async"
+                          src={event.imageUrl}
                           alt={dTitle} 
                           className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                           referrerPolicy="no-referrer"
-                        />
+                        /> : <div aria-hidden="true" className="w-full h-full min-h-[200px] flex items-center justify-center bg-brand-ink"><UlziiSymbol className="w-16 h-16" color="#D4AF37" /></div>}
                         <div className="absolute inset-0 bg-brand-ink/10 group-hover:bg-transparent transition-colors duration-700 pointer-events-none" />
                       </div>
                       
@@ -327,7 +196,7 @@ export default function Events() {
                         </h3>
                         
                         <p className="text-brand-ink/60 font-normal leading-relaxed mb-8 line-clamp-2">
-                          {dDesc}
+                          {plain(dDesc)}
                         </p>
                         
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
@@ -357,7 +226,7 @@ export default function Events() {
                             downloadEventIcs({
                               id: event.id,
                               title: dTitle,
-                              description: dDesc,
+                              description: plain(dDesc),
                               location: dLocation || t('events.vienna'),
                               date: event.date,
                               time: event.time,
@@ -371,12 +240,10 @@ export default function Events() {
                         <div className="mt-auto flex flex-col sm:flex-row gap-4">
                           <button
                             onClick={() => handleRegister(event)}
-                            disabled={loadingId === event.id || (event.capacity > 0 && (event.registeredCount || 0) >= event.capacity)}
+                            disabled={isFullEvent(event)}
                             className="flex-1 bg-brand-ink text-white px-8 py-4 rounded-lg text-xs uppercase tracking-[0.1em] font-medium hover:bg-brand-gold transition-all shadow-xl disabled:opacity-50 flex items-center justify-center gap-3"
                           >
-                            {loadingId === event.id ? (
-                              <Loader2 className="animate-spin" size={14} />
-                            ) : (event.capacity > 0 && (event.registeredCount || 0) >= event.capacity) ? (
+                            {isFullEvent(event) ? (
                               <>{t('pagesMisc.events.soldOut')} <X size={14} /></>
                             ) : (
                               <>{t('events.register')} <ArrowRight size={14} /></>
@@ -419,12 +286,12 @@ export default function Events() {
                       >
                         {/* Image Section */}
                         <div className="md:w-[40%] relative overflow-hidden aspect-[16/10] md:aspect-auto md:min-h-[350px] grayscale-[30%]">
-                          <img loading="lazy" decoding="async" 
-                            src={event.imageUrl} 
+                          {event.imageUrl ? <img loading="lazy" decoding="async"
+                            src={event.imageUrl}
                             alt={dTitle} 
                             className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                             referrerPolicy="no-referrer"
-                          />
+                          /> : <div aria-hidden="true" className="w-full h-full min-h-[200px] flex items-center justify-center bg-brand-ink"><UlziiSymbol className="w-16 h-16" color="#D4AF37" /></div>}
                           <div className="absolute inset-0 bg-brand-ink/10 group-hover:bg-transparent transition-colors duration-700 pointer-events-none" />
                         </div>
                         
@@ -446,7 +313,7 @@ export default function Events() {
                           </h3>
                           
                           <p className="text-brand-ink/60 font-normal leading-relaxed mb-8 line-clamp-2">
-                            {dDesc}
+                            {plain(dDesc)}
                           </p>
                           
                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
@@ -517,7 +384,7 @@ export default function Events() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => !registrationSuccess && setShowRegistrationModal(false)}
+              onClick={closeRegistration}
               className="absolute inset-0 bg-brand-ink/80 backdrop-blur-sm"
             />
             <motion.div
@@ -526,15 +393,13 @@ export default function Events() {
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               className="bg-white rounded-2xl p-8 md:p-12 w-full max-w-lg relative z-10 shadow-lg"
             >
-              {!registrationSuccess && (
-                <button 
-                  onClick={() => setShowRegistrationModal(false)}
-                  aria-label={t('pagesMisc.eventReg.close')}
-                  className="absolute top-8 right-8 text-brand-ink/40 hover:text-brand-ink transition-colors"
-                >
-                  <X size={24} />
-                </button>
-              )}
+              <button 
+                onClick={closeRegistration}
+                aria-label={t('pagesMisc.eventReg.close')}
+                className="absolute top-8 right-8 text-brand-ink/40 hover:text-brand-ink transition-colors"
+              >
+                <X size={24} />
+              </button>
 
               {registrationSuccess ? (
                 <div className="text-center py-8">
@@ -561,44 +426,50 @@ export default function Events() {
 
                   <form onSubmit={submitRegistration} className="space-y-5">
                     <div>
-                      <label className="text-xs font-bold uppercase tracking-widest text-brand-ink/40 mb-2 block">{t('pagesMisc.eventReg.fullName')}</label>
+                      <label htmlFor="reg-name" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.fullName')}</label>
                       <input 
                         required
                         type="text"
+                        id="reg-name"
                         value={registrationForm.name}
                         onChange={e => setRegistrationForm({...registrationForm, name: e.target.value})}
-                        className="w-full bg-white border-none rounded-2xl px-5 py-4 text-sm focus:ring-2 focus:ring-brand-gold/20 transition-all"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-all"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold uppercase tracking-widest text-brand-ink/40 mb-2 block">{t('pagesMisc.eventReg.email')}</label>
+                      <label htmlFor="reg-email" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.email')}</label>
                       <input 
                         required
                         type="email"
+                        id="reg-email"
                         value={registrationForm.email}
                         onChange={e => setRegistrationForm({...registrationForm, email: e.target.value})}
-                        className="w-full bg-white border-none rounded-2xl px-5 py-4 text-sm focus:ring-2 focus:ring-brand-gold/20 transition-all"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-all"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold uppercase tracking-widest text-brand-ink/40 mb-2 block">{t('pagesMisc.eventReg.phone')}</label>
+                      <label htmlFor="reg-phone" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.phone')}</label>
                       <input 
                         type="tel"
+                        id="reg-phone"
                         value={registrationForm.phone}
                         onChange={e => setRegistrationForm({...registrationForm, phone: e.target.value})}
-                        className="w-full bg-white border-none rounded-2xl px-5 py-4 text-sm focus:ring-2 focus:ring-brand-gold/20 transition-all"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-all"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold uppercase tracking-widest text-brand-ink/40 mb-2 block">{t('pagesMisc.eventReg.notes')}</label>
+                      <label htmlFor="reg-notes" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.notes')}</label>
                       <textarea 
+                        id="reg-notes"
                         value={registrationForm.notes}
                         onChange={e => setRegistrationForm({...registrationForm, notes: e.target.value})}
                         rows={3}
-                        className="w-full bg-white border-none rounded-2xl px-5 py-4 text-sm focus:ring-2 focus:ring-brand-gold/20 transition-all resize-none"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-all resize-none"
                       />
                     </div>
                     
+                    {error && <p role="alert" className="text-sm text-red-600 font-medium">{error}</p>}
+
                     <button 
                       type="submit"
                       disabled={isRegistering}

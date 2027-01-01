@@ -3,6 +3,7 @@ import CloudHeader from '../components/CloudHeader';
 import { useSearchParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Users, HandHeart, Handshake, Landmark, Heart, Globe, ShieldCheck, TrendingUp, ArrowRight, Loader2, CheckCircle2, AlertCircle, Sparkles, Clock } from 'lucide-react';
+import { DONATION_PAYPAL_ACCOUNT } from '../config/donations';
 import { useTranslation } from 'react-i18next';
 import { UlziiSymbol, SoyomboSymbol, ArcherSymbol, MongolianLine, MongolianFormalFrame, MongolianKhasDivider, EyebrowMark, SectionSeam } from '../components/MongolianDesign';
 
@@ -69,7 +70,7 @@ export default function Impact() {
     setError(null);
     setLoadingAmount(amount);
     const amountInEuro = amount / 100;
-    const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=artxcorestudio@gmail.com&item_name=Donation+to+Mongolian+Center+Austria&currency_code=EUR&amount=${amountInEuro}`;
+    const paypalUrl = `https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=${encodeURIComponent(DONATION_PAYPAL_ACCOUNT)}&item_name=Donation+to+Mongolian+Center+Austria&currency_code=EUR&amount=${amountInEuro}`;
     window.open(paypalUrl, '_blank', 'noopener,noreferrer');
     setLoadingAmount(null);
   };

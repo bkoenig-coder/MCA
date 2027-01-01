@@ -5,6 +5,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { signInWithGoogle, db, collection, addDoc, serverTimestamp, query, where, getDocs, OperationType, handleFirestoreError } from '../firebase';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
+import SEO from './SEO';
 import { useTranslation } from 'react-i18next';
 
 interface MembershipApplicationFormProps {
@@ -12,7 +13,18 @@ interface MembershipApplicationFormProps {
   title: string;
 }
 
-export default function MembershipApplicationForm({ tier, title: titleProp }: MembershipApplicationFormProps) {
+export default function MembershipApplicationForm(props: MembershipApplicationFormProps) {
+  const { t } = useTranslation();
+  const name = t(`pagesMisc.tiers.${props.tier}`, { defaultValue: props.title });
+  return (
+    <>
+      <SEO title={t('membershipPage.form.applyTitle', { tier: name })} />
+      <ApplicationForm {...props} />
+    </>
+  );
+}
+
+function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormProps) {
   const { t } = useTranslation();
   const title = t(`pagesMisc.tiers.${tier}`, { defaultValue: titleProp });
   const { user, profile, loading: authLoading } = useAuth();
@@ -188,7 +200,7 @@ export default function MembershipApplicationForm({ tier, title: titleProp }: Me
           <div className="w-16 h-16 rounded-full bg-brand-gold/10 flex items-center justify-center text-brand-gold mb-6">
             <User size={28} />
           </div>
-          <h2 className="text-3xl font-serif text-brand-ink mb-3">{t('membershipPage.form.signInRequired')}</h2>
+          <h1 className="text-3xl font-serif text-brand-ink mb-3">{t('membershipPage.form.signInRequired')}</h1>
           <p className="text-brand-ink/50 text-sm leading-relaxed mb-8">
             {t('membershipPage.form.loginDesc', { tier: title })}
           </p>
@@ -215,9 +227,9 @@ export default function MembershipApplicationForm({ tier, title: titleProp }: Me
             }`}>
               <CheckCircle size={28} />
             </div>
-            <h2 className="text-3xl font-serif text-brand-ink mb-3 capitalize">
+            <h1 className="text-3xl font-serif text-brand-ink mb-3 capitalize">
               {existingApp.status === 'pending' ? t('membershipPage.form.statusPending') : existingApp.status === 'approved' ? t('membershipPage.form.statusApproved') : t('membershipPage.form.statusRejected')}
-            </h2>
+            </h1>
             <p className="text-brand-ink/60 text-sm leading-relaxed max-w-md mx-auto mb-8">
               {existingApp.status === 'pending' && t('membershipPage.form.pendingDesc', { tier: title })}
               {existingApp.status === 'approved' && t('membershipPage.form.approvedDesc', { tier: title })}
@@ -265,7 +277,7 @@ export default function MembershipApplicationForm({ tier, title: titleProp }: Me
           <div className="w-16 h-16 rounded-full bg-green-500/10 text-green-600 flex items-center justify-center mx-auto mb-6">
             <CheckCircle size={28} />
           </div>
-          <h2 className="text-3xl font-serif text-brand-ink mb-3">{t('membershipPage.form.submittedTitle')}</h2>
+          <h1 className="text-3xl font-serif text-brand-ink mb-3">{t('membershipPage.form.submittedTitle')}</h1>
           <p className="text-brand-ink/60 text-sm leading-relaxed mb-8 max-w-sm mx-auto">
             {t('membershipPage.form.submittedDesc')}
           </p>
