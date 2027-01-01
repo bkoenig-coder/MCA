@@ -504,6 +504,7 @@ const resources = {
           free: 'Free',
           custom: 'Custom',
           hours: '/ year',
+          payLater: 'You can apply now, but please don’t pay yet. We will write to you once the association’s own bank account is open.',
           under25: '/ under 25',
           recommended: 'Recommended',
           student: {
@@ -1358,6 +1359,7 @@ const resources = {
           free: 'Kostenlos',
           custom: 'Individuell',
           hours: '/ Jahr',
+          payLater: 'Sie können sich jetzt bewerben, bitte zahlen Sie aber noch nichts. Wir schreiben Ihnen, sobald das eigene Bankkonto des Vereins eröffnet ist.',
           under25: '/ unter 25',
           recommended: 'Empfohlen',
           student: {
@@ -2115,6 +2117,7 @@ const resources = {
           free: 'Үнэгүй',
           custom: 'Тохиролцох',
           hours: '/ жил',
+          payLater: 'Та одоо өргөдлөө өгч болно, гэхдээ төлбөрөө түр төлөх хэрэггүй. Холбооны өөрийн банкны данс нээгдмэгц бид танд бичнэ.',
           under25: '/ 25-аас доош насны',
           recommended: 'Санал болгох',
           student: {
@@ -2775,6 +2778,7 @@ const resources = {
           free: 'Ücretsiz',
           custom: 'Özel',
           hours: '/ yıl',
+          payLater: 'Şimdi başvurabilirsiniz, ancak lütfen henüz ödeme yapmayın. Derneğin kendi banka hesabı açıldığında size yazacağız.',
           under25: '/ 25 yaş altı',
           recommended: 'Önerilen',
           student: {

@@ -3,6 +3,7 @@ import CloudHeader from '../components/CloudHeader';
 import { motion } from 'motion/react';
 import { ArrowRight, Globe, Users, Calendar, Award, CheckCircle2, ChevronRight, Building2, GraduationCap, Briefcase, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { BANK_TRANSFER_READY } from '../config/donations';
 import { useTranslation } from 'react-i18next';
 
 import amoxLogo from '../assets/media/amoxlogo.png';
@@ -290,6 +291,7 @@ export default function Membership() {
                 <div className="mb-10">
                   <span className="text-6xl font-serif text-white">€80</span>
                   <span className="text-white/40 font-normal ml-2">{t('membershipPage.tiers.hours')}</span>
+                  {!BANK_TRANSFER_READY && <p className="mt-4 text-sm text-white/70 leading-relaxed">{t('membershipPage.tiers.payLater')}</p>}
                 </div>
                 
                 <div className="h-[1px] w-full bg-gradient-to-r from-brand-gold/30 to-transparent mb-8 opacity-50" />
