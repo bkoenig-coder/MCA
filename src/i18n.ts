@@ -3063,7 +3063,7 @@ i18n
   });
 
 // Page-level translation files are merged on top of the base resources above.
-// Not listed here, on purpose: heritagePage + heritageShowcase (loaded with the Heritage page) and
+// Not listed here, on purpose: heritagePage (loaded with the Heritage page) and
 // legalPages (loaded with the Privacy, Terms, Imprint and Governance pages). See locales/register.ts.
 for (const bundle of [heritageGame, runnerGame, pagesMisc, partnersPage, siteUi]) {
   for (const lng of Object.keys(bundle) as Array<keyof typeof bundle>) {
