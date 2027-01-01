@@ -17,9 +17,9 @@ import MN from 'country-flag-icons/react/3x2/MN';
 import TR from 'country-flag-icons/react/3x2/TR';
 
 const languages = [
+  { code: 'mn', name: 'Монгол', Flag: MN },
   { code: 'en', name: 'English', Flag: GB },
   { code: 'de', name: 'Deutsch', Flag: AT },
-  { code: 'mn', name: 'Монгол', Flag: MN },
   { code: 'tr', name: 'Türkçe', Flag: TR },
 ];
 

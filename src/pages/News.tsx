@@ -5,6 +5,7 @@ import { db, collection, onSnapshot, query, orderBy, handleFirestoreError, Opera
 import { Link } from 'react-router-dom';
 import { Calendar, User, ArrowRight, Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { plain } from '../lib/utils';
 import { UlziiSymbol, SoyomboSymbol, MongolianLine, ArcherSymbol, MongolianFormalFrame, MongolianKhasDivider } from '../components/MongolianDesign';
 import NewsletterForm from '../components/NewsletterForm';
 import { getNoiseTile } from '../lib/noise';
@@ -27,15 +28,6 @@ function formatNewsDate(val: any, locale: string = 'en', options?: Intl.DateTime
     return 'Recent';
   }
 }
-
-/** Plain-text excerpt: strips markdown marks from article content. */
-const plain = (text?: string) =>
-  (text || '')
-    .replace(/^#+\s+/gm, '')
-    .replace(/^[-•>]\s+/gm, '')
-    .replace(/[*_`]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
 
 export default function News() {
   const { t, i18n } = useTranslation();
@@ -99,7 +91,7 @@ export default function News() {
             {(() => {
               const p = posts[0];
               const lang = i18n.language;
-              const dTitle = lang === 'mn' ? (p.titleMn || p.title) : lang === 'de' ? (p.titleDe || p.title) : lang === 'tr' ? (p.titleTr || p.titleEn || p.title) : (p.titleEn || p.title);
+              const dTitle = plain(lang === 'mn' ? (p.titleMn || p.title) : lang === 'de' ? (p.titleDe || p.title) : lang === 'tr' ? (p.titleTr || p.titleEn || p.title) : (p.titleEn || p.title));
               const dContent = lang === 'mn' ? (p.contentMn || p.content) : lang === 'de' ? (p.contentDe || p.content) : lang === 'tr' ? (p.contentTr || p.contentEn || p.content) : (p.contentEn || p.content);
               const linkUrl = `/news/${p.slug || p.id}`;
               const count = Array.isArray(p.galleryImages)
@@ -143,7 +135,7 @@ export default function News() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
                   {posts.slice(1).map((post) => {
                     const lang = i18n.language;
-                    const dTitle = lang === 'mn' ? (post.titleMn || post.title) : lang === 'de' ? (post.titleDe || post.title) : lang === 'tr' ? (post.titleTr || post.titleEn || post.title) : (post.titleEn || post.title);
+                    const dTitle = plain(lang === 'mn' ? (post.titleMn || post.title) : lang === 'de' ? (post.titleDe || post.title) : lang === 'tr' ? (post.titleTr || post.titleEn || post.title) : (post.titleEn || post.title));
                     const dContent = lang === 'mn' ? (post.contentMn || post.content) : lang === 'de' ? (post.contentDe || post.content) : lang === 'tr' ? (post.contentTr || post.contentEn || post.content) : (post.contentEn || post.content);
                     const linkUrl = `/news/${post.slug || post.id}`;
                     return (

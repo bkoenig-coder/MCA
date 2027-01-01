@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
-import { supabase } from '../supabase';
+import { supabase, withCamelCase } from '../supabase';
 
 export interface AppUser {
   uid: string;
@@ -18,9 +18,11 @@ interface AuthContextType {
   isAdmin: boolean;
   /** True for admins and moderators: the people who may edit site content. */
   isEditor: boolean;
+  /** Loads the profile again after it was changed. */
+  refreshProfile: () => Promise<void>;
 }
 
-const AuthContext = createContext<AuthContextType>({ user: null, profile: null, loading: true, isAdmin: false, isEditor: false });
+const AuthContext = createContext<AuthContextType>({ user: null, profile: null, loading: true, isAdmin: false, isEditor: false, refreshProfile: async () => {} });
 
 export const useAuth = () => useContext(AuthContext);
 
@@ -44,7 +46,7 @@ function defaultRole(email: string | null) {
 
 async function loadOrCreateProfile(appUser: AppUser) {
   const { data, error } = await supabase.from('users').select('*').eq('id', appUser.uid).maybeSingle();
-  if (data) return data;
+  if (data) return withCamelCase(data);
   if (error) {
     // Don't create (and risk overwriting an existing profile/role) if we couldn't read it.
     console.error('Failed to load user profile:', error);
@@ -59,7 +61,7 @@ async function loadOrCreateProfile(appUser: AppUser) {
   };
   const { error: insertError } = await supabase.from('users').upsert(defaultProfile, { onConflict: 'id', ignoreDuplicates: true });
   if (insertError) console.error('Failed to create user profile:', insertError);
-  return defaultProfile;
+  return withCamelCase(defaultProfile);
 }
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -111,11 +113,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
   }, []);
 
+  const refreshProfile = async () => {
+    if (!user) return;
+    const p = await loadOrCreateProfile(user);
+    if (p) setProfile(p);
+  };
+
   const isAdmin = profile?.role === 'admin';
   const isEditor = isAdmin || profile?.role === 'moderator';
 
   return (
-    <AuthContext.Provider value={{ user, profile, loading, isAdmin, isEditor }}>
+    <AuthContext.Provider value={{ user, profile, loading, isAdmin, isEditor, refreshProfile }}>
       {children}
     </AuthContext.Provider>
   );

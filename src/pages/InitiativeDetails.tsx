@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowLeft, Globe, Users, ShieldCheck } from 'lucide-react';
+import SEO from '../components/SEO';
 import { useTranslation } from 'react-i18next';
 
 export default function InitiativeDetails() {
@@ -50,6 +51,7 @@ export default function InitiativeDetails() {
 
   return (
     <div className="pt-[110px] pb-24 bg-white min-h-screen">
+      <SEO title={initiative.title} />
       <div className="max-w-6xl mx-auto px-6">
         <Link 
           to="/impact" 

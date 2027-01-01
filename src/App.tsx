@@ -1,8 +1,9 @@
 import React, { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import { AuthProvider } from './contexts/AuthContext';
+import { AuthProvider, useAuth } from './contexts/AuthContext';
+import { takeReturnPath } from './firebase';
 import AnalyticsTracker from './components/AnalyticsTracker';
 import CookieConsent from './components/CookieConsent';
 import { Toaster } from 'sonner';
@@ -93,6 +94,18 @@ function ScrollToTop() {
   return null;
 }
 
+/** Takes people back to the page where they pressed "Sign in" (for example the membership form). */
+function ReturnAfterSignIn() {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!user) return;
+    const path = takeReturnPath();
+    if (path && path !== window.location.pathname + window.location.search) navigate(path, { replace: true });
+  }, [user, navigate]);
+  return null;
+}
+
 export default function App() {
   return (
     <ErrorBoundary>
@@ -107,6 +120,7 @@ export default function App() {
           <CarpetIntro />
           <div className="min-h-screen flex flex-col selection:bg-brand-indigo/20 selection:text-brand-indigo">
             <ScrollToTop />
+            <ReturnAfterSignIn />
             <Navbar />
             <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
               <Suspense fallback={<PageLoader />}>

@@ -26,20 +26,13 @@ export default function NewsletterForm({ variant = 'dark' }: NewsletterFormProps
         body: JSON.stringify({ email, lang: (i18n.language || 'en').slice(0, 2) }),
       });
 
-      let data;
-      try {
-        data = await response.json();
-      } catch (e) {
-        data = { error: t('pagesMisc.newsletter.parseError') };
-      }
-
       if (response.ok) {
         setStatus('success');
-        setMessage(data.message || t('news.newsletter.success'));
+        setMessage(t('news.newsletter.success'));
         setEmail('');
       } else {
         setStatus('error');
-        setMessage(data.error || t('news.newsletter.error'));
+        setMessage(t('news.newsletter.error'));
       }
     } catch (error) {
       setStatus('error');
@@ -56,7 +49,8 @@ export default function NewsletterForm({ variant = 'dark' }: NewsletterFormProps
           type="email" 
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder={t('news.newsletter.placeholder')} 
+          placeholder={t('news.newsletter.placeholder')}
+          aria-label={t('news.newsletter.placeholder')}
           required
           disabled={status === 'loading' || status === 'success'}
           className={`flex-1 rounded-full px-8 py-4 transition-all outline-none border ${

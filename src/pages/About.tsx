@@ -35,10 +35,12 @@ export default function About() {
   const [formData, setFormData] = useState({ name: '', email: '', reason: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [hasError, setHasError] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setHasError(false);
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -57,6 +59,7 @@ export default function About() {
       setTimeout(() => setIsSuccess(false), 5000);
     } catch (error) {
       console.error(error);
+      setHasError(true);
     } finally {
       setIsSubmitting(false);
     }
@@ -66,7 +69,7 @@ export default function About() {
     { label: t('siteUi.about.factEstablished'), value: '2026' },
     { label: t('siteUi.about.factForm'), value: t('siteUi.about.factFormValue') },
     { label: t('siteUi.about.factSeat'), value: t('contact.info.vienna') },
-    { label: t('siteUi.about.factLanguages'), value: 'Türkçe · English · Deutsch · Монгол' },
+    { label: t('siteUi.about.factLanguages'), value: 'Монгол · Deutsch · English · Türkçe' },
   ];
 
   const principles = [
@@ -318,8 +321,9 @@ export default function About() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className={labelClass}>{t('about.join.form.name')}</label>
+                    <label htmlFor="join-name" className={labelClass}>{t('about.join.form.name')}</label>
                     <input
+                      id="join-name"
                       type="text"
                       required
                       value={formData.name}
@@ -329,8 +333,9 @@ export default function About() {
                     />
                   </div>
                   <div>
-                    <label className={labelClass}>{t('about.join.form.email')}</label>
+                    <label htmlFor="join-email" className={labelClass}>{t('about.join.form.email')}</label>
                     <input
+                      id="join-email"
                       type="email"
                       required
                       value={formData.email}
@@ -341,8 +346,9 @@ export default function About() {
                   </div>
                 </div>
                 <div>
-                  <label className={labelClass}>{t('about.join.form.reason')}</label>
+                  <label htmlFor="join-reason" className={labelClass}>{t('about.join.form.reason')}</label>
                   <textarea
+                    id="join-reason"
                     required
                     value={formData.reason}
                     onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
@@ -351,6 +357,7 @@ export default function About() {
                     placeholder={t('siteUi.about.phReason')}
                   />
                 </div>
+                {hasError && <p role="alert" className="text-sm font-medium text-red-600">{t('contactPage.error')}</p>}
                 <button
                   type="submit"
                   disabled={isSubmitting}

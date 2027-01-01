@@ -1,10 +1,13 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { db, doc, getDoc, OperationType, handleFirestoreError, signInWithGoogle, addDoc, collection, serverTimestamp, writeBatch, increment } from '../firebase';
+import { db, doc, getDoc, OperationType, handleFirestoreError } from '../firebase';
+import { registerForEvent, isFullEvent, isPastEvent } from '../services/registrations';
 import { useAuth } from '../contexts/AuthContext';
 import { Calendar, MapPin, Clock, ArrowLeft, CheckCircle2, Loader2, AlertCircle, X, ChevronLeft, ChevronRight, Check, Facebook, Twitter, Linkedin, Link as LinkIcon } from 'lucide-react';
 import { UlziiSymbol, SoyomboSymbol, ArcherSymbol, MongolianLine } from '../components/MongolianDesign';
+import SEO from '../components/SEO';
+import { plain } from '../lib/utils';
 import { useTranslation } from 'react-i18next';
 
 import { getFallbackEvent } from '../data/fallbackContent';
@@ -19,7 +22,7 @@ export default function EventDetails() {
   const [error, setError] = useState<string | null>(null);
   const [showRegistrationModal, setShowRegistrationModal] = useState(false);
   const [registrationForm, setRegistrationForm] = useState({ name: '', email: '', phone: '', notes: '' });
-  const [isRegisteringFree, setIsRegisteringFree] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [registrationSuccess, setRegistrationSuccess] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -61,89 +64,28 @@ export default function EventDetails() {
     setShowRegistrationModal(true);
   };
 
+  const closeRegistration = () => {
+    setShowRegistrationModal(false);
+    setRegistrationSuccess(false);
+    setFormError(null);
+  };
+
   const submitRegistration = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!event) return;
+    if (!event || registering) return;
 
-    if (event.price > 0) {
-       setRegistering(true);
-       try {
-          localStorage.setItem('guest_registration', JSON.stringify({
-            name: registrationForm.name,
-            email: registrationForm.email,
-            phone: registrationForm.phone,
-            notes: registrationForm.notes,
-          }));
-
-          const response = await fetch('/api/create-checkout-session', {
-             method: 'POST',
-             headers: { 'Content-Type': 'application/json' },
-             body: JSON.stringify({
-                eventId: event.id,
-                eventTitle: event.title,
-                price: event.price,
-                userId: user ? user.uid : 'guest',
-                userEmail: registrationForm.email,
-                returnUrl: window.location.origin
-             })
-          });
-          const data = await response.json();
-          if (data.url) {
-            if (window !== window.top) {
-               window.open(data.url, '_blank');
-            } else {
-               window.location.href = data.url;
-            }
-          } else {
-             throw new Error(data.error || t('common.error.checkout'));
-          }
-       } catch (err: any) {
-          setError(err.message || t('common.error.unexpected'));
-       } finally {
-          setRegistering(false);
-          setShowRegistrationModal(false);
-       }
-       return;
+    setFormError(null);
+    setRegistering(true);
+    const problem = await registerForEvent(event, registrationForm, user?.uid);
+    setRegistering(false);
+    if (problem) {
+      setFormError(t(`pagesMisc.eventReg.errors.${problem}`));
+      return;
     }
-
-    setIsRegisteringFree(true);
-    try {
-      const batch = writeBatch(db);
-      
-      const regRef = doc(collection(db, 'registrations'));
-      batch.set(regRef, {
-        eventId: event.id,
-        eventTitle: event.title,
-        userId: user ? user.uid : 'guest',
-        userEmail: registrationForm.email,
-        name: registrationForm.name,
-        email: registrationForm.email,
-        phone: registrationForm.phone,
-        notes: registrationForm.notes,
-        status: 'completed',
-        amount: 0,
-        createdAt: serverTimestamp(),
-      });
-
-      const eventRef = doc(db, 'events', event.id);
-      batch.update(eventRef, {
-        registeredCount: increment(1)
-      });
-
-      await batch.commit();
-
-      setRegistrationSuccess(true);
-      setTimeout(() => {
-        setShowRegistrationModal(false);
-        setRegistrationSuccess(false);
-        setRegistrationForm({ name: '', email: '', phone: '', notes: '' });
-      }, 3000);
-    } catch (err) {
-      console.error("Error registering:", err);
-      setError(t('pagesMisc.eventReg.failed'));
-    } finally {
-      setIsRegisteringFree(false);
-    }
+    if (event.price > 0) return; // on the way to Stripe
+    setRegistrationSuccess(true);
+    setRegistrationForm({ name: '', email: '', phone: '', notes: '' });
+    getDoc(doc(db, 'events', event.id)).then((snap) => snap.exists() && setEvent({ id: snap.id, ...snap.data() })).catch(() => {});
   };
 
   const rawGallery = Array.isArray(event?.galleryImages)
@@ -225,6 +167,7 @@ export default function EventDetails() {
 
   return (
     <div className="pt-24 md:pt-32 pb-16 md:pb-20 px-6 relative overflow-hidden bg-white">
+      <SEO title={dTitle} description={plain(dDesc).slice(0, 160)} />
       {/* Background Graphic */}
 
       <div className="max-w-5xl mx-auto relative z-10">
@@ -354,10 +297,10 @@ export default function EventDetails() {
                  )}
                  <button
                    onClick={handleRegister}
-                   disabled={registering || (event.capacity > 0 && (event.registeredCount || 0) >= event.capacity)}
+                   disabled={isPastEvent(event) || isFullEvent(event)}
                    className="w-full bg-brand-ink text-white py-4 rounded-sm text-xs uppercase tracking-widest font-bold hover:bg-brand-gold transition-all flex items-center justify-center gap-3 disabled:opacity-50"
                  >
-                   {registering ? <Loader2 className="animate-spin" size={18} /> : (event.capacity > 0 && (event.registeredCount || 0) >= event.capacity) ? t('pagesMisc.events.soldOut') : t('events.details.cta')}
+                   {isPastEvent(event) ? t('pagesMisc.events.completed') : isFullEvent(event) ? t('pagesMisc.events.soldOut') : t('events.details.cta')}
                  </button>
               </div>
 
@@ -511,7 +454,7 @@ export default function EventDetails() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => !registrationSuccess && setShowRegistrationModal(false)}
+              onClick={closeRegistration}
               className="absolute inset-0 bg-brand-ink/80 backdrop-blur-sm"
             />
             <motion.div
@@ -520,15 +463,13 @@ export default function EventDetails() {
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               className="bg-white rounded-2xl p-8 md:p-12 w-full max-w-lg relative z-10 shadow-lg"
             >
-              {!registrationSuccess && (
-                <button 
-                  onClick={() => setShowRegistrationModal(false)}
-                  aria-label={t('pagesMisc.eventReg.close')}
-                  className="absolute top-8 right-8 text-brand-ink/40 hover:text-brand-ink transition-colors"
-                >
-                  <X size={24} />
-                </button>
-              )}
+              <button 
+                onClick={closeRegistration}
+                aria-label={t('pagesMisc.eventReg.close')}
+                className="absolute top-8 right-8 text-brand-ink/40 hover:text-brand-ink transition-colors"
+              >
+                <X size={24} />
+              </button>
 
               {registrationSuccess ? (
                 <div className="text-center py-8">
@@ -555,50 +496,56 @@ export default function EventDetails() {
 
                   <form onSubmit={submitRegistration} className="space-y-5">
                     <div>
-                      <label className="text-xs font-bold uppercase tracking-widest text-brand-ink/40 mb-2 block">{t('pagesMisc.eventReg.fullName')}</label>
+                      <label htmlFor="reg-name" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.fullName')}</label>
                       <input 
                         required
                         type="text"
+                        id="reg-name"
                         value={registrationForm.name}
                         onChange={e => setRegistrationForm({...registrationForm, name: e.target.value})}
-                        className="w-full bg-white border-none rounded-2xl px-5 py-4 text-sm focus:ring-2 focus:ring-brand-gold/20 transition-all"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-all"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold uppercase tracking-widest text-brand-ink/40 mb-2 block">{t('pagesMisc.eventReg.email')}</label>
+                      <label htmlFor="reg-email" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.email')}</label>
                       <input 
                         required
                         type="email"
+                        id="reg-email"
                         value={registrationForm.email}
                         onChange={e => setRegistrationForm({...registrationForm, email: e.target.value})}
-                        className="w-full bg-white border-none rounded-2xl px-5 py-4 text-sm focus:ring-2 focus:ring-brand-gold/20 transition-all"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-all"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold uppercase tracking-widest text-brand-ink/40 mb-2 block">{t('pagesMisc.eventReg.phone')}</label>
+                      <label htmlFor="reg-phone" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.phone')}</label>
                       <input 
                         type="tel"
+                        id="reg-phone"
                         value={registrationForm.phone}
                         onChange={e => setRegistrationForm({...registrationForm, phone: e.target.value})}
-                        className="w-full bg-white border-none rounded-2xl px-5 py-4 text-sm focus:ring-2 focus:ring-brand-gold/20 transition-all"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-all"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-bold uppercase tracking-widest text-brand-ink/40 mb-2 block">{t('pagesMisc.eventReg.notes')}</label>
+                      <label htmlFor="reg-notes" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.notes')}</label>
                       <textarea 
+                        id="reg-notes"
                         value={registrationForm.notes}
                         onChange={e => setRegistrationForm({...registrationForm, notes: e.target.value})}
                         rows={3}
-                        className="w-full bg-white border-none rounded-2xl px-5 py-4 text-sm focus:ring-2 focus:ring-brand-gold/20 transition-all resize-none"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-all resize-none"
                       />
                     </div>
                     
+                    {formError && <p role="alert" className="text-sm text-red-600 font-medium">{formError}</p>}
+
                     <button 
                       type="submit"
-                      disabled={isRegisteringFree}
+                      disabled={registering}
                       className="w-full bg-brand-ink text-white py-5 rounded-2xl font-bold uppercase tracking-widest text-xs hover:bg-brand-gold transition-all disabled:opacity-50 shadow-xl shadow-brand-ink/10 flex items-center justify-center gap-3 mt-4"
                     >
-                      {isRegisteringFree ? <Loader2 className="animate-spin" size={18} /> : t('pagesMisc.eventReg.submit')}
+                      {registering ? <Loader2 className="animate-spin" size={18} /> : t('pagesMisc.eventReg.submit')}
                     </button>
                   </form>
                 </>

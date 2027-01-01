@@ -14,6 +14,7 @@ export default function EasterEgg() {
 
   return (
     <div className="w-full h-screen bg-slate-900 relative overflow-hidden">
+      <h1 className="sr-only">{t('siteUi.seo.diorama')}</h1>
       <Suspense
         fallback={
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 z-50">

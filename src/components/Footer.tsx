@@ -146,9 +146,9 @@ export default function Footer() {
                   <Phone className="text-brand-gold shrink-0 w-[18px] h-[18px]" />
                   <a href="tel:+4367761160389" className="hover:text-brand-gold transition-colors">+4367761160389</a>
                 </li>
-                <li className="flex items-center gap-2 sm:gap-4 break-all">
+                <li className="flex items-start gap-2 sm:gap-4">
                   <Mail className="text-brand-gold shrink-0 w-[18px] h-[18px]" />
-                  <a href="mailto:info@mongoliancenter.org" className="hover:text-brand-gold transition-colors break-words">info@mongoliancenter.org</a>
+                  <a href="mailto:info@mongoliancenter.org" className="hover:text-brand-gold transition-colors min-w-0 break-words">info@<wbr />mongoliancenter.org</a>
                 </li>
               </ul>
             </motion.div>
@@ -164,7 +164,7 @@ export default function Footer() {
           className="w-full border-t border-brand-ink/10 pt-8 mt-auto flex flex-col md:flex-row justify-between items-center gap-6"
         >
           <div className="text-[10px] uppercase font-bold tracking-[0.25em] text-brand-ink/50 flex items-center gap-3">
-             {t('footer.copyright')}
+             {t('footer.copyright', { year: new Date().getFullYear() })}
              <Link to="/diorama" className="inline-block w-1.5 h-1.5 rounded-full bg-brand-gold/30 hover:bg-brand-gold transition-colors" title={t('siteUi.footer.discoverSteppe')} />
           </div>
           
@@ -187,8 +187,9 @@ export default function Footer() {
         {/* Back to Top */}
         <motion.button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="absolute right-0 md:right-0 bottom-[140px] md:bottom-auto md:top-1/2 -translate-y-1/2 w-12 h-12 border border-brand-ink/10 rounded-full flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300 z-50 text-brand-ink group cursor-pointer"
+          className="mx-auto mt-8 w-12 h-12 border border-brand-ink/10 rounded-full flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300 z-50 text-brand-ink group cursor-pointer"
           title={t('siteUi.footer.backToTop')}
+          aria-label={t('siteUi.footer.backToTop')}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >

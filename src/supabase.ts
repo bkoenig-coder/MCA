@@ -46,6 +46,19 @@ export function toTimestamp(dateVal: any): FirestoreLikeTimestamp {
   };
 }
 
+/**
+ * Adds the camelCase name next to every snake_case column (first_name -> firstName, user_id -> userId ...),
+ * because the pages read camelCase names.
+ */
+export function withCamelCase<T extends Record<string, any>>(row: T): T & Record<string, any> {
+  const out: Record<string, any> = { ...row };
+  for (const [key, value] of Object.entries(row)) {
+    const camel = key.replace(/_([a-z])/g, (_, c: string) => c.toUpperCase());
+    if (!(camel in out)) out[camel] = value;
+  }
+  return out as T & Record<string, any>;
+}
+
 export function normalizePost(row: any) {
   if (!row) return null;
   return {

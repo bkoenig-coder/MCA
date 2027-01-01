@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
+import SEO from '../components/SEO';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Loader2, Send, CheckCircle2 } from 'lucide-react';
 import { EyebrowMark } from '../components/MongolianDesign';
@@ -75,6 +76,7 @@ export default function CareerDetails() {
 
   return (
     <div className="pt-[140px] md:pt-[152px] bg-white min-h-screen text-slate-900 font-sans">
+      {job && <SEO title={job.title} />}
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10 md:py-14">
         <Link to="/careers" className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-semibold text-slate-600 hover:text-brand-blue transition-colors mb-8">
           <ArrowLeft size={14} /> {t('careers.back')}

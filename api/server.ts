@@ -46,7 +46,8 @@ const apiLimiter = rateLimit({
   },
 });
 
-app.use(express.json({ limit: '10kb' }));
+// 50kb: a long message in Cyrillic takes two bytes per letter
+app.use(express.json({ limit: '100kb' }));
 app.use("/api/", apiLimiter);
 
 const transporter = nodemailer.createTransport({
@@ -88,45 +89,53 @@ async function addToMailerLite(email: string, lang?: string): Promise<"added" | 
 
 const looksLikeEmail = (v: unknown): v is string => typeof v === "string" && v.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
-async function notifyAdmin(subject: string, htmlContent: string) {
+/** Makes visitor text safe to place inside HTML (e-mails, page tags). */
+const escapeHtml = (v: unknown) =>
+  String(v ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** Trimmed text of limited length; anything that is not text becomes "". */
+const textField = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+
+/** E-mails the team. Returns false when the message could not be sent, so callers never report a false success. */
+async function notifyAdmin(subject: string, htmlContent: string, replyTo?: string): Promise<boolean> {
   if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
-    console.log("No SMTP credentials set, skipping email notification.");
-    return;
+    console.error("E-mail is not set up (SMTP_USER / SMTP_PASS missing): message not sent.");
+    return false;
   }
   try {
     await transporter.sendMail({
       from: `"Website Notification" <${process.env.SMTP_USER}>`,
       to: "info@mongoliancenter.org",
-      subject: subject,
+      ...(replyTo ? { replyTo } : {}),
+      subject: subject.replace(/[\r\n]+/g, " "),
       html: htmlContent
     });
-    console.log(`Admin notification sent successfully: ${subject}`);
+    return true;
   } catch (e) {
     console.error("Error sending admin notification:", e);
+    return false;
   }
 }
 
 app.post("/api/ai/chat", async (req, res) => {
-  const { message, language = 'en' } = req.body;
+  const { message, language = 'en' } = req.body || {};
   if (!message || typeof message !== 'string') {
     return res.status(400).json({ error: "Valid message string is required" });
   }
 
+  // No reply: the page then shows its own prepared answer in the visitor's language
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    return res.json({
-      reply: "The Mongolian Center in Vienna is dedicated to preserving and celebrating Mongolian heritage, language, and culture in Austria. Explore our Events, 3D Diorama, or Contact page for more information!"
-    });
-  }
+  if (!apiKey) return res.json({ reply: null });
 
   try {
     const systemInstruction = `You are the friendly, knowledgeable AI Assistant for the Mongolian Center Austria (Вена дахь Монгол Төв) located in Vienna, Austria.
-Your role is to assist visitors with information about Mongolian culture, language courses, cultural events, membership options (Student is free, Professional is €80/year, Institutional is €250/year), traditional arts (Ger, Morin Khuur, Shagai, Naadam), and getting involved with our community in Austria.
-Keep responses concise, polite, helpful, and respond in the language the user asks in (or current site language: ${language}).`;
+Your role is to assist visitors with information about Mongolian culture, language courses, cultural events, membership options (Student is free, Professional is €80/year, Institutional is priced individually: ask people to write to info@mongoliancenter.org), traditional arts (Ger, Morin Khuur, Shagai, Naadam), and getting involved with our community in Austria.
+Keep responses concise, polite, helpful, and respond in the language the user asks in (or current site language: ${textField(language, 5)}).
+If you do not know something (dates, prices, opening hours), say so and point to the Contact page. Never invent facts.`;
 
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL || "gemini-flash-latest"}:generateContent`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: JSON.stringify({
         system_instruction: {
           parts: [{ text: systemInstruction }]
@@ -134,30 +143,26 @@ Keep responses concise, polite, helpful, and respond in the language the user as
         contents: [
           {
             role: 'user',
-            parts: [{ text: message }]
+            parts: [{ text: message.slice(0, 2000) }]
           }
         ],
         generationConfig: {
-          maxOutputTokens: 500,
-          temperature: 0.7,
+          maxOutputTokens: 1000,
         }
       })
     });
 
     if (!response.ok) {
-      return res.json({
-        reply: "The Mongolian Center in Vienna warmly welcomes you! For specific inquiries, you can reach our team directly at info@mongoliancenter.org or visit our Contact page."
-      });
+      console.error("AI chat error:", response.status, (await response.text().catch(() => "")).slice(0, 300));
+      return res.json({ reply: null });
     }
 
     const data = await response.json();
-    const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "How else can I assist you with the Mongolian Center Austria today?";
-    res.json({ reply });
+    const parts: { text?: string; thought?: boolean }[] = data?.candidates?.[0]?.content?.parts || [];
+    res.json({ reply: parts.filter((p) => !p.thought).map((p) => p.text || "").join("").trim() || null });
   } catch (err: any) {
     console.error("AI chat endpoint error:", err);
-    res.json({
-      reply: "Welcome to the Mongolian Center Austria! Feel free to explore our Events, Cultural Heritage, or Membership pages."
-    });
+    res.json({ reply: null });
   }
 });
 
@@ -177,114 +182,133 @@ app.post("/api/newsletter/subscribe", async (req, res) => {
       return res.status(502).json({ error: "We could not save your subscription right now. Please try again later." });
     }
 
-    // 2. a short note to the team (never blocks the signup)
-    notifyAdmin(
+    // 2. a short note to the team. When there is no newsletter list yet, this e-mail is the only record of the signup.
+    const mailed = await notifyAdmin(
       "New Newsletter Subscriber",
       `<p>A new user has subscribed to the newsletter${listed === "added" ? " (added to MailerLite)" : ""}.</p>
-       <p><strong>Email:</strong> ${email.replace(/[<>&]/g, "")}</p>`
-    ).catch((e: unknown) => console.error("Admin notification failed:", e));
+       <p><strong>Email:</strong> ${escapeHtml(email)}</p>`
+    );
+    if (listed !== "added" && !mailed) {
+      return res.status(502).json({ error: "We could not save your subscription right now. Please try again later." });
+    }
 
     res.status(201).json({ message: "Successfully subscribed!" });
   } catch (error: any) {
     console.error("Newsletter subscription error:", error);
-    res.status(500).json({ error: error.message || "Internal server error" });
+    res.status(500).json({ error: "Internal server error" });
   }
 });
 
 app.post("/api/contact", async (req, res) => {
-  const { firstName, lastName, email, subject, message } = req.body;
-  await notifyAdmin(
+  const body = req.body || {};
+  const firstName = textField(body.firstName, 200);
+  const lastName = textField(body.lastName, 200);
+  const email = textField(body.email, 254);
+  const subject = textField(body.subject, 200) || "No subject";
+  const message = textField(body.message, 15000);
+  if (!firstName || !message || !looksLikeEmail(email)) {
+    return res.status(400).json({ error: "Please fill in your name, a valid email address and a message." });
+  }
+
+  const sent = await notifyAdmin(
     `New Website Contact: ${subject}`,
     `<h2>New Contact Form Submission</h2>
-     <p><strong>Name:</strong> ${firstName} ${lastName || ''}</p>
-     <p><strong>Email:</strong> ${email}</p>
-     <p><strong>Subject:</strong> ${subject}</p>
+     <p><strong>Name:</strong> ${escapeHtml(`${firstName} ${lastName}`.trim())}</p>
+     <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+     <p><strong>Subject:</strong> ${escapeHtml(subject)}</p>
      <p><strong>Message:</strong></p>
-     <p>${message.replace(/\n/g, '<br/>')}</p>`
+     <p>${escapeHtml(message).replace(/\r?\n/g, "<br/>")}</p>`,
+    email
   );
+  if (!sent) return res.status(502).json({ error: "Your message could not be sent." });
   res.status(200).json({ message: "Message received! We will get back to you soon." });
 });
 
-app.post("/api/create-donation-session", async (req, res) => {
-  try {
-    const { amount, userId, userEmail, message } = req.body;
-    if (!amount) return res.status(400).json({ error: "Missing required fields: amount" });
-
-    const baseUrl = process.env.APP_URL || req.headers.origin;
-    let stripeClient;
-    try {
-      stripeClient = getStripe();
-    } catch (e) {
-      console.warn("Stripe missing. Mocking...", e);
-      return res.status(200).json({ url: `${baseUrl}/impact?success=true&donation=true` });
-    }
-
-    const session = await stripeClient.checkout.sessions.create({
-      payment_method_types: ["card"],
-      line_items: [{ price_data: { currency: "eur", product_data: { name: "Donation to Mongolian Cultural Association", description: "Your support helps us preserve and share Mongolian heritage." }, unit_amount: amount }, quantity: 1 }],
-      mode: "payment",
-      success_url: `${baseUrl}/impact?success=true&donation=true`,
-      cancel_url: `${baseUrl}/impact?cancelled=true`,
-      customer_email: userEmail,
-      metadata: { type: "donation", userId, message: message || "" },
-    });
-    res.json({ id: session.id, url: session.url });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-});
+// ---------- Paid event tickets (Stripe) ----------
+// Needs STRIPE_SECRET_KEY and SUPABASE_SERVICE_ROLE_KEY. Without both, no payment is started, because
+// a payment that cannot be checked and saved must never be taken. The price always comes from the
+// database, and a ticket only counts as paid after Stripe itself confirms the payment.
+const ticketsReady = () => !!process.env.STRIPE_SECRET_KEY && !!process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 app.post("/api/create-checkout-session", async (req, res) => {
   try {
-    const { eventId, eventTitle, price, userId, userEmail } = req.body;
-    if (!eventId || !price || !userId) return res.status(400).json({ error: "Missing fields" });
+    const body = req.body || {};
+    const eventId = textField(body.eventId, 200);
+    const name = textField(body.name, 200);
+    const email = textField(body.email, 254);
+    if (!eventId || !name || !looksLikeEmail(email)) return res.status(400).json({ error: "MISSING_FIELDS" });
+    if (!ticketsReady()) return res.status(503).json({ error: "PAYMENT_UNAVAILABLE" });
 
-    const baseUrl = process.env.APP_URL || req.headers.origin;
-    let stripeClient;
-    try {
-      stripeClient = getStripe();
-    } catch (e) {
-      console.warn("Stripe missing. Mocking...", e);
-      return res.status(200).json({ url: `${baseUrl}/events?success=true&event_id=${eventId}` });
-    }
+    const event = await sbRow("events", "id", eventId);
+    if (!event) return res.status(404).json({ error: "EVENT_NOT_FOUND" });
+    const price = Math.round(Number(event.price) || 0);
+    if (price <= 0) return res.status(400).json({ error: "EVENT_IS_FREE" });
+    if (event.capacity > 0 && (event.registered_count || 0) >= event.capacity) return res.status(409).json({ error: "EVENT_FULL" });
 
-    const session = await stripeClient.checkout.sessions.create({
+    const baseUrl = process.env.APP_URL || SITE_URL;
+    const title = String(event.title_en || event.title).slice(0, 200);
+    const session = await getStripe().checkout.sessions.create({
       payment_method_types: ["card"],
-      line_items: [{ price_data: { currency: "eur", product_data: { name: eventTitle, description: `Ticket for ${eventTitle}` }, unit_amount: price }, quantity: 1 }],
+      line_items: [{ price_data: { currency: "eur", product_data: { name: title, description: `Ticket for ${title}` }, unit_amount: price }, quantity: 1 }],
       mode: "payment",
-      success_url: `${baseUrl}/events?success=true&event_id=${eventId}`,
+      success_url: `${baseUrl}/events?ticket={CHECKOUT_SESSION_ID}`,
       cancel_url: `${baseUrl}/events?cancelled=true`,
-      customer_email: userEmail,
-      metadata: { eventId, userId },
+      customer_email: email,
+      metadata: {
+        type: "event-ticket",
+        eventId,
+        userId: textField(body.userId, 100) || "guest",
+        name,
+        phone: textField(body.phone, 50),
+        notes: textField(body.notes, 450),
+      },
     });
-    res.json({ id: session.id, url: session.url });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
+    res.json({ url: session.url });
+  } catch (error) {
+    console.error("Checkout error:", error);
+    res.status(500).json({ error: "CHECKOUT_FAILED" });
   }
 });
 
-const getFirebaseConfig = () => {
-  let firebaseConfig: any = null;
-  const paths = [
-    path.join(process.cwd(), 'firebase-applet-config.json'),
-    path.join(process.cwd(), 'api', 'firebase-applet-config.json')
-  ];
-  for (const p of paths) {
-    try {
-      if (fs.existsSync(p)) {
-        firebaseConfig = JSON.parse(fs.readFileSync(p, 'utf-8'));
-        break;
-      }
-    } catch(e) {}
+// Called when the buyer comes back from Stripe. Safe to call more than once for the same ticket.
+app.post("/api/confirm-ticket", async (req, res) => {
+  try {
+    const sessionId = textField(req.body?.sessionId, 200);
+    if (!/^cs_[A-Za-z0-9_]+$/.test(sessionId)) return res.status(400).json({ error: "INVALID_TICKET" });
+    if (!ticketsReady()) return res.status(503).json({ error: "PAYMENT_UNAVAILABLE" });
+
+    const session = await getStripe().checkout.sessions.retrieve(sessionId);
+    const meta = session.metadata || {};
+    if (session.payment_status !== "paid" || meta.type !== "event-ticket") return res.status(402).json({ error: "NOT_PAID" });
+
+    const event = await sbRow("events", "id", meta.eventId);
+    const email = session.customer_details?.email || session.customer_email || "";
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY as string;
+    const saved = await fetch(`${SB_URL}/rest/v1/registrations?on_conflict=id`, {
+      method: "POST",
+      headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "resolution=ignore-duplicates,return=representation" },
+      body: JSON.stringify({
+        id: `stripe_${session.id}`,
+        event_id: meta.eventId,
+        event_title: event?.title || meta.eventId,
+        user_id: meta.userId || "guest",
+        user_email: email,
+        name: meta.name || email,
+        email,
+        phone: meta.phone || "",
+        notes: meta.notes || "",
+        status: "paid",
+        amount: session.amount_total || 0,
+        stripe_session_id: session.id,
+      }),
+    });
+    if (!saved.ok) throw new Error(`Saving the ticket failed: ${saved.status} ${(await saved.text()).slice(0, 200)}`);
+    res.json({ eventId: meta.eventId });
+  } catch (error) {
+    console.error("Ticket confirmation error:", error);
+    res.status(500).json({ error: "CONFIRMATION_FAILED" });
   }
-  if (!firebaseConfig && process.env.FIREBASE_PROJECT_ID) {
-    firebaseConfig = {
-      projectId: process.env.FIREBASE_PROJECT_ID,
-      firestoreDatabaseId: process.env.FIREBASE_DATABASE_ID || "(default)"
-    };
-  }
-  return firebaseConfig;
-};
+});
 
 // ---------- Link previews (Facebook, WhatsApp, Telegram, LinkedIn ...) ----------
 // Social crawlers do not run JavaScript, so for a news / event / gallery link we put the
@@ -314,7 +338,7 @@ async function findShareRow(section: string, key: string) {
   return row ? { cfg, row } : null;
 }
 
-const escAttr = (v: string) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const escAttr = escapeHtml;
 const plainText = (v: string) =>
   v.replace(/<[^>]*>/g, " ").replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[#*_`>~]/g, "").replace(/\s+/g, " ").trim();
 
@@ -332,6 +356,16 @@ app.get("/api/og/:section/:key.jpg", async (req, res) => {
     return res.redirect(302, `${SITE_URL}/og-image.png?v=3`);
   }
 });
+
+/** The built page that the share tags are written into. */
+async function baseHtml(): Promise<string> {
+  for (const f of [path.join(process.cwd(), "dist", "index.html"), path.join(process.cwd(), "index.html")]) {
+    if (fs.existsSync(f)) return fs.readFileSync(f, "utf-8");
+  }
+  const r = await fetch(SITE_URL);
+  if (!r.ok) throw new Error(`Base page not available (${r.status})`);
+  return r.text();
+}
 
 // Share texts for the Steppe Runner game (a shared score link looks like /heritage?score=1234&lang=de)
 const GAME_TEXT: Record<string, { title: string; titleScore: string; desc: string }> = {
@@ -369,13 +403,9 @@ app.get("*", async (req, res, next) => {
     const n = parseInt(String(req.query.score), 10);
     const title = hasScore && n > 0 ? tx.titleScore.replace("{n}", String(Math.min(n, 1000000))) : tx.title;
     const url = `${SITE_URL}/game` + (hasScore && n > 0 ? `?score=${n}${lang ? `&lang=${lang}` : ""}` : "");
-    const image = `${SITE_URL}/og-game.jpg`;
+    const image = `${SITE_URL}/og-game.jpg?v=2`;
 
-    let html = "";
-    for (const f of [path.join(process.cwd(), "dist", "index.html"), path.join(process.cwd(), "index.html")]) {
-      if (fs.existsSync(f)) { html = fs.readFileSync(f, "utf-8"); break; }
-    }
-    if (!html) html = await (await fetch(SITE_URL)).text();
+    let html = await baseHtml();
 
     const setTag = (attr: "property" | "name", name: string, value: string) => {
       const re = new RegExp(`<meta\\s+${attr}="${name}"\\s+content="[^"]*"[^>]*>`, "g");
@@ -429,11 +459,7 @@ app.get("*", async (req, res, next) => {
         : `${SITE_URL}/og-image.png?v=3`;
     const url = `${SITE_URL}/${section}/${parts.slice(1).join("/")}`;
 
-    let html = "";
-    for (const f of [path.join(process.cwd(), "dist", "index.html"), path.join(process.cwd(), "index.html")]) {
-      if (fs.existsSync(f)) { html = fs.readFileSync(f, "utf-8"); break; }
-    }
-    if (!html) html = await (await fetch(SITE_URL)).text();
+    let html = await baseHtml();
 
     const setTag = (attr: "property" | "name", name: string, value: string) => {
       const re = new RegExp(`<meta\\s+${attr}="${name}"\\s+content="[^"]*"[^>]*>`, "g");
@@ -466,246 +492,107 @@ app.get("*", async (req, res, next) => {
   }
 });
 
-// Dynamic SSR routes for Vercel
-app.get('*', async (req, res, next) => {
+// Share previews for the section pages. Crawlers do not tell us a language, so the site's default language,
+// Mongolian, is used, with the English name beside it; a link with ?lang=de (en, mn, tr) gets that language only.
+const SECTION_TEXT: Record<string, Record<string, [title: string, description: string]>> = {
+  "/events": {
+    "": ["Арга хэмжээ · Events | Австри дахь Монголын Төв", "Австри дахь Монголын Төвөөс зохион байгуулж буй соёлын болон олон нийтийн арга хэмжээнүүдтэй танилцаарай."],
+    en: ["Events | Mongolian Center in Austria", "Cultural festivals, workshops and community events of the Mongolian Center in Austria."],
+    de: ["Veranstaltungen | Mongolisches Zentrum in Österreich", "Kulturfeste, Workshops und Gemeinschaftsveranstaltungen des Mongolischen Zentrums in Österreich."],
+    mn: ["Арга хэмжээ | Австри дахь Монголын Төв", "Австри дахь Монголын Төвөөс зохион байгуулж буй соёлын болон олон нийтийн арга хэмжээнүүдтэй танилцаарай."],
+    tr: ["Etkinlikler | Avusturya Moğol Merkezi", "Avusturya Moğol Merkezi’nin kültür festivalleri, atölyeleri ve topluluk etkinlikleri."],
+  },
+  "/news": {
+    "": ["Мэдээ · News | Австри дахь Монголын Төв", "Австри дахь Монголын Төвийн сүүлийн үеийн мэдээ, мэдэгдэл."],
+    en: ["News | Mongolian Center in Austria", "News and announcements from the Mongolian Center in Austria and the Mongolian community."],
+    de: ["Neuigkeiten | Mongolisches Zentrum in Österreich", "Neuigkeiten und Ankündigungen des Mongolischen Zentrums in Österreich und der mongolischen Gemeinschaft."],
+    mn: ["Мэдээ, мэдээлэл | Австри дахь Монголын Төв", "Австри дахь Монголын Төвийн сүүлийн үеийн мэдээ, мэдэгдэл."],
+    tr: ["Haberler | Avusturya Moğol Merkezi", "Avusturya Moğol Merkezi ve Moğol topluluğundan haberler ve duyurular."],
+  },
+  "/gallery": {
+    "": ["Галерей · Gallery | Австри дахь Монголын Төв", "Монгол уран бүтээлчдийн бүтээл, гэрэл зураг, соёлын өвийг харуулсан виртуал галерей."],
+    en: ["Gallery | Mongolian Center in Austria", "Mongolian art, photography and cultural heritage in our virtual gallery."],
+    de: ["Galerie | Mongolisches Zentrum in Österreich", "Mongolische Kunst, Fotografie und Kulturerbe in unserer virtuellen Galerie."],
+    mn: ["Виртуал галерей | Австри дахь Монголын Төв", "Монгол уран бүтээлчдийн бүтээл, гэрэл зураг, соёлын өвийг харуулсан виртуал галерей."],
+    tr: ["Galeri | Avusturya Moğol Merkezi", "Sanal galerimizde Moğol sanatı, fotoğrafları ve kültürel mirası."],
+  },
+  "/diorama": {
+    "": ["3D диорама · 3D Nomad Camp | Австри дахь Монголын Төв", "Монгол нүүдэлчдийн хот айлыг 3D хэлбэрээр вэб хөтөчөөрөө үзээрэй."],
+    en: ["3D Nomad Camp | Mongolian Center in Austria", "Walk around a Mongolian nomad camp in 3D, right in your browser."],
+    de: ["Nomadensiedlung in 3D | Mongolisches Zentrum in Österreich", "Eine mongolische Nomadensiedlung in 3D erkunden, direkt im Browser."],
+    mn: ["3D диорама | Австри дахь Монголын Төв", "Монгол нүүдэлчдийн хот айлыг 3D хэлбэрээр вэб хөтөчөөрөө үзээрэй."],
+    tr: ["3D Göçebe Kampı | Avusturya Moğol Merkezi", "Bir Moğol göçebe kampını tarayıcınızda 3D olarak gezin."],
+  },
+};
+
+const SITEMAP_PAGES = ["/", "/about", "/events", "/news", "/gallery", "/heritage", "/membership", "/donate", "/partners", "/careers", "/contact", "/game", "/diorama", "/governance", "/imprint", "/privacy", "/terms"];
+
+/** Lists rows for the sitemap; an unreachable table is left out instead of breaking the whole list. */
+async function sitemapRows(query: string): Promise<any[]> {
   try {
-    const rawPath = (req.query.ssrPath as string) || req.path;
-    // Strip trailing slashes, but keep single '/'
-    const checkPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
-
-    const isEvent = checkPath === '/events' || checkPath.startsWith('/events/');
-    const isNews = checkPath === '/news' || checkPath.startsWith('/news/');
-    const isGallery = checkPath === '/gallery' || checkPath.startsWith('/gallery/');
-    const isDiorama = checkPath === '/diorama' || checkPath.startsWith('/diorama/');
-    const hasScore = !!req.query.score;
-    
-    console.log("DEBUG SSR:", { path: req.path, query: req.query, checkPath, isNews, isEvent, isGallery, isDiorama, hasScore });
-
-    let html = "";
-    
-    // Try reading local bundled html files first
-    const distHtmlPath = path.join(process.cwd(), 'dist', 'index.html');
-    const rootHtmlPath = path.join(process.cwd(), 'index.html');
-    if (fs.existsSync(distHtmlPath)) {
-      try {
-        html = fs.readFileSync(distHtmlPath, 'utf-8');
-      } catch (e) {}
-    } else if (fs.existsSync(rootHtmlPath)) {
-      try {
-        html = fs.readFileSync(rootHtmlPath, 'utf-8');
-      } catch (e) {}
-    }
-
-    // Fetch the base HTML from the live production frontend, or localhost in dev if not available locally
-    if (!html) {
-      try {
-        const baseUrl = process.env.NODE_ENV === 'production' ? 'https://mongoliancenter.org' : `http://localhost:${process.env.PORT || 3000}`;
-        const response = await fetch(baseUrl);
-        if (response.ok) {
-          html = await response.text();
-        }
-      } catch (e) {
-        console.error("Failed to fetch base HTML:", e);
-      }
-    }
-
-    if (!html) {
-      return res.status(200).set({ 'Content-Type': 'text/html' }).end(`<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Монгол Төв Вена | Mongolian Center Austria</title>
-</head>
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
-</html>`);
-    }
-
-    const config = getFirebaseConfig();
-    if (!config || (!isEvent && !isNews && !isGallery && !isDiorama && !hasScore)) {
-      return res.status(200).set({ 'Content-Type': 'text/html' }).end(html);
-    }
-    
-    let title = "";
-    let desc = "";
-    let image = "";
-
-    const databaseId = config.firestoreDatabaseId || "(default)";
-
-    if (isEvent) {
-      const parts = checkPath.split('/');
-      const docId = parts.length > 2 ? parts.slice(2).join('/') : "";
-      if (!docId) {
-        title = "Арга хэмжээ | Вена дахь Монгол Төв";
-        desc = "Вена хот дахь Монгол Төвөөс зохион байгуулж буй соёлын болон олон нийтийн арга хэмжээнүүдтэй танилцаарай.";
-      } else {
-        const response = await fetch(`https://firestore.googleapis.com/v1/projects/${config.projectId}/databases/${databaseId}/documents/events/${docId}`);
-        if (response.ok) {
-          const data = await response.json();
-          const fields = data.fields;
-          if (fields) {
-            title = fields.titleMn?.stringValue || fields.title?.stringValue || fields.titleEn?.stringValue || "";
-            desc = fields.descriptionMn?.stringValue || fields.description?.stringValue || fields.descriptionEn?.stringValue || "";
-            image = fields.imageUrl?.stringValue || "";
-          }
-        }
-      }
-    } else if (isNews) {
-      const parts = checkPath.split('/');
-      const docId = parts.length > 2 ? parts.slice(2).join('/') : "";
-      
-      if (!docId) {
-        // Just the /news section
-        title = "Мэдээ, мэдээлэл | Вена дахь Монгол Төв";
-        desc = "Вена хот дахь Монгол Төвийн сүүлийн үеийн мэдээ, мэдэгдэл болон соёлын арга хэмжээнүүдийн мэдээллийг цаг алдалгүй хүлээн аваарай.";
-      } else {
-        // First try by slug
-        const queryBody = {
-          structuredQuery: {
-            from: [{ collectionId: "posts" }],
-            where: {
-              fieldFilter: {
-                field: { fieldPath: "slug" },
-                op: "EQUAL",
-                value: { stringValue: docId }
-              }
-            },
-            limit: 1
-          }
-        };
-        
-        let found = false;
-        try {
-          const response = await fetch(`https://firestore.googleapis.com/v1/projects/${config.projectId}/databases/${databaseId}/documents:runQuery`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(queryBody)
-          });
-          
-          if (response.ok) {
-            const data = await response.json();
-            if (data && data.length > 0 && data[0].document) {
-              const fields = data[0].document.fields;
-              if (fields) {
-                title = fields.titleMn?.stringValue || fields.title?.stringValue || fields.titleEn?.stringValue || "";
-                desc = fields.contentMn?.stringValue || fields.content?.stringValue || fields.excerptMn?.stringValue || fields.excerpt?.stringValue || fields.contentEn?.stringValue || fields.excerptEn?.stringValue || "";
-                image = fields.imageUrl?.stringValue || fields.image?.stringValue || "";
-                
-                // Truncate desc if too long
-                if (desc.length > 200) desc = desc.substring(0, 197) + '...';
-                found = true;
-              }
-            }
-          }
-        } catch(e) {}
-        
-        if (!found) {
-          // Fallback to fetch by document ID
-          try {
-            const fallbackResponse = await fetch(`https://firestore.googleapis.com/v1/projects/${config.projectId}/databases/${databaseId}/documents/posts/${docId}`);
-            if (fallbackResponse.ok) {
-              const fallbackData = await fallbackResponse.json();
-              const fields = fallbackData.fields;
-              if (fields) {
-                title = fields.titleMn?.stringValue || fields.title?.stringValue || fields.titleEn?.stringValue || "";
-                desc = fields.contentMn?.stringValue || fields.content?.stringValue || fields.excerptMn?.stringValue || fields.excerpt?.stringValue || fields.contentEn?.stringValue || fields.excerptEn?.stringValue || "";
-                image = fields.imageUrl?.stringValue || "";
-                
-                if (desc.length > 200) desc = desc.substring(0, 197) + '...';
-                found = true;
-              }
-            }
-          } catch(e) {}
-        }
-        
-        if (!found) {
-           title = "Мэдээ, мэдээлэл | Вена дахь Монгол Төв";
-           desc = "Вена хот дахь Монгол Төвийн сүүлийн үеийн мэдээ, мэдэгдэл болон соёлын арга хэмжээнүүдийн мэдээллийг цаг алдалгүй хүлээн аваарай.";
-        }
-      }
-    } else if (isGallery) {
-      const parts = checkPath.split('/');
-      const docId = parts.length > 2 ? parts.slice(2).join('/') : "";
-      
-      if (!docId) {
-        title = "Виртуал галлерей | Вена дахь Монгол Төв";
-        desc = "Монгол уран бүтээлчдийн уран зураг, соёлын өвийг харуулсан виртуал галлерейтай танилцана уу.";
-      } else {
-        let foundGallery = false;
-        try {
-          const fallbackResponse = await fetch(`https://firestore.googleapis.com/v1/projects/${config.projectId}/databases/${databaseId}/documents/gallery/${docId}`);
-          if (fallbackResponse.ok) {
-            const fallbackData = await fallbackResponse.json();
-            const fields = fallbackData.fields;
-            if (fields) {
-              title = fields.titleMn?.stringValue || fields.titleEn?.stringValue || "Gallery Artwork";
-              desc = fields.descriptionMn?.stringValue || fields.descriptionEn?.stringValue || "";
-              image = fields.imageUrl?.stringValue || "";
-              
-              if (desc.length > 200) desc = desc.substring(0, 197) + '...';
-              foundGallery = true;
-            }
-          }
-        } catch(e) {}
-        
-        if (!foundGallery) {
-           title = "Виртуал галлерей | Вена дахь Монгол Төв";
-           desc = "Манай дижитал галерейгаас сонирхох боломжтой гайхалтай уран бүтээл.";
-        }
-      }
-    } else if (isDiorama || hasScore) {
-       const score = req.query?.score;
-       if (score) {
-         title = `Би Монгол Төв - Талын Гүйгч тоглоомонд ${score} оноо авлаа!`;
-         desc = "Та миний оноог даваарай! Саад бэрхшээлийг давж, Монгол өв соёлын ховор олдворуудыг цуглуулан, уудам тал нутгаар хязгааргүй аялаарай.";
-       } else {
-         title = "Монгол Төв - Талын Гүйгч тоглоом";
-         desc = "Монголын соёл, уламжлалыг харуулсан гүйгч тоглоомыг тоглож, олдвор цуглуулж, өндөр онооны тэргүүлэгчдийн самбарт өрсөлдөөрэй!";
-       }
-       image = "https://images.unsplash.com/photo-1542642596-f3310061e888?q=80&w=1170&auto=format&fit=crop";
-    }
-
-    if (title) {
-      html = html.replace(/<title>.*?<\/title>/, `<title>${title}</title>`);
-      html = html.replace(/<meta\s+(?:property|name)="og:title"\s+content="[^"]*"[^>]*>/g, `<meta property="og:title" content="${title}" />`);
-      html = html.replace(/<meta\s+(?:property|name)="twitter:title"\s+content="[^"]*"[^>]*>/g, `<meta name="twitter:title" content="${title}" />`);
-    }
-    if (desc) {
-      html = html.replace(/<meta\s+(?:property|name)="og:description"\s+content="[^"]*"[^>]*>/g, `<meta property="og:description" content="${desc}" />`);
-      html = html.replace(/<meta\s+(?:property|name)="twitter:description"\s+content="[^"]*"[^>]*>/g, `<meta name="twitter:description" content="${desc}" />`);
-    }
-    if (image) {
-      html = html.replace(/<meta\s+(?:property|name)="og:image"\s+content="[^"]*"[^>]*>/g, `<meta property="og:image" content="${image}" />`);
-      html = html.replace(/<meta\s+(?:property|name)="twitter:image"\s+content="[^"]*"[^>]*>/g, `<meta name="twitter:image" content="${image}" />`);
-    }
-
-    let fullUrl = `https://mongoliancenter.org${checkPath}`;
-    if (req.query?.score) {
-      fullUrl += `?score=${req.query.score}`;
-    }
-    html = html.replace(/<meta\s+(?:property|name)="og:url"\s+content="[^"]*"[^>]*>/g, `<meta property="og:url" content="${fullUrl}" />`);
-    html = html.replace(/<meta\s+(?:property|name)="twitter:url"\s+content="[^"]*"[^>]*>/g, `<meta name="twitter:url" content="${fullUrl}" />`);
-
-    res.status(200).set({ 'Content-Type': 'text/html' }).end(html);
-  } catch (e) {
-    console.error("SSR metadata error:", e);
-    // Even on error, return a fallback HTML page so client React Router can take over
-    res.status(200).set({ 'Content-Type': 'text/html' }).end(`<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Монгол Төв Вена | Mongolian Center Austria</title>
-</head>
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
-</html>`);
+    const r = await fetch(`${SB_URL}/rest/v1/${query}`, { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } });
+    const rows = r.ok ? await r.json() : [];
+    return Array.isArray(rows) ? rows : [];
+  } catch {
+    return [];
   }
+}
+
+app.get("*", async (req, res, next) => {
+  if (String((req.query.ssrPath as string) || req.path) !== "/sitemap.xml") return next();
+  const [posts, events, gallery, jobs] = await Promise.all([
+    sitemapRows("posts?select=id,slug,updated_at&status=eq.published"),
+    sitemapRows("events?select=id,updated_at"),
+    sitemapRows("gallery?select=id,updated_at"),
+    sitemapRows("jobs?select=id,updated_at&status=eq.open"),
+  ]);
+  const entry = (loc: string, updated?: string) =>
+    `<url><loc>${escapeHtml(SITE_URL + loc)}</loc>${/^\d{4}-\d{2}-\d{2}/.test(updated || "") ? `<lastmod>${updated!.slice(0, 10)}</lastmod>` : ""}</url>`;
+  const urls = [
+    ...SITEMAP_PAGES.map((p) => entry(p)),
+    ...posts.map((r) => entry(`/news/${encodeURIComponent(r.slug || r.id)}`, r.updated_at)),
+    ...events.map((r) => entry(`/events/${encodeURIComponent(r.id)}`, r.updated_at)),
+    ...gallery.map((r) => entry(`/gallery/${encodeURIComponent(r.id)}`, r.updated_at)),
+    ...jobs.map((r) => entry(`/careers/${encodeURIComponent(r.id)}`, r.updated_at)),
+  ];
+  res.status(200)
+    .set({ "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" })
+    .end(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
+});
+
+// Every other page that reaches the server: the normal page, with share tags for the sections above
+app.get("*", async (req, res) => {
+  try {
+    let html = await baseHtml();
+    const page = String((req.query.ssrPath as string) || req.path).replace(/\/+$/, "") || "/";
+    const texts = SECTION_TEXT[page];
+    if (texts) {
+      const lang = String(req.query.lang || "").slice(0, 2).toLowerCase();
+      const [title, desc] = Object.hasOwn(texts, lang) ? texts[lang] : texts[""];
+      const url = SITE_URL + page;
+      const tags: [RegExp, string][] = [
+        [/<title>.*?<\/title>/, `<title>${escapeHtml(title)}</title>`],
+        ...(["og:title", "twitter:title", "og:description", "twitter:description", "description", "og:url", "twitter:url"].map((name): [RegExp, string] => {
+          const attr = name.startsWith("og:") ? "property" : "name";
+          const value = name.endsWith("title") ? title : name.endsWith("url") ? url : desc;
+          return [new RegExp(`<meta\\s+(?:property|name)="${name}"\\s+content="[^"]*"[^>]*>`, "g"), `<meta ${attr}="${name}" content="${escapeHtml(value)}" />`];
+        })),
+      ];
+      for (const [re, tag] of tags) html = html.replace(re, () => tag);
+    }
+    res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(html);
+  } catch (e) {
+    console.error("Page error:", e);
+    res.redirect(302, "/");
+  }
+});
+
+// Last stop for anything that went wrong (e.g. a message that is far too long): a short answer, never internal details.
+app.use((err: any, _req: express.Request, res: express.Response, next: express.NextFunction) => {
+  if (res.headersSent) return next(err);
+  const status = err?.status >= 400 && err?.status < 500 ? err.status : 500;
+  if (status === 500) console.error("Server error:", err);
+  res.status(status).json({ error: status === 413 ? "This message is too long." : "The request could not be processed." });
 });
 
 export default app;
