@@ -374,13 +374,6 @@ const resources = {
         },
         donate: 'Donate Now',
         goal: 'Goal',
-        transparency: {
-          title: 'Commitment to',
-          titleItalic: 'Transparency',
-          desc: 'As a non-profit organization, we maintain the highest standards of financial accountability and ethical governance. Our annual reports are available for public review.',
-          cta: 'Download Annual Report'
-        },
-        report: 'Download 2026 Impact Report (PDF)',
         stats: {
           events: 'Cultural Events',
           members: 'Community Members',
@@ -426,6 +419,11 @@ const resources = {
           taxNote: 'Mongolian Center in Austria is a registered non-profit association (ZVR 1673049268).',
           chooseAmount: 'Choose an Amount',
           oneTime: 'One-time contribution',
+          pendingTag: 'In preparation',
+          pendingTitle: 'Online donations are on their way',
+          pendingText: 'We are setting up the association’s own donation account. Until it is ready, you cannot donate online.',
+          pendingAsk: 'Would you like to support us now, or hear from us when it is ready? Write to us.',
+          pendingCta: 'Email us',
           small: 'Provides educational materials for one child.',
           medium: 'Supports a cultural workshop for the community.',
           large: 'Funds the preservation of traditional artifacts.',
@@ -1133,13 +1131,6 @@ const resources = {
         },
         donate: 'Jetzt spenden',
         goal: 'Ziel',
-        transparency: {
-          title: 'Engagement für',
-          titleItalic: 'Transparenz',
-          desc: 'Als gemeinnützige Organisation halten wir höchste Standards bei finanzieller Rechenschaft und ethischer Führung ein. Unsere Jahresberichte stehen zur öffentlichen Einsichtnahme zur Verfügung.',
-          cta: 'Jahresbericht herunterladen'
-        },
-        report: 'Impact Report 2026 herunterladen (PDF)',
         stats: {
           events: 'Kulturveranstaltungen',
           members: 'Community-Mitglieder',
@@ -1185,6 +1176,11 @@ const resources = {
           taxNote: 'Das Mongolische Zentrum in Österreich ist ein eingetragener gemeinnütziger Verein (ZVR 1673049268).',
           chooseAmount: 'Wählen Sie einen Betrag',
           oneTime: 'Einmalige Spende',
+          pendingTag: 'In Vorbereitung',
+          pendingTitle: 'Online-Spenden sind bald möglich',
+          pendingText: 'Wir richten gerade das eigene Spendenkonto des Vereins ein. Bis es fertig ist, können Sie nicht online spenden.',
+          pendingAsk: 'Möchten Sie uns schon jetzt unterstützen oder erfahren, wann es so weit ist? Schreiben Sie uns.',
+          pendingCta: 'E-Mail schreiben',
           small: 'Stellt Lehrmaterialien für ein Kind bereit.',
           medium: 'Unterstützt einen Kulturworkshop für die Gemeinschaft.',
           large: 'Finanziert die Bewahrung traditioneller Artefakte.',
@@ -1892,13 +1888,6 @@ const resources = {
         },
         donate: 'Хандив өгөх',
         goal: 'Зорилго',
-        transparency: {
-          title: 'Ил тод',
-          titleItalic: 'байдал',
-          desc: 'Ашгийн бус байгууллагын хувьд бид санхүүгийн хариуцлага, ёс зүйн засаглалын хамгийн өндөр стандартыг баримталдаг. Манай жилийн тайлангууд олон нийтэд нээлттэй.',
-          cta: 'Жилийн тайлан татах'
-        },
-        report: '2026 оны нөлөөллийн тайлан татах (PDF)',
         stats: {
           events: 'Соёлын арга хэмжээ',
           members: 'Хамт олны гишүүд',
@@ -1944,6 +1933,11 @@ const resources = {
           taxNote: 'Австри дахь Монголын Төв нь бүртгэлтэй ашгийн бус нийгэмлэг юм (ZVR 1673049268).',
           chooseAmount: 'Дүнгээ сонгоно уу',
           oneTime: 'Нэг удаагийн хандив',
+          pendingTag: 'Бэлтгэгдэж байна',
+          pendingTitle: 'Онлайн хандив удахгүй нээгдэнэ',
+          pendingText: 'Бид холбооныхоо өөрийн хандивын дансыг нээж байна. Данс бэлэн болтол онлайнаар хандив өгөх боломжгүй.',
+          pendingAsk: 'Биднийг одооноос дэмжих эсвэл данс нээгдэхэд мэдээлэл авахыг хүсвэл бидэнд бичээрэй.',
+          pendingCta: 'И-мэйл бичих',
           small: 'Нэг хүүхдэд сургалтын материал олгоно.',
           medium: 'Хамт олны соёлын сургалтыг дэмжинэ.',
           large: 'Уламжлалт олдворуудыг хадгалан хамгаалахад зарцуулна.',
@@ -2651,13 +2645,6 @@ const resources = {
         },
         donate: 'Şimdi Bağış Yapın',
         goal: 'Hedef',
-        transparency: {
-          title: 'Şeffaflık',
-          titleItalic: 'Taahhüdü',
-          desc: 'Kar amacı gütmeyen bir kuruluş olarak, en yüksek finansal hesap verebilirlik ve etik yönetim standartlarını koruyoruz. Yıllık raporlarımız kamuoyunun incelemesine açıktır.',
-          cta: 'Yıllık Raporu İndir'
-        },
-        report: '2026 Etki Raporunu İndir (PDF)',
         stats: {
           events: 'Kültürel Etkinlikler',
           members: 'Topluluk Üyeleri',
@@ -2703,6 +2690,11 @@ const resources = {
           taxNote: 'Avusturya Moğol Merkezi, kayıtlı ve kar amacı gütmeyen bir dernektir (ZVR 1673049268).',
           chooseAmount: 'Bir Tutar Seçin',
           oneTime: 'Tek seferlik katkı',
+          pendingTag: 'Hazırlanıyor',
+          pendingTitle: 'Çevrimiçi bağış yakında',
+          pendingText: 'Derneğimizin kendi bağış hesabını açıyoruz. Hesap hazır olana kadar çevrimiçi bağış yapılamaz.',
+          pendingAsk: 'Bizi şimdiden desteklemek veya hazır olduğunda haber almak ister misiniz? Bize yazın.',
+          pendingCta: 'E-posta gönderin',
           small: 'Bir çocuk için eğitim materyali sağlar.',
           medium: 'Topluluk için kültürel bir çalıştayı destekler.',
           large: 'Geleneksel eserlerin korunmasını finanse eder.',

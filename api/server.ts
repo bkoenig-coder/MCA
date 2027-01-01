@@ -492,32 +492,32 @@ app.get("*", async (req, res, next) => {
   }
 });
 
-// Share previews for the section pages. Crawlers do not tell us a language, so the name is shown in
-// English and Mongolian; a link with ?lang=de (en, mn, tr) gets that language only.
+// Share previews for the section pages. Crawlers do not tell us a language, so the site's default language,
+// Mongolian, is used, with the English name beside it; a link with ?lang=de (en, mn, tr) gets that language only.
 const SECTION_TEXT: Record<string, Record<string, [title: string, description: string]>> = {
   "/events": {
-    "": ["Events · Арга хэмжээ | Mongolian Center in Austria", "Cultural festivals, workshops and community events of the Mongolian Center in Austria."],
+    "": ["Арга хэмжээ · Events | Австри дахь Монголын Төв", "Австри дахь Монголын Төвөөс зохион байгуулж буй соёлын болон олон нийтийн арга хэмжээнүүдтэй танилцаарай."],
     en: ["Events | Mongolian Center in Austria", "Cultural festivals, workshops and community events of the Mongolian Center in Austria."],
     de: ["Veranstaltungen | Mongolisches Zentrum in Österreich", "Kulturfeste, Workshops und Gemeinschaftsveranstaltungen des Mongolischen Zentrums in Österreich."],
     mn: ["Арга хэмжээ | Австри дахь Монголын Төв", "Австри дахь Монголын Төвөөс зохион байгуулж буй соёлын болон олон нийтийн арга хэмжээнүүдтэй танилцаарай."],
     tr: ["Etkinlikler | Avusturya Moğol Merkezi", "Avusturya Moğol Merkezi’nin kültür festivalleri, atölyeleri ve topluluk etkinlikleri."],
   },
   "/news": {
-    "": ["News · Мэдээ | Mongolian Center in Austria", "News and announcements from the Mongolian Center in Austria and the Mongolian community."],
+    "": ["Мэдээ · News | Австри дахь Монголын Төв", "Австри дахь Монголын Төвийн сүүлийн үеийн мэдээ, мэдэгдэл."],
     en: ["News | Mongolian Center in Austria", "News and announcements from the Mongolian Center in Austria and the Mongolian community."],
     de: ["Neuigkeiten | Mongolisches Zentrum in Österreich", "Neuigkeiten und Ankündigungen des Mongolischen Zentrums in Österreich und der mongolischen Gemeinschaft."],
     mn: ["Мэдээ, мэдээлэл | Австри дахь Монголын Төв", "Австри дахь Монголын Төвийн сүүлийн үеийн мэдээ, мэдэгдэл."],
     tr: ["Haberler | Avusturya Moğol Merkezi", "Avusturya Moğol Merkezi ve Moğol topluluğundan haberler ve duyurular."],
   },
   "/gallery": {
-    "": ["Gallery · Галерей | Mongolian Center in Austria", "Mongolian art, photography and cultural heritage in our virtual gallery."],
+    "": ["Галерей · Gallery | Австри дахь Монголын Төв", "Монгол уран бүтээлчдийн бүтээл, гэрэл зураг, соёлын өвийг харуулсан виртуал галерей."],
     en: ["Gallery | Mongolian Center in Austria", "Mongolian art, photography and cultural heritage in our virtual gallery."],
     de: ["Galerie | Mongolisches Zentrum in Österreich", "Mongolische Kunst, Fotografie und Kulturerbe in unserer virtuellen Galerie."],
     mn: ["Виртуал галерей | Австри дахь Монголын Төв", "Монгол уран бүтээлчдийн бүтээл, гэрэл зураг, соёлын өвийг харуулсан виртуал галерей."],
     tr: ["Galeri | Avusturya Moğol Merkezi", "Sanal galerimizde Moğol sanatı, fotoğrafları ve kültürel mirası."],
   },
   "/diorama": {
-    "": ["3D Nomad Camp · 3D диорама | Mongolian Center in Austria", "Walk around a Mongolian nomad camp in 3D, right in your browser."],
+    "": ["3D диорама · 3D Nomad Camp | Австри дахь Монголын Төв", "Монгол нүүдэлчдийн хот айлыг 3D хэлбэрээр вэб хөтөчөөрөө үзээрэй."],
     en: ["3D Nomad Camp | Mongolian Center in Austria", "Walk around a Mongolian nomad camp in 3D, right in your browser."],
     de: ["Nomadensiedlung in 3D | Mongolisches Zentrum in Österreich", "Eine mongolische Nomadensiedlung in 3D erkunden, direkt im Browser."],
     mn: ["3D диорама | Австри дахь Монголын Төв", "Монгол нүүдэлчдийн хот айлыг 3D хэлбэрээр вэб хөтөчөөрөө үзээрэй."],

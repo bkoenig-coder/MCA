@@ -201,6 +201,25 @@ export default function Impact() {
               transition={{ delay: 0.1 }}
               className="lg:col-span-5"
             >
+              {!DONATION_PAYPAL_ACCOUNT ? (
+                <div className="bg-white border border-slate-200 rounded-2xl p-7 md:p-9 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.25)] border-t-4 border-t-brand-gold">
+                  <div className="flex items-center gap-2.5 mb-6">
+                    <Clock className="w-5 h-5 text-brand-gold-deep" />
+                    <span className="text-xs uppercase tracking-[0.16em] font-semibold text-brand-ink">{t('impact.donation.pendingTag')}</span>
+                  </div>
+                  <h3 className="text-3xl font-serif text-brand-ink leading-tight">{t('impact.donation.pendingTitle')}</h3>
+                  <p className="mt-4 text-base text-slate-600 leading-relaxed">{t('impact.donation.pendingText')}</p>
+                  <p className="mt-3 text-base text-slate-600 leading-relaxed">{t('impact.donation.pendingAsk')}</p>
+                  <a
+                    href="mailto:info@mongoliancenter.org?subject=Donation"
+                    className="mt-7 w-full bg-brand-ink hover:bg-brand-blue text-white py-4 rounded-xl uppercase tracking-[0.16em] font-semibold text-xs transition-colors flex items-center justify-center gap-3"
+                  >
+                    {t('impact.donation.pendingCta')} <ArrowRight className="w-4 h-4" />
+                  </a>
+                  <p className="mt-4 text-sm text-slate-500 text-center">info@mongoliancenter.org</p>
+                  <p className="mt-3 text-xs text-slate-500 text-center leading-relaxed">{t('impact.donation.taxNote')}</p>
+                </div>
+              ) : (
               <form onSubmit={handleDonateSubmit} className="bg-white border border-slate-200 rounded-2xl p-7 md:p-9 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.25)] border-t-4 border-t-brand-gold">
                 <div className="flex items-center gap-2.5 mb-6">
                   <Heart className="w-5 h-5 text-brand-gold fill-brand-gold" />
@@ -283,6 +302,7 @@ export default function Impact() {
                 <p className="mt-3 text-xs text-slate-500 text-center leading-relaxed">{t('impact.donation.impactNote')}</p>
                 <p className="mt-2 text-xs text-slate-400 text-center leading-relaxed">{t('impact.donation.taxNote')}</p>
               </form>
+              )}
             </motion.div>
           </div>
         </div>

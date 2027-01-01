@@ -1,7 +1,8 @@
 /**
- * The PayPal account that receives donations from the Donation page.
+ * PayPal address that receives donations from the Donation page.
  *
- * TODO: replace this with the association's own PayPal business account (registered as a non-profit
- * organisation, with the association's name and bank account) as soon as it is approved.
+ * Empty while the association's own PayPal account is being set up: the page then says that online donations
+ * are in preparation. Enter the address here (only an account in the association's name) and the donation
+ * form appears again.
  */
-export const DONATION_PAYPAL_ACCOUNT = 'artxcorestudio@gmail.com';
+export const DONATION_PAYPAL_ACCOUNT: string = '';
