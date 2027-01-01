@@ -6,3 +6,6 @@
  * form appears again.
  */
 export const DONATION_PAYPAL_ACCOUNT: string = '';
+
+/** Set to true once the association has its own bank account: the "Bank transfer" box then shows on the Donation page. */
+export const BANK_TRANSFER_READY: boolean = false;
