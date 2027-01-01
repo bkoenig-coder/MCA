@@ -10,9 +10,6 @@ const rows: Row[] = [
   ['jump.places', 'World Heritage', 'Welterbe', 'Дэлхийн өв', 'Dünya Mirası'],
   ['jump.settlement', 'Steppe in 3D', 'Steppe in 3D', 'Тал нутаг 3D', '3D bozkır'],
 
-  ['showcase.title', 'Our culture', 'Unsere Kultur', 'Манай соёл', 'Kültürümüz'],
-  ['showcase.eyebrow', 'In our community', 'In unserer Gemeinschaft', 'Манай нийгэмлэгт', 'Topluluğumuzda'],
-
   ['photo.label', 'Photo', 'Foto', 'Гэрэл зураг', 'Fotoğraf'],
   ['photo.publicDomain', 'public domain', 'gemeinfrei', 'нийтийн өмч', 'kamu malı'],
   ['photo.credits', 'Photo credits', 'Bildnachweise', 'Гэрэл зургийн эх сурвалж', 'Fotoğraf kaynakları'],

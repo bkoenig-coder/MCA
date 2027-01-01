@@ -5,13 +5,11 @@ import { ArrowRight, Compass, Info, Loader, Maximize2 } from 'lucide-react';
 import CloudHeader from '../components/CloudHeader';
 import { Overlay } from '../components/diorama/Overlay';
 import LazyMount from '../components/LazyMount';
-import CultureShowcase from '../components/CultureShowcase';
 import GameBanner from '../components/GameBanner';
 import Traditions from '../components/heritage/Traditions';
 import ScriptSection from '../components/heritage/ScriptSection';
 import WorldHeritage from '../components/heritage/WorldHeritage';
 import heritagePage from '../locales/heritagePage';
-import heritageShowcase from '../locales/heritageShowcase';
 import heritageTraditions from '../locales/heritageTraditions';
 import { registerTranslations } from '../locales/register';
 
@@ -20,7 +18,6 @@ const DioramaCanvas = lazy(() => import('../components/diorama/DioramaCanvas'));
 
 // The heritage text is downloaded with this page, not with the whole site
 registerTranslations(heritagePage);
-registerTranslations(heritageShowcase);
 registerTranslations(heritageTraditions);
 
 const JUMPS = ['traditions', 'script', 'places', 'settlement'];
@@ -49,7 +46,6 @@ export default function Heritage() {
         </nav>
       </CloudHeader>
 
-      <CultureShowcase />
       <Traditions />
       <ScriptSection />
       <WorldHeritage />
