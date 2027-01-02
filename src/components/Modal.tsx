@@ -38,7 +38,7 @@ export default function Modal({ isOpen, onClose, title, children, className, isD
             className={`fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-1.5rem)] ${className || 'max-w-2xl'} bg-white rounded-[24px] md:rounded-[32px] shadow-2xl z-[201] overflow-hidden flex flex-col max-h-[94vh]`}
           >
             <div className="flex items-center justify-between px-6 md:px-10 pt-6 md:pt-8 pb-4 shrink-0">
-              <h3 className="text-2xl md:text-3xl font-serif">{title}</h3>
+              <h3 className="text-xl md:text-2xl">{title}</h3>
               <button onClick={requestClose} aria-label="Close" className="p-2 hover:bg-brand-sand rounded-full transition-colors">
                 <X size={24} />
               </button>

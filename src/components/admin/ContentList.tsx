@@ -103,7 +103,7 @@ export default function ContentList({
               </div>
 
               <div className="min-w-0">
-                <p className="font-serif text-lg text-slate-900 leading-snug line-clamp-2">{r.title}</p>
+                <p className="text-lg text-slate-900 leading-snug line-clamp-2">{r.title}</p>
                 <p className="mt-1 text-xs text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-0.5">{r.meta}</p>
                 {r.secondary && <p className="mt-0.5 text-xs text-slate-400 truncate">{r.secondary}</p>}
               </div>

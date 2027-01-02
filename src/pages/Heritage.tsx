@@ -1,11 +1,10 @@
-import { useEffect, useState, Suspense, lazy } from 'react';
+import { useEffect, Suspense, lazy } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Compass, Loader, Maximize2 } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
+import { BUTTON, BUTTON_PLAIN, PAGE_TOP, TEXT_LINK } from '../components/PageParts';
 import LazyMount from '../components/LazyMount';
 import KeepGoing from '../components/KeepGoing';
-import GameBanner from '../components/GameBanner';
 import Traditions from '../components/heritage/Traditions';
 import ScriptSection from '../components/heritage/ScriptSection';
 import WorldHeritage from '../components/heritage/WorldHeritage';
@@ -34,13 +33,11 @@ export default function Heritage() {
   }, [hash]);
 
   return (
-    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white min-h-screen text-slate-900 font-sans selection:bg-brand-gold/30 selection:text-slate-900">
-      <PageHeader photo="ovoo" tag={t('heritagePage.heroBadge')} title={t('heritagePage.heroTitle1')} italic={t('heritagePage.heroTitle2')} subtitle={t('heritagePage.heroIntro')}>
-        <nav aria-label={t('heritagePage.jump.label')} className="flex flex-wrap gap-2 mt-6">
+    <div className={`${PAGE_TOP} bg-white`}>
+      <PageHeader photo="ovoo" title={t('nav.heritage')} subtitle={t('heritagePage.heroIntro')}>
+        <nav aria-label={t('heritagePage.jump.label')} className="flex flex-wrap gap-x-6">
           {JUMPS.map((id) => (
-            <a key={id} href={`#${id}`} className="inline-flex items-center min-h-11 px-4 rounded-full bg-brand-indigo/60 border border-white/45 text-sm font-medium text-white hover:border-white hover:bg-brand-indigo transition-colors">
-              {t(`heritagePage.jump.${id}`)}
-            </a>
+            <a key={id} href={`#${id}`} className={`inline-flex min-h-11 items-center ${TEXT_LINK}`}>{t(`heritagePage.jump.${id}`)}</a>
           ))}
         </nav>
       </PageHeader>
@@ -50,72 +47,37 @@ export default function Heritage() {
       <WorldHeritage />
 
       {/* The steppe settlement in 3D */}
-      <section id="settlement" className="scroll-mt-36 pt-16 md:pt-24 pb-4 px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm text-slate-900">
-          
-          <div className="p-6 sm:p-8 bg-slate-50 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-amber-50 text-amber-900 rounded text-xs uppercase font-mono tracking-widest border border-amber-200/80 font-bold">
-                  <Compass className="w-3.5 h-3.5 text-[#D4AF37]" />
-                  {t('heritagePage.diorama.badge')}
-                </span>
-                <span className="text-xs text-slate-400">•</span>
-                <span className="text-xs text-slate-600 font-sans">{t('heritagePage.diorama.tag')}</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-serif font-normal text-slate-900">
-                {t('heritagePage.diorama.title1')} <span className="italic text-brand-gold-rich">{t('heritagePage.diorama.title2')}</span>
-              </h2>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <Link 
-                to="/diorama"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0A1128] text-white font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-[#D4AF37] hover:text-[#0A1128] transition-colors shadow-md"
-              >
-                <Maximize2 className="w-3.5 h-3.5" />
-                <span>{t('heritagePage.diorama.openFullscreen')}</span>
-              </Link>
-            </div>
-          </div>
-
-          <div className="relative w-full h-[560px] sm:h-[600px] bg-[#E8EEF5]">
-            <LazyMount className="absolute inset-0" placeholder={
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#E8EEF5] z-20">
-                <Loader className="w-8 h-8 text-[#D4AF37] animate-spin mb-3" />
-                <p className="text-xs font-mono tracking-widest text-slate-700 uppercase">{t('heritagePage.diorama.loading')}</p>
-              </div>
-            }>
-              <KeepGoing instead={<img src="/media/tour-poster-wide.webp" alt="" className="absolute inset-0 w-full h-full object-cover" />}>
-              <Suspense fallback={
-              <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#E8EEF5] z-20">
-                <Loader className="w-8 h-8 text-[#D4AF37] animate-spin mb-3" />
-                <p className="text-xs font-mono tracking-widest text-slate-700 uppercase">{t('heritagePage.diorama.loading')}</p>
-              </div>
-              }>
-                <DioramaCanvas />
+      <section id="settlement" className="scroll-mt-32 pt-14 md:pt-20">
+        <div className="mx-auto mb-6 flex max-w-7xl flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-6 lg:px-8">
+          <h2 className="text-2xl md:text-3xl">{t('heritagePage.diorama.title1')} {t('heritagePage.diorama.title2')}</h2>
+          <Link to="/diorama" className={TEXT_LINK}>{t('heritagePage.diorama.openFullscreen')}</Link>
+        </div>
+        <div className="relative h-[560px] bg-[#b4b99a] sm:h-[600px]">
+          <picture>
+            <source media="(min-width: 640px)" srcSet="/media/tour-poster-wide.webp" />
+            <img src="/media/tour-poster-phone.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+          </picture>
+          <LazyMount className="absolute inset-0" rootMargin="0px">
+            <KeepGoing>
+              <Suspense fallback={null}>
+                <DioramaCanvas overPicture />
               </Suspense>
-              </KeepGoing>
-            </LazyMount>
-          </div>
+            </KeepGoing>
+          </LazyMount>
         </div>
       </section>
 
-      <GameBanner />
-
-      {/* An invitation to people who keep a tradition alive */}
-      <section className="bg-brand-paper border-t border-[#E6D9B5] py-16 md:py-20">
-        <div className="max-w-3xl mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-4xl font-serif text-brand-ink leading-tight text-balance">{t('heritagePage.invite.title')}</h2>
-          <p className="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">{t('heritagePage.invite.text')}</p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-            <Link to="/contact" className="inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-lg bg-brand-indigo text-white font-semibold hover:bg-brand-blue transition-colors">
-              {t('heritagePage.invite.write')} <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <Link to="/events" className="inline-flex items-center justify-center min-h-12 px-7 rounded-lg border border-brand-indigo text-brand-indigo font-semibold hover:bg-white transition-colors">
-              {t('heritagePage.invite.events')}
-            </Link>
-          </div>
+      {/* The game and an invitation to people who keep a tradition alive */}
+      <section className="mx-auto grid max-w-7xl gap-x-16 gap-y-12 px-6 py-14 md:py-20 lg:grid-cols-2 lg:px-8">
+        <div>
+          <h2 className="text-2xl md:text-3xl">{t('heritagePage.invite.title')}</h2>
+          <p className="mt-3 text-lg leading-relaxed text-slate-800">{t('heritagePage.invite.text')}</p>
+          <Link to="/contact" className={`mt-6 ${BUTTON}`}>{t('heritagePage.invite.write')}</Link>
+        </div>
+        <div>
+          <h2 className="text-2xl md:text-3xl">{t('heritagePage.game.title')}</h2>
+          <p className="mt-3 text-lg leading-relaxed text-slate-800">{t('heritagePage.game.blurb')}</p>
+          <Link to="/game" className={`mt-6 ${BUTTON_PLAIN}`}>{t('heritagePage.game.play')}</Link>
         </div>
       </section>
     </div>

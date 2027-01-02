@@ -197,7 +197,7 @@ export default function CarpetIntro() {
           {/* Sits just above the fringe at the seam; sizes follow the screen height so proportions hold on any screen */}
           <div className="absolute left-0 right-0 bottom-1/2 flex flex-col items-center px-4 pb-[clamp(2.5rem,9vh,5.5rem)] md:pb-[clamp(3.25rem,6vh,4.5rem)]">
             <div className="relative select-none h-[min(26vh,18rem)] md:h-[min(calc(44vh_-_110px),25rem)] aspect-[400/330]">
-              <SoyomboSymbol className="absolute inset-0 w-full h-full text-brand-gold opacity-90 drop-shadow-[0_0_10px_rgba(212,175,55,0.45)]" />
+              <SoyomboSymbol className="absolute inset-0 w-full h-full text-[#D4AF37] opacity-90 drop-shadow-[0_0_10px_rgba(212,175,55,0.45)]" />
               <GerSymbol className="absolute left-1/2 -translate-x-1/2 -bottom-[3%] w-[58%] h-[52%] drop-shadow-[0_6px_10px_rgba(0,0,0,0.5)]" strokeColor="#d4af37" fillColor="#fdfbf7" />
             </div>
           </div>
@@ -227,9 +227,9 @@ export default function CarpetIntro() {
           {carpetBg}
           <div className="absolute left-0 right-0 top-1/2 flex flex-col items-center px-4 pt-[clamp(3.5rem,11vh,6rem)]">
             {/* Not a heading: the page has its own h1, and this whole layer is hidden from screen readers */}
-            <div className="flex flex-col items-center justify-center text-center font-serif leading-[1.1]">
-              <span className={`${t('siteUi.footer.monogram1').length > 9 ? 'text-[min(7vw,8vh)]' : 'text-[min(9.5vw,8vh)]'} md:text-[min(7.5vw,8vh)] text-white font-light tracking-[0.12em] md:tracking-[0.2em] drop-shadow-xl mb-[1.5vh]`}>{t('siteUi.footer.monogram1')}</span>
-              <span className="text-[min(7vw,6vh)] md:text-[min(5.5vw,6vh)] text-brand-gold italic font-light tracking-[0.2em] md:tracking-[0.3em] drop-shadow-[0_0_16px_rgba(212,175,55,0.45)]">{t('siteUi.footer.monogram2')}</span>
+            <div className="flex flex-col items-center justify-center text-center font-carpet leading-[1.1]">
+              <span className={`${t('siteUi.footer.monogram1').length > 9 ? 'text-[min(7vw,8vh)]' : 'text-[min(9.5vw,8vh)]'} md:text-[min(7.5vw,8vh)] text-white font-light tracking-[0.12em] md:tracking-[0.2em] drop-shadow-[0_9px_7px_rgba(0,0,0,0.1)] mb-[1.5vh]`}>{t('siteUi.footer.monogram1')}</span>
+              <span className="text-[min(7vw,6vh)] md:text-[min(5.5vw,6vh)] text-[#D4AF37] italic font-light tracking-[0.2em] md:tracking-[0.3em] drop-shadow-[0_0_16px_rgba(212,175,55,0.45)]">{t('siteUi.footer.monogram2')}</span>
             </div>
           </div>
         </div>

@@ -13,36 +13,15 @@ import {
   OperationType,
   handleFirestoreError,
 } from "../firebase";
-import {
-  ArrowLeft,
-  Loader2,
-  AlertCircle,
-  Facebook,
-  Twitter,
-  Linkedin,
-  Mail,
-  Link as LinkIcon,
-  Share2,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  X,
-  Maximize2,
-  ZoomIn,
-} from "lucide-react";
-import {
-  UlziiSymbol,
-  SoyomboSymbol,
-  MongolianLine,
-} from "../components/MongolianDesign";
+import { ArrowLeft, Loader2, Facebook, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { UlziiSymbol } from '../components/MongolianDesign';
 import SEO from '../components/SEO';
-import { plain } from '../lib/utils';
+import { plain, withoutIcons } from '../lib/utils';
 import { useTranslation } from "react-i18next";
-import { BackLink, PAGE_TOP } from "../components/PageParts";
+import { BackLink, PAGE_TOP, TEXT_LINK } from "../components/PageParts";
 import { MoreNews } from "../components/Related";
 import { cleanImageUrl } from "../components/Photo";
 import { longDate } from "../lib/dates";
-import mcaLogo from "../assets/media/mcalogo-1.png";
 
 import { getFallbackPost } from "../data/fallbackContent";
 
@@ -136,25 +115,19 @@ export default function NewsDetails() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="animate-spin text-brand-gold" size={48} />
+      <div className="flex min-h-screen items-center justify-center bg-white">
+        <Loader2 className="animate-spin text-brand-blue" size={40} />
       </div>
     );
   }
 
   if (error || !post) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-        <AlertCircle className="text-red-500 mb-4" size={48} />
-        <h1 className="text-3xl font-serif mb-4">
-          {error || t("common.error.unexpected")}
-        </h1>
-        <Link
-          to="/news"
-          className="text-brand-gold font-bold flex items-center gap-2"
-        >
-          <ArrowLeft size={20} /> {t("news.details.back")}
-        </Link>
+      <div className={`${PAGE_TOP} min-h-[70vh] bg-white`}>
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+          <h1 className="mb-5 text-3xl">{error || t('common.error.unexpected')}</h1>
+          <Link to="/news" className={TEXT_LINK}>{t('news.details.back')}</Link>
+        </div>
       </div>
     );
   }
@@ -187,9 +160,6 @@ export default function NewsDetails() {
       case "facebook":
         url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
         break;
-      case "twitter":
-        url = `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareTitle)}`;
-        break;
       case "linkedin":
         url = `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(shareTitle)}`;
         break;
@@ -205,240 +175,64 @@ export default function NewsDetails() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const showSlide = (step: number) => setCurrentSlide((prev) => (prev + step + uniquePhotos.length) % uniquePhotos.length);
+
   return (
-    <div className={`${PAGE_TOP} pb-16 md:pb-20 px-6 relative bg-white min-h-screen`}>
+    <div className={`${PAGE_TOP} bg-white`}>
       <SEO title={dTitle} description={plain(dContent).slice(0, 160)} type="article" />
-      <div className="max-w-4xl mx-auto relative z-10">
+      <div className="mx-auto max-w-5xl px-6 pb-12">
         <BackLink to="/news">{t("news.details.back")}</BackLink>
 
-        {/* Newspaper Article Container */}
-        <motion.article
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-white border border-slate-300 p-6 md:p-12 shadow-xl"
-        >
-          {/* Gazette Top Banner */}
-          <div className="text-center mb-8">
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <UlziiSymbol className="w-4 h-4 text-brand-gold" />
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-slate-500">
-                {t("pagesMisc.newsDetails.banner")}
-              </span>
-              <UlziiSymbol className="w-4 h-4 text-brand-gold" />
-            </div>
+        <article>
+          <h1 className="font-serif text-3xl leading-[1.15] sm:text-4xl md:text-5xl">{dTitle}</h1>
+          <p className="mt-5 border-y border-slate-300 py-3 text-slate-700">
+            {[longDate(post.createdAt, t("common.locale")), t("pagesMisc.newsDetails.byline")].filter(Boolean).join(", ")}
+          </p>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-black text-slate-900 leading-[1.08] tracking-tight my-4">
-              {dTitle}
-            </h1>
-
-            {/* Newspaper Dateline Strip */}
-            <div className="border-t-2 border-b-2 border-slate-900 my-4 py-2.5 flex flex-wrap items-center justify-center sm:justify-between gap-x-5 gap-y-1 text-xs md:text-xs uppercase tracking-[0.2em] font-sans font-semibold text-slate-800 gap-2">
-              <div>{t("pagesMisc.newsDetails.byline")}</div>
-              <div>{t("pagesMisc.newsDetails.place")}</div>
-              <div>
-                {longDate(post.createdAt, t("common.locale")) || t("pagesMisc.newsDetails.recent")}
-              </div>
-              <div>{t("pagesMisc.newsDetails.label")}</div>
-            </div>
-          </div>
-
-          {/* Featured Newspaper Photo / Slide Gallery */}
           {uniquePhotos.length > 0 && (
-            <div className="border border-slate-300 p-2 bg-white shadow-md mb-10 group">
-              <div className="relative w-full min-h-[320px] sm:min-h-[450px] md:min-h-[540px] max-h-[82vh] aspect-[16/10] sm:aspect-[16/11] md:aspect-auto overflow-hidden bg-slate-950 select-none flex items-center justify-center">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={currentSlide}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.35 }}
-                    className="absolute inset-0 w-full h-full flex items-center justify-center cursor-zoom-in"
-                    onClick={() => setIsLightboxOpen(true)}
-                  >
-                    {/* Blurred Backdrop for portrait/imperfect aspect ratio images */}
-                    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                      <img
-                        src={uniquePhotos[currentSlide]}
-                        alt=""
-                        className="w-full h-full object-cover filter blur-3xl opacity-40 scale-125"
-                        referrerPolicy="no-referrer"
-                      />
-                    </div>
-                    {/* Main slide image auto-sized to maximum possible bounds */}
-                    <motion.img
-                      initial={{ scale: 1.02 }}
-                      animate={{ scale: 1 }}
-                      transition={{ duration: 0.35 }}
-                      src={uniquePhotos[currentSlide]}
-                      alt={t("pagesMisc.newsDetails.photoAlt", { title: dTitle, n: currentSlide + 1 })}
-                      className="w-full h-full max-h-[82vh] object-contain relative z-10 hover:scale-[1.01] transition-transform duration-300"
-                      referrerPolicy="no-referrer"
-                      drag={uniquePhotos.length > 1 ? "x" : false}
-                      dragConstraints={{ left: 0, right: 0 }}
-                      dragElastic={0.2}
-                      onDragEnd={(e, { offset }) => {
-                        e.stopPropagation();
-                        if (offset.x < -40) {
-                          setCurrentSlide((prev) => (prev + 1) % uniquePhotos.length);
-                        } else if (offset.x > 40) {
-                          setCurrentSlide((prev) => (prev - 1 + uniquePhotos.length) % uniquePhotos.length);
-                        }
-                      }}
-                    />
-                  </motion.div>
-                </AnimatePresence>
-
-                {/* Top Left Click to Enlarge Badge */}
-                <button
-                  onClick={() => setIsLightboxOpen(true)}
-                  className="absolute top-3 left-3 z-20 bg-slate-900/80 hover:bg-slate-900 backdrop-blur-sm text-white/90 hover:text-white text-xs font-sans font-bold tracking-wider px-2.5 py-1 rounded border border-white/10 shadow-sm flex items-center gap-1.5 opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity"
-                  aria-label={t("pagesMisc.newsDetails.viewFull")}
-                >
-                  <Maximize2 size={12} className="text-brand-gold" />
-                  <span className="hidden sm:inline">{t("pagesMisc.newsDetails.viewFull")}</span>
-                </button>
-
-                {/* Top Right Plate Counter Badge */}
-                {uniquePhotos.length > 1 && (
-                  <div className="absolute top-3 right-3 z-20 bg-slate-900/80 backdrop-blur-sm text-amber-200 text-xs font-sans font-semibold uppercase tracking-widest px-2.5 py-1 rounded border border-amber-400/20 shadow-sm">
-                    {t("pagesMisc.newsDetails.photoCounter", { current: currentSlide + 1, total: uniquePhotos.length })}
-                  </div>
-                )}
-
-                {/* Left & Right Slide Navigation Arrows */}
-                {uniquePhotos.length > 1 && (
-                  <>
-                    <div className="absolute inset-x-0 inset-y-0 flex items-center justify-between p-3 pointer-events-none z-20">
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setCurrentSlide((prev) => (prev - 1 + uniquePhotos.length) % uniquePhotos.length);
-                        }}
-                        className="p-2.5 bg-slate-900/70 hover:bg-brand-gold text-white rounded-full transition-all duration-200 opacity-90 sm:opacity-0 group-hover:opacity-100 pointer-events-auto backdrop-blur-sm shadow-md"
-                        aria-label={t("pagesMisc.common.prevImage")}
-                      >
-                        <ChevronLeft size={20} />
-                      </button>
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setCurrentSlide((prev) => (prev + 1) % uniquePhotos.length);
-                        }}
-                        className="p-2.5 bg-slate-900/70 hover:bg-brand-gold text-white rounded-full transition-all duration-200 opacity-90 sm:opacity-0 group-hover:opacity-100 pointer-events-auto backdrop-blur-sm shadow-md"
-                        aria-label={t("pagesMisc.common.nextImage")}
-                      >
-                        <ChevronRight size={20} />
-                      </button>
-                    </div>
-
-                    {/* Bottom Indicator Dots */}
-                    <div className="absolute bottom-3 inset-x-0 flex justify-center items-center gap-1.5 z-20 pointer-events-auto">
-                      {uniquePhotos.map((_, idx) => (
-                        <button
-                          key={idx}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setCurrentSlide(idx);
-                          }}
-                          className={`h-2 rounded-full transition-all duration-300 ${
-                            idx === currentSlide
-                              ? "w-6 bg-brand-gold shadow-sm"
-                              : "w-2 bg-white/60 hover:bg-white"
-                          }`}
-                          aria-label={t("pagesMisc.common.goToSlide", { n: idx + 1 })}
-                        />
-                      ))}
-                    </div>
-                  </>
-                )}
-              </div>
-
-              {/* Caption Line */}
-              <div className="pt-2 text-center border-t border-slate-200 mt-2 flex flex-col sm:flex-row items-center justify-between gap-1 text-slate-600 px-1">
-                <button
-                  onClick={() => setIsLightboxOpen(true)}
-                  className="font-serif italic text-xs hover:text-brand-gold transition-colors text-left flex items-center gap-1.5 group/cap"
-                >
-                  <span>{t("pagesMisc.newsDetails.caption")}</span>
-                  <ZoomIn size={12} className="opacity-0 group-hover/cap:opacity-100 text-brand-gold transition-opacity" />
-                </button>
-                {uniquePhotos.length > 1 && (
-                  <span className="text-xs font-sans uppercase tracking-widest text-slate-500 font-bold">
-                    {t("pagesMisc.newsDetails.archive", { current: currentSlide + 1, total: uniquePhotos.length })}
-                  </span>
-                )}
-              </div>
-
-              {/* Thumbnail Strip for multi-photo sets */}
+            <div className="my-8">
+              <button type="button" onClick={() => setIsLightboxOpen(true)} className="block w-full cursor-zoom-in bg-brand-mist" aria-label={t("pagesMisc.newsDetails.viewFull")}>
+                <img
+                  src={uniquePhotos[currentSlide]}
+                  alt={t("pagesMisc.newsDetails.photoAlt", { title: dTitle, n: currentSlide + 1 })}
+                  referrerPolicy="no-referrer"
+                  className="mx-auto max-h-[38rem] w-full object-contain"
+                />
+              </button>
               {uniquePhotos.length > 1 && (
-                <div className="mt-3 pt-3 border-t border-slate-100 flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
-                  {uniquePhotos.map((photoUrl, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => setCurrentSlide(idx)}
-                      className={`relative flex-shrink-0 w-16 h-12 rounded overflow-hidden border-2 transition-all ${
-                        idx === currentSlide
-                          ? "border-brand-gold ring-1 ring-brand-gold"
-                          : "border-transparent opacity-60 hover:opacity-100"
-                      }`}
-                    >
-                      <img loading="lazy" decoding="async"
-                        src={photoUrl}
-                        alt={t("pagesMisc.newsDetails.thumb", { n: idx + 1 })}
-                        className="w-full h-full object-cover"
-                        referrerPolicy="no-referrer"
-                      />
+                <div className="mt-3 flex items-center justify-between gap-4">
+                  <div className="flex gap-2 overflow-x-auto pb-1">
+                    {uniquePhotos.map((photoUrl, idx) => (
+                      <button
+                        key={photoUrl}
+                        type="button"
+                        onClick={() => setCurrentSlide(idx)}
+                        aria-label={t("pagesMisc.common.goToSlide", { n: idx + 1 })}
+                        aria-pressed={idx === currentSlide}
+                        className={`h-14 w-20 shrink-0 border-2 ${idx === currentSlide ? "border-brand-blue" : "border-transparent hover:border-slate-400"}`}
+                      >
+                        <img loading="lazy" decoding="async" src={photoUrl} alt="" className="h-full w-full object-cover" referrerPolicy="no-referrer" />
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex shrink-0 gap-2">
+                    <button type="button" onClick={() => showSlide(-1)} className="flex h-11 w-11 items-center justify-center rounded border border-slate-400 hover:border-brand-blue hover:text-brand-blue" aria-label={t("pagesMisc.common.prevImage")}>
+                      <ChevronLeft size={22} />
                     </button>
-                  ))}
+                    <button type="button" onClick={() => showSlide(1)} className="flex h-11 w-11 items-center justify-center rounded border border-slate-400 hover:border-brand-blue hover:text-brand-blue" aria-label={t("pagesMisc.common.nextImage")}>
+                      <ChevronRight size={22} />
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
           )}
 
-          {/* Social Share Bar */}
-          <div className="flex items-center justify-between border-y border-slate-200 py-3 mb-10 text-slate-600">
-            <span className="text-xs uppercase tracking-widest font-semibold text-slate-500">
-              {t("pagesMisc.newsDetails.shareArticle")}
-            </span>
-            <div className="flex gap-2">
-              <button
-                onClick={() => handleShare("facebook")}
-                className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center hover:bg-[#1877F2] hover:text-white transition-colors"
-                aria-label={t("pagesMisc.common.shareFacebook")}
-              >
-                <Facebook size={14} />
-              </button>
-              <button
-                onClick={() => handleShare("twitter")}
-                className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center hover:bg-[#1DA1F2] hover:text-white transition-colors"
-                aria-label={t("pagesMisc.common.shareTwitter")}
-              >
-                <Twitter size={14} />
-              </button>
-              <button
-                onClick={() => handleShare("linkedin")}
-                className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center hover:bg-[#0A66C2] hover:text-white transition-colors"
-                aria-label={t("pagesMisc.common.shareLinkedIn")}
-              >
-                <Linkedin size={14} />
-              </button>
-              <button
-                onClick={handleCopyLink}
-                className="w-8 h-8 rounded-full border border-slate-200 flex items-center justify-center hover:bg-slate-900 hover:text-white transition-colors"
-                aria-label={t("pagesMisc.common.copyLink")}
-              >
-                {copied ? <Check size={14} /> : <LinkIcon size={14} />}
-              </button>
-            </div>
-          </div>
-
-          {/* Newspaper Body Text Content */}
-          <div className="font-serif text-slate-900 text-lg md:text-xl leading-[1.8] font-normal space-y-6">
+          <div className="font-serif max-w-3xl space-y-5 text-lg leading-[1.75] text-brand-ink md:text-xl">
             {(() => {
               if (!dContent) return null;
               // Split by double line breaks or single line breaks
-              const rawBlocks = dContent.split(/\r?\n/);
+              const rawBlocks = withoutIcons(dContent).split(/\r?\n/);
               // Group text into logical paragraphs
               const blocks: string[] = [];
               let currentBlock = "";
@@ -478,7 +272,7 @@ export default function NewsDetails() {
                   return (
                     <blockquote
                       key={pIdx}
-                      className="border-y-2 border-brand-gold py-6 my-8 font-serif text-xl md:text-3xl italic text-center text-slate-900 bg-slate-50 px-6 shadow-inner"
+                      className="my-8 border-l-4 border-brand-blue pl-6 font-serif text-xl md:text-2xl"
                     >
                       {renderInline(text.replace(/(^"|"$|^>\s*)/g, ""))}
                     </blockquote>
@@ -492,7 +286,7 @@ export default function NewsDetails() {
                   return (
                     <h2
                       key={pIdx}
-                      className="font-serif font-black text-2xl md:text-3xl text-slate-900 mt-10 mb-4 tracking-tight border-b-2 border-slate-900 pb-1"
+                      className="mt-10 font-serif text-2xl md:text-3xl"
                     >
                       {renderInline(headingText)}
                     </h2>
@@ -502,8 +296,8 @@ export default function NewsDetails() {
                 // Bullet points
                 if (text.startsWith('- ') || text.startsWith('• ')) {
                   return (
-                    <div key={pIdx} className="flex items-start gap-3 my-2 pl-4">
-                      <div className="w-1.5 h-1.5 rounded-full bg-brand-gold mt-2.5 shrink-0" />
+                    <div key={pIdx} className="flex items-start gap-3 pl-1">
+                      <div className="w-1.5 h-1.5 rounded-full bg-brand-blue mt-3 shrink-0" />
                       <p className="text-slate-900 font-serif text-lg md:text-xl leading-relaxed">
                         {renderInline(text.replace(/^[-•]\s*/, ""))}
                       </p>
@@ -511,15 +305,11 @@ export default function NewsDetails() {
                   );
                 }
 
-                // Paragraph with drop-cap on first block
+                // Paragraph
                 return (
                   <p
                     key={pIdx}
-                    className={
-                      pIdx === 0
-                        ? "first-letter:text-6xl first-letter:font-serif first-letter:font-black first-letter:float-left first-letter:mr-3 first-letter:text-brand-gold first-letter:leading-none text-slate-900 font-serif mb-6 leading-[1.8] whitespace-pre-line"
-                        : "text-slate-900 font-serif mb-6 leading-[1.8] whitespace-pre-line"
-                    }
+                    className="whitespace-pre-line"
                   >
                     {renderInline(text)}
                   </p>
@@ -528,17 +318,16 @@ export default function NewsDetails() {
             })()}
           </div>
 
-          {/* Newspaper End Ornament */}
-          <div className="mt-12 pt-6 border-t-2 border-slate-900 text-center flex flex-col items-center justify-center">
-            <UlziiSymbol className="w-8 h-8 text-brand-gold/60 mb-2" />
-            <span className="text-xs font-sans uppercase tracking-[0.18em] font-semibold text-slate-500">
-              — {t("pagesMisc.newsDetails.end")} —
-            </span>
+          <div className="mt-10 flex flex-wrap items-center gap-x-5 border-t border-slate-300 pt-3">
+            <span className="font-semibold">{t("pagesMisc.newsDetails.shareArticle")}</span>
+            <button type="button" onClick={() => handleShare("facebook")} className={`min-h-11 ${TEXT_LINK}`}>Facebook</button>
+            <button type="button" onClick={() => handleShare("linkedin")} className={`min-h-11 ${TEXT_LINK}`}>LinkedIn</button>
+            <button type="button" onClick={handleCopyLink} className={`min-h-11 ${TEXT_LINK}`}>{copied ? t("siteUi.plain.copied") : t("pagesMisc.common.copyLink")}</button>
           </div>
-        </motion.article>
+        </article>
       </div>
 
-      <MoreNews id={post.id} />
+      <div className="mx-auto max-w-7xl px-6 pb-16 md:pb-20 lg:px-8"><MoreNews id={post.id} /></div>
 
       {/* Full Picture Lightbox Modal (Fixed overlay outside transformed containers) */}
       <AnimatePresence>
@@ -548,7 +337,7 @@ export default function NewsDetails() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[9999] bg-slate-950/95 backdrop-blur-md flex flex-col justify-between p-2 sm:p-4 md:p-6 select-none"
+            className="fixed inset-0 z-[9999] bg-slate-950/95 flex flex-col justify-between p-2 sm:p-4 md:p-6 select-none"
             onClick={() => setIsLightboxOpen(false)}
           >
             {/* Lightbox Top Header */}
@@ -559,7 +348,7 @@ export default function NewsDetails() {
               <div className="flex items-center gap-3">
                 <UlziiSymbol className="w-5 h-5 text-brand-gold shrink-0" />
                 <div>
-                  <span className="text-xs uppercase font-sans tracking-[0.25em] font-semibold text-amber-300 block">
+                  <span className="text-sm font-sans font-semibold text-amber-300 block">
                     {t("pagesMisc.newsDetails.lightboxHeader")}
                   </span>
                   <span className="text-xs text-white/70 font-serif truncate max-w-[240px] sm:max-w-md block">
@@ -570,13 +359,13 @@ export default function NewsDetails() {
 
               <div className="flex items-center gap-3">
                 {uniquePhotos.length > 1 && (
-                  <span className="text-xs font-sans font-bold bg-white/10 px-3 py-1 rounded-full text-amber-200 tracking-wider">
+                  <span className="text-xs font-sans font-bold bg-white/10 px-3 py-1 rounded text-amber-200">
                     {currentSlide + 1} / {uniquePhotos.length}
                   </span>
                 )}
                 <button
                   onClick={() => setIsLightboxOpen(false)}
-                  className="p-2.5 rounded-full bg-white/15 hover:bg-brand-gold hover:text-slate-950 text-white transition-colors flex items-center justify-center shadow-lg border border-white/10"
+                  className="p-2.5 rounded-full bg-white/15 hover:bg-brand-gold hover:text-slate-950 text-white transition-colors flex items-center justify-center border border-white/10"
                   aria-label={t("pagesMisc.newsDetails.closeFull")}
                 >
                   <X size={22} />
@@ -598,7 +387,7 @@ export default function NewsDetails() {
                   transition={{ duration: 0.25 }}
                   src={uniquePhotos[currentSlide]}
                   alt={t("pagesMisc.newsDetails.photoAlt", { title: dTitle, n: currentSlide + 1 })}
-                  className="max-h-[84vh] sm:max-h-[88vh] max-w-[98vw] sm:max-w-[96vw] w-auto h-auto object-contain shadow-lg rounded-sm"
+                  className="max-h-[84vh] sm:max-h-[88vh] max-w-[98vw] sm:max-w-[96vw] w-auto h-auto object-contain rounded-sm"
                   referrerPolicy="no-referrer"
                   drag={uniquePhotos.length > 1 ? "x" : false}
                   dragConstraints={{ left: 0, right: 0 }}
@@ -621,7 +410,7 @@ export default function NewsDetails() {
                       e.stopPropagation();
                       setCurrentSlide((prev) => (prev - 1 + uniquePhotos.length) % uniquePhotos.length);
                     }}
-                    className="absolute left-2 sm:left-6 p-3 sm:p-4 rounded-full bg-black/60 hover:bg-brand-gold text-white hover:text-slate-950 transition-all backdrop-blur-sm shadow-xl z-20"
+                    className="absolute left-2 sm:left-6 p-3 sm:p-4 rounded-full bg-black/60 hover:bg-brand-gold text-white hover:text-slate-950 z-20"
                     aria-label={t("pagesMisc.common.prevImage")}
                   >
                     <ChevronLeft size={28} />
@@ -631,7 +420,7 @@ export default function NewsDetails() {
                       e.stopPropagation();
                       setCurrentSlide((prev) => (prev + 1) % uniquePhotos.length);
                     }}
-                    className="absolute right-2 sm:right-6 p-3 sm:p-4 rounded-full bg-black/60 hover:bg-brand-gold text-white hover:text-slate-950 transition-all backdrop-blur-sm shadow-xl z-20"
+                    className="absolute right-2 sm:right-6 p-3 sm:p-4 rounded-full bg-black/60 hover:bg-brand-gold text-white hover:text-slate-950 z-20"
                     aria-label={t("pagesMisc.common.nextImage")}
                   >
                     <ChevronRight size={28} />
@@ -645,7 +434,7 @@ export default function NewsDetails() {
               className="z-10 max-w-[98vw] mx-auto w-full text-center flex flex-col items-center gap-2 pb-1"
               onClick={(e) => e.stopPropagation()}
             >
-              <p className="font-serif italic text-xs sm:text-sm text-slate-300">
+              <p className="font-serif text-xs sm:text-sm text-slate-300">
                 {t("pagesMisc.newsDetails.caption")}
               </p>
 
@@ -655,7 +444,7 @@ export default function NewsDetails() {
                     <button
                       key={idx}
                       onClick={() => setCurrentSlide(idx)}
-                      className={`relative flex-shrink-0 w-12 h-9 sm:w-14 sm:h-10 rounded overflow-hidden border-2 transition-all ${
+                      className={`relative flex-shrink-0 w-12 h-9 sm:w-14 sm:h-10 rounded overflow-hidden border-2 ${
                         idx === currentSlide
                           ? "border-brand-gold ring-2 ring-brand-gold scale-105"
                           : "border-transparent opacity-50 hover:opacity-100"

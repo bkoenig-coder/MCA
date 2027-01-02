@@ -1300,7 +1300,7 @@ export default function AdminDashboard() {
       <div className="pt-[140px] md:pt-[152px] min-h-screen bg-brand-paper flex items-center justify-center p-6 text-center">
         <div className="max-w-md bg-white p-10 rounded-[32px] border border-brand-ink/10 shadow-lg">
           <Shield size={48} className="text-brand-gold mx-auto mb-4" />
-          <h2 className="text-2xl font-serif mb-2">Restricted Access</h2>
+          <h2 className="text-2xl mb-2">Restricted Access</h2>
           <p className="text-sm text-brand-ink/60 mb-6 font-light">
             You must be an administrator or editor to access the MCA management studio.
           </p>
@@ -1320,7 +1320,7 @@ export default function AdminDashboard() {
         <div className="mb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
           <div>
             <p className="text-xs uppercase tracking-[0.16em] font-semibold text-brand-gold mb-1">Admin</p>
-            <h1 className="text-3xl sm:text-4xl font-serif text-slate-900">Manage the website</h1>
+            <h1 className="text-3xl sm:text-4xl text-slate-900">Manage the website</h1>
             <p className="mt-1 text-sm text-slate-500">Publish news and events, add photos, and look after members.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -1401,7 +1401,7 @@ export default function AdminDashboard() {
                       {stat.icon}
                     </div>
                     <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">{stat.label}</p>
-                    <h3 className="text-3xl font-serif font-bold text-slate-900">{stat.value}</h3>
+                    <h3 className="text-3xl font-bold text-slate-900">{stat.value}</h3>
                   </div>
                 ))}
               </div>
@@ -1409,7 +1409,7 @@ export default function AdminDashboard() {
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2 bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
                   <div className="flex items-center justify-between mb-8">
-                    <h3 className="text-2xl font-serif text-slate-900">Traffic Activity</h3>
+                    <h3 className="text-2xl text-slate-900">Traffic Activity</h3>
                     <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">
                       <div className="w-2.5 h-2.5 rounded-full bg-slate-900" />
                       Daily Views
@@ -1445,7 +1445,7 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
-                  <h3 className="text-2xl font-serif mb-6 text-slate-900">Recent Visits</h3>
+                  <h3 className="text-2xl mb-6 text-slate-900">Recent Visits</h3>
                   <div className="space-y-4">
                     {pageViews.length > 0 ? pageViews.slice(0, 6).map((view, i) => (
                       <div key={i} className="flex items-start gap-3 pb-4 border-b border-slate-100 last:border-0 last:pb-0">
@@ -1617,7 +1617,7 @@ export default function AdminDashboard() {
             >
               <div className="p-8 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
                 <div>
-                  <h3 className="text-2xl font-serif text-slate-900">Event Registrations</h3>
+                  <h3 className="text-2xl text-slate-900">Event Registrations</h3>
                   <p className="text-xs text-slate-500 uppercase tracking-widest font-bold">Attendee roster and ticket tracking</p>
                 </div>
                 <div className="flex items-center gap-3 w-full sm:w-auto">
@@ -1661,7 +1661,7 @@ export default function AdminDashboard() {
                           <p className="text-[10px] text-slate-400 font-mono">{reg.userId && reg.userId !== 'guest' ? `UID: ${reg.userId.slice(0, 8)}…` : 'Guest (not signed in)'}</p>
                         </td>
                         <td className="px-6 py-4">
-                          <p className="text-sm font-serif text-slate-900">{getEventTitle(reg.eventId)}</p>
+                          <p className="text-sm text-slate-900">{getEventTitle(reg.eventId)}</p>
                         </td>
                         <td className="px-6 py-4">
                           <p className="text-xs text-slate-700">{reg.email || getUserEmail(reg.userId)}</p>
@@ -1705,7 +1705,7 @@ export default function AdminDashboard() {
             >
               <div className="p-8 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-2xl font-serif text-slate-900">Community Members</h3>
+                  <h3 className="text-2xl text-slate-900">Community Members</h3>
                   <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mt-1">Manage user roles and membership status</p>
                 </div>
                 <div className="bg-slate-100 px-5 py-2.5 rounded-xl text-xs font-bold text-slate-800">
@@ -1793,7 +1793,7 @@ export default function AdminDashboard() {
             >
               <div className="p-8 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-2xl font-serif text-slate-900">Membership Applications</h3>
+                  <h3 className="text-2xl text-slate-900">Membership Applications</h3>
                   <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mt-1">Review applicant statements and approve tiers</p>
                 </div>
                 <div className="bg-amber-50 border border-amber-200 px-4 py-2 rounded-xl text-xs font-bold text-amber-900">
@@ -2128,7 +2128,7 @@ export default function AdminDashboard() {
                   </div>
                 </div>
                 <div className="p-6 space-y-3">
-                  <h3 className="text-xl font-serif text-slate-900 font-bold">
+                  <h3 className="text-xl text-slate-900 font-bold">
                     {eventForm.titleEn || eventForm.titleMn || eventForm.titleDe || 'Untitled Event'}
                   </h3>
                   <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
@@ -2283,7 +2283,7 @@ export default function AdminDashboard() {
                         key={`t-${postLangTab}`}
                         value={postForm[tf]}
                         onChange={e => setPostForm({ ...postForm, [tf]: e.target.value })}
-                        className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-xl font-serif font-bold text-slate-900 focus:ring-2 focus:ring-brand-gold/25 outline-none"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-xl font-bold text-slate-900 focus:ring-2 focus:ring-brand-gold/25 outline-none"
                         placeholder={ph[0]}
                       />
                       <RichTextArea
@@ -2345,7 +2345,7 @@ export default function AdminDashboard() {
             /* Live preview, written the way the site shows it */
             <div className="p-6 md:p-8 bg-[#FAF8F5] rounded-3xl border border-slate-300 space-y-6">
               <div className="border-b-2 border-slate-900 pb-4">
-                <h1 className="text-3xl md:text-4xl font-serif font-black text-slate-900 leading-tight">
+                <h1 className="text-3xl md:text-4xl font-black text-slate-900 leading-tight">
                   {postForm.titleMn || postForm.titleEn || postForm.titleDe || 'Untitled article'}
                 </h1>
                 <p className="mt-2 text-xs font-mono font-bold text-slate-600">{new Date().toLocaleDateString()} · Preview</p>
@@ -2357,10 +2357,10 @@ export default function AdminDashboard() {
                 </div>
               )}
 
-              <div className="font-serif text-slate-900 text-base leading-relaxed space-y-4">
+              <div className="text-slate-900 text-base leading-relaxed space-y-4">
                 {(postForm.contentMn || postForm.contentEn || postForm.contentDe || 'The article text will appear here.').split(/\n\s*\n/).map((block, i) => {
                   const t = block.trim();
-                  if (/^#{1,6}\s/.test(t)) return <h2 key={i} className="font-serif font-black text-2xl mt-6">{renderInline(t.replace(/^#+\s+/, ''))}</h2>;
+                  if (/^#{1,6}\s/.test(t)) return <h2 key={i} className="font-black text-2xl mt-6">{renderInline(t.replace(/^#+\s+/, ''))}</h2>;
                   if (t.startsWith('>')) return <blockquote key={i} className="border-y-2 border-brand-gold py-4 text-xl italic text-center">{renderInline(t.replace(/^>\s*/, ''))}</blockquote>;
                   if (t.startsWith('- ')) return <p key={i} className="pl-4">• {renderInline(t.replace(/^-\s*/, ''))}</p>;
                   return <p key={i} className="whitespace-pre-line">{renderInline(t)}</p>;
@@ -2594,7 +2594,7 @@ export default function AdminDashboard() {
                   </div>
                 </div>
                 <div className="p-6 space-y-2">
-                  <h3 className="text-xl font-serif text-slate-900 font-bold">
+                  <h3 className="text-xl text-slate-900 font-bold">
                     {galleryForm.titleEn || galleryForm.titleMn || galleryForm.titleDe || 'Untitled Artwork'}
                   </h3>
                   <p className="text-xs text-slate-500 italic">

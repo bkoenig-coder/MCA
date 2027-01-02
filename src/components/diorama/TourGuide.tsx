@@ -89,7 +89,7 @@ export function TourGuide({ focus, onFocus, full = false }: { focus: StopId | nu
                 <X size={20} aria-hidden="true" />
               </button>
             </div>
-            <h2 ref={title} tabIndex={-1} className="font-serif text-2xl leading-tight text-brand-ink outline-none">
+            <h2 ref={title} tabIndex={-1} className="text-2xl text-brand-ink outline-none">
               {t(`diorama.${focus}.title`)}
             </h2>
             <p className={`mt-2 text-[15px] leading-relaxed text-slate-700 overflow-y-auto ${full ? 'max-h-[26svh] sm:max-h-[38svh]' : 'max-h-32 sm:max-h-56'}`}>{t(`diorama.${focus}.content`)}</p>
@@ -130,7 +130,7 @@ export function TourAsText() {
         <ol className="mt-6 space-y-6">
           {STOPS.map(({ id }, i) => (
             <li key={id}>
-              <h2 className="font-serif text-2xl text-brand-ink">{i + 1}. {t(`diorama.${id}.title`)}</h2>
+              <h2 className="text-2xl text-brand-ink">{i + 1}. {t(`diorama.${id}.title`)}</h2>
               <p className="mt-1.5 leading-relaxed text-slate-700">{t(`diorama.${id}.content`)}</p>
             </li>
           ))}

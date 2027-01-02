@@ -94,7 +94,7 @@ export default function MembersDirectory() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-            className="text-4xl md:text-6xl font-serif text-brand-ink mb-6 tracking-tight"
+            className="text-3xl md:text-4xl text-brand-ink mb-6 tracking-tight"
           >
             Our <span className="italic text-brand-gold-rich">Members</span>
           </motion.h1>
@@ -150,7 +150,7 @@ export default function MembersDirectory() {
               className="bg-white rounded-[24px] p-8 border border-brand-ink/5 hover:border-brand-gold/30 hover:shadow-xl transition-all duration-300 group"
             >
               <div className="flex items-start justify-between mb-6">
-                <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center text-2xl font-serif text-brand-gold border border-brand-ink/5 shadow-sm group-hover:scale-110 transition-transform duration-300">
+                <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center text-xl text-brand-gold border border-brand-ink/5 shadow-sm group-hover:scale-110 transition-transform duration-300">
                   {member.logo}
                 </div>
                 <span className={`px-3 py-1 rounded-lg text-xs uppercase tracking-[0.14em] font-bold ${
@@ -162,7 +162,7 @@ export default function MembersDirectory() {
                 </span>
               </div>
               
-              <h3 className="text-xl font-serif text-brand-ink mb-2">{member.name}</h3>
+              <h3 className="text-lg text-brand-ink mb-2">{member.name}</h3>
               
               <div className="space-y-3 mt-6">
                 <div className="flex items-center gap-3 text-brand-ink/60 text-sm">
@@ -196,7 +196,7 @@ export default function MembersDirectory() {
         <div className="mt-20 bg-brand-ink rounded-2xl p-12 lg:p-16 text-center relative overflow-hidden">
            
            <div className="relative z-10 max-w-2xl mx-auto">
-             <h3 className="text-3xl md:text-4xl font-serif text-white mb-4">Not listed yet?</h3>
+             <h3 className="text-2xl md:text-3xl text-white mb-4">Not listed yet?</h3>
              <p className="text-white/60 font-normal mb-8">
                Join our network to get featured in our directory and connect with other professionals.
              </p>

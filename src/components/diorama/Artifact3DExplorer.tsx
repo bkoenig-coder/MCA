@@ -900,7 +900,7 @@ export default function Artifact3DExplorer() {
             </span>
           </div>
 
-          <h3 className="text-2xl font-serif text-slate-900 font-normal mb-1">
+          <h3 className="text-2xl text-slate-900 mb-1">
             {t(currentData.nameKey, selectedArtifact === 'morinKhuur' ? 'Morin Khuur' : selectedArtifact === 'deel' ? 'Traditional Deel' : selectedArtifact === 'naadamBokh' ? 'Naadam Sports' : 'Mongolian Ger')}
           </h3>
           <p className="text-xs text-slate-600 font-light leading-relaxed mb-6">
@@ -959,7 +959,7 @@ export default function Artifact3DExplorer() {
                   return (
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <h4 className="text-slate-900 font-serif font-bold text-sm">
+                        <h4 className="text-slate-900 text-sm">
                           {t(hs.titleKey, hs.id)}
                         </h4>
                         {hs.traditionalNameKey && (
