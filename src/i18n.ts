@@ -733,31 +733,29 @@ const resources = {
         naadam: {
           label: 'Naadam Festival',
           title: 'Naadam Festival',
-          content: 'Step into the energetic summer festival of the Mongolian steppe. Witness wrestlers engaging in the eagle dance, rapid horse races, skilled archers, and colorful cultural celebrations!'
+          content: 'Naadam is the great summer festival of Mongolia. Here you see its three sports: wrestling in the middle, horse racing around the field and archery at the front. The winner of a wrestling match spreads both arms and dances like an eagle.'
         },
         imperial: {
           label: 'Imperial Court',
           title: 'The Imperial Court',
-          content: 'Step into the sovereign court of the Mongol Empire, a historical model for macro-level integration and international cooperation. Here, the leadership of Chinggis Khan established a framework where diverse nations, cultures, and trade networks could intersect securely under a centralized authority.\n\nGuarded by the highly disciplined imperial escort and overseen by the Nine White Banners of peacetime stability, the court represents a secure environment for high-level diplomacy.'
+          content: 'The court of the Mongol Empire in the 13th century. Envoys came here from many countries. On the right stands the silver tree of Karakorum. The traveller William of Rubruck wrote that wine, airag, honey drink and rice wine flowed from it. On the left is a stone turtle. Stone turtles still stand at Karakorum today.'
         },
         nomadic: {
           label: 'Nomadic Life',
           title: 'Nomadic Life',
-          content: 'Experience the warm, peaceful rhythm of traditional Mongolian daily life. Families gather around campfires in their ger camps, while herders, playing children, and diverse livestock bring the vibrant steppe village to life.'
+          content: 'A family camp on the steppe. The doors of the gers face south, towards the sun. Look for the elder with the horse-head fiddle, the children playing shagai with ankle bones, and the herder with the long catching pole. An eagle hunter on horseback waits at the edge of the camp.'
         },
         unesco: {
-          label: 'UNESCO Heritage Shrine',
-          title: 'UNESCO Living Intangible Heritage',
-          content: 'The UNESCO Living Heritage Shrine celebrates humanity\'s masterworks preserved by the Mongolian nomad legacy, including the Morin Khuur fiddle, traditional Deel fashion, Naadam sports, and traditional Ger craftsmanship.'
+          label: 'Living Heritage',
+          title: 'Living heritage',
+          content: 'Many Mongolian traditions are on the heritage lists of UNESCO. In the middle stands a giant morin khuur, the horse-head fiddle. In front of it, a long-song singer performs with two musicians. Behind it you see an ovoo, a sacred pile of stones, and deer stones from the Bronze Age.'
         },
         center: {
           label: 'Nine White Banners',
-          description: 'The Spirit of the State',
           title: 'The Nine White Banners',
-          content: 'The Nine White Banners (Yisün Tsagaan Süld) represent the spirit of the Mongolian state and its peacetime. Made from the tail hair of white horses, these totems embody the protective genius of Chinggis Khan and the nation\'s enduring sovereignty.'
+          content: 'Nine white banners stand for the Mongolian state in times of peace. The tallest is in the middle, with eight around it. Their tassels are made of hair from white horses. The blue scarf, called a khadag, is a sign of respect.'
         },
-        loading: 'Loading the Steppe...',
-        instructions: 'Drag to rotate • Scroll to zoom'
+        loading: 'Loading the Steppe...'
       }
     }
   },
@@ -1486,31 +1484,29 @@ const resources = {
         naadam: {
           label: 'Naadam-Festival',
           title: 'Naadam-Festival',
-          content: 'Erleben Sie das energiegeladene Sommerfest der mongolischen Steppe. Sehen Sie Ringer beim Adlertanz, rasante Pferderennen, geschickte Bogenschützen und farbenfrohe kulturelle Feiern!'
+          content: 'Naadam ist das große Sommerfest der Mongolei. Hier sehen Sie die drei Sportarten: Ringen in der Mitte, Pferderennen rund um das Feld und Bogenschießen vorne. Wer beim Ringen gewinnt, breitet die Arme aus und tanzt wie ein Adler.'
         },
         imperial: {
           label: 'Kaiserlicher Hof',
           title: 'Der Kaiserliche Hof',
-          content: 'Treten Sie ein in den souveränen Hof des Mongolenreiches, ein historisches Vorbild für Integration auf übergeordneter Ebene und internationale Zusammenarbeit. Hier schuf die Führung von Dschingis Khan einen Rahmen, in dem sich verschiedene Nationen, Kulturen und Handelsnetzwerke unter einer zentralen Autorität sicher begegnen konnten.\n\nBewacht von der hochdisziplinierten kaiserlichen Eskorte und beaufsichtigt von den Neun Weißen Bannern des Friedens und der Stabilität, stellt der Hof ein sicheres Umfeld für hochrangige Diplomatie dar.'
+          content: 'Der Hof des Mongolischen Reiches im 13. Jahrhundert. Gesandte aus vielen Ländern kamen hierher. Rechts steht der silberne Baum von Karakorum. Der Reisende Wilhelm von Rubruk schrieb, dass aus ihm Wein, Airag, Honiggetränk und Reiswein flossen. Links sehen Sie eine Steinschildkröte. Solche Schildkröten stehen noch heute in Karakorum.'
         },
         nomadic: {
           label: 'Nomadenleben',
           title: 'Nomadenleben',
-          content: 'Erleben Sie den warmen, friedlichen Rhythmus des traditionellen mongolischen Alltags. Familien versammeln sich um Lagerfeuer in ihren Ger-Lagern, während Hirten, spielende Kinder und verschiedenes Vieh das lebendige Steppendorf zum Leben erwecken.'
+          content: 'Ein Familienlager in der Steppe. Die Türen der Jurten zeigen nach Süden, zur Sonne. Suchen Sie das Familienmitglied mit der Pferdekopfgeige, die Kinder beim Shagai-Spiel mit Knöchelchen und den Hirten mit der langen Fangstange. Am Rand des Lagers wartet ein Adlerjäger zu Pferd.'
         },
         unesco: {
-          label: 'UNESCO-Kulturerbe-Schrein',
-          title: 'Lebendiges immaterielles UNESCO-Kulturerbe',
-          content: 'Der Schrein des lebendigen UNESCO-Erbes würdigt die Meisterwerke der Menschheit, die das Erbe der mongolischen Nomaden bewahrt, darunter die Pferdekopfgeige Morin Khuur, die traditionelle Deel-Kleidung, die Naadam-Sportarten und das traditionelle Ger-Handwerk.'
+          label: 'Lebendiges Erbe',
+          title: 'Lebendiges Erbe',
+          content: 'Viele mongolische Traditionen stehen auf den Erbe-Listen der UNESCO. In der Mitte steht eine riesige Morin Khuur, die Pferdekopfgeige. Davor erklingt ein Langes Lied, begleitet von zwei Morin Khuur. Dahinter sehen Sie einen Ovoo, einen heiligen Steinhaufen, und Hirschsteine aus der Bronzezeit.'
         },
         center: {
           label: 'Neun Weiße Banner',
-          description: 'Der Geist des Staates',
           title: 'Die Neun Weißen Banner',
-          content: 'Die Neun Weißen Banner (Yisün Tsagaan Süld) repräsentieren den Geist des mongolischen Staates und seines Friedens. Hergestellt aus dem Schweifhaar weißer Pferde, verkörpern diese Totems das schützende Genie von Dschingis Khan und die dauerhafte Souveränität der Nation.'
+          content: 'Neun weiße Banner stehen für den mongolischen Staat in Friedenszeiten. Das höchste steht in der Mitte, acht stehen rundherum. Ihre Quasten sind aus dem Haar weißer Pferde. Der blaue Schal, der Khadag, ist ein Zeichen der Achtung.'
         },
-        loading: 'Die Steppe wird geladen ...',
-        instructions: 'Ziehen zum Drehen • Scrollen zum Zoomen'
+        loading: 'Die Steppe wird geladen ...'
       }
     }
   },
@@ -2239,31 +2235,29 @@ const resources = {
         naadam: {
           label: 'Наадам',
           title: 'Үндэсний Их Баяр Наадам',
-          content: 'Монголын дэлгэр зуны баяр наадамтай танилцаарай. Хүчит бөхчүүдийн дэвэлт, хурдан морьдын уралдаан, мэргэн харваачид болон соёлын баярыг эндээс харах боломжтой.'
+          content: 'Наадам бол Монголын зуны их баяр. Эндээс эрийн гурван наадмыг үзээрэй: голд нь бөх, талбайг тойроод морин уралдаан, урд талд сур харваа. Давсан бөх хоёр гараа дэлгэн бүргэд мэт дэвнэ.'
         },
         imperial: {
           label: 'Хааны Өргөө',
           title: 'Хааны Өргөө',
-          content: 'Монголын эзэнт гүрний төв өргөөнд зочилно уу. Энд Чингис хааны удирдлага дор олон үндэстэн, соёл, худалдааны сүлжээг төвлөрсөн удирдлага дор нэгтгэж чадсан юм.\n\nЭзэн хааны торгон цэргээр хамгаалагдсан энэхүү орон зай нь олон улсын дипломат харилцааны чухал төв байв.'
+          content: 'XIII зууны Их Монгол Улсын хааны орд. Олон орны элч нар энд ирдэг байв. Баруун гар талд Хархорумын мөнгөн мод бий. Жуулчин Гильом де Рубрук түүнээс дарс, айраг, балны ундаа, будааны дарс урсдаг байсан гэж бичжээ. Зүүн гар талд чулуун яст мэлхий байна. Ийм яст мэлхий Хархоринд өнөө ч бий.'
         },
         nomadic: {
           label: 'Нүүдэлчний амьдрал',
           title: 'Нүүдэлчний амьдрал',
-          content: 'Монголчуудын өдөр тутмын уламжлалт, тайван амьдралыг мэдрээрэй. Гэр бүлүүд галын дэргэд цугларч, малчид болон хүүхдүүд тал нутгийг амь оруулдаг.'
+          content: 'Тал нутагт буусан хот айл. Гэрийн үүд урагшаа, нар луу харна. Морин хуурч өвгөн, шагайгаар тоглож буй хүүхдүүд, урт уургатай малчныг олоорой. Хотны захад бүргэдчин морьтой зогсоно.'
         },
         unesco: {
-          label: 'ЮНЕСКО-гийн өвийн өргөө',
-          title: 'ЮНЕСКО-гийн соёлын биет бус өв',
-          content: 'ЮНЕСКО-гийн амьд өвийн өргөө нь Монголын нүүдэлчдийн өвлөн уламжилсан хүн төрөлхтний шилдэг бүтээлүүд болох морин хуур, уламжлалт дээл хувцас, наадмын спорт, гэр барих уламжлалт урлагийг бэлгэдэн дэлгэнэ.'
+          label: 'Амьд өв',
+          title: 'Амьд өв',
+          content: 'Монголын олон уламжлал ЮНЕСКО-гийн өвийн жагсаалтад бүртгэгдсэн. Голд нь аварга том морин хуур сүндэрлэнэ. Урд нь уртын дуучин хоёр хуурчийн хамт дуулж байна. Ард нь овоо болон хүрлийн үеийн буган чулуун хөшөө харагдана.'
         },
         center: {
           label: 'Есөн хөлт цагаан сүлд',
-          description: 'Төрийн сүлд шүтээн',
           title: 'Есөн хөлт цагаан сүлд',
-          content: 'Есөн хөлт цагаан сүлд нь Монгол төрийн сүлд шүтээн бөгөөд амар амгаланг бэлгэддэг. Цагаан морины дэл, сүүлний хялгасаар бүтээгдсэн энэхүү сүлд нь улс үндэстний бүрэн эрхт байдлыг илэрхийлдэг.'
+          content: 'Есөн хөлт цагаан сүлд нь энх цагт Монгол төрийг бэлгэддэг. Хамгийн өндөр нь голд нь, найм нь тойрон байрлана. Сүлдний цацгийг цагаан адууны хялгасаар хийдэг. Цэнхэр хадаг нь хүндэтгэлийн бэлгэ тэмдэг юм.'
         },
-        loading: 'Тал нутгийг ачаалж байна...',
-        instructions: 'Чирч эргүүлнэ үү • Гүйлгэж томруулна уу'
+        loading: 'Тал нутгийг ачаалж байна...'
       }
     }
   },
@@ -2992,31 +2986,29 @@ const resources = {
         naadam: {
           label: 'Naadam Festivali',
           title: 'Naadam Festivali',
-          content: 'Moğol bozkırlarının enerjik yaz festivaline adım atın. Kartal dansı yapan güreşçilere, hızlı at yarışlarına, yetenekli okçulara ve renkli kültürel kutlamalara tanıklık edin!'
+          content: 'Naadam, Moğolistan’ın büyük yaz bayramıdır. Burada üç sporu görürsünüz: ortada güreş, alanın çevresinde at yarışı, önde okçuluk. Kazanan güreşçi iki kolunu açar ve kartal gibi dans eder.'
         },
         imperial: {
           label: 'İmparatorluk Sarayı',
           title: 'İmparatorluk Sarayı',
-          content: 'Makro düzeyde entegrasyon ve uluslararası iş birliği için tarihi bir model olan Moğol İmparatorluğu\'nun egemen sarayına adım atın. Burada, Cengiz Han\'ın liderliği, farklı ulusların, kültürlerin ve ticaret ağlarının merkezi bir otorite altında güvenle kesişebileceği bir çerçeve oluşturmuştur.\n\nSon derece disiplinli imparatorluk muhafızları tarafından korunan ve barış dönemi istikrarının simgesi Dokuz Beyaz Tuğ tarafından denetlenen saray, üst düzey diplomasi için güvenli bir ortamı temsil eder.'
+          content: '13. yüzyılda Moğol İmparatorluğu’nun sarayı. Pek çok ülkeden elçiler buraya gelirdi. Sağda Karakurum’un gümüş ağacı durur. Gezgin Rubrucklu William, ondan şarap, kımız, bal içkisi ve pirinç şarabı aktığını yazmıştır. Solda taş bir kaplumbağa vardır. Karakurum’da bugün de taş kaplumbağalar durur.'
         },
         nomadic: {
           label: 'Göçebe Yaşamı',
           title: 'Göçebe Yaşamı',
-          content: 'Geleneksel Moğol günlük yaşamının sıcak ve huzurlu ritmini deneyimleyin. Aileler yurt kamplarında kamp ateşlerinin etrafında toplanırken, çobanlar, oyun oynayan çocuklar ve çeşitli hayvanlar canlı bozkır köyüne hayat veriyor.'
+          content: 'Bozkırda bir aile kampı. Gerlerin kapıları güneye, güneşe bakar. At başlı keman çalan yaşlıyı, aşık kemikleriyle şagai oynayan çocukları ve uzun yakalama sırığı taşıyan çobanı bulun. Kampın kenarında atlı bir kartal avcısı bekler.'
         },
         unesco: {
-          label: 'UNESCO Yaşayan Miras Anıtı',
-          title: 'UNESCO Yaşayan Somut Olmayan Miras',
-          content: 'UNESCO Yaşayan Miras Anıtı, Moğol göçebe geleneğinin koruduğu insanlığın başyapıtlarını kutlar: morin khuur kemanı, geleneksel deel kıyafeti, Naadam sporları ve geleneksel ger ustalığı.'
+          label: 'Yaşayan Miras',
+          title: 'Yaşayan miras',
+          content: 'Birçok Moğol geleneği UNESCO’nun miras listelerinde yer alır. Ortada dev bir morin khuur, yani at başlı keman durur. Önünde bir uzun şarkı sanatçısı iki müzisyenle birlikte söyler. Arkasında kutsal taş yığını ovoo ile Tunç Çağı’ndan kalma geyik taşları görülür.'
         },
         center: {
           label: 'Dokuz Beyaz Tuğ',
-          description: 'Devletin Ruhu',
           title: 'Dokuz Beyaz Tuğ',
-          content: 'Dokuz Beyaz Tuğ (Yisün Tsagaan Süld), Moğol devletinin ruhunu ve barış dönemini temsil eder. Beyaz atların kuyruk kıllarından yapılan bu semboller, Cengiz Han\'ın koruyucu dehasını ve ulusun kalıcı egemenliğini somutlaştırır.'
+          content: 'Dokuz beyaz tuğ, barış zamanında Moğol devletini temsil eder. En yükseği ortada durur, sekizi çevresindedir. Püskülleri beyaz atların kılından yapılır. Khadag adı verilen mavi atkı, saygının işaretidir.'
         },
-        loading: 'Bozkır Yükleniyor...',
-        instructions: 'Döndürmek için sürükleyin • Yakınlaştırmak için kaydırın'
+        loading: 'Bozkır Yükleniyor...'
       }
     }
   }

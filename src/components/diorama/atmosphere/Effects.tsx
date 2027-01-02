@@ -1,11 +1,14 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Bloom, EffectComposer, SMAA, TiltShift2, ToneMapping, Vignette } from '@react-three/postprocessing';
+import { Bloom, EffectComposer, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing';
 import { ToneMappingMode } from 'postprocessing';
 import { MOODS, Mood } from './moods';
 
-/** Film-like finish: glow on flames and gold, soft edges, gentle depth blur and a filmic colour curve. */
-export function Effects({ mood, quality = 'high' }: { mood: Mood; quality?: 'high' | 'low' }) {
+/**
+ * Film-like finish: glow on flames and gold, smooth edges and a filmic colour curve. The set of effects never
+ * changes while the scene runs: rebuilding it would leave the picture blank for a while on slow devices.
+ */
+export function Effects({ mood }: { mood: Mood }) {
   const bloomRef = useRef<any>(null);
 
   useFrame((_, delta) => {
@@ -18,10 +21,9 @@ export function Effects({ mood, quality = 'high' }: { mood: Mood; quality?: 'hig
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
       <Bloom ref={bloomRef} intensity={MOODS[mood].bloom} luminanceThreshold={0.82} luminanceSmoothing={0.25} mipmapBlur radius={0.7} />
-      <Vignette offset={0.28} darkness={0.55} />
-      {quality === 'high' ? <TiltShift2 blur={0.07} taper={0.6} /> : <></>}
+      <Vignette offset={0.3} darkness={0.42} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-      {quality === 'high' ? <SMAA /> : <></>}
+      <SMAA />
     </EffectComposer>
   );
 }

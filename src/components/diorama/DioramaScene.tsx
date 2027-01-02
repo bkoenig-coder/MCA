@@ -1,388 +1,106 @@
-import React, { useRef, useState } from 'react';
-import { useFrame } from '@react-three/fiber';
-import { Sparkles } from '@react-three/drei';
+import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { useTranslation } from 'react-i18next';
-import { ImperialZone, Brazier } from './vignettes/ImperialZone';
-import { NomadicZone } from './vignettes/NomadicZone';
-import { NaadamZone } from './vignettes/NaadamZone';
-import { UnescoShrine } from './vignettes/UnescoShrine';
-import { ZoneLabel } from './vignettes/ZoneLabel';
-import { CinematicFocusLight } from './CinematicFocusLight';
 import { Island } from './Island';
-import { MOODS, Mood } from './atmosphere/moods';
+import { Motes } from './atmosphere/Motes';
+import { Mood } from './atmosphere/moods';
+import { SoaringEagle } from './models/Moving';
+import { bridge, mountain } from './models/places';
+import { clay, clothMat, mergeCloth, sculpt, useTick, V3, Wind } from './models/sculpt';
+import { ImperialZone, imperialGround } from './vignettes/ImperialZone';
+import { NaadamZone, naadamGround } from './vignettes/NaadamZone';
+import { NomadicZone, nomadicGround } from './vignettes/NomadicZone';
+import { StateBanners } from './vignettes/StateBanners';
+import { UnescoShrine, unescoGround } from './vignettes/UnescoShrine';
+import { STOPS, StopId } from './world';
 
-interface DioramaSceneProps {
-  onSelect: (id: string) => void;
-  hideLabels?: boolean;
-  mood?: Mood;
-}
+const SCENES: Record<StopId, { Scene: () => React.JSX.Element; ground?: (x: number, z: number) => number; grass: number; tip: number }> = {
+  center: { Scene: StateBanners, grass: 380, tip: 0.5 },
+  nomadic: { Scene: NomadicZone, ground: nomadicGround, grass: 1900, tip: 0.66 },
+  imperial: { Scene: ImperialZone, ground: imperialGround, grass: 1700, tip: 0.66 },
+  naadam: { Scene: NaadamZone, ground: naadamGround, grass: 1800, tip: 0.64 },
+  unesco: { Scene: UnescoShrine, ground: unescoGround, grass: 1200, tip: 0.6 },
+};
 
-export function DioramaScene({ onSelect, hideLabels, mood = 'sunset' }: DioramaSceneProps) {
-  const { t } = useTranslation();
-  const archipelagoRef = useRef<THREE.Group>(null);
-  const [centerHovered, setCenterHovered] = useState(false);
+/** The whole floating steppe world: five islands, the bridges between them and the peaks around. */
+export function DioramaScene({ onFocus, mood }: { onFocus: (id: StopId) => void; mood: Mood }) {
+  const world = useRef<THREE.Group>(null);
 
-  // Subtle floating animation for the whole archipelago
-  useFrame((state) => {
-    if (archipelagoRef.current) {
-      archipelagoRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.5;
-    }
+  useTick((time) => {
+    if (world.current) world.current.position.y = Math.sin(time * 0.5) * 0.22;
   });
 
   return (
-    <group ref={archipelagoRef}>
-      
-      {/* Cinematic Fog / Dust Elements */}
-      <Sparkles count={600} scale={[48, 16, 48]} size={4} speed={0.25} color={MOODS[mood].sparkle} opacity={mood === 'night' ? 0.9 : 0.5} position={[0, 6, 0]} noise={1.5} />
-      {mood === 'night' && <Sparkles count={160} scale={[40, 6, 40]} size={9} speed={0.5} color="#ffd37a" opacity={1} position={[0, 2, 0]} noise={3} />}
-      
-      {/* Central Hub Island (State Suld / Flags) */}
-      <group position={[0, 0, 0]} onClick={() => onSelect('center')} onPointerOver={(e) => { e.stopPropagation(); setCenterHovered(true); document.body.style.cursor = 'pointer'; }} onPointerOut={(e) => { setCenterHovered(false); document.body.style.cursor = 'auto'; }}>
-         <Island radius={4.0} tip={0.62} seed={10} grass={380} />
-         <NineWhiteBanners />
-         
-         <Brazier position={[0, 0.1, 0]} />
-         
-         {!hideLabels && (
-           <>
-             <CinematicFocusLight hovered={centerHovered} color="#d4af37" position={[0, 5, 0]} />
-             <ZoneLabel 
-               title={t('diorama.center.label')} 
-               description={t('diorama.center.description')}
-               position={[0, 6, 0]} 
-               hide={hideLabels} 
-             />
-           </>
-         )}
+    <>
+      <Wind />
+      <group ref={world}>
+        {STOPS.map(({ id, pos, r }, i) => {
+          const { Scene, ground, grass, tip } = SCENES[id];
+          return (
+            <group key={id} position={pos}>
+              <Island radius={r} tip={tip} seed={10 + i * 7} grass={grass} ground={ground} depth={r > 6 ? 6 : 4} />
+              <Scene />
+              {/* one simple, invisible shape catches clicks for the whole island */}
+              <mesh
+                visible={false}
+                position={[0, 0.5, 0]}
+                onClick={(e) => {
+                  // a drag across an island is not a click
+                  if (e.delta > 6) return;
+                  e.stopPropagation();
+                  onFocus(id);
+                }}
+                onPointerOver={() => { document.body.style.cursor = 'pointer'; }}
+                onPointerOut={() => { document.body.style.cursor = ''; }}
+              >
+                <cylinderGeometry args={[r, r * 0.8, 4, 20]} />
+              </mesh>
+            </group>
+          );
+        })}
+        <Bridges />
       </group>
-
-      {/* Nomadic Village Island (South-West) */}
-      <group position={[-12, -1, 12]}>
-         <Island radius={11.0} tip={0.73} seed={17} grass={1045} />
-         <NomadicZone onSelect={() => onSelect('nomadic')} hideLabels={hideLabels} />
-      </group>
-
-      {/* Imperial Court Island (East) */}
-      <group position={[16, 2, 2]}>
-         <Island radius={12.5} tip={0.72} seed={24} grass={1187} />
-         <ImperialZone onSelect={() => onSelect('imperial')} hideLabels={hideLabels} />
-      </group>
-
-      {/* Naadam Festival Island (North) */}
-      <group position={[-2, 1, -16]}>
-         <Island radius={10.0} tip={0.7} seed={31} grass={950} />
-         <NaadamZone onSelect={() => onSelect('naadam')} hideLabels={hideLabels} />
-      </group>
-
-      {/* UNESCO Living Heritage Shrine Island (North-East) */}
-      <group position={[14, 0.5, -14]}>
-         <Island radius={8.0} tip={0.69} seed={38} grass={760} />
-         <UnescoShrine onSelect={() => onSelect('unesco')} hideLabels={hideLabels} />
-      </group>
-
-      {/* Flying Eagle weaving through the islands */}
-      <FlyingEagle />
-      
-      
-      {/* Decorative Bridges / Floating Rocks */}
-      <DecorativeElements />
-    </group>
+      <SoaringEagle />
+      <Peaks />
+      <Motes mood={mood} />
+    </>
   );
 }
 
-function CinematicPatchyFog() {
-  const fogRef = useRef<THREE.Group>(null);
-  
-  useFrame((state) => {
-    if (fogRef.current) {
-      fogRef.current.rotation.y = state.clock.elapsedTime * 0.03;
-      fogRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.2) * 1;
-    }
-  });
-
+/** Rope bridges from the banners to each island. */
+function Bridges() {
+  const { wood, scarves } = useMemo(() => {
+    const all = STOPS.slice(1).map(({ pos, r }) => {
+      const flat = Math.hypot(pos[0], pos[2]);
+      const dir = [pos[0] / flat, pos[2] / flat];
+      const from: V3 = [dir[0] * 3.5, 0.22, dir[1] * 3.5];
+      const to: V3 = [dir[0] * (flat - r + 0.7), pos[1] + 0.32, dir[1] * (flat - r + 0.7)];
+      return bridge(from, to);
+    });
+    return { wood: sculpt(all.map((b) => ({ g: b.wood }))), scarves: mergeCloth(all.flatMap((b) => b.scarves)) };
+  }, []);
   return (
-    <group ref={fogRef} position={[0, -2, 0]}>
-      {/* Several large transparent planes floating for a low-cost volumetric fog effect */}
-      {[...Array(8)].map((_, i) => (
-        <mesh 
-          key={i} 
-          position={[
-            Math.sin(i * Math.PI * 2 / 8) * 15,
-            Math.random() * 2 + 1,
-            Math.cos(i * Math.PI * 2 / 8) * 15
-          ]}
-          rotation={[Math.PI / 2, 0, Math.random() * Math.PI]}
-        >
-          <planeGeometry args={[35, 35]} />
-          <meshBasicMaterial 
-            color="#a2bcfc" 
-            transparent 
-            opacity={0.012} 
-            depthWrite={false}
-            blending={THREE.AdditiveBlending}
-            side={THREE.DoubleSide}
-          />
-        </mesh>
-      ))}
-    </group>
+    <>
+      <mesh geometry={wood} material={clay} castShadow receiveShadow />
+      <mesh geometry={scarves} material={clothMat} />
+    </>
   );
 }
 
-function DecorativeElements() {
-  return (
-    <group>
-      {/* Floating steps from Center to Imperial Island */}
-      <mesh position={[6, 0.5, 0.5]}>
-        <dodecahedronGeometry args={[0.8, 0]} />
-        <meshStandardMaterial color="#7a8b7a" />
-      </mesh>
-      <mesh position={[10, 1.2, 1]}>
-        <dodecahedronGeometry args={[1.2, 0]} />
-        <meshStandardMaterial color="#7a8b7a" />
-      </mesh>
-
-      {/* Floating steps from Center to Nomadic Island */}
-      <mesh position={[-5, -0.2, 5]}>
-        <dodecahedronGeometry args={[0.9, 0]} />
-        <meshStandardMaterial color="#6a7a6a" />
-      </mesh>
-      <mesh position={[-8, -0.5, 8]}>
-        <dodecahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial color="#6a7a6a" />
-      </mesh>
-
-      {/* Floating steps from Center to Naadam Island */}
-      <mesh position={[-1, 0.4, -6]}>
-        <dodecahedronGeometry args={[0.7, 0]} />
-        <meshStandardMaterial color="#8a9a8a" />
-      </mesh>
-      <mesh position={[-1.5, 0.7, -10]}>
-        <dodecahedronGeometry args={[1.1, 0]} />
-        <meshStandardMaterial color="#8a9a8a" />
-      </mesh>
-    </group>
+/** Snowy mountains that rise from the sea of cloud, far enough away to stay hazy. */
+function Peaks() {
+  const geo = useMemo(
+    () =>
+      sculpt(
+        [[-150, -120, 74, 74], [-78, -165, 92, 84], [8, -185, 78, 80], [92, -160, 98, 88], [165, -110, 76, 76], [-190, -30, 70, 70], [200, -20, 66, 66], [-165, 70, 48, 56], [175, 75, 50, 58]].map(([x, z, h, r], i) => ({ g: mountain(h, r, 20 + i), p: [x, -30, z] as V3 }))
+      ),
+    []
   );
+  return <mesh geometry={geo} material={misty} renderOrder={-50} />;
 }
 
-function FlyingEagle() {
-  const eagleRef = useRef<THREE.Group>(null);
-  
-  useFrame((state) => {
-    if (eagleRef.current) {
-      const time = state.clock.elapsedTime * 0.3;
-      // Fly in a wide circle around the archipelago
-      eagleRef.current.position.x = Math.cos(time) * 18;
-      eagleRef.current.position.z = Math.sin(time) * 18;
-      eagleRef.current.position.y = 12 + Math.sin(time * 2) * 2;
-      eagleRef.current.rotation.y = -time + Math.PI; // Face the direction of flight
-      
-      // Wing flapping
-      const leftWing = eagleRef.current.children[1] as THREE.Mesh;
-      const rightWing = eagleRef.current.children[2] as THREE.Mesh;
-      const flap = Math.sin(state.clock.elapsedTime * 10) * 0.2;
-      leftWing.rotation.z = -Math.PI / 8 + flap;
-      rightWing.rotation.z = Math.PI / 8 - flap;
-    }
-  });
-
-  return (
-    <group ref={eagleRef} scale={0.5}>
-      {/* Body */}
-      <mesh position={[0, 0, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <capsuleGeometry args={[0.2, 0.8, 4, 8]} />
-        <meshStandardMaterial color="#4a3b2c" />
-      </mesh>
-      {/* Left Wing */}
-      <mesh position={[0.5, 0, -0.2]} rotation={[0, 0, -Math.PI / 8]}>
-        <boxGeometry args={[2, 0.05, 0.6]} />
-        <meshStandardMaterial color="#3a2a1a" />
-      </mesh>
-      {/* Right Wing */}
-      <mesh position={[-0.5, 0, -0.2]} rotation={[0, 0, Math.PI / 8]}>
-        <boxGeometry args={[2, 0.05, 0.6]} />
-        <meshStandardMaterial color="#3a2a1a" />
-      </mesh>
-      {/* Tail */}
-      <mesh position={[0, 0, -0.6]}>
-        <boxGeometry args={[0.6, 0.02, 0.5]} />
-        <meshStandardMaterial color="#3a2a1a" />
-      </mesh>
-      {/* Head */}
-      <mesh position={[0, 0, 0.6]}>
-        <boxGeometry args={[0.25, 0.2, 0.3]} />
-        <meshStandardMaterial color="#222" />
-      </mesh>
-      {/* Beak */}
-      <mesh position={[0, 0, 0.8]} rotation={[-Math.PI / 6, 0, 0]}>
-        <coneGeometry args={[0.08, 0.2, 6]} />
-        <meshStandardMaterial color="#d4a017" />
-      </mesh>
-    </group>
-  );
-}
-
-function BannerFlame({ position, scale = 1, isCenter = false }: { position: [number, number, number], scale?: number, isCenter?: boolean }) {
-  const lightRef = useRef<THREE.PointLight>(null);
-  const flameGroupRef = useRef<THREE.Group>(null);
-  const outerMatRef = useRef<THREE.MeshBasicMaterial>(null);
-  const innerMatRef = useRef<THREE.MeshBasicMaterial>(null);
-
-  useFrame((state) => {
-    const time = state.clock.elapsedTime;
-    const offset = position[0] + position[2]; // random offset
-    
-    const baseIntensity = isCenter ? 2.5 : 1.2;
-    const pulseAmplitude = isCenter ? 0.8 : 0.4;
-    
-    // Light pulse
-    if (lightRef.current) {
-      lightRef.current.intensity = (baseIntensity + Math.sin(time * 12 + offset) * pulseAmplitude) * scale;
-    }
-    
-    // Material pulse
-    if (outerMatRef.current) {
-      outerMatRef.current.opacity = 0.6 + Math.sin(time * 18 + offset) * 0.2;
-    }
-    
-    // Chaotic flame animation
-    if (flameGroupRef.current) {
-      flameGroupRef.current.children.forEach((mesh, index) => {
-        // Individual flame licking
-        mesh.scale.y = 1 + Math.sin(time * (15 + index * 5) + offset) * 0.3;
-        mesh.scale.x = 1 + Math.cos(time * (10 + index * 3) + offset) * 0.15;
-        mesh.scale.z = 1 + Math.sin(time * (12 + index * 4) + offset) * 0.15;
-        
-        // Swaying
-        mesh.rotation.z = Math.sin(time * 8 + offset + index) * 0.15;
-        mesh.rotation.x = Math.cos(time * 7 + offset + index) * 0.15;
-      });
-    }
-  });
-
-  return (
-    <group position={position} scale={scale}>
-      <group ref={flameGroupRef} position={[0, 0.05, 0]}>
-        {/* Core hot flame */}
-        <mesh position={[0, 0.08, 0]}>
-          <coneGeometry args={[0.04, 0.25, 6]} />
-          <meshBasicMaterial ref={innerMatRef} color="#ffffff" />
-        </mesh>
-        
-        {/* Outer mid-orange flame */}
-        <mesh position={[0, 0.1, 0]}>
-          <coneGeometry args={[0.08, 0.35, 6]} />
-          <meshBasicMaterial color="#ffaa00" transparent opacity={0.8} blending={THREE.AdditiveBlending} depthWrite={false} />
-        </mesh>
-        
-        {/* Licking side flame 1 */}
-        <mesh position={[-0.03, 0.05, 0.02]} rotation={[0, 0, 0.2]}>
-          <coneGeometry args={[0.05, 0.2, 6]} />
-          <meshBasicMaterial color="#ff5500" transparent opacity={0.7} blending={THREE.AdditiveBlending} depthWrite={false} />
-        </mesh>
-
-        {/* Licking side flame 2 */}
-        <mesh position={[0.03, 0.06, -0.02]} rotation={[0.1, 0, -0.2]}>
-          <coneGeometry args={[0.04, 0.25, 6]} />
-          <meshBasicMaterial color="#ff3300" transparent opacity={0.6} blending={THREE.AdditiveBlending} depthWrite={false} />
-        </mesh>
-      </group>
-      
-      {/* Base ambient glow */}
-      <mesh position={[0, 0.05, 0]}>
-        <sphereGeometry args={[0.12, 4, 4]} />
-        <meshBasicMaterial ref={outerMatRef} color={isCenter ? "#ff2200" : "#ff1100"} transparent opacity={0.5} blending={THREE.AdditiveBlending} depthWrite={false} />
-      </mesh>
-    </group>
-  );
-}
-
-function NineWhiteBanners() {
-  const banners = [];
-
-  // Center banner
-  banners.push(
-    <group key="center" position={[0, 0, 0]}>
-      {/* Spear tip */}
-      <mesh castShadow position={[0, 3.6, 0]}>
-        <coneGeometry args={[0.08, 0.4, 6]} />
-        <meshStandardMaterial color="#c0c0c0" metalness={0.8} />
-      </mesh>
-      {/* Center Pole */}
-      <mesh castShadow position={[0, 1.8, 0]}>
-        <cylinderGeometry args={[0.05, 0.05, 3.6, 6]} />
-        <meshStandardMaterial color="#5c4033" />
-      </mesh>
-      {/* Ring & White Horse Hair */}
-      <mesh castShadow position={[0, 3.0, 0]}>
-        <cylinderGeometry args={[0.4, 0.45, 1.2, 6]} />
-        <meshStandardMaterial color="#f8f9fa" roughness={1} />
-      </mesh>
-      {/* Platform/Tier below the hair */}
-      <mesh castShadow position={[0, 3.6, 0]}>
-        <cylinderGeometry args={[0.42, 0.42, 0.05, 6]} />
-        <meshStandardMaterial color="#2d2d2d" metalness={0.8} />
-      </mesh>
-      {/* Flame on top */}
-      <BannerFlame position={[0, 3.62, 0]} scale={1.5} isCenter={true} />
-    </group>
-  );
-
-  // 8 Surrounding banners
-  for (let i = 0; i < 8; i++) {
-    const angle = (i / 8) * Math.PI * 2;
-    const radius = 1.3;
-    const x = Math.cos(angle) * radius;
-    const z = Math.sin(angle) * radius;
-    
-    banners.push(
-      <group key={`banner-${i}`} position={[x, 0, z]}>
-        {/* Spear tip */}
-        <mesh castShadow position={[0, 2.6, 0]}>
-          <coneGeometry args={[0.05, 0.3, 6]} />
-          <meshStandardMaterial color="#c0c0c0" metalness={0.8} />
-        </mesh>
-        {/* Pole */}
-        <mesh castShadow position={[0, 1.3, 0]}>
-          <cylinderGeometry args={[0.03, 0.03, 2.6, 6]} />
-          <meshStandardMaterial color="#5c4033" />
-        </mesh>
-        {/* Ring & White Horse Hair */}
-        <mesh castShadow position={[0, 2.1, 0]}>
-          <cylinderGeometry args={[0.25, 0.28, 0.8, 6]} />
-          <meshStandardMaterial color="#f8f9fa" roughness={1} />
-        </mesh>
-        {/* Platform top */}
-        <mesh castShadow position={[0, 2.5, 0]}>
-          <cylinderGeometry args={[0.27, 0.27, 0.05, 6]} />
-          <meshStandardMaterial color="#2d2d2d" metalness={0.8} />
-        </mesh>
-        {/* Flame on top */}
-        <BannerFlame position={[0, 2.52, 0]} scale={1} />
-      </group>
-    );
-  }
-
-  return (
-    <group position={[0, 0.1, 0]}>
-      {/* Stone base for the banners */}
-      <mesh receiveShadow castShadow position={[0, 0.1, 0]}>
-        <cylinderGeometry args={[1.8, 2, 0.2, 6]} />
-        <meshStandardMaterial color="#d2b48c" roughness={0.9} />
-      </mesh>
-      <mesh receiveShadow castShadow position={[0, 0.25, 0]}>
-        <cylinderGeometry args={[1.5, 1.6, 0.1, 6]} />
-        <meshStandardMaterial color="#bdaa88" roughness={0.9} />
-      </mesh>
-      
-      {/* A small blue Khadag on the center pole */}
-      <mesh castShadow position={[0.2, 2.2, 0.2]} rotation={[0, Math.PI / 4, -Math.PI / 6]}>
-        <planeGeometry args={[0.15, 0.8]} />
-        <meshStandardMaterial color="#0066cc" side={THREE.DoubleSide} />
-      </mesh>
-      
-      {banners}
-    </group>
-  );
-}
-
+/** Like the normal material, but it melts into the haze towards the foot of the mountains. */
+const misty = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, transparent: true });
+misty.onBeforeCompile = (shader) => {
+  shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying float vUp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvUp = position.y;');
+  shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vUp;').replace('#include <dithering_fragment>', '#include <dithering_fragment>\ngl_FragColor.a *= smoothstep(-22.0, 6.0, vUp);');
+};

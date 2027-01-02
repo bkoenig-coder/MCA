@@ -1,414 +1,82 @@
-import React, { useState, useRef, useMemo } from 'react';
-import { useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
-import { useTranslation } from 'react-i18next';
-import { ZoneLabel } from './ZoneLabel';
-import { CinematicFocusLight } from '../CinematicFocusLight';
-import { Brazier } from './ImperialZone';
+import { useMemo } from 'react';
+import { smoothstep } from '../noise';
+import { person, Look } from '../models/figures';
+import { Clinch, EagleDancer, RidersOnTrack } from '../models/Moving';
+import { morinKhuur, tent } from '../models/places';
+import { ball, clay, cloth, clothMat, cyl, limb, mergeCloth, Part, sculpt, V3 } from '../models/sculpt';
 
-interface NaadamZoneProps {
-  onSelect?: () => void;
-  hideLabels?: boolean;
-}
+const TRACK = 8.9;
 
-export function NaadamZone({ onSelect, hideLabels }: NaadamZoneProps) {
-  const { t } = useTranslation();
-  const [hovered, setHovered] = useState(false);
-  const groupRef = useRef<THREE.Group>(null);
+/** The race track around the field and the archers' lane. */
+export const naadamGround = (x: number, z: number) => {
+  const r = Math.hypot(x, z);
+  const track = 1 - smoothstep(0.55, 0.95, Math.abs(r - TRACK));
+  const lane = Math.abs(x) < 5.4 ? 1 - smoothstep(0.35, 0.8, Math.abs(z - 5.3)) : 0;
+  return Math.max(track, lane * 0.8);
+};
 
-  return (
-    <group ref={groupRef} onClick={onSelect} onPointerOver={(e) => { e.stopPropagation(); setHovered(true); document.body.style.cursor = 'pointer'; }} onPointerOut={(e) => { setHovered(false); document.body.style.cursor = 'auto'; }}>
-      
-      
+const FLAGS = ['#c8281e', '#2f7fd6', '#e0a526', '#2f8f5b', '#f1ece0'];
+const DEELS = ['#1f5fa8', '#a8324a', '#2f8f5b', '#6a4a8c', '#d98a1f', '#27408b', '#8c2f1b', '#2f7f8c'];
+const facing = (x: number, z: number): V3 => [0, Math.atan2(-x, -z), 0];
 
-      {/* Festival Ground Center (Arena) */}
-      <mesh receiveShadow position={[0, 0.06, 0]}>
-        <cylinderGeometry args={[8, 8, 0.05, 6]} />
-        <meshStandardMaterial color="#8b5a2b" roughness={0.9} />
-      </mesh>
-      
-      {/* Wooden stands/fence around arena */}
-      <ArenaStands />
+const RIDERS: { coat: { coat: string; mane: string; saddle: string }; rider: Look; at: number; lane: number }[] = [
+  { coat: { coat: '#b9823f', mane: '#2a1a12', saddle: '#c8281e' }, rider: { deel: '#e0a526', sash: '#c8281e', hatColor: '#c8281e' }, at: 0, lane: -0.25 },
+  { coat: { coat: '#2f2420', mane: '#120c0a', saddle: '#1f5fa8' }, rider: { deel: '#2f7fd6', sash: '#f1ece0', hatColor: '#2f7fd6' }, at: 0.3, lane: 0.3 },
+  { coat: { coat: '#e9dcc0', mane: '#cdbb95', saddle: '#2f8f5b' }, rider: { deel: '#2f8f5b', sash: '#e0a526', hatColor: '#2f8f5b' }, at: 0.55, lane: -0.15 },
+  { coat: { coat: '#7a3d1f', mane: '#1d120d', saddle: '#6a4a8c' }, rider: { deel: '#c8415a', sash: '#e0a526', hatColor: '#c8415a' }, at: 0.9, lane: 0.2 },
+  { coat: { coat: '#8f8a84', mane: '#3a3632', saddle: '#c8281e' }, rider: { deel: '#6a4a8c', sash: '#e0a526', hatColor: '#6a4a8c' }, at: 1.3, lane: 0 },
+];
 
-      <Wrestlers />
-      <Racers />
-      <Archers />
-      <Banners />
-      <Crowd />
-      <Musicians />
-      <ColorfulGers />
-
-      {/* Central/Arena Braziers */}
-      <Brazier position={[0, 0.1, 0]} />
-      
-      {/* Festival Particles */}
-      <FestivalDust count={30} />
-
-      {!hideLabels && (
-        <>
-          <CinematicFocusLight hovered={hovered} color="#d4af37" position={[0, 8, 0]} />
-          <ZoneLabel title={t('diorama.naadam.label')} position={[0, 9, 0]} hide={hideLabels} />
-        </>
-      )}
-    </group>
-  );
-}
-
-function ArenaStands() {
-  const stands = useMemo(() => Array.from({length: 16}), []);
-  return (
-    <group position={[0, 0.1, 0]}>
-      {stands.map((_, i) => {
-        const angle = (i/16)*Math.PI*2;
-        // Don't put stands where archers/banners are (open path)
-        if (i > 10 && i < 14) return null; 
-        return (
-          <group key={i} position={[Math.cos(angle)*8.5, 0, Math.sin(angle)*8.5]} rotation={[0, -angle, 0]}>
-            {/* Wooden seating tier */}
-            <mesh castShadow receiveShadow position={[0, 0.3, 0]}>
-               <boxGeometry args={[3, 0.6, 1]} />
-               <meshStandardMaterial color="#a0522d" />
-            </mesh>
-            <mesh castShadow receiveShadow position={[0, 0.6, -0.5]}>
-               <boxGeometry args={[3, 0.6, 1]} />
-               <meshStandardMaterial color="#8b4513" />
-            </mesh>
-          </group>
-        )
-      })}
-    </group>
-  );
-}
-
-function Wrestlers() {
-  const w1Ref = useRef<THREE.Group>(null);
-  const w2Ref = useRef<THREE.Group>(null);
-  
-  useFrame((state) => {
-    if (w1Ref.current && w2Ref.current) {
-        // Eagle dance flapping and bobbing
-        w1Ref.current.position.y = Math.sin(state.clock.elapsedTime * 4) * 0.15;
-        w1Ref.current.rotation.z = Math.sin(state.clock.elapsedTime * 2) * 0.1;
-        w2Ref.current.position.y = Math.sin(state.clock.elapsedTime * 4 + Math.PI) * 0.15;
-        w2Ref.current.rotation.z = Math.sin(state.clock.elapsedTime * 2 + Math.PI) * 0.1;
+/** Naadam, the summer festival: wrestling, horse racing and archery. */
+export function NaadamZone() {
+  const { still, flags } = useMemo(() => {
+    const parts: Part[] = [];
+    const cloths = [];
+    // tents behind the field
+    for (const [x, z, c] of [[-5.3, -3.6, '#1f5fa8'], [-1.9, -6.2, '#c8281e'], [2.3, -6.1, '#1f5fa8'], [5.5, -3.3, '#2f8f5b']] as [number, number, string][]) {
+      parts.push({ g: tent(c), p: [x, 0.03, z], r: facing(x, z), s: 0.92 });
     }
-  });
-
-  return (
-    <group position={[0, 0.1, 0]}>
-      {/* Umpire (Zasuul) */}
-      <group position={[0, 0, -3]}>
-        <mesh castShadow position={[0, 0.8, 0]}><cylinderGeometry args={[0.3, 0.4, 1.4, 6]}/><meshStandardMaterial color="#2c3e50"/></mesh>
-        <mesh castShadow position={[0, 1.7, 0]}><sphereGeometry args={[0.2, 4, 4]}/><meshStandardMaterial color="#f5cd79"/></mesh>
-        {/* Zasuul hat */}
-        <mesh castShadow position={[0, 1.9, 0]}><coneGeometry args={[0.3, 0.4, 6]}/><meshStandardMaterial color="#e74c3c"/></mesh>
-        {/* Holding wrestler's hat */}
-        <mesh castShadow position={[0.4, 1, 0.3]} rotation={[Math.PI/4, 0, 0]}><cylinderGeometry args={[0.1, 0.1, 0.6, 6]}/><meshStandardMaterial color="#c0392b"/></mesh>
-        <mesh castShadow position={[0.4, 1.4, 0.4]}><cylinderGeometry args={[0.2, 0.2, 0.1, 6]}/><meshStandardMaterial color="#c0392b"/></mesh>
-      </group>
-
-      {/* Wrestler 1 (Red/Blue Zodog) doing Eagle Dance */}
-      <group ref={w1Ref} position={[-2, 0, 0]} rotation={[0, Math.PI/2, 0]}>
-        {/* Boots (Gutal) */}
-        <mesh castShadow position={[0.2, 0.2, 0]}><cylinderGeometry args={[0.12, 0.1, 0.4, 6]}/><meshStandardMaterial color="#2d3436"/></mesh>
-        <mesh castShadow position={[-0.2, 0.2, 0]}><cylinderGeometry args={[0.12, 0.1, 0.4, 6]}/><meshStandardMaterial color="#2d3436"/></mesh>
-        {/* Briefs (Shuudag) */}
-        <mesh castShadow position={[0, 0.6, 0]}><boxGeometry args={[0.5, 0.4, 0.3]}/><meshStandardMaterial color="#c0392b"/></mesh>
-        {/* Torso/Chest (exposed) */}
-        <mesh castShadow position={[0, 1.0, 0]}><cylinderGeometry args={[0.3, 0.3, 0.6, 6]}/><meshStandardMaterial color="#f5cd79"/></mesh>
-        {/* Jacket (Zodog) sleeves */}
-        <mesh castShadow position={[0.7, 1.1, 0]} rotation={[0, 0, Math.PI/3]}><cylinderGeometry args={[0.15, 0.15, 0.8, 6]}/><meshStandardMaterial color="#c0392b"/></mesh>
-        <mesh castShadow position={[-0.7, 1.1, 0]} rotation={[0, 0, -Math.PI/3]}><cylinderGeometry args={[0.15, 0.15, 0.8, 6]}/><meshStandardMaterial color="#c0392b"/></mesh>
-        {/* Head */}
-        <mesh castShadow position={[0, 1.5, 0]}><sphereGeometry args={[0.25, 4, 4]}/><meshStandardMaterial color="#f5cd79"/></mesh>
-      </group>
-      {/* Wrestler 2 (Blue Zodog) */}
-      <group ref={w2Ref} position={[2, 0, 0]} rotation={[0, -Math.PI/2, 0]}>
-        <mesh castShadow position={[0.2, 0.2, 0]}><cylinderGeometry args={[0.12, 0.1, 0.4, 6]}/><meshStandardMaterial color="#2d3436"/></mesh>
-        <mesh castShadow position={[-0.2, 0.2, 0]}><cylinderGeometry args={[0.12, 0.1, 0.4, 6]}/><meshStandardMaterial color="#2d3436"/></mesh>
-        <mesh castShadow position={[0, 0.6, 0]}><boxGeometry args={[0.5, 0.4, 0.3]}/><meshStandardMaterial color="#2980b9"/></mesh>
-        <mesh castShadow position={[0, 1.0, 0]}><cylinderGeometry args={[0.3, 0.3, 0.6, 6]}/><meshStandardMaterial color="#f5cd79"/></mesh>
-        <mesh castShadow position={[0.7, 1.1, 0]} rotation={[0, 0, Math.PI/3]}><cylinderGeometry args={[0.15, 0.15, 0.8, 6]}/><meshStandardMaterial color="#2980b9"/></mesh>
-        <mesh castShadow position={[-0.7, 1.1, 0]} rotation={[0, 0, -Math.PI/3]}><cylinderGeometry args={[0.15, 0.15, 0.8, 6]}/><meshStandardMaterial color="#2980b9"/></mesh>
-        <mesh castShadow position={[0, 1.5, 0]}><sphereGeometry args={[0.25, 4, 4]}/><meshStandardMaterial color="#f5cd79"/></mesh>
-      </group>
-    </group>
-  );
-}
-
-function Racers() {
-  const racersRef = useRef<THREE.Group>(null);
-  useFrame((state) => {
-    if (racersRef.current) {
-      racersRef.current.rotation.y = state.clock.elapsedTime * 0.4; // Slower gallop
-      
-      // Bobbing motion for individual horses
-      racersRef.current.children.forEach((horse, i) => {
-        horse.position.y = 0.5 + Math.sin(state.clock.elapsedTime * 8 + i) * 0.1;
-      });
+    // spectators sit in a half circle
+    for (let i = 0; i < 25; i++) {
+      const a = Math.PI * (0.98 + (i / 24) * 1.04);
+      const r = 4.15 + (i % 2) * 0.72;
+      const x = Math.cos(a) * r;
+      const z = Math.sin(a) * r * 0.92;
+      parts.push({ g: person({ deel: DEELS[i % 8], sash: i % 3 ? '#e0a526' : '#2f8f5b', pose: i % 4 === 1 ? 'stand' : 'sit', hat: (['pointed', 'scarf', 'fur', 'none'] as const)[i % 4], hatColor: DEELS[(i + 3) % 8] }), p: [x, 0.03, z], r: facing(x, z), s: i % 7 === 3 ? 0.68 : 0.95 });
     }
-  });
-
-  return (
-    <group ref={racersRef} position={[0, 0.1, 0]}>
-      {[0, 1, 2, 3].map(i => {
-        const angle = i * ((Math.PI * 2) / 4);
-        const radius = 13;
-        const horseColor = ["#8c7ae6", "#2f3640", "#d1ccc0", "#a52a2a"][i];
-        const jockeyColor = ["#f1c40f", "#3498db", "#e74c3c", "#9b59b6"][i];
-        
-         return (
-          <group key={i} position={[Math.cos(angle)*radius, 0.5, Math.sin(angle)*radius]} rotation={[0, -angle + Math.PI/2, 0]}>
-             <group scale={0.5} position={[0,0.5,0]}>
-               {/* Body */}
-               <mesh castShadow position={[0, 0, 0]}>
-                 <boxGeometry args={[1.8, 0.8, 0.7]} />
-                 <meshStandardMaterial color={horseColor} />
-               </mesh>
-               {/* Neck */}
-               <mesh castShadow position={[0.8, 0.6, 0]} rotation={[0, 0, Math.PI / 6]}>
-                 <boxGeometry args={[0.8, 0.4, 0.4]} />
-                 <meshStandardMaterial color={horseColor} />
-               </mesh>
-               {/* Head */}
-               <mesh castShadow position={[1.2, 0.9, 0]} rotation={[0, 0, -Math.PI / 6]}>
-                 <boxGeometry args={[0.5, 0.4, 0.35]} />
-                 <meshStandardMaterial color={horseColor} />
-               </mesh>
-               {/* Mane */}
-               <mesh castShadow position={[0.7, 0.8, 0]} rotation={[0, 0, Math.PI / 6]}>
-                 <boxGeometry args={[0.7, 0.1, 0.1]} />
-                 <meshStandardMaterial color="#2c3e50" />
-               </mesh>
-               {/* Tail */}
-               <mesh castShadow position={[-0.9, -0.1, 0]} rotation={[0, 0, -Math.PI / 8]}>
-                 <boxGeometry args={[0.1, 0.8, 0.1]} />
-                 <meshStandardMaterial color="#2c3e50" />
-               </mesh>
-               {/* Legs */}
-               <mesh castShadow position={[0.6, -0.6, 0.2]}>
-                 <boxGeometry args={[0.15, 0.8, 0.15]} />
-                 <meshStandardMaterial color={horseColor} />
-               </mesh>
-               <mesh castShadow position={[0.6, -0.6, -0.2]}>
-                 <boxGeometry args={[0.15, 0.8, 0.15]} />
-                 <meshStandardMaterial color={horseColor} />
-               </mesh>
-               <mesh castShadow position={[-0.6, -0.6, 0.2]}>
-                 <boxGeometry args={[0.15, 0.8, 0.15]} />
-                 <meshStandardMaterial color={horseColor} />
-               </mesh>
-               <mesh castShadow position={[-0.6, -0.6, -0.2]}>
-                 <boxGeometry args={[0.15, 0.8, 0.15]} />
-                 <meshStandardMaterial color={horseColor} />
-               </mesh>
-
-               {/* Child Jockey */}
-               <mesh castShadow position={[-0.2, 0.8, 0]} rotation={[0, 0, Math.PI/8]}>
-                 <cylinderGeometry args={[0.2, 0.2, 0.8, 6]} />
-                 <meshStandardMaterial color={jockeyColor} />
-               </mesh>
-               {/* Jockey Head */}
-               <mesh castShadow position={[-0.4, 1.3, 0]}>
-                 <sphereGeometry args={[0.3, 4, 4]} />
-                 <meshStandardMaterial color="#f5cd79" />
-               </mesh>
-               {/* Jockey Hat/Bandana */}
-               <mesh castShadow position={[-0.4, 1.45, 0]}>
-                 <cylinderGeometry args={[0.3, 0.3, 0.15, 6]} />
-                 <meshStandardMaterial color={jockeyColor} />
-               </mesh>
-             </group>
-          </group>
-        )
-      })}
-    </group>
-  );
-}
-
-function Banners() {
-  const flagsRef = useRef<THREE.Group>(null);
-  useFrame((state) => {
-    if (flagsRef.current) {
-        flagsRef.current.children.forEach((flagGroup, i) => {
-            const cloth = flagGroup.children[1];
-            if (cloth) cloth.rotation.y = Math.sin(state.clock.elapsedTime * 3 + i) * 0.3;
-        });
+    // the wrestlers' seconds
+    parts.push(
+      { g: person({ deel: '#1f5fa8', pose: 'greet', hatColor: '#c8281e' }), p: [-1.9, 0.03, -0.6], r: [0, 1.3, 0] },
+      { g: person({ deel: '#8c2f1b', pose: 'greet', hatColor: '#1f5fa8' }), p: [1.5, 0.03, -1.5], r: [0, -0.8, 0] }
+    );
+    // archers on the left, a wall of small leather targets on the right
+    [['#a8324a', 4.7, 'scarf'], ['#27408b', 5.4, 'pointed'], ['#2f8f5b', 6.1, 'pointed']].forEach(([deel, z, hat]) => parts.push({ g: person({ deel: deel as string, hat: hat as 'scarf', hatColor: deel as string, pose: 'bow' }), p: [-5.2 + (Number(z) - 4.7) * 0.5, 0.03, Number(z)], r: [0, Math.PI / 2 - 0.02, 0] }));
+    for (let i = 0; i < 24; i++) {
+      const row = Math.floor(i / 12);
+      parts.push({ g: cyl(0.085, 0.085, 0.16, 10), c: i % 12 > 3 && i % 12 < 8 ? '#c8281e' : '#c9a36a', p: [5.1, 0.12 + row * 0.165, 4.25 + (i % 12) * 0.185] });
     }
-  });
-
-  const flags = useMemo(() => Array.from({length: 12}), []);
-  return (
-    <group ref={flagsRef} position={[0, 0.1, 0]}>
-      {flags.map((_, i) => {
-        const angle = (i/12)*Math.PI*2;
-        return (
-          <group key={i} position={[Math.cos(angle)*7.5, 0, Math.sin(angle)*7.5]}>
-            <mesh position={[0, 1.5, 0]} castShadow>
-               <cylinderGeometry args={[0.05, 0.05, 3, 6]} />
-               <meshStandardMaterial color="#7f8c8d" />
-            </mesh>
-            <mesh position={[0.5, 2.5, 0]} castShadow>
-               <planeGeometry args={[1, 0.6]} />
-               <meshStandardMaterial color={["#e74c3c", "#3498db", "#f1c40f", "#2ecc71", "#9b59b6"][i%5]} side={THREE.DoubleSide} />
-            </mesh>
-          </group>
-        )
-      })}
-    </group>
-  );
-}
-
-function Archers() {
-  // Surs targets are small leather cylinders stacked on the ground
-  const surs = useMemo(() => Array.from({length: 10}), []);
-
-  return (
-    <group position={[0, 0.1, 0]}>
-      <group position={[-5, 0, -8]}>
-         {/* Sur Targets (leather cylinders in a row) */}
-         {surs.map((_, i) => (
-           <mesh key={i} castShadow position={[0, 0.15, -4 + i*0.3]}>
-              <cylinderGeometry args={[0.1, 0.1, 0.3, 6]} />
-              <meshStandardMaterial color="#8b4513" />
-           </mesh>
-         ))}
-         
-         {/* Archer in Deel and Hat */}
-         <mesh castShadow position={[0, 0.7, 0]}><cylinderGeometry args={[0.3, 0.4, 1.4, 6]}/><meshStandardMaterial color="#2980b9"/></mesh>
-         {/* Archer Hat (Loovuuz or Malgai) */}
-         <mesh castShadow position={[0, 1.5, 0]}><sphereGeometry args={[0.2, 4, 4]}/><meshStandardMaterial color="#f5cd79"/></mesh>
-         <mesh castShadow position={[0, 1.8, 0]}><coneGeometry args={[0.25, 0.3, 6]}/><meshStandardMaterial color="#e74c3c"/></mesh>
-         {/* Bow */}
-         <mesh castShadow position={[0.4, 1.1, -0.4]} rotation={[0, Math.PI/2, Math.PI/6]}>
-            <torusGeometry args={[0.5, 0.05, 4, 16, Math.PI]} />
-            <meshStandardMaterial color="#8e44ad" />
-         </mesh>
-      </group>
-    </group>
-  );
-}
-
-function Crowd() {
-  const people = useMemo(() => Array.from({length: 25}), []);
-  return (
-    <group position={[0, 0.1, 0]}>
-       {people.map((_, i) => {
-         const angle = (i/25)*Math.PI*2 + 0.2;
-         const dist = 8.5; // Sitting in stands
-         
-         // Leave front gap open
-         if (angle > Math.PI*1.2 && angle < Math.PI*1.8) return null;
-
-         return (
-           <group key={i} position={[Math.cos(angle)*dist, 0.8, Math.sin(angle)*dist]} rotation={[0, -angle + Math.PI/2, 0]}>
-              <mesh castShadow><boxGeometry args={[0.3, 0.6, 0.3]} /><meshStandardMaterial color={["#1abc9c", "#9b59b6", "#e67e22", "#34495e"][i%4]}/></mesh>
-              <mesh castShadow position={[0, 0.4, 0]}><sphereGeometry args={[0.15, 4, 4]}/><meshStandardMaterial color="#f5cd79"/></mesh>
-           </group>
-         )
-       })}
-    </group>
-  )
-}
-
-function Musicians() {
-  return (
-    <group position={[6, 0.1, 8]} rotation={[0, -Math.PI/6, 0]}>
-      {/* Musician seated */}
-      <mesh castShadow position={[0, 0.4, 0]}><boxGeometry args={[0.5, 0.8, 0.5]}/><meshStandardMaterial color="#8e44ad"/></mesh>
-      <mesh castShadow position={[0, 0.9, 0]}><sphereGeometry args={[0.2, 4, 4]}/><meshStandardMaterial color="#f5cd79"/></mesh>
-      {/* Morin Khuur (Horse-head Fiddle) */}
-      <mesh castShadow position={[0.2, 0.7, 0.4]} rotation={[Math.PI/6, 0, 0]}>
-        <boxGeometry args={[0.3, 0.3, 0.1]}/>
-        <meshStandardMaterial color="#c0392b"/>
-      </mesh>
-      <mesh castShadow position={[0.2, 1.2, 0.4]} rotation={[Math.PI/6, 0, 0]}>
-        <cylinderGeometry args={[0.02, 0.02, 0.8, 6]}/>
-        <meshStandardMaterial color="#c0392b"/>
-      </mesh>
-    </group>
-  );
-}
-
-function ColorfulGers() {
-  return (
-    <group position={[0, 0.1, 0]}>
-      <Ger position={[9, 0, 5]} color="#e74c3c" />
-      <Ger position={[-9, 0, 5]} color="#3498db" />
-      <Ger position={[0, 0, 10]} color="#f1c40f" />
-    </group>
-  );
-}
-
-function Ger({ position, color }: { position: [number, number, number], color: string }) {
-  return (
-    <group position={position}>
-      <mesh castShadow receiveShadow position={[0, 1, 0]}>
-        <cylinderGeometry args={[2, 2, 2, 6]} />
-        <meshStandardMaterial color="#f5f6fa" roughness={0.9} />
-      </mesh>
-      <mesh castShadow receiveShadow position={[0, 2.5, 0]}>
-        <coneGeometry args={[2.2, 1, 6]} />
-        <meshStandardMaterial color="#f5f6fa" roughness={0.9} />
-      </mesh>
-      {/* Colorful Trim */}
-      <mesh position={[0, 0.2, 0]}>
-        <cylinderGeometry args={[2.05, 2.05, 0.2, 6]} />
-        <meshStandardMaterial color={color} />
-      </mesh>
-      <mesh position={[0, 1.9, 0]}>
-        <cylinderGeometry args={[2.05, 2.05, 0.2, 6]} />
-        <meshStandardMaterial color={color} />
-      </mesh>
-    </group>
-  );
-}
-
-function FestivalDust({ count }: { count: number }) {
-  const pointsRef = useRef<THREE.Points>(null);
-  
-  const particlesPosition = useMemo(() => {
-    const positions = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-        positions[i * 3] = (Math.random() - 0.5) * 30;     
-        positions[i * 3 + 1] = Math.random() * 8;          
-        positions[i * 3 + 2] = (Math.random() - 0.5) * 30; 
+    parts.push({ g: person({ deel: '#6a4a8c', pose: 'greet' }), p: [5.5, 0.03, 3.4], r: [0, -1.4, 0] }, { g: person({ deel: '#d98a1f', pose: 'greet', hat: 'fur' }), p: [5.5, 0.03, 7.0], r: [0, -1.8, 0] });
+    // music
+    parts.push({ g: person({ deel: '#6a4a8c', pose: 'play' }), p: [3.6, 0.03, 1.7], r: [0, -1.9, 0] }, { g: morinKhuur(), p: [3.3, 0.14, 1.62], r: [-0.12, -1.9, 0.08], s: 0.52 });
+    // flags around the field
+    for (let i = 0; i < 18; i++) {
+      const a = (i / 18) * Math.PI * 2 + 0.17;
+      const x = Math.cos(a) * 7.7;
+      const z = Math.sin(a) * 7.7;
+      if (z > 4.2 && Math.abs(x) < 6) continue;
+      parts.push(limb([x, 0, z], [x, 2.9, z], 0.04, 0.03, '#d9cdb8', 6), { g: ball(0.06, 8), c: '#d9a520', p: [x, 2.94, z] });
+      cloths.push(cloth(0.95, 0.55, FLAGS[i % 5], [x, 2.58, z], [0, 0.5, 0]));
     }
-    return positions;
-  }, [count]);
-
-  useFrame((state) => {
-    if (pointsRef.current) {
-      const positions = pointsRef.current.geometry.attributes.position.array as Float32Array;
-      for (let i = 0; i < count; i++) {
-        positions[i * 3 + 1] += 0.02; 
-        if (positions[i * 3 + 1] > 8) {
-           positions[i * 3 + 1] = 0;
-           positions[i * 3] = (Math.random() - 0.5) * 30;
-           positions[i * 3 + 2] = (Math.random() - 0.5) * 30;
-        }
-      }
-      pointsRef.current.geometry.attributes.position.needsUpdate = true;
-    }
-  });
+    return { still: sculpt(parts), flags: mergeCloth(cloths) };
+  }, []);
 
   return (
-    <points ref={pointsRef}>
-      <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          count={count}
-          array={particlesPosition}
-          itemSize={3}
-        />
-      </bufferGeometry>
-      <pointsMaterial
-        size={0.15}
-        color="#f1c40f"
-        transparent
-        opacity={0.6}
-        blending={THREE.AdditiveBlending}
-      />
-    </points>
+    <group>
+      <mesh geometry={still} material={clay} castShadow receiveShadow />
+      <mesh geometry={flags} material={clothMat} castShadow />
+      <Clinch position={[-0.2, 0.03, 0.2]} />
+      <EagleDancer position={[2.1, 0.03, -0.2]} />
+      <RidersOnTrack riders={RIDERS} radius={TRACK} speed={0.3} />
+    </group>
   );
 }

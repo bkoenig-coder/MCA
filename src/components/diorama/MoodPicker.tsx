@@ -8,7 +8,7 @@ const ICONS = { dawn: Sunrise, day: Sun, sunset: Sunset, night: Moon };
 export function MoodPicker({ mood, onChange, className = '' }: { mood: Mood; onChange: (m: Mood) => void; className?: string }) {
   const { t } = useTranslation();
   return (
-    <div className={`flex items-center gap-1 p-1 rounded-full bg-black/40 backdrop-blur-md border border-white/20 shadow-lg ${className}`} role="radiogroup">
+    <div className={`flex items-center gap-1 p-1 rounded-full bg-black/40 backdrop-blur-md border border-white/20 shadow-lg ${className}`} role="radiogroup" aria-label={t('siteUi.diorama.timeOfDay')}>
       {MOOD_LIST.map((m) => {
         const Icon = ICONS[m];
         const active = m === mood;
@@ -19,12 +19,13 @@ export function MoodPicker({ mood, onChange, className = '' }: { mood: Mood; onC
             role="radio"
             aria-checked={active}
             onClick={() => onChange(m)}
+            aria-label={t(`siteUi.diorama.mood.${m}`)}
             title={t(`siteUi.diorama.mood.${m}`)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+            className={`flex items-center gap-1.5 min-w-10 min-h-10 justify-center px-3 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
               active ? 'bg-white text-slate-900' : 'text-white/85 hover:bg-white/15'
             }`}
           >
-            <Icon size={14} />
+            <Icon size={16} aria-hidden="true" />
             <span className="hidden sm:inline">{t(`siteUi.diorama.mood.${m}`)}</span>
           </button>
         );
