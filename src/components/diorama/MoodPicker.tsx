@@ -5,11 +5,23 @@ import { MOOD_LIST, type Mood } from './atmosphere/moods';
 
 const ICONS = { dawn: Sunrise, day: Sun, sunset: Sunset, night: Moon };
 
-/** Time-of-day switch shown on top of the 3D scene. */
+/** Time-of-day switch shown on top of the 3D scene. On phones it is one button that goes on to the next time of day, so it covers no island. */
 export function MoodPicker({ mood, onChange, className = '' }: { mood: Mood; onChange: (m: Mood) => void; className?: string }) {
   const { t } = useTranslation();
+  const Now = ICONS[mood];
+  const label = `${t('siteUi.diorama.timeOfDay')}: ${t(`siteUi.diorama.mood.${mood}`)}`;
   return (
-    <div className={cn('on-black flex', className)} role="radiogroup" aria-label={t('siteUi.diorama.timeOfDay')}>
+    <>
+    <button
+      type="button"
+      onClick={() => onChange(MOOD_LIST[(MOOD_LIST.indexOf(mood) + 1) % MOOD_LIST.length])}
+      aria-label={label}
+      title={label}
+      className={cn('on-black grid h-12 w-12 place-items-center sm:hidden', className)}
+    >
+      <Now size={22} aria-hidden="true" />
+    </button>
+    <div className={cn('on-black flex max-sm:hidden', className)} role="radiogroup" aria-label={t('siteUi.diorama.timeOfDay')}>
       {MOOD_LIST.map((m) => {
         const Icon = ICONS[m];
         const active = m === mood;
@@ -30,5 +42,6 @@ export function MoodPicker({ mood, onChange, className = '' }: { mood: Mood; onC
         );
       })}
     </div>
+    </>
   );
 }

@@ -129,6 +129,21 @@
   }
 }
 
+/* The partners' logos move past: half of the track is one full row, so the second row takes the place of the first. */
+.logo-row {
+  animation: logo-row 36s linear infinite;
+}
+.logo-row:hover,
+.logo-row:focus-within {
+  animation-play-state: paused;
+}
+@keyframes logo-row {
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-row { animation: none; }
+}
+
 /* The menu bar lies on the photo at the top of a page. Once the page is scrolled, or if it has no such photo, the bar is black. */
 .site-bar {
   background-color: #000;
