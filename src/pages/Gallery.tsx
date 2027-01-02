@@ -100,7 +100,7 @@ export default function Gallery() {
                       <div className="pt-5 px-1">
                         <span className="text-sm font-medium text-brand-gold-deep">{dCat}</span>
                         <h3 className="mt-1 text-2xl md:text-3xl font-serif text-brand-ink group-hover:text-brand-blue transition-colors">{dTitle}</h3>
-                        <p className="mt-1.5 text-sm text-slate-600">{[dArtist && `${t('gallery.by')} ${dArtist}`, art.year].filter(Boolean).join(' • ')}</p>
+                        <p className="mt-1.5 text-base text-slate-600">{[dArtist && `${t('gallery.by')} ${dArtist}`, art.year].filter(Boolean).join(' • ')}</p>
                       </div>
                     </Link>
                   </motion.div>

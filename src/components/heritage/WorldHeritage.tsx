@@ -24,7 +24,7 @@ export default function WorldHeritage() {
       <MeanderBand />
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 md:py-24 grid lg:grid-cols-12 gap-10 lg:gap-16">
         <div className="lg:col-span-5 self-start">
-          <SectionHeading dark eyebrow={p('eyebrow')} title={p('title')} intro={p('intro')} />
+          <SectionHeading dark title={p('title')} intro={p('intro')} />
           <a href="https://whc.unesco.org/en/statesparties/mn" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-7 min-h-11 font-semibold text-brand-gold hover:text-white transition-colors">
             {p('link')} <ExternalLink size={16} aria-hidden="true" />
           </a>

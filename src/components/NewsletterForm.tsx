@@ -62,7 +62,7 @@ export default function NewsletterForm({ variant = 'dark' }: NewsletterFormProps
         <button 
           type="submit"
           disabled={status === 'loading' || status === 'success'}
-          className={`px-10 py-4 rounded-full text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center min-w-[140px] ${
+          className={`px-10 py-4 rounded-full text-[15px]   font-semibold transition-all flex items-center justify-center min-w-[140px] ${
             isDark
               ? 'bg-brand-gold text-brand-ink hover:bg-white disabled:bg-white/50'
               : 'bg-brand-ink text-white hover:bg-brand-gold disabled:bg-brand-ink/50'

@@ -46,7 +46,7 @@ export default function MemberDetails() {
     return (
       <div className={`${PAGE_TOP} pb-24 min-h-[60vh] flex flex-col items-center justify-center bg-white px-6`}>
         <h1 className="text-3xl font-serif text-brand-ink mb-6">{t('pagesMisc.team.notFound')}</h1>
-        <Link to="/about" className="flex items-center gap-2 text-brand-gold-deep hover:text-brand-ink transition-colors font-sans uppercase tracking-widest text-xs font-bold">
+        <Link to="/about" className="flex items-center gap-2 text-brand-gold-deep hover:text-brand-ink transition-colors font-sans text-[15px] font-semibold">
           <ArrowLeft size={16} /> {t('pagesMisc.team.back')}
         </Link>
       </div>
@@ -82,7 +82,7 @@ export default function MemberDetails() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="md:col-span-7 pt-4"
           >
-            <div className="text-xs text-brand-gold-deep font-semibold tracking-[0.18em] uppercase mb-4">
+            <div className="text-[15px] text-brand-gold-deep font-semibold mb-4">
               {member.role}
             </div>
             
@@ -95,7 +95,7 @@ export default function MemberDetails() {
             </p>
             
             <div className="mb-12">
-              <h3 className="text-xs uppercase tracking-[0.2em] font-sans font-bold text-brand-ink mb-4">{t('pagesMisc.team.coreFocus')}</h3>
+              <h3 className="text-[15px] font-sans font-semibold text-brand-ink mb-4">{t('pagesMisc.team.coreFocus')}</h3>
               <div className="flex flex-wrap gap-2">
                 {member.skills.map(skill => (
                   <span key={skill} className="px-4 py-2 border border-brand-ink/10 rounded-full text-sm text-brand-ink/80 bg-white">

@@ -125,7 +125,7 @@ function Details({ tradition, onClose }: { tradition: Tradition; onClose: () => 
             </span>
           </div>
           <div className="p-6 sm:p-9">
-            <p className="text-sm font-medium text-brand-gold-deep mb-1.5">{t(`heritagePage.trad.cat.${tradition.category}`)}</p>
+            <p className="text-base font-medium text-brand-gold-deep mb-1.5">{t(`heritagePage.trad.cat.${tradition.category}`)}</p>
             <h3 className="text-3xl sm:text-4xl font-serif text-brand-ink leading-tight">{name}</h3>
             <p className="mt-4 text-lg text-slate-700 leading-relaxed">{text('text')}</p>
             <p className="mt-4 text-base text-slate-600 leading-relaxed">{text('more')}</p>
@@ -167,7 +167,7 @@ export default function Traditions() {
   return (
     <section id="traditions" className="scroll-mt-36 bg-brand-paper py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <SectionHeading eyebrow={t('heritagePage.trad.eyebrow')} title={t('heritagePage.trad.title')} intro={t('heritagePage.trad.intro')} />
+        <SectionHeading title={t('heritagePage.trad.title')} intro={t('heritagePage.trad.intro')} />
 
         <div role="group" aria-label={t('heritagePage.trad.filter')} className="flex flex-wrap gap-2 mt-8 mb-8">
           {CATEGORIES.map((c) => (

@@ -29,7 +29,7 @@ export default function DioramaCanvas({ full = false, overPicture = false }: { f
     return () => io.disconnect();
   }, []);
 
-  if (!supported) return <div className={full ? 'h-full pt-[78px] sm:pt-[126px] xl:pt-[152px]' : 'h-full'}><TourAsText /></div>;
+  if (!supported) return <div className={full ? 'h-full pt-[82px] sm:pt-[132px] xl:pt-[160px]' : 'h-full'}><TourAsText /></div>;
 
   return (
     // the page of its own starts right below the site menu

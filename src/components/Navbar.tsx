@@ -1,4 +1,4 @@
-import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Globe, LogIn, LogOut, User as UserIcon, ChevronDown, Calendar, ArrowRight, Info, Newspaper, Image as ImageIcon, Heart, Mail, Compass, Shield, Award, ChevronRight, Linkedin, Instagram, Facebook, ArrowLeft, ChevronLeft, Briefcase } from 'lucide-react';
 import { toast } from 'sonner';
@@ -44,13 +44,6 @@ export default function Navbar() {
   const overlayRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  });
 
   const navItems = [
     { name: t('nav.about'), path: '/about', icon: Info },
@@ -168,7 +161,7 @@ export default function Navbar() {
       {/* Skip link: first stop for keyboard users */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[200] focus:rounded-md focus:bg-brand-gold focus:px-4 focus:py-2.5 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.12em] focus:text-[#0A1128] focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[200] focus:rounded-md focus:bg-brand-gold focus:px-4 focus:py-2.5 focus:text-xs focus:font-semibold focus:uppercase focus:tracking-[0.12em] focus:text-[#0A2A5C] focus:shadow-lg"
       >
         {t('siteUi.nav.skipToContent')}
       </a>
@@ -180,7 +173,7 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            className="text-[#0A1128] py-2 overflow-hidden border-b border-[#AA7C11]/30 relative z-[120] shadow-[0_2px_8px_rgba(0,0,0,0.15)]"
+            className="text-[#0A2A5C] py-2 overflow-hidden border-b border-[#AA7C11]/30 relative z-[120] shadow-[0_2px_8px_rgba(0,0,0,0.15)]"
             style={{
               backgroundImage: 'linear-gradient(135deg, #AA7C11 0%, #D4AF37 25%, #FFF2B2 50%, #E6C280 75%, #AA7C11 100%)',
             }}
@@ -196,21 +189,21 @@ export default function Navbar() {
                   to={`/events/${nextEvent.id}`}
                   aria-hidden={i > 0 ? true : undefined}
                   tabIndex={i > 0 ? -1 : undefined}
-                  className="flex items-center gap-8 px-8 group transition-all duration-500 text-[#0A1128] hover:text-[#0A1128]/80"
+                  className="flex items-center gap-8 px-8 group transition-all duration-500 text-[#0A2A5C] hover:text-[#0A2A5C]/80"
                 >
                   <div className="flex items-center gap-3">
-                    <Calendar size={12} className="text-[#0A1128] opacity-90" />
-                    <span className="text-xs uppercase tracking-[0.3em] font-extrabold text-[#0A1128]/90">
+                    <Calendar size={12} className="text-[#0A2A5C] opacity-90" />
+                    <span className="text-[15px] font-semibold text-[#0A2A5C]/90">
                       {t('events.nextUpcoming')}: <span className="text-black font-black italic">{nextEvent.title}</span>
                     </span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="text-xs uppercase tracking-[0.3em] font-extrabold text-[#0A1128]/80">
+                    <span className="text-[15px] font-semibold text-[#0A2A5C]/80">
                       {longDate(nextEvent.date, t('common.locale'))}
                     </span>
-                    <ArrowRight size={10} className="group-hover:translate-x-1.5 transition-transform text-[#0A1128]" />
+                    <ArrowRight size={10} className="group-hover:translate-x-1.5 transition-transform text-[#0A2A5C]" />
                   </div>
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#0A1128]/60 mx-4" />
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#0A2A5C]/60 mx-4" />
                 </Link>
               ))}
             </div>
@@ -220,12 +213,10 @@ export default function Navbar() {
 
       {/* Top Utility Bar (Mobile & Desktop) */}
       <div className={cn(
-        "bg-gradient-to-r from-[#0A1128] via-[#11224d] to-[#0A1128] text-white/80 transition-all duration-500 border-b border-brand-gold/40 relative z-[130] overflow-visible",
+        "carpet-field text-white transition-all duration-500 relative z-[130] overflow-visible",
         scrolled ? "h-0 opacity-0 pointer-events-none overflow-hidden" : "hidden sm:flex h-11 items-center"
       )}>
-        <span aria-hidden="true" className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-brand-gold/70 to-transparent" />
-        <MeanderBand tone="ghost" className="absolute inset-x-0 top-1/2 -translate-y-1/2 bg-white/[0.04] pointer-events-none" />
-        <div className="max-w-[1600px] w-full mx-auto px-4 md:px-10 2xl:px-16 grid grid-cols-[1fr_auto_1fr] items-center h-full text-xs uppercase tracking-[0.18em] font-sans font-bold select-none min-w-0 relative">
+        <div className="max-w-[1600px] w-full mx-auto px-4 md:px-10 2xl:px-16 grid grid-cols-[1fr_auto_1fr] items-center h-full text-[15px] font-sans font-semibold select-none min-w-0 relative">
           <div aria-hidden="true" />
 
           {/* Centre: the banner. Austria | title | Mongolia */}
@@ -235,7 +226,7 @@ export default function Navbar() {
             </FlagTile>
             <span aria-hidden="true" className="lg:hidden h-px w-10 bg-gradient-to-r from-brand-gold/80 to-transparent" />
             <span aria-hidden="true" className="hidden 2xl:block h-px w-12 bg-gradient-to-r from-transparent to-brand-gold/80" />
-            <span className="hidden lg:flex items-center gap-3 text-xs tracking-[0.22em] uppercase whitespace-nowrap">
+            <span className="hidden lg:flex items-center gap-3 text-[15px] whitespace-nowrap">
               <span className="font-semibold text-brand-gold">{t('siteUi.nav.bannerPrefix')}</span>
               <span aria-hidden="true" className="h-3.5 w-px bg-brand-gold/60 shrink-0" />
               <span className="font-medium text-white">{t('siteUi.nav.bannerTitle')}</span>
@@ -269,7 +260,7 @@ export default function Navbar() {
                     initial={{ opacity: 0, y: 10, scale: 0.95 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    className="absolute right-0 mt-2 w-44 bg-[#0A1128]/95 backdrop-blur-md rounded-lg shadow-2xl border border-white/10 overflow-hidden z-50 p-1.5"
+                    className="absolute right-0 mt-2 w-44 bg-[#0A2A5C]/95 backdrop-blur-md rounded-lg shadow-2xl border border-white/10 overflow-hidden z-50 p-1.5"
                   >
                     {languages.map((lang) => (
                       <button
@@ -280,7 +271,7 @@ export default function Navbar() {
                           setIsLangOpen(false);
                         }}
                         className={cn(
-                          'w-full flex items-center justify-between px-3.5 py-2.5 rounded text-xs uppercase tracking-widest hover:bg-white/5 transition-all text-left',
+                          'w-full flex items-center justify-between px-3.5 py-2.5 rounded text-[15px] hover:bg-white/5 transition-all text-left',
                           i18n.language?.startsWith(lang.code) ? 'text-[#C5A059] font-black bg-white/10' : 'text-white/70'
                         )}
                       >
@@ -340,15 +331,15 @@ export default function Navbar() {
           'transition-all duration-500 px-4 md:px-10 2xl:px-16 relative w-full bg-white',
           isOpen ? 'z-[155]' : 'z-[120]',
           scrolled 
-            ? 'py-2 shadow-[0_4px_30px_rgba(0,0,0,0.04)] border-b border-brand-gold/15 bg-white/95'
-            : 'py-2.5 border-b border-[#0F0F0F]/5',
+            ? 'py-2'
+            : 'py-2.5',
           isOpen && 'border-b-0 bg-white'
         )}
       >
         <div className="max-w-[1600px] w-full mx-auto flex items-center justify-between relative xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-0">
           
           {/* Left Nav Links (Desktop only) */}
-          <div className="hidden xl:flex items-center justify-end gap-6 2xl:gap-8 pr-8 2xl:pr-10">
+          <div className="hidden xl:flex items-center justify-end gap-4 min-[85rem]:gap-6 2xl:gap-8 pr-5 min-[85rem]:pr-8 2xl:pr-10">
             {navItems.filter(item => ['/about', '/events', '/membership', '/news'].includes(item.path)).map((item) => {
               const isActive = location.pathname === item.path;
               return (
@@ -357,7 +348,7 @@ export default function Navbar() {
                   to={item.path}
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
-                    "group text-xs uppercase tracking-[0.1em] font-sans font-semibold transition-colors duration-300 relative py-2 whitespace-nowrap",
+                    "group text-[14.5px] min-[85rem]:text-[15px] font-sans font-semibold transition-colors duration-300 relative py-2 whitespace-nowrap",
                     isActive ? "text-[#0066B3]" : "text-slate-700 hover:text-[#0066B3]"
                   )}
                 >
@@ -386,7 +377,7 @@ export default function Navbar() {
           </Link>
 
           {/* Right Nav Links & Actions (Desktop only) */}
-          <div className="hidden xl:flex items-center gap-6 2xl:gap-8 pl-8 2xl:pl-10 min-w-0">
+          <div className="hidden xl:flex items-center gap-4 min-[85rem]:gap-6 2xl:gap-8 pl-5 min-[85rem]:pl-8 2xl:pl-10 min-w-0">
             {navItems.filter(item => ['/gallery', '/impact', '/contact', '/heritage'].includes(item.path)).map((item) => {
               const isActive = location.pathname === item.path;
               return (
@@ -395,7 +386,7 @@ export default function Navbar() {
                   to={item.path}
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
-                    "group text-xs uppercase tracking-[0.1em] font-sans font-semibold transition-colors duration-300 relative py-2 whitespace-nowrap",
+                    "group text-[14.5px] min-[85rem]:text-[15px] font-sans font-semibold transition-colors duration-300 relative py-2 whitespace-nowrap",
                     isActive ? "text-[#0066B3]" : "text-slate-700 hover:text-[#0066B3]"
                   )}
                 >
@@ -413,12 +404,12 @@ export default function Navbar() {
               );
             })}
 
-            <div className="ml-auto flex items-center gap-3">
+            <div className="ml-auto flex items-center gap-2 min-[85rem]:gap-3">
               {/* The one action most visitors are here for, always in reach */}
               {!location.pathname.startsWith('/membership') && (
                 <Link
                   to="/membership"
-                  className="inline-flex items-center rounded-lg border border-brand-gold bg-brand-gold/10 px-4 py-2.5 text-xs uppercase tracking-[0.1em] font-semibold text-[#0A1128] transition-colors duration-300 hover:bg-brand-gold"
+                  className="inline-flex items-center rounded-lg border border-brand-gold bg-brand-gold/10 px-4 py-2.5 text-[15px] font-semibold text-[#0A2A5C] transition-colors duration-300 hover:bg-brand-gold"
                 >
                   {t('siteUi.nav.badgeJoin')}
                 </Link>
@@ -429,7 +420,7 @@ export default function Navbar() {
                 aria-expanded={isOpen}
                 aria-controls="site-menu"
                 aria-label={isOpen ? t('siteUi.nav.closeMenu') : t('siteUi.nav.openMenu')}
-                className="flex items-center gap-2 text-xs uppercase tracking-[0.1em] font-semibold py-2.5 px-4 rounded-lg bg-[#0A1128] text-white hover:bg-[#0066B3] transition-colors duration-300"
+                className="flex items-center gap-2 text-[15px] font-semibold py-2.5 px-4 rounded-lg bg-[#0A2A5C] text-white hover:bg-[#0066B3] transition-colors duration-300"
               >
                 {isOpen ? <X size={14} className="text-[#C5A059]" /> : <Menu size={14} className="text-[#C5A059]" />}
                 <span className="hidden 2xl:inline">{isOpen ? t('siteUi.nav.close') : t('siteUi.nav.menu')}</span>
@@ -466,7 +457,7 @@ export default function Navbar() {
 
             {/* Burger Trigger */}
             <button 
-              className="w-10 h-10 sm:w-11 sm:h-11 transition-all duration-300 text-white rounded bg-[#0A1128] hover:bg-neutral-800 active:scale-95 flex items-center justify-center shadow-sm"
+              className="w-10 h-10 sm:w-11 sm:h-11 transition-all duration-300 text-white rounded bg-[#0A2A5C] hover:bg-neutral-800 active:scale-95 flex items-center justify-center shadow-sm"
               onClick={() => setIsOpen(!isOpen)}
               data-menu-toggle
               aria-expanded={isOpen}
@@ -511,7 +502,7 @@ export default function Navbar() {
                         const nextLang = languages[nextIndex];
                         i18n.changeLanguage(nextLang.code);
                       }}
-                      className="w-10 h-10 rounded-full border flex items-center justify-center text-xs transition-all duration-300 bg-[#0A1128]/5 hover:bg-[#0A1128]/10 text-brand-ink border-brand-ink/5 shadow-sm active:scale-90"
+                      className="w-10 h-10 rounded-full border flex items-center justify-center text-xs transition-all duration-300 bg-[#0A2A5C]/5 hover:bg-[#0A2A5C]/10 text-brand-ink border-brand-ink/5 shadow-sm active:scale-90"
                       title={t('siteUi.nav.changeLanguage')}
                       aria-label={t('siteUi.nav.changeLanguage')}
                     >
@@ -523,7 +514,7 @@ export default function Navbar() {
                       ref={closeBtnRef}
                       onClick={() => setIsOpen(false)}
                       aria-label={t('siteUi.nav.closeMenu')}
-                      className="group flex items-center gap-2 min-h-10 text-xs md:text-xs uppercase tracking-[0.18em] font-sans font-black text-white bg-[#0A1128] hover:bg-[#0066B3] transition-all py-2.5 px-3.5 sm:px-4.5 rounded shadow-sm hover:shadow active:scale-95"
+                      className="group flex items-center gap-2 min-h-10 text-[15px] font-sans font-semibold text-white bg-[#0A2A5C] hover:bg-[#0066B3] transition-all py-2.5 px-3.5 sm:px-4.5 rounded shadow-sm hover:shadow active:scale-95"
                     >
                       <X size={13} className="text-[#C5A059]" />
                       <span className="hidden min-[400px]:inline">{t('siteUi.nav.close')}</span>
@@ -547,7 +538,7 @@ export default function Navbar() {
                   
                   {/* Left Column: Menu Links */}
                   <div className="flex flex-col justify-start lg:border-r border-brand-ink/10 lg:pr-12 text-left">
-                     <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep mb-3 lg:mb-4 block">
+                     <span className="text-[15px] font-semibold text-brand-gold-deep mb-3 lg:mb-4 block">
                         {t('footer.navTitle')}
                      </span>
                      <div className="flex flex-col">
@@ -565,12 +556,12 @@ export default function Navbar() {
                                  to={item.path}
                                  onClick={() => setIsOpen(false)}
                                  aria-current={isActive ? 'page' : undefined}
-                                 className="group flex items-center justify-between w-full relative py-2 sm:py-3.5 border-b border-brand-ink/5 hover:bg-[#0A1128]/5 px-2 rounded-md transition-all"
+                                 className="group flex items-center justify-between w-full relative py-2 sm:py-3.5 border-b border-brand-ink/5 hover:bg-[#0A2A5C]/5 px-2 rounded-md transition-all"
                                >
                                  <div className="flex items-center gap-3.5">
                                    <span className={cn("font-serif text-sm w-6 tabular-nums transition-colors duration-300", isActive ? "text-[#0066B3]" : "text-brand-gold")}>{String(idx + 1).padStart(2, '0')}</span>
                                    <span className={cn(
-                                     "font-serif font-medium text-[#0A1128] text-xl sm:text-2xl tracking-normal leading-none transition-all duration-300",
+                                     "font-serif font-medium text-[#0A2A5C] text-xl sm:text-2xl tracking-normal leading-none transition-all duration-300",
                                      isActive ? "text-[#0066B3] translate-x-1" : "text-brand-ink group-hover:text-[#0066B3] group-hover:translate-x-1"
                                    )}>
                                      {item.name}
@@ -578,17 +569,17 @@ export default function Navbar() {
                                  </div>
                                  <div className="flex items-center gap-2">
                                    {item.path === '/events' && (
-                                     <span className="text-xs bg-[#C5A059]/15 text-[#8a6b2a] px-2 py-0.5 rounded uppercase tracking-[0.1em] font-sans font-semibold">
+                                     <span className="text-[15px] bg-[#C5A059]/15 text-[#8a6b2a] px-2 py-0.5 rounded font-sans font-semibold">
                                        {t('siteUi.nav.badgeUpcoming')}
                                      </span>
                                    )}
                                    {item.path === '/membership' && (
-                                     <span className="text-xs bg-[#0066B3]/10 text-[#0066B3] px-2 py-0.5 rounded uppercase tracking-[0.1em] font-sans font-semibold whitespace-nowrap">
+                                     <span className="text-[15px] bg-[#0066B3]/10 text-[#0066B3] px-2 py-0.5 rounded font-sans font-semibold whitespace-nowrap">
                                         {t('siteUi.nav.badgeJoin')}
                                      </span>
                                    )}
                                    {item.path === '/impact' && (
-                                     <span className="text-xs bg-[#DA2032]/10 text-[#DA2032] px-2 py-0.5 rounded uppercase tracking-[0.1em] font-sans font-semibold whitespace-nowrap">
+                                     <span className="text-[15px] bg-[#DA2032]/10 text-[#DA2032] px-2 py-0.5 rounded font-sans font-semibold whitespace-nowrap">
                                         {t('siteUi.nav.badgeGive')}
                                       </span>
                                    )}                                 </div>
@@ -618,7 +609,7 @@ export default function Navbar() {
                           transition={{ duration: 0.6, delay: 0.1 }}
                           className="mb-3"
                         >
-                          <span className="bg-[#0A1128] text-white px-2.5 py-1 rounded-md text-xs uppercase tracking-[0.18em] font-sans font-black shadow-sm inline-block">
+                          <span className="bg-[#0A2A5C] text-white px-2.5 py-1 rounded-md text-[15px] font-sans font-semibold shadow-sm inline-block">
                             {t('siteUi.nav.featuredBadge')}
                           </span>
                         </motion.div>
@@ -627,7 +618,7 @@ export default function Navbar() {
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.7, delay: 0.2 }}
-                          className="font-serif text-2xl sm:text-3xl lg:text-[34px] text-brand-ink font-light leading-tight tracking-tight mb-3"
+                          className="font-serif text-2xl sm:text-3xl lg:text-[34px] text-brand-ink leading-tight mb-3"
                         >
                           {t('siteUi.nav.featuredTitle')}
                         </motion.h2>
@@ -636,7 +627,7 @@ export default function Navbar() {
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.8, delay: 0.3 }}
-                          className="font-sans text-xs sm:text-[13px] text-brand-ink/70 max-w-xl leading-relaxed mb-4"
+                          className="font-sans text-sm sm:text-[13px] text-brand-ink/70 max-w-xl leading-relaxed mb-4"
                         >
                           {t('siteUi.nav.featuredDesc')}
                         </motion.p>
@@ -652,7 +643,7 @@ export default function Navbar() {
                   className="w-full pt-3 sm:pt-5 border-t border-brand-ink/10 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 relative z-10 shrink-0 mt-2 sm:mt-4"
                 >
                   {/* Left: Quick Portal links */}
-                  <div className="flex flex-wrap justify-center sm:justify-start gap-x-4 sm:gap-x-6 text-xs font-sans font-bold uppercase tracking-[0.2em] text-brand-ink/60">
+                  <div className="flex flex-wrap justify-center sm:justify-start gap-x-4 sm:gap-x-6 text-[15px] font-sans font-semibold text-brand-ink/60">
                      <Link to="/membership/apply-student" onClick={() => setIsOpen(false)} className="inline-block py-2 hover:text-[#0066B3] transition-colors">{t('siteUi.nav.forStudents')}</Link>
                      <Link to="/membership/apply-professional" onClick={() => setIsOpen(false)} className="inline-block py-2 hover:text-[#0066B3] transition-colors">{t('siteUi.nav.forCompanies')}</Link>
                      <Link to="/contact" onClick={() => setIsOpen(false)} className="inline-block py-2 hover:text-[#0066B3] transition-colors">{t('siteUi.nav.forInstitutions')}</Link>
@@ -676,7 +667,7 @@ export default function Navbar() {
 
                      <div>
                         {user ? (
-                          <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em]">
+                          <div className="flex items-center gap-3 text-[15px] font-semibold">
                              <Link to="/profile" onClick={() => setIsOpen(false)} className="text-brand-ink hover:text-brand-gold transition-colors">
                                {user.displayName}
                              </Link>
@@ -697,7 +688,7 @@ export default function Navbar() {
                                  }
                                }
                             }}
-                            className="py-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-ink hover:text-brand-gold transition-colors flex items-center gap-1.5"
+                            className="py-2 text-[15px] font-semibold text-brand-ink hover:text-brand-gold transition-colors flex items-center gap-1.5"
                           >
                             <LogIn size={11} /> {t('siteUi.nav.memberAccess')}
                           </button>
@@ -712,15 +703,6 @@ export default function Navbar() {
 
         {/* Heritage meander along the lower edge of the bar */}
         <MeanderBand className="absolute top-full left-0 right-0 pointer-events-none bg-brand-gold/40" />
-
-        {/* Scroll Progress Bar */}
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-brand-gold/10">
-          <motion.div
-            className="absolute top-0 left-0 h-full bg-[#C5A059] origin-left w-full"
-            style={{ scaleX }}
-          />
-          
-        </div>
       </nav>
 
       <style>{`

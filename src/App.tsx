@@ -64,7 +64,7 @@ const PageLoader = () => (
         <div className="absolute -inset-2 rounded-full bg-brand-gold/20 animate-pulse" />
         <UlziiSymbol className="w-12 h-12 text-brand-gold relative z-10 animate-pulse" color="#D4AF37" />
       </div>
-      <span className="text-xs font-sans font-semibold tracking-[0.25em] uppercase text-brand-gold-deep animate-pulse">
+      <span className="text-[15px] font-sans font-semibold text-brand-gold-deep animate-pulse">
         Mongolian Center Austria
       </span>
     </div>

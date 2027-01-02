@@ -53,7 +53,7 @@ export default function UpcomingEventMarquee() {
               className="flex items-center gap-3 hover:text-brand-cream transition-colors"
             >
               <Calendar size={16} />
-              <span className="font-bold uppercase tracking-widest text-xs">
+              <span className="font-semibold text-[15px]">
                 {t('marquee.next')}: {nextEvent.title} — {longDate(nextEvent.date, t('common.locale'))}
               </span>
               <span className="text-brand-cream/50">•</span>

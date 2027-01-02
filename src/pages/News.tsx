@@ -86,10 +86,10 @@ export default function News() {
           <div aria-hidden="true" className="border-t border-slate-900" />
 
           <div className="text-center py-4 md:py-5">
-            <p className="font-serif font-semibold text-3xl sm:text-4xl lg:text-5xl tracking-tight uppercase text-slate-900 leading-none">
+            <p className="font-serif font-semibold text-3xl sm:text-4xl lg:text-5xl text-slate-900 leading-none">
               The MCA Gazette
             </p>
-            <p className="mt-2 font-serif italic text-sm text-slate-600">{t('news.tagline')}</p>
+            <p className="mt-2 font-serif italic text-base text-slate-600">{t('news.tagline')}</p>
           </div>
 
           <div aria-hidden="true" className="border-t border-slate-900" />
@@ -123,7 +123,7 @@ export default function News() {
                   </span>
                   <span className="block lg:col-span-5">
                     <span className="mb-3 block text-sm font-semibold text-brand-gold-deep">{t('news.latest')}</span>
-                    <h2 className="text-3xl md:text-4xl font-serif font-bold leading-[1.15] text-slate-900 group-hover:text-[#0066B3] transition-colors">{plain(inLanguage(lead, 'title', lang))}</h2>
+                    <h2 className="text-3xl md:text-4xl font-serif leading-[1.15] text-slate-900 group-hover:text-[#0066B3] transition-colors">{plain(inLanguage(lead, 'title', lang))}</h2>
                     <span className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-slate-600">
                       <span>{longDate(lead.createdAt, t('common.locale'))}</span>
                       {photoCount(lead) > 0 && <span>{t('siteUi.news.photos', { n: photoCount(lead) + 1 })}</span>}
@@ -172,12 +172,12 @@ export default function News() {
       </section>
 
       {/* Broadsheet Newsletter Suite */}
-      <section className="py-16 md:py-24 px-6 bg-[#0A1128] text-white relative overflow-hidden">
+      <section className="py-16 md:py-24 px-6 bg-[#0A2A5C] text-white relative overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10 text-center">
-          <h2 className="text-3xl md:text-5xl font-serif mb-4 tracking-tight">
-            {t('news.newsletter.title')} <span className="italic text-brand-gold font-light">{t('news.newsletter.titleItalic')}</span>
+          <h2 className="text-3xl md:text-5xl font-serif mb-4">
+            {t('news.newsletter.title')} {t('news.newsletter.titleItalic')}
           </h2>
-          <p className="text-sm md:text-base text-slate-300 font-sans font-normal leading-relaxed mb-8 max-w-2xl mx-auto">
+          <p className="text-base text-slate-300 font-sans font-normal leading-relaxed mb-8 max-w-2xl mx-auto">
             {t('news.newsletter.desc')}
           </p>
           <NewsletterForm variant="dark" />

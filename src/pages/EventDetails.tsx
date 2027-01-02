@@ -186,21 +186,21 @@ export default function EventDetails() {
           {/* Header */}
           <header className="mb-10 md:mb-12 text-center max-w-4xl mx-auto flex flex-col items-center">
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 mb-6">
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-[#b82736] bg-[#b82736]/10 px-3 py-1 rounded-sm">{dCat}</span>
+              <span className="text-[15px] font-semibold text-[#b82736] bg-[#b82736]/10 px-3 py-1 rounded-sm">{dCat}</span>
               <div className="hidden sm:block h-px w-6 bg-brand-ink/20" />
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-ink/65">
+              <span className="text-[15px] font-semibold text-brand-ink/65">
                 {longDate(event.date, t('common.locale'))}
               </span>
             </div>
             
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.1] mb-8 text-brand-ink px-4 tracking-tight drop-shadow-sm">
-              {titleStart} <span className="italic text-brand-gold-rich">{titleEnd}</span>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.1] mb-8 text-brand-ink px-4 drop-shadow-sm">
+              {titleStart} {titleEnd}
             </h1>
             
             <div className="flex items-center gap-4 mt-2">
               <div className="flex flex-col text-center">
                 <span className="text-sm font-bold text-brand-ink leading-tight">{t('pagesMisc.eventDetails.organizer')}</span>
-                <span className="text-xs text-brand-ink/65 uppercase tracking-widest font-bold">{dLocation || t('events.vienna')} • {event.time || t('events.tba')}</span>
+                <span className="text-[15px] text-brand-ink/65 font-semibold">{dLocation || t('events.vienna')} • {event.time || t('events.tba')}</span>
               </div>
             </div>
           </header>
@@ -289,19 +289,19 @@ export default function EventDetails() {
               
               {/* Registration Card */}
               <div className="bg-white p-6 rounded-2xl md:rounded-[4px] border border-brand-ink/10 shadow-sm flex flex-col items-center text-center">
-                 <p className="text-xs uppercase tracking-widest font-bold text-brand-ink/65 mb-2">{t('events.details.fee')}</p>
+                 <p className="text-[15px] font-semibold text-brand-ink/65 mb-2">{t('events.details.fee')}</p>
                  <p className="text-3xl md:text-4xl font-serif text-brand-ink mb-6">
                    {event.price === 0 ? t('pagesMisc.events.free') : `€${(event.price / 100).toFixed(2)}`}
                  </p>
                  {event.capacity > 0 && (
-                   <span className="inline-block px-3 py-1 mb-6 rounded-sm bg-brand-ink/5 text-brand-ink/60 text-xs font-bold uppercase tracking-widest">
+                   <span className="inline-block px-3 py-1 mb-6 rounded-sm bg-brand-ink/5 text-brand-ink/60 text-[15px] font-semibold">
                      {t('pagesMisc.events.spotsFilled', { registered: event.registeredCount || 0, capacity: event.capacity })}
                    </span>
                  )}
                  <button
                    onClick={handleRegister}
                    disabled={isPastEvent(event) || isFullEvent(event)}
-                   className="w-full bg-brand-ink text-white py-4 rounded-sm text-xs uppercase tracking-widest font-bold hover:bg-brand-gold transition-all flex items-center justify-center gap-3 disabled:opacity-50"
+                   className="w-full bg-brand-ink text-white py-4 rounded-sm text-[15px] font-semibold hover:bg-brand-gold transition-all flex items-center justify-center gap-3 disabled:opacity-50"
                  >
                    {isPastEvent(event) ? t('pagesMisc.events.completed') : isFullEvent(event) ? t('pagesMisc.events.soldOut') : t('events.details.cta')}
                  </button>
@@ -312,21 +312,21 @@ export default function EventDetails() {
                  <div className="flex gap-4 items-start text-brand-ink/80">
                     <Calendar size={18} className="text-brand-ink/65 mt-0.5" />
                     <div className="flex flex-col">
-                       <span className="text-xs font-bold uppercase tracking-widest text-[#b82736]">{t('events.details.date')}</span>
+                       <span className="text-[15px] font-semibold text-[#b82736]">{t('events.details.date')}</span>
                        <span className="text-sm">{longDate(event.date, t('common.locale'))}</span>
                     </div>
                  </div>
                  <div className="flex gap-4 items-start text-brand-ink/80">
                     <Clock size={18} className="text-brand-ink/65 mt-0.5" />
                     <div className="flex flex-col">
-                       <span className="text-xs font-bold uppercase tracking-widest text-[#b82736]">{t('events.details.time')}</span>
+                       <span className="text-[15px] font-semibold text-[#b82736]">{t('events.details.time')}</span>
                        <span className="text-sm">{event.time || t('events.tba')}</span>
                     </div>
                  </div>
                  <div className="flex gap-4 items-start text-brand-ink/80">
                     <MapPin size={18} className="text-brand-ink/65 mt-0.5" />
                     <div className="flex flex-col">
-                       <span className="text-xs font-bold uppercase tracking-widest text-[#b82736]">{t('events.details.location')}</span>
+                       <span className="text-[15px] font-semibold text-[#b82736]">{t('events.details.location')}</span>
                        <span className="text-sm">{dLocation || t('events.vienna')}</span>
                     </div>
                  </div>
@@ -334,7 +334,7 @@ export default function EventDetails() {
 
                {/* Share snippet */}
                <div className="flex flex-col gap-4 px-2 mt-8 mb-4 border-t border-brand-ink/10 pt-8">
-                 <span className="text-xs font-bold uppercase tracking-widest text-brand-ink/65">{t('pagesMisc.eventDetails.shareEvent')}</span>
+                 <span className="text-[15px] font-semibold text-brand-ink/65">{t('pagesMisc.eventDetails.shareEvent')}</span>
                  <div className="flex gap-2">
                    <button
                      onClick={() => handleShare("facebook")}
@@ -389,7 +389,7 @@ export default function EventDetails() {
               {/* What's included block */}
               {event.whatsIncluded && event.whatsIncluded.length > 0 && (
                 <div className="mt-16 mb-8">
-                  <h2 className="text-2xl md:text-3xl font-serif text-brand-ink mt-16 mb-8 tracking-tight border-t border-brand-ink/10 pt-10">{t('events.details.included')}</h2>
+                  <h2 className="text-2xl md:text-3xl font-serif text-brand-ink mt-16 mb-8 border-t border-brand-ink/10 pt-10">{t('events.details.included')}</h2>
                   <div className="grid sm:grid-cols-2 gap-4 not-prose">
                     {event.whatsIncluded.map((item: string, idx: number) => (
                       <div key={idx} className="flex items-center gap-3 text-brand-ink/80 p-4 border border-brand-ink/10 rounded-sm">
@@ -452,16 +452,16 @@ export default function EventDetails() {
               ) : (
                 <>
                   <div className="mb-8">
-                    <span className="inline-block px-3 py-1 bg-brand-gold/10 text-brand-gold-deep rounded-lg text-xs uppercase tracking-widest font-bold mb-4">
+                    <span className="inline-block px-3 py-1 bg-brand-gold/10 text-brand-gold-deep rounded-lg text-[15px] font-semibold mb-4">
                       {event.price === 0 ? t('pagesMisc.eventReg.tagFree') : t('pagesMisc.eventReg.tag')}
                     </span>
                     <h3 className="text-3xl font-serif text-brand-ink mb-2">{dTitle}</h3>
-                    <p className="text-brand-ink/60 text-sm">{t('pagesMisc.eventReg.intro')}</p>
+                    <p className="text-brand-ink/60 text-base">{t('pagesMisc.eventReg.intro')}</p>
                   </div>
 
                   <form onSubmit={submitRegistration} className="space-y-5">
                     <div>
-                      <label htmlFor="reg-name" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.fullName')}</label>
+                      <label htmlFor="reg-name" className="text-[15px] font-semibold text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.fullName')}</label>
                       <input 
                         required
                         type="text"
@@ -472,7 +472,7 @@ export default function EventDetails() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="reg-email" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.email')}</label>
+                      <label htmlFor="reg-email" className="text-[15px] font-semibold text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.email')}</label>
                       <input 
                         required
                         type="email"
@@ -483,7 +483,7 @@ export default function EventDetails() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="reg-phone" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.phone')}</label>
+                      <label htmlFor="reg-phone" className="text-[15px] font-semibold text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.phone')}</label>
                       <input 
                         type="tel"
                         id="reg-phone"
@@ -493,7 +493,7 @@ export default function EventDetails() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="reg-notes" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.notes')}</label>
+                      <label htmlFor="reg-notes" className="text-[15px] font-semibold text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.notes')}</label>
                       <textarea 
                         id="reg-notes"
                         value={registrationForm.notes}
@@ -503,12 +503,12 @@ export default function EventDetails() {
                       />
                     </div>
                     
-                    {formError && <p role="alert" className="text-sm text-red-600 font-medium">{formError}</p>}
+                    {formError && <p role="alert" className="text-base text-red-600 font-medium">{formError}</p>}
 
                     <button 
                       type="submit"
                       disabled={registering}
-                      className="w-full bg-brand-ink text-white py-5 rounded-2xl font-bold uppercase tracking-widest text-xs hover:bg-brand-gold transition-all disabled:opacity-50 shadow-xl shadow-brand-ink/10 flex items-center justify-center gap-3 mt-4"
+                      className="w-full bg-brand-ink text-white py-5 rounded-2xl font-semibold text-[15px] hover:bg-brand-gold transition-all disabled:opacity-50 shadow-xl shadow-brand-ink/10 flex items-center justify-center gap-3 mt-4"
                     >
                       {registering ? <Loader2 className="animate-spin" size={18} /> : t('pagesMisc.eventReg.submit')}
                     </button>

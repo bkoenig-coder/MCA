@@ -22,16 +22,16 @@ export default function GameBanner() {
           />
         </div>
 
-        <div className="md:col-span-2 md:order-1 p-8 md:p-10 flex flex-col justify-center bg-[radial-gradient(ellipse_at_20%_20%,#16295a_0%,#0A1128_70%)]">
-          <div className="inline-flex self-start items-center gap-2 mb-4 bg-amber-50/95 px-3 py-1 rounded-lg border border-amber-200 text-xs uppercase tracking-widest font-mono text-amber-900 font-bold">
+        <div className="md:col-span-2 md:order-1 p-8 md:p-10 flex flex-col justify-center bg-[radial-gradient(ellipse_at_20%_20%,#16295a_0%,#0A2A5C_70%)]">
+          <div className="inline-flex self-start items-center gap-2 mb-4 bg-amber-50/95 px-3 py-1 rounded-lg border border-amber-200 text-[15px] font-mono text-amber-900 font-semibold">
             <Gamepad2 className="w-3.5 h-3.5 text-[#D4AF37]" />
             {t('heritagePage.game.badge')}
           </div>
           <h2 className="text-3xl md:text-4xl font-serif text-white mb-3 leading-tight">
-            {t('heritagePage.game.title')} <span className="italic text-brand-gold">{t('heritagePage.game.titleNative')}</span>
+            {t('heritagePage.game.title')} {t('heritagePage.game.titleNative')}
           </h2>
           <p className="text-white/80 leading-relaxed mb-7">{t('heritagePage.game.blurb')}</p>
-          <span className="inline-flex self-start items-center gap-2 px-7 py-3.5 bg-[#D4AF37] text-[#0A1128] rounded-lg text-xs uppercase tracking-widest font-bold group-hover:bg-white transition-colors">
+          <span className="inline-flex self-start items-center gap-2 px-7 py-3.5 bg-[#D4AF37] text-[#0A2A5C] rounded-lg text-[15px] font-semibold group-hover:bg-white transition-colors">
             {t('heritagePage.game.play')} <ArrowRight size={14} />
           </span>
         </div>

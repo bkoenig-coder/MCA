@@ -105,14 +105,14 @@ export default function Profile() {
               <h1 className="text-3xl md:text-4xl font-serif text-brand-ink mb-2">
                 {profile?.displayName || t('pagesMisc.profile.welcome')}
               </h1>
-              <p className="text-brand-ink/65 text-sm font-medium uppercase tracking-widest flex items-center justify-center md:justify-start gap-2">
+              <p className="text-brand-ink/65 text-[15px] font-medium flex items-center justify-center md:justify-start gap-2">
                 <Mail size={14} />
                 {user.email}
               </p>
               {isMember && profile.membershipStatus === 'active' && (
                 <div className="mt-4 inline-flex items-center gap-2 px-3 py-1 bg-brand-gold/10 text-brand-gold rounded-full border border-brand-gold/20">
                   <Award size={14} />
-                  <span className="text-xs font-bold uppercase tracking-widest">{t('pagesMisc.profile.memberBadge', { tier: tierName(profile.membershipTier) })}</span>
+                  <span className="text-[15px] font-semibold">{t('pagesMisc.profile.memberBadge', { tier: tierName(profile.membershipTier) })}</span>
                 </div>
               )}
             </div>
@@ -120,7 +120,7 @@ export default function Profile() {
 
           <form onSubmit={handleUpdateProfile} className="space-y-8">
             <div className="space-y-4">
-              <label htmlFor="profile-name" className="block text-xs font-bold uppercase tracking-widest text-brand-ink/60">{t('pagesMisc.profile.fullName')}</label>
+              <label htmlFor="profile-name" className="block text-[15px] font-semibold text-brand-ink/60">{t('pagesMisc.profile.fullName')}</label>
               <div className="relative">
                 <UserIcon className="absolute left-6 top-1/2 -translate-y-1/2 text-brand-gold w-5 h-5" />
                 <input
@@ -139,7 +139,7 @@ export default function Profile() {
               <button
                 type="submit"
                 disabled={isSaving}
-                className="flex items-center justify-center gap-3 bg-brand-ink text-white py-5 rounded-2xl font-bold uppercase tracking-widest text-xs hover:bg-brand-gold transition-all disabled:opacity-50 shadow-xl shadow-brand-ink/10"
+                className="flex items-center justify-center gap-3 bg-brand-ink text-white py-5 rounded-2xl font-semibold text-[15px] hover:bg-brand-gold transition-all disabled:opacity-50 shadow-xl shadow-brand-ink/10"
               >
                 <Save size={18} />
                 {isSaving ? t('pagesMisc.profile.saving') : t('pagesMisc.profile.save')}
@@ -147,7 +147,7 @@ export default function Profile() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex items-center justify-center gap-3 bg-white text-brand-ink py-5 rounded-2xl font-bold uppercase tracking-widest text-xs hover:bg-red-50 hover:text-red-600 transition-all"
+                className="flex items-center justify-center gap-3 bg-white text-brand-ink py-5 rounded-2xl font-semibold text-[15px] hover:bg-red-50 hover:text-red-600 transition-all"
               >
                 <LogOut size={18} />
                 {t('pagesMisc.profile.logOut')}
@@ -161,11 +161,11 @@ export default function Profile() {
               <div className="bg-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-brand-ink/5">
                 <div>
                   <p className="font-bold text-brand-ink">{t('pagesMisc.profile.memberBadge', { tier: tierName(profile.membershipTier) })}</p>
-                  <p className="text-sm font-medium text-brand-ink/60 mt-1">
+                  <p className="text-base font-medium text-brand-ink/60 mt-1">
                     {t('pagesMisc.profile.status')} <span className={profile.membershipStatus === 'canceled' ? 'text-brand-ink/65' : 'text-green-600'}>{profile.membershipStatus === 'canceled' ? t('pagesMisc.profile.canceled') : t('pagesMisc.profile.active')}</span>
                   </p>
                   {profile.membershipTier !== 'student' && (
-                    <p className="text-xs text-brand-ink/65 mt-2 max-w-sm">
+                    <p className="text-sm text-brand-ink/65 mt-2 max-w-sm">
                       {t('pagesMisc.profile.refundNote')}
                     </p>
                   )}
@@ -177,7 +177,7 @@ export default function Profile() {
           <div className="mt-12 pt-12 border-t border-brand-ink/5">
             <div className="flex items-center gap-4 text-brand-ink/65">
               <Calendar size={16} />
-              <span className="text-xs font-medium uppercase tracking-widest">
+              <span className="text-[15px] font-medium">
                 {profile?.createdAt ? t('pagesMisc.profile.memberSince', { date: formatDate(profile.createdAt) }) : t('pagesMisc.profile.memberSinceRecent')}
               </span>
             </div>

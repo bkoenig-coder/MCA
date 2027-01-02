@@ -10,7 +10,7 @@ import { JobMeta, formatDeadline } from './Careers';
 
 const inputClass =
   'w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-brand-ink placeholder:text-slate-400 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors text-sm';
-const labelClass = 'block mb-2 text-xs uppercase tracking-[0.12em] font-semibold text-slate-600';
+const labelClass = 'block mb-2 text-[15px] font-semibold text-slate-600';
 
 export default function CareerDetails() {
   const { id } = useParams();
@@ -75,10 +75,10 @@ export default function CareerDetails() {
   };
 
   return (
-    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white min-h-screen text-slate-900 font-sans">
+    <div className="pt-[82px] sm:pt-[132px] xl:pt-[160px] bg-white min-h-screen text-slate-900 font-sans">
       {job && <SEO title={job.title} />}
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-10 md:py-14">
-        <Link to="/careers" className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-semibold text-slate-600 hover:text-brand-blue transition-colors mb-8">
+        <Link to="/careers" className="inline-flex items-center gap-2 text-[15px] font-semibold text-slate-600 hover:text-brand-blue transition-colors mb-8">
           <ArrowLeft size={14} /> {t('careers.back')}
         </Link>
 
@@ -93,12 +93,12 @@ export default function CareerDetails() {
             <motion.article initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
               <div className="flex items-center gap-4 mb-4">
                 <EyebrowMark />
-                <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('careers.tag')}</span>
+                <span className="text-[15px] font-semibold text-brand-gold-deep">{t('careers.tag')}</span>
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif text-brand-ink leading-tight mb-4">{job.title}</h1>
               <JobMeta job={job} />
               {job.deadline && (
-                <p className="mt-3 text-sm text-slate-500">
+                <p className="mt-3 text-base text-slate-500">
                   {t('careers.deadline')}: <span className="text-brand-ink font-medium">{formatDeadline(job.deadline, locale)}</span>
                 </p>
               )}
@@ -143,7 +143,7 @@ export default function CareerDetails() {
                   <div>
                     <label className={labelClass} htmlFor="app-cv">{t('careers.form.cv')}</label>
                     <input id="app-cv" type="url" maxLength={500} value={form.cvUrl} onChange={(e) => setForm({ ...form, cvUrl: e.target.value })} className={inputClass} placeholder="https://" />
-                    <p className="mt-1.5 text-xs text-slate-500">{t('careers.form.cvHelp')}</p>
+                    <p className="mt-1.5 text-sm text-slate-500">{t('careers.form.cvHelp')}</p>
                   </div>
                   <div>
                     <label className={labelClass} htmlFor="app-linkedin">{t('careers.form.linkedin')}</label>
@@ -170,12 +170,12 @@ export default function CareerDetails() {
                     </span>
                   </label>
 
-                  {error && <p role="alert" className="text-sm text-red-600">{t('careers.form.error')}</p>}
+                  {error && <p role="alert" className="text-base text-red-600">{t('careers.form.error')}</p>}
 
                   <button
                     type="submit"
                     disabled={sending}
-                    className="w-full bg-brand-ink text-white hover:bg-brand-blue px-8 py-4 rounded-lg text-xs uppercase tracking-[0.14em] font-semibold transition-colors duration-300 disabled:opacity-50 flex items-center justify-center gap-3 group"
+                    className="w-full bg-brand-ink text-white hover:bg-brand-blue px-8 py-4 rounded-lg text-[15px] font-semibold transition-colors duration-300 disabled:opacity-50 flex items-center justify-center gap-3 group"
                   >
                     {sending ? (
                       <span className="animate-pulse">{t('careers.form.sending')}</span>

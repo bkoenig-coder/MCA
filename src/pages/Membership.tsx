@@ -65,7 +65,6 @@ export default function Membership() {
       <section className="py-14 md:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <SectionHeading
-            eyebrow={m('benefits.tag')}
             title={`${m('benefits.titleNormal')}${m('benefits.titleItalic')}${m('benefits.titleSuffix')}`}
             intro={m('benefits.desc')}
           />
@@ -84,9 +83,9 @@ export default function Membership() {
       </section>
 
       {/* Choose a membership */}
-      <section id="membership-tiers" className="scroll-mt-24 xl:scroll-mt-36 bg-[#0A1128] py-14 md:py-20">
+      <section id="membership-tiers" className="scroll-mt-24 xl:scroll-mt-36 bg-[#0A2A5C] py-14 md:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <SectionHeading dark eyebrow={m('hero.tag')} title={`${m('tiers.titleNormal')}${m('tiers.titleItalic')}`} intro={m('tiers.desc')} />
+          <SectionHeading dark title={`${m('tiers.titleNormal')}${m('tiers.titleItalic')}`} intro={m('tiers.desc')} />
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             {TIERS.map(({ key, icon: Icon, to }) => {
               const main = key === 'professional';
@@ -109,7 +108,7 @@ export default function Membership() {
                     {price[key].unit && <span className="text-slate-600">{price[key].unit}</span>}
                   </p>
                   {main && !BANK_TRANSFER_READY && (
-                    <p className="mt-4 rounded-xl bg-[#FBF6EA] border border-brand-gold/40 p-4 text-sm text-brand-ink leading-relaxed">{m('tiers.payLater')}</p>
+                    <p className="mt-4 rounded-xl bg-[#FBF6EA] border border-brand-gold/40 p-4 text-base text-brand-ink leading-relaxed">{m('tiers.payLater')}</p>
                   )}
                   <ul className="my-7 space-y-3 border-t border-slate-200 pt-7">
                     {tierBenefits(key).map((benefit) => (
@@ -136,7 +135,7 @@ export default function Membership() {
       {/* How to apply */}
       <section className="py-14 md:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <SectionHeading eyebrow={m('hero.tag')} title={`${m('process.titleNormal')}${m('process.titleItalic')}`} intro={m('process.desc')} />
+          <SectionHeading title={`${m('process.titleNormal')}${m('process.titleItalic')}`} intro={m('process.desc')} />
           <ol className="mt-10 grid gap-6 md:grid-cols-3">
             {[1, 2, 3].map((n) => (
               <motion.li key={n} {...fade} className="flex gap-5 md:block">
@@ -172,7 +171,7 @@ export default function Membership() {
       {/* Partners */}
       <section className="py-14 md:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <SectionHeading eyebrow={m('partners.tag')} title={m('partners.title')} intro={m('partners.desc')} />
+          <SectionHeading title={m('partners.title')} intro={m('partners.desc')} />
           <div className="mt-10">
             <PartnerLogos />
           </div>

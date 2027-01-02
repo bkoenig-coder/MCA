@@ -178,7 +178,7 @@ export default function NaadamMedallions({ className = '', size = 'clamp(52px,mi
           <div style={{ width: size, height: size }} className="drop-shadow-[0_6px_14px_rgba(0,0,0,0.45)]">
             <Art />
           </div>
-          <span className="text-xs md:text-xs uppercase tracking-[0.16em] text-brand-gold/90 font-medium whitespace-nowrap">{label}</span>
+          <span className="text-[15px] text-brand-gold/90 font-medium whitespace-nowrap">{label}</span>
         </div>
       ))}
     </div>

@@ -5,9 +5,9 @@
   --font-sans: "Twemoji Country Flags", "Plus Jakarta Sans Variable", "Inter Variable", sans-serif;
   --font-mongolian: "Noto Sans Mongolian", "Mongolian Baiti", "Noto Serif", sans-serif;
   
-  --color-brand-indigo: #0A1128;
-  --color-brand-navy: #0B132B;
-  --color-brand-gold: #D4AF37;
+  --color-brand-indigo: #0A2A5C;
+  --color-brand-navy: #08234E;
+  --color-brand-gold: #E3B23C;
   /* Gold for small text on white and cream (about 5.5:1). Plain brand gold is only about 2.1:1 there. */
   --color-brand-gold-deep: #7F5F10;
   /* Gold for large headings on white and cream (about 3.7:1). On dark backgrounds use plain brand gold. */
@@ -16,7 +16,7 @@
   --color-brand-bronze: #C5A059;
   --color-brand-cream: #FAF8F5;
   --color-brand-sand: #F4F0E8;
-  --color-brand-ink: #0F172A;
+  --color-brand-ink: #0B2149;
   --color-brand-paper: #FDFBF7;
 }
 
@@ -26,7 +26,8 @@
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif font-medium tracking-tight;
+    @apply font-serif font-semibold tracking-[-0.01em];
+    font-variant-numeric: lining-nums;
   }
 }
 
@@ -51,7 +52,7 @@
 }
 
 .gold-gradient {
-  background: linear-gradient(135deg, #0A1128 0%, #D4AF37 50%, #0A1128 100%);
+  background: linear-gradient(135deg, #0A2A5C 0%, #D4AF37 50%, #0A2A5C 100%);
 }
 
 .gold-subtle-glow {
@@ -184,12 +185,38 @@ a[class*="rounded"]:active {
 }
 
 /*
- * Section divider: a fine hooked meander in gold on navy between two hairlines (the ornament of the state emblem's
- * ring, without its cross shape). The tile is 16px wide and 14px tall and carries its own colours, so it works on
- * white, cream, navy and over photos.
+ * The association's border: a white hooked meander on blue between two red edges, woven in silk (the picture is one
+ * repeat, 16 by 18 units). It carries its own colours, so it works on white, cream, blue and over photos.
  */
 .khee-band {
-  background: #0A1128 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14' viewBox='0 0 16 14'%3E%3Cg fill='none' stroke='%23C9A13B'%3E%3Cpath d='M0 .5H16M0 13.5H16' stroke-opacity='.75'/%3E%3Cpath d='M0 11V3H8V9H4V6M16 3V11H8V5H12V8' stroke-width='1.25'/%3E%3C/g%3E%3C/svg%3E") left center / 16px 14px repeat-x;
+  height: 18px;
+  background: #0066B3 url("./assets/media/khee.webp") center top / auto 100% repeat-x;
+  box-shadow: 0 2px 5px rgba(6, 28, 63, 0.28);
+}
+@media (min-width: 768px) {
+  .khee-band { height: 24px; }
+}
+
+/* The woven blue field of the opening carpet, for dark sections */
+.carpet-field {
+  background-color: #0A2A5C;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3'%3E%3Crect width='3' height='1' fill='%23fff' fill-opacity='.035'/%3E%3Crect width='1' height='3' fill='%23000' fill-opacity='.07'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%238FB6E6' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M28 4L52 28L28 52L4 28Z'/%3E%3Cpath d='M28 14L42 28L28 42L14 28Z'/%3E%3C/g%3E%3Ccircle cx='28' cy='28' r='2.5' fill='%238FB6E6' fill-opacity='.13'/%3E%3Cg transform='translate(2 2)' fill='none' stroke='%23021430' stroke-opacity='.3' stroke-width='2'%3E%3Cpath d='M28 4L52 28L28 52L4 28Z'/%3E%3Cpath d='M28 14L42 28L28 42L14 28Z'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 40%, #10407F 0%, #0A2A5C 62%, #071F45 100%);
+  background-size: 3px 3px, 56px 56px, auto;
+}
+
+/* Embroidered clouds drift a little to and fro, each at its own pace */
+@keyframes cloud-drift {
+  from { transform: translate3d(calc(var(--drift, 16px) * -1), 0, 0); }
+  to { transform: translate3d(var(--drift, 16px), 0, 0); }
+}
+.cloud-drift {
+  animation: cloud-drift 15s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud-drift { animation: none; }
 }
 
 /*

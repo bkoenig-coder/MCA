@@ -53,13 +53,13 @@ export default function BridgeMap({ viennaLabel = 'Vienna', ulaanbaatarLabel = '
         ))}
       </svg>
       <span
-        className="absolute -translate-x-1/2 mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink whitespace-nowrap"
+        className="absolute -translate-x-1/2 mt-3 text-[15px] font-semibold text-brand-ink whitespace-nowrap"
         style={pct(vx, vy)}
       >
         {viennaLabel}
       </span>
       <span
-        className="absolute -translate-x-1/2 mt-3 text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink whitespace-nowrap"
+        className="absolute -translate-x-1/2 mt-3 text-[15px] font-semibold text-brand-ink whitespace-nowrap"
         style={pct(ux, uy)}
       >
         {ulaanbaatarLabel}

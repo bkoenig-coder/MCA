@@ -47,7 +47,7 @@ export default function ScriptPlaque({ compact = false, mini = false }: { compac
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-gold to-transparent" />
 
       <div className="relative flex flex-col items-center">
-        {!mini && <span className={cn('uppercase font-bold text-brand-gold border border-brand-gold/40 rounded-sm bg-black/20', compact ? 'text-[7px] tracking-[0.3em] px-2 py-1' : 'text-[10px] tracking-[0.4em] px-4 py-1.5')}>
+        {!mini && <span className={cn('font-semibold text-brand-gold border border-brand-gold/40 rounded-sm bg-black/20', compact ? 'text-[7px] tracking-[0.3em] px-2 py-1' : 'text-[10px] tracking-[0.4em] px-4 py-1.5')}>
           {compact ? t('siteUi.home.estShort') : t('siteUi.home.established')}
         </span>}
 
@@ -86,7 +86,7 @@ export default function ScriptPlaque({ compact = false, mini = false }: { compac
         <div className="font-serif italic text-brand-gold/90 text-center leading-tight" style={{ fontSize: compact ? 13 : 20 }}>
           Монгол Төв
         </div>
-        <span className={cn('mt-3 uppercase font-bold text-brand-gold border border-brand-gold/55 rounded-sm', compact ? 'text-[7px] tracking-[0.3em] px-2 py-1' : 'text-[10px] tracking-[0.5em] px-4 py-1.5')}>
+        <span className={cn('mt-3 font-semibold text-brand-gold border border-brand-gold/55 rounded-sm', compact ? 'text-[7px] tracking-[0.3em] px-2 py-1' : 'text-[10px] tracking-[0.5em] px-4 py-1.5')}>
           {t('siteUi.home.official')}
         </span></>)}
       </div>

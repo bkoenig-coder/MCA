@@ -22,7 +22,7 @@ function SectionHeader({ tag, title, intro, center = false }: { tag: string; tit
     <div className={center ? 'text-center max-w-3xl mx-auto mb-12 md:mb-14' : 'max-w-3xl mb-12 md:mb-14'}>
       <div className={`flex items-center gap-4 mb-3 ${center ? 'justify-center' : ''}`}>
         <EyebrowMark />
-        <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{tag}</span>
+        <span className="text-[15px] font-semibold text-brand-gold-deep">{tag}</span>
       </div>
       <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif leading-tight text-brand-ink">{title}</h2>
       {intro && <p className="mt-5 text-base md:text-lg text-brand-ink/80 leading-relaxed">{intro}</p>}
@@ -106,10 +106,10 @@ export default function About() {
 
   const inputClass =
     'w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-brand-ink placeholder:text-slate-400 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors text-sm';
-  const labelClass = 'block mb-2 text-xs uppercase tracking-[0.12em] font-semibold text-slate-600';
+  const labelClass = 'block mb-2 text-[15px] font-semibold text-slate-600';
 
   return (
-    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white min-h-screen text-slate-900 font-sans selection:bg-brand-gold/30 selection:text-slate-900">
+    <div className="pt-[82px] sm:pt-[132px] xl:pt-[160px] bg-white min-h-screen text-slate-900 font-sans selection:bg-brand-gold/30 selection:text-slate-900">
       {/* Header */}
       <PageHeader photo="falcon" tag={t('about.tag')} title={t('about.bridging')} italic={t('about.cultures')} subtitle={t('siteUi.about.heroLead')} />
 
@@ -193,7 +193,7 @@ export default function About() {
             ))}
           </div>
           <div className="mt-10">
-            <Link to="/membership" className="group inline-flex items-center gap-3 bg-brand-ink text-white px-6 py-3 rounded-lg text-xs uppercase tracking-[0.14em] font-semibold hover:bg-brand-blue transition-colors duration-300">
+            <Link to="/membership" className="group inline-flex items-center gap-3 bg-brand-ink text-white px-6 py-3 rounded-lg text-[15px] font-semibold hover:bg-brand-blue transition-colors duration-300">
               {t('siteUi.about.seeMembership')}
               <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
             </Link>
@@ -230,7 +230,7 @@ export default function About() {
                           rel="noopener noreferrer"
                           className="group/job mt-1 inline-block"
                         >
-                          <span className="block text-xs uppercase tracking-[0.14em] font-semibold text-brand-gold-deep group-hover/job:text-brand-blue transition-colors">
+                          <span className="block text-[15px] font-semibold text-brand-gold-deep group-hover/job:text-brand-blue transition-colors">
                             {m.role}
                           </span>
                           <span className="mt-1 inline-flex items-center gap-1 text-sm text-brand-ink/75 underline decoration-brand-gold/50 underline-offset-4 group-hover/job:text-brand-blue group-hover/job:decoration-brand-blue transition-colors">
@@ -245,7 +245,7 @@ export default function About() {
                       {portrait}
                       <div className="pt-5">
                         <h3 className="text-2xl font-serif text-brand-ink group-hover:text-brand-blue transition-colors">{m.name}</h3>
-                        <p className="mt-1 text-xs uppercase tracking-[0.14em] font-semibold text-brand-gold-deep">{m.role}</p>
+                        <p className="mt-1 text-[15px] font-semibold text-brand-gold-deep">{m.role}</p>
                       </div>
                     </Link>
                   )}
@@ -270,8 +270,8 @@ export default function About() {
                 >
                   <g.icon className="w-6 h-6 text-brand-blue mb-5" />
                   <h3 className="text-xl font-serif text-brand-ink mb-2">{g.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-4">{g.text}</p>
-                  <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-semibold text-brand-ink group-hover:text-brand-blue transition-colors">
+                  <p className="text-base text-slate-600 leading-relaxed mb-4">{g.text}</p>
+                  <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-brand-ink group-hover:text-brand-blue transition-colors">
                     {t('siteUi.about.govOpen')} <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
                   </span>
                 </Link>
@@ -279,7 +279,7 @@ export default function About() {
             </div>
             <div className="lg:col-span-5 border border-slate-200 rounded-xl p-8">
               <h3 className="text-2xl font-serif text-brand-ink mb-1">{t('siteUi.org.name')}</h3>
-              <p className="text-sm text-slate-500 mb-6">{t('siteUi.org.legalLine')}</p>
+              <p className="text-base text-slate-500 mb-6">{t('siteUi.org.legalLine')}</p>
               <ul className="space-y-4 text-sm text-brand-ink/85">
                 <li className="flex items-start gap-3">
                   <MapPin size={16} className="text-brand-blue mt-0.5 shrink-0" />
@@ -290,7 +290,7 @@ export default function About() {
                   <a href="mailto:info@mongoliancenter.org" className="hover:text-brand-blue transition-colors">info@mongoliancenter.org</a>
                 </li>
               </ul>
-              <Link to="/contact" className="mt-7 group inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-semibold text-brand-ink hover:text-brand-blue transition-colors">
+              <Link to="/contact" className="mt-7 group inline-flex items-center gap-2 text-[15px] font-semibold text-brand-ink hover:text-brand-blue transition-colors">
                 {t('siteUi.about.govContact')} <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -304,7 +304,7 @@ export default function About() {
           <SectionHeader
             center
             tag={t('about.join.tag')}
-            title={<>{t('about.join.title')} <span className="italic text-brand-gold-rich">{t('about.join.titleItalic')}</span></>}
+            title={<>{t('about.join.title')} {t('about.join.titleItalic')}</>}
             intro={t('about.join.desc')}
           />
           <div className="border border-slate-200 rounded-xl p-6 md:p-10 bg-white">
@@ -353,11 +353,11 @@ export default function About() {
                     placeholder={t('siteUi.about.phReason')}
                   />
                 </div>
-                {hasError && <p role="alert" className="text-sm font-medium text-red-600">{t('contactPage.error')}</p>}
+                {hasError && <p role="alert" className="text-base font-medium text-red-600">{t('contactPage.error')}</p>}
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-brand-ink text-white hover:bg-brand-blue px-8 py-4 rounded-lg text-xs uppercase tracking-[0.14em] font-semibold transition-colors duration-300 disabled:opacity-50 flex items-center justify-center gap-3 group"
+                  className="w-full bg-brand-ink text-white hover:bg-brand-blue px-8 py-4 rounded-lg text-[15px] font-semibold transition-colors duration-300 disabled:opacity-50 flex items-center justify-center gap-3 group"
                 >
                   {isSubmitting ? (
                     <span className="animate-pulse">{t('siteUi.about.submitting')}</span>

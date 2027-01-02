@@ -4,14 +4,29 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 /** Space for the fixed menu. Every page below the home page starts with it, so nothing hides behind the menu. */
-export const PAGE_TOP = 'pt-[78px] sm:pt-[126px] xl:pt-[152px]';
+export const PAGE_TOP = 'pt-[82px] sm:pt-[132px] xl:pt-[160px]';
+
+/** The site's buttons: gold for the main step, deep blue on white and cream, an outline on photos and dark ground. */
+const BUTTON = 'inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-lg px-7 py-2 text-center text-[17px] font-semibold transition-colors';
+export const BUTTON_GOLD = `btn-shimmer ${BUTTON} bg-brand-gold text-brand-ink hover:bg-[#F3C95F]`;
+export const BUTTON_BLUE = `${BUTTON} bg-brand-indigo text-white hover:bg-brand-blue`;
+export const BUTTON_OUTLINE = `${BUTTON} border-2 border-white/80 text-white hover:bg-white hover:text-brand-ink`;
+
+/** "All news", "Learn more": a plain link with an arrow. */
+export function MoreLink({ to, children, className = '' }: { to: string; children: ReactNode; className?: string }) {
+  return (
+    <Link to={to} className={`group inline-flex min-h-11 shrink-0 items-center gap-2 text-[17px] font-semibold text-brand-blue transition-colors hover:text-brand-ink ${className}`}>
+      {children} <ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+    </Link>
+  );
+}
 
 /** "Back to ..." at the top of a detail page. */
 export function BackLink({ to, children }: { to: string; children: ReactNode }) {
   return (
     <Link
       to={to}
-      className="group inline-flex min-h-11 items-center gap-2 mt-6 md:mt-10 mb-6 md:mb-8 text-sm font-semibold text-brand-ink/75 hover:text-brand-blue transition-colors"
+      className="group inline-flex min-h-11 items-center gap-2 mt-6 md:mt-10 mb-6 md:mb-8 text-base font-semibold text-brand-ink/80 hover:text-brand-blue transition-colors"
     >
       <ArrowLeft size={16} aria-hidden="true" className="group-hover:-translate-x-1 transition-transform" /> {children}
     </Link>
@@ -38,7 +53,7 @@ export function LegalNav() {
             key={page.to}
             to={page.to}
             aria-current={current ? 'page' : undefined}
-            className={`inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-semibold transition-colors ${
+            className={`inline-flex min-h-11 items-center rounded-lg border px-5 text-base font-semibold transition-colors ${
               current ? 'border-brand-gold bg-brand-gold text-brand-ink' : 'border-white/45 bg-brand-indigo/60 text-white hover:border-white hover:bg-brand-indigo'
             }`}
           >
@@ -60,12 +75,11 @@ export function LinkCards({ items }: { items: { to: string; title: string; text:
           to={item.to}
           className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 hover:border-brand-blue/40 hover:shadow-lg transition-all duration-300"
         >
-          {item.icon && <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">{item.icon}</span>}
-          <span className="flex items-center justify-between gap-3 font-serif text-xl text-brand-ink group-hover:text-brand-blue transition-colors">
+          <span className="flex items-center justify-between gap-3 font-serif text-2xl font-semibold leading-tight text-brand-ink group-hover:text-brand-blue transition-colors">
             {item.title}
             <ArrowRight size={16} aria-hidden="true" className="shrink-0 group-hover:translate-x-1 transition-transform" />
           </span>
-          <span className="mt-2 text-sm md:text-base text-slate-600 leading-relaxed">{item.text}</span>
+          <span className="mt-2 text-base text-slate-700 leading-relaxed">{item.text}</span>
         </Link>
       ))}
     </div>

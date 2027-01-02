@@ -34,7 +34,7 @@ export default function Heritage() {
   }, [hash]);
 
   return (
-    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white min-h-screen text-slate-900 font-sans selection:bg-brand-gold/30 selection:text-slate-900">
+    <div className="pt-[82px] sm:pt-[132px] xl:pt-[160px] bg-white min-h-screen text-slate-900 font-sans selection:bg-brand-gold/30 selection:text-slate-900">
       <PageHeader photo="ovoo" tag={t('heritagePage.heroBadge')} title={t('heritagePage.heroTitle1')} italic={t('heritagePage.heroTitle2')} subtitle={t('heritagePage.heroIntro')}>
         <nav aria-label={t('heritagePage.jump.label')} className="flex flex-wrap gap-2 mt-6">
           {JUMPS.map((id) => (
@@ -56,22 +56,22 @@ export default function Heritage() {
           <div className="p-6 sm:p-8 bg-slate-50 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-amber-50 text-amber-900 rounded text-xs uppercase font-mono tracking-widest border border-amber-200/80 font-bold">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-amber-50 text-amber-900 rounded text-[15px] font-mono border border-amber-200/80 font-semibold">
                   <Compass className="w-3.5 h-3.5 text-[#D4AF37]" />
                   {t('heritagePage.diorama.badge')}
                 </span>
                 <span className="text-xs text-slate-400">•</span>
                 <span className="text-xs text-slate-600 font-sans">{t('heritagePage.diorama.tag')}</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-serif font-normal text-slate-900">
-                {t('heritagePage.diorama.title1')} <span className="italic text-brand-gold-rich">{t('heritagePage.diorama.title2')}</span>
+              <h2 className="text-2xl sm:text-3xl font-serif text-slate-900">
+                {t('heritagePage.diorama.title1')} {t('heritagePage.diorama.title2')}
               </h2>
             </div>
 
             <div className="flex items-center gap-3">
               <Link 
                 to="/diorama"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0A1128] text-white font-bold text-xs uppercase tracking-wider rounded-lg hover:bg-[#D4AF37] hover:text-[#0A1128] transition-colors shadow-md"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0A2A5C] text-white font-semibold text-[15px] rounded-lg hover:bg-[#D4AF37] hover:text-[#0A2A5C] transition-colors shadow-md"
               >
                 <Maximize2 className="w-3.5 h-3.5" />
                 <span>{t('heritagePage.diorama.openFullscreen')}</span>
@@ -83,14 +83,14 @@ export default function Heritage() {
             <LazyMount className="absolute inset-0" placeholder={
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#E8EEF5] z-20">
                 <Loader className="w-8 h-8 text-[#D4AF37] animate-spin mb-3" />
-                <p className="text-xs font-mono tracking-widest text-slate-700 uppercase">{t('heritagePage.diorama.loading')}</p>
+                <p className="text-[15px] font-mono text-slate-700">{t('heritagePage.diorama.loading')}</p>
               </div>
             }>
               <KeepGoing instead={<img src="/media/tour-poster-wide.webp" alt="" className="absolute inset-0 w-full h-full object-cover" />}>
               <Suspense fallback={
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#E8EEF5] z-20">
                 <Loader className="w-8 h-8 text-[#D4AF37] animate-spin mb-3" />
-                <p className="text-xs font-mono tracking-widest text-slate-700 uppercase">{t('heritagePage.diorama.loading')}</p>
+                <p className="text-[15px] font-mono text-slate-700">{t('heritagePage.diorama.loading')}</p>
               </div>
               }>
                 <DioramaCanvas />

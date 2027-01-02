@@ -43,7 +43,7 @@ export default function InitiativeDetails() {
     return (
       <div className={`${PAGE_TOP} pb-24 min-h-[60vh] flex flex-col items-center justify-center bg-white px-6`}>
         <h1 className="text-3xl font-serif text-brand-ink mb-6">{t('pagesMisc.initiative.notFound')}</h1>
-        <Link to="/impact" className="flex items-center gap-2 text-brand-gold-deep hover:text-brand-ink transition-colors font-sans uppercase tracking-widest text-xs font-bold">
+        <Link to="/impact" className="flex items-center gap-2 text-brand-gold-deep hover:text-brand-ink transition-colors font-sans text-[15px] font-semibold">
           <ArrowLeft size={16} /> {t('pagesMisc.initiative.back')}
         </Link>
       </div>
@@ -78,7 +78,7 @@ export default function InitiativeDetails() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="pt-4"
           >
-            <div className="text-xs text-brand-gold-deep font-semibold tracking-[0.18em] uppercase mb-4">
+            <div className="text-[15px] text-brand-gold-deep font-semibold mb-4">
               {t('pagesMisc.initiative.tag')}
             </div>
             
@@ -91,7 +91,7 @@ export default function InitiativeDetails() {
             </p>
             
             <div className="mb-12">
-              <h3 className="text-xs uppercase tracking-[0.2em] font-sans font-bold text-brand-ink mb-6">{t('pagesMisc.initiative.keyGoals')}</h3>
+              <h3 className="text-[15px] font-sans font-semibold text-brand-ink mb-6">{t('pagesMisc.initiative.keyGoals')}</h3>
               <ul className="space-y-4">
                 {initiative.goals.map((goal, idx) => (
                   <li key={idx} className="flex items-start gap-4">

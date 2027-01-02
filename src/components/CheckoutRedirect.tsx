@@ -112,7 +112,7 @@ export default function CheckoutRedirect({ tier, title: titleProp }: CheckoutRed
             <h2 className="text-3xl font-serif text-brand-ink mb-3">
               {tier === 'student' ? t('pagesMisc.checkout.readyActivation') : t('pagesMisc.checkout.readyCheckout')}
             </h2>
-            <p className="text-brand-ink/60 text-sm leading-relaxed mb-8">
+            <p className="text-brand-ink/60 text-base leading-relaxed mb-8">
               {tier === 'student' ? (
                 <span><Trans i18nKey="pagesMisc.checkout.activateDesc" values={{ title }} components={{ b: <span className="font-bold text-brand-ink" /> }} /></span>
               ) : (
@@ -120,10 +120,10 @@ export default function CheckoutRedirect({ tier, title: titleProp }: CheckoutRed
               )}
               {error && <span className="block mt-2 text-brand-gold font-bold">{error}</span>}
             </p>
-            <a href={checkoutUrl} className="w-full flex items-center justify-center py-4 bg-brand-gold text-brand-ink rounded-full text-xs uppercase tracking-[0.3em] font-bold hover:bg-brand-ink hover:text-white transition-colors duration-300">
+            <a href={checkoutUrl} className="w-full flex items-center justify-center py-4 bg-brand-gold text-brand-ink rounded-full text-[15px] font-semibold hover:bg-brand-ink hover:text-white transition-colors duration-300">
               {tier === 'student' ? t('pagesMisc.checkout.activateBtn') : t('pagesMisc.checkout.payBtn')}
             </a>
-            <Link to="/membership" className="mt-6 block text-xs uppercase tracking-[0.2em] font-bold text-brand-ink/65 hover:text-brand-ink">
+            <Link to="/membership" className="mt-6 block text-[15px] font-semibold text-brand-ink/65 hover:text-brand-ink">
                 {t('pagesMisc.checkout.cancelBack')}
             </Link>
           </motion.div>
@@ -132,25 +132,25 @@ export default function CheckoutRedirect({ tier, title: titleProp }: CheckoutRed
             <h2 className="text-xl font-serif text-brand-ink mb-2">
               {tier === 'student' ? t('pagesMisc.checkout.failedActivation') : t('pagesMisc.checkout.failedSubscription')}
             </h2>
-            <p className="text-red-500 mb-6 font-light">{error}</p>
-            <button onClick={() => { setError(''); setNeedsLogin(!user); if(user) handleCheckout(user); }} disabled={loading} className="w-full flex items-center justify-center py-4 bg-brand-gold text-brand-ink rounded-full text-xs uppercase tracking-[0.3em] font-bold hover:bg-brand-ink hover:text-white transition-colors duration-300 disabled:opacity-50">
+            <p className="text-red-500 mb-6">{error}</p>
+            <button onClick={() => { setError(''); setNeedsLogin(!user); if(user) handleCheckout(user); }} disabled={loading} className="w-full flex items-center justify-center py-4 bg-brand-gold text-brand-ink rounded-full text-[15px] font-semibold hover:bg-brand-ink hover:text-white transition-colors duration-300 disabled:opacity-50">
               {loading ? <Loader2 size={16} className="animate-spin" /> : t('pagesMisc.checkout.tryAgain')}
             </button>
-            <Link to="/membership" className="mt-6 block text-xs uppercase tracking-[0.2em] font-bold text-brand-ink/65 hover:text-brand-ink">
+            <Link to="/membership" className="mt-6 block text-[15px] font-semibold text-brand-ink/65 hover:text-brand-ink">
                 {t('pagesMisc.checkout.cancelBack')}
             </Link>
           </motion.div>
         ) : needsLogin ? (
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white p-12 rounded-3xl shadow-sm border border-brand-ink/5 flex flex-col items-center">
             <h2 className="text-3xl font-serif text-brand-ink mb-3">{t('pagesMisc.checkout.signInRequired')}</h2>
-            <p className="text-brand-ink/60 text-sm leading-relaxed mb-8">
+            <p className="text-brand-ink/60 text-base leading-relaxed mb-8">
               <Trans i18nKey="pagesMisc.checkout.signInDesc" values={{ title }} components={{ b: <span className="font-bold text-brand-ink" /> }} />
             </p>
-            <button onClick={handleLoginAndCheckout} disabled={loading} className="w-full flex items-center justify-center py-4 bg-brand-gold text-brand-ink rounded-full text-xs uppercase tracking-[0.3em] font-bold hover:bg-brand-ink hover:text-white transition-colors duration-300 disabled:opacity-50">
+            <button onClick={handleLoginAndCheckout} disabled={loading} className="w-full flex items-center justify-center py-4 bg-brand-gold text-brand-ink rounded-full text-[15px] font-semibold hover:bg-brand-ink hover:text-white transition-colors duration-300 disabled:opacity-50">
               {loading ? <Loader2 size={16} className="animate-spin mr-2" /> : null}
               {loading ? t('pagesMisc.checkout.signingIn') : t('pagesMisc.checkout.signInGoogle')}
             </button>
-            <Link to="/membership" className="mt-6 block text-xs uppercase tracking-[0.2em] font-bold text-brand-ink/65 hover:text-brand-ink">
+            <Link to="/membership" className="mt-6 block text-[15px] font-semibold text-brand-ink/65 hover:text-brand-ink">
                 {t('pagesMisc.checkout.cancelBack')}
             </Link>
           </motion.div>
@@ -160,7 +160,7 @@ export default function CheckoutRedirect({ tier, title: titleProp }: CheckoutRed
             <h2 className="text-3xl font-serif text-brand-ink mb-3">
               {tier === 'student' ? t('pagesMisc.checkout.preparingActivation') : t('pagesMisc.checkout.redirecting')}
             </h2>
-            <p className="text-brand-ink/60 text-sm leading-relaxed">
+            <p className="text-brand-ink/60 text-base leading-relaxed">
               {tier === 'student' ? (
                 <span><Trans i18nKey="pagesMisc.checkout.waitActivation" values={{ title }} components={{ b: <span className="font-bold text-brand-ink" /> }} /></span>
               ) : (

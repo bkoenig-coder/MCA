@@ -16,7 +16,7 @@ export default function ScriptSection() {
     <section id="script" className="scroll-mt-36 bg-white py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         <div className="lg:col-span-5">
-          <SectionHeading eyebrow={s('badge')} title={s('title1')} intro={s('body')} />
+          <SectionHeading title={s('title1')} intro={s('body')} />
         </div>
         <div className="lg:col-span-7">
           <p className="mb-4 text-base text-slate-600">{t('heritagePage.words.title')}</p>
