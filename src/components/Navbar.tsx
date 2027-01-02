@@ -52,7 +52,7 @@ function LanguagePicker() {
         aria-expanded={open}
         className="flex h-12 items-center gap-1.5 text-lg font-semibold underline-offset-4 hover:underline"
       >
-        <Globe size={19} aria-hidden="true" /> {current.code.toUpperCase()}
+        <Globe size={19} aria-hidden="true" className="max-[359px]:hidden" /> {current.code.toUpperCase()}
         <ChevronDown size={16} aria-hidden="true" className={cn('transition-transform', open && 'rotate-180')} />
       </button>
       <AnimatePresence>

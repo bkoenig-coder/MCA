@@ -240,7 +240,7 @@ export default function Home() {
       {/* Partners, and an invitation to become one */}
       <Part>
         <h2 className="title-3 md:text-[3.4rem]">{t('siteUi.home.partnersTitle')}</h2>
-        <PartnerLogos className="mt-7 md:mt-11" />
+        <PartnerLogos names className="mt-7 md:mt-11" />
 
         <div className="mt-16 grid gap-x-16 gap-y-8 md:mt-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div>

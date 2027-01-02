@@ -32,7 +32,7 @@ export default function PageHeader({
       <section data-photo-top className="on-black relative overflow-hidden">
         <SitePhoto id={photo} focus={focus} eager sizes="(max-width: 639px) 80vw, 100vw" className="absolute inset-x-0 top-0 h-[25rem] w-full sm:h-full" />
         {/* Phones: the photo fills the upper part and runs out into black. Larger screens: it lies behind everything. */}
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[25.1rem] bg-[linear-gradient(#000b,#0007_14%,#0000_32%,#0000_44%,#000a_76%,#000)] sm:h-full sm:bg-[linear-gradient(#000a,#0003_20%,#0001_36%,#000a_74%,#000e),linear-gradient(90deg,#000a,#0005_42%,#0000_68%)]" />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[25.1rem] bg-[linear-gradient(#000c,#0009_14%,#0000_36%,#0000_44%,#000a_76%,#000)] sm:h-full sm:bg-[linear-gradient(#000c,#0008_12%,#0002_26%,#0001_36%,#000a_74%,#000e),linear-gradient(90deg,#000a,#0005_42%,#0000_68%)]" />
 
         <div className={cn(WRAP, 'relative flex min-h-[35rem] flex-col justify-end pb-9 pt-[16.5rem] sm:min-h-[38rem] sm:pb-14 short:min-h-0 short:pt-40 lg:min-h-[min(47rem,92vh)] lg:pb-16')}>
           <p className="text-base">

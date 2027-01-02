@@ -78,7 +78,7 @@ export default function Membership() {
                 <h3 className="long-words text-[1.9rem] uppercase md:text-[2.3rem]">{m(`tiers.${key}.name`)}</h3>
                 <p className="mt-2 text-pretty text-fg/85">{m(`tiers.${key}.desc`)}</p>
                 <p className="mt-6 flex flex-wrap items-baseline gap-x-3">
-                  <span className="font-head text-[3.4rem] font-bold leading-none md:text-[4rem] lg:text-[3.1rem] xl:text-[4rem]">{price[key].amount}</span>
+                  <span className="font-head text-[min(3.4rem,13.5vw)] font-bold leading-none md:text-[4rem] lg:text-[3.1rem] xl:text-[4rem]">{price[key].amount}</span>
                   {price[key].unit && <span>{price[key].unit}</span>}
                 </p>
                 {main && !BANK_TRANSFER_READY && <p className="mt-5 border-2 border-fg p-4 leading-relaxed">{m('tiers.payLater')}</p>}

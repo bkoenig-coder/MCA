@@ -19,7 +19,7 @@ export function PhotoBand({ photo, focus, alt, title, text, children }: Props & 
   return (
     <section className="on-black relative overflow-hidden">
       <SitePhoto id={photo} focus={focus} alt={alt} className="h-[19rem] w-full sm:absolute sm:inset-0 sm:h-full" />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[19.1rem] bg-[linear-gradient(#0000_50%,#000)] sm:h-full sm:bg-[linear-gradient(90deg,#000d,#0008_45%,#0000_85%)]" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[19.1rem] bg-[linear-gradient(#0000_50%,#000)] sm:h-full sm:bg-[linear-gradient(90deg,#000d,#0009_48%,#0000_88%)]" />
       <div className={cn(WRAP, 'relative pb-12 pt-3 sm:flex sm:min-h-[36rem] sm:flex-col sm:justify-center sm:py-24 lg:min-h-[44rem]')}>
         <SectionHeading title={title} intro={text} className="lg:max-w-[46rem]" />
         {children && <div className="mt-7 flex flex-wrap items-center gap-2.5">{children}</div>}

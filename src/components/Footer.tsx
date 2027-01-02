@@ -46,7 +46,7 @@ export default function Footer() {
       <KeyLine />
       <div className="on-black relative overflow-hidden">
         <SitePhoto id="altai" focus="50% 30%" sizes="(max-width: 639px) 80vw, 100vw" className="absolute inset-x-0 top-0 h-[30rem] w-full md:h-full" />
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[30.1rem] bg-[linear-gradient(#0000_24%,#000c_62%,#000)] md:h-full" />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[30.1rem] bg-[linear-gradient(#0000_24%,#000c_62%,#000)] md:h-full md:bg-[linear-gradient(#0000_12%,#0009_38%,#000d_66%,#000)]" />
 
         {/* On phones the button for the chat helper lies over the lower corner: a little more room there */}
         <div className={cn(WRAP, 'relative pb-28 pt-[13rem] sm:pb-10 md:pt-[20rem]')}>
