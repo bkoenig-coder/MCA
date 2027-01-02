@@ -1,52 +1,74 @@
 import { ReactNode } from 'react';
-import { CloudGroup } from './Clouds';
-import { MeanderBand } from './MongolianDesign';
+import { motion } from 'motion/react';
+import { EyebrowMark } from './MongolianDesign';
 import { CreditLine } from './heritage/PhotoCredits';
 import { HEADER_PHOTOS, type HeaderPhoto } from './headerPhotos';
 
-/** Title of a page, its introduction and the clouds; on some pages one photo of Mongolia below. Nothing is written over the photo. */
+/** Title of a page with a photo of Mongolia. The text always stands on dark blue, so it stays readable on any photo. */
 export default function PageHeader({
-  title,
-  subtitle,
   photo,
+  tag,
+  title,
+  italic,
+  subtitle,
+  align = 'left',
   children,
 }: {
+  photo: HeaderPhoto;
+  tag: string;
   title: string;
+  italic?: string;
   subtitle?: string;
-  photo?: HeaderPhoto;
+  align?: 'left' | 'center';
   children?: ReactNode;
 }) {
+  const center = align === 'center';
+  const picture = HEADER_PHOTOS[photo];
   return (
-    <header className="bg-white">
-      <div className="relative overflow-hidden bg-[#E3EFFA]">
-        <div className="relative mx-auto grid max-w-7xl gap-x-10 px-6 lg:min-h-[19rem] lg:grid-cols-12 lg:items-center lg:px-8">
-          <div className="relative z-10 pt-9 pb-6 md:pt-12 lg:col-span-7 lg:py-12">
-            <h1 className="text-[2.1rem] md:text-5xl">{title}</h1>
-            {subtitle && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-800">{subtitle}</p>}
-            {children && <div className="mt-6">{children}</div>}
+    <section className="relative overflow-hidden bg-brand-indigo text-white">
+      {/* Phone and tablet: the photo on top and the text below it. Computer: the photo behind, on the right. */}
+      <picture>
+        <source media="(min-width: 640px)" srcSet={`/media/headers/${photo}.webp`} />
+        <img
+          src={`/media/headers/${photo}-phone.webp`}
+          alt=""
+          // @ts-ignore: fetchPriority is valid on img
+          fetchPriority="high"
+          className={`absolute top-0 right-0 w-full h-48 sm:h-72 lg:h-full object-cover ${center ? '' : 'lg:w-[66%]'}`}
+          style={{ objectPosition: picture.focus }}
+        />
+      </picture>
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[12.1rem] sm:h-[18.1rem] bg-gradient-to-b from-transparent via-brand-indigo/15 via-50% to-brand-indigo lg:hidden" />
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 hidden lg:block ${center ? 'bg-brand-indigo/70' : 'bg-gradient-to-r from-brand-indigo from-34% via-brand-indigo/75 via-54% to-brand-indigo/5 to-85%'}`}
+      />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-[12.5rem] sm:pt-[18.5rem] pb-16 lg:py-20 lg:min-h-[400px] flex items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className={`w-full ${center ? 'text-center' : 'max-w-3xl'}`}
+        >
+          <div className={`flex items-center gap-4 mb-5 ${center ? 'justify-center' : ''}`}>
+            <EyebrowMark />
+            <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold">{tag}</span>
+            {center && <EyebrowMark />}
           </div>
-          <CloudGroup className="relative mb-5 ml-auto h-24 w-60 sm:h-32 sm:w-80 lg:col-span-5 lg:mb-0 lg:h-[14.5rem] lg:w-full" />
-        </div>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-white leading-[1.1] tracking-tight">
+            {title}
+            {italic && <> <span className="italic text-brand-gold">{italic}</span></>}
+          </h1>
+          {subtitle && (
+            <p className={`mt-5 text-base md:text-lg text-white/85 leading-relaxed ${center ? 'max-w-2xl mx-auto' : 'max-w-xl'}`}>{subtitle}</p>
+          )}
+          {children && <div className={`mt-8 ${center ? 'flex justify-center' : ''}`}>{children}</div>}
+        </motion.div>
       </div>
-      <MeanderBand />
-      {photo && (
-        <figure>
-          <picture>
-            <source media="(min-width: 640px)" srcSet={`/media/headers/${photo}.webp`} />
-            <img
-              src={`/media/headers/${photo}-phone.webp`}
-              alt=""
-              // @ts-ignore: fetchPriority is valid on img
-              fetchPriority="high"
-              className="h-52 w-full object-cover sm:h-72 lg:h-[24rem]"
-              style={{ objectPosition: HEADER_PHOTOS[photo].focus }}
-            />
-          </picture>
-          <figcaption className="mx-auto max-w-7xl px-6 py-2.5 text-sm text-slate-600 lg:px-8">
-            <CreditLine photo={HEADER_PHOTOS[photo]} />
-          </figcaption>
-        </figure>
-      )}
-    </header>
+      <p className="absolute z-10 right-3 lg:right-6 bottom-3 rounded bg-brand-indigo/70 px-2 py-1.5 text-xs leading-none text-white/90">
+        <CreditLine photo={picture} />
+      </p>
+    </section>
   );
 }

@@ -133,7 +133,7 @@ export default function AIAssistant() {
             key={i}
             onClick={() => handleSelection(buttonText)}
             disabled={!isLatest || isTyping}
-            className="block w-full text-center mt-3 px-4 py-3 bg-white hover:bg-brand-mist border border-brand-ink/20 text-sm font-semibold text-brand-ink transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="block w-full text-center mt-3 px-4 py-3 bg-white hover:bg-brand-paper border border-brand-ink/20 text-xs font-bold uppercase tracking-widest text-brand-ink transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {buttonText}
           </button>
@@ -158,15 +158,17 @@ export default function AIAssistant() {
             exit={{ y: 20, opacity: 0 }}
             className="fixed bottom-6 right-6 z-50 flex items-center justify-center"
           >
-            <button
-              type="button"
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               onClick={() => setIsOpen(true)}
               aria-label={t('siteUi.assistant.open')}
-              className="flex min-h-12 items-center gap-2 rounded border border-white bg-brand-indigo px-4 font-semibold text-white shadow-md hover:bg-brand-blue transition-colors"
+              style={{ borderRadius: '24px' }}
+              className="relative z-10 flex items-center gap-2 px-5 py-3 bg-brand-ink text-white shadow-[0_10px_20px_rgba(0,0,0,0.15)] transition-all duration-300 border border-brand-ink/20 hover:bg-white hover:text-brand-ink hover:border-brand-ink"
             >
-              <MessageSquare className="h-5 w-5" aria-hidden="true" />
-              <span className="hidden sm:inline">{t('siteUi.assistant.support')}</span>
-            </button>
+              <MessageSquare className="w-4 h-4 text-brand-gold" />
+              <span className="hidden sm:inline font-bold text-xs uppercase tracking-widest">{t('siteUi.assistant.support')}</span>
+            </motion.button>
           </motion.div>
         )}
       </AnimatePresence>
@@ -181,19 +183,19 @@ export default function AIAssistant() {
             transition={{ type: 'tween', duration: 0.3, ease: 'easeOut' }}
             role="dialog"
             aria-label={t('siteUi.assistant.dialog')}
-            className="fixed bottom-6 right-6 z-50 w-[350px] sm:w-[400px] h-[520px] max-h-[82vh] bg-white border border-slate-400 flex flex-col overflow-hidden rounded shadow-xl max-w-[calc(100vw-2rem)]"
+            className="fixed bottom-6 right-6 z-50 w-[350px] sm:w-[400px] h-[520px] max-h-[82vh] bg-white shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-brand-ink/10 flex flex-col overflow-hidden rounded-xl"
           >
             {/* Header */}
-            <div className="bg-brand-indigo text-white px-5 py-3 flex items-center justify-between">
+            <div className="bg-brand-ink text-white px-6 py-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <MessageSquare className="w-5 h-5" />
+                <MessageSquare className="w-5 h-5 text-brand-gold" />
                 <div>
-                  <h3 className="text-base">{t('siteUi.assistant.title')}</h3>
+                  <h3 className="font-bold text-sm uppercase tracking-wider">{t('siteUi.assistant.title')}</h3>
                 </div>
               </div>
               <button 
                 onClick={() => setIsOpen(false)}
-                className="w-11 h-11 -mr-2 flex items-center justify-center hover:bg-white/10 transition-colors rounded"
+                className="w-8 h-8 flex items-center justify-center hover:bg-white/10 transition-colors rounded-lg"
                 aria-label={t('siteUi.assistant.close')}
               >
                 <X size={18} />
@@ -201,7 +203,7 @@ export default function AIAssistant() {
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-4 bg-brand-mist">
+            <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-4 bg-[#FAFAFA]">
               {messages.map((msg, idx) => {
                 const isLatestModelMessage = msg.role === 'model' && idx === messages.length - 1;
                 return (
@@ -210,9 +212,9 @@ export default function AIAssistant() {
                     initial={{ opacity: 0, y: 5 }}
                     animate={{ opacity: 1, y: 0 }}
                     className={cn(
-                      "max-w-[88%] px-4 py-3 text-[15px] leading-relaxed rounded",
+                      "max-w-[88%] px-4 py-3 text-xs leading-relaxed shadow-sm rounded-xl",
                       msg.role === 'user' 
-                        ? "bg-brand-blue text-white self-end ml-auto" 
+                        ? "bg-brand-ink text-white self-end ml-auto" 
                         : "bg-white border border-brand-ink/10 text-brand-ink self-start"
                     )}
                   >
@@ -224,11 +226,11 @@ export default function AIAssistant() {
                 <motion.div
                   initial={{ opacity: 0, y: 5 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="bg-white border border-brand-ink/10 text-brand-ink self-start px-4 py-3 flex items-center gap-1.5 rounded"
+                  className="bg-white border border-brand-ink/10 text-brand-ink self-start px-4 py-3 shadow-sm flex items-center gap-1.5 rounded-xl"
                 >
-                  <div className="w-1.5 h-1.5 bg-brand-blue rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                  <div className="w-1.5 h-1.5 bg-brand-blue rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                  <div className="w-1.5 h-1.5 bg-brand-blue rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                  <div className="w-1.5 h-1.5 bg-brand-gold rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                  <div className="w-1.5 h-1.5 bg-brand-gold rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                  <div className="w-1.5 h-1.5 bg-brand-gold rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
                 </motion.div>
               )}
               <div ref={messagesEndRef} />
@@ -244,13 +246,13 @@ export default function AIAssistant() {
                 placeholder={t('siteUi.assistant.placeholder')}
                 aria-label={t('siteUi.assistant.askLabel')}
                 disabled={isTyping}
-                className="flex-1 min-w-0 min-h-11 px-3 text-base bg-white border border-slate-400 rounded focus:outline-none focus:border-brand-blue text-brand-ink placeholder:text-slate-600"
+                className="flex-1 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-gold text-slate-800 placeholder:text-slate-400"
               />
               <button
                 type="submit"
                 disabled={!inputText.trim() || isTyping}
                 aria-label={t('siteUi.assistant.send')}
-                className="flex h-11 w-11 items-center justify-center bg-brand-blue text-white rounded hover:bg-brand-indigo transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                className="p-2.5 bg-brand-ink text-brand-gold rounded-lg hover:bg-brand-indigo transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <Send size={14} />
               </button>

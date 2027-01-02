@@ -29,11 +29,11 @@ export default function DioramaCanvas({ full = false, overPicture = false }: { f
     return () => io.disconnect();
   }, []);
 
-  if (!supported) return <div className={full ? 'h-full pt-[82px] sm:pt-[126px]' : 'h-full'}><TourAsText /></div>;
+  if (!supported) return <div className={full ? 'h-full pt-[78px] sm:pt-[126px] xl:pt-[152px]' : 'h-full'}><TourAsText /></div>;
 
   return (
     // the page of its own starts right below the site menu
-    <div ref={box} className={`absolute inset-x-0 bottom-0 ${overPicture ? '' : 'bg-[#2a2350]'} ${full ? 'top-[82px] sm:top-[126px]' : 'top-0'}`}>
+    <div ref={box} className={`absolute inset-x-0 bottom-0 ${overPicture ? '' : 'bg-[#2a2350]'} ${full ? 'top-[78px] sm:top-[126px] xl:top-[152px]' : 'top-0'}`}>
       <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`}>
         <DioramaStage mood={mood} focus={focus} onFocus={setFocus} onReady={() => setReady(true)} embedded={!full} paused={ready && !seen} />
       </div>

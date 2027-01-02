@@ -1,4 +1,6 @@
+import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
+import { Users, ShieldCheck, FileText, Award, Scale } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { LegalNav, PAGE_TOP } from '../components/PageParts';
 import legalPages from '../locales/legalPages';
@@ -12,59 +14,76 @@ export default function Governance() {
 
   return (
     <div className={PAGE_TOP}>
-      <PageHeader title={t('siteUi.about.govGovernance')}>
+      <PageHeader photo="altai" tag={t('legalPages.eyebrow')} title={t('legalPages.governance.title')} italic={t('legalPages.governance.titleAccent')}>
         <LegalNav />
       </PageHeader>
-      <section className="py-12 md:py-16">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div>
-            <div className="max-w-3xl space-y-10 text-lg leading-relaxed text-slate-800">
-              <p className="text-lg text-brand-ink">
+      <section className="relative py-12 md:py-16 px-6 bg-white overflow-hidden">
+        <div className="max-w-4xl mx-auto relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="prose prose-lg prose-brand max-w-none text-brand-ink/80 font-normal leading-relaxed space-y-12">
+              <p className="text-xl text-brand-ink font-normal">
                 {t('legalPages.governance.intro')}
               </p>
 
+              <div className="grid md:grid-cols-2 gap-6 my-12">
+                <div className="p-8 bg-white rounded-2xl border border-slate-200">
+                  <ShieldCheck className="text-brand-gold mb-4" size={32} />
+                  <h3 className="text-xl font-serif text-brand-ink mb-2">{t('legalPages.governance.integrityTitle')}</h3>
+                  <p className="text-base">{t('legalPages.governance.integrityText')}</p>
+                </div>
+                <div className="p-8 bg-white rounded-2xl border border-slate-200">
+                  <Users className="text-brand-gold mb-4" size={32} />
+                  <h3 className="text-xl font-serif text-brand-ink mb-2">{t('legalPages.governance.inclusivityTitle')}</h3>
+                  <p className="text-base">{t('legalPages.governance.inclusivityText')}</p>
+                </div>
+              </div>
+
               <section>
-                <h2 className="text-xl md:text-2xl mb-3">{t('legalPages.governance.s1Title')}</h2>
+                <h2 className="text-3xl font-serif text-brand-ink mb-6">{t('legalPages.governance.s1Title')}</h2>
                 <p>
                   {t('legalPages.governance.s1Text')}
                 </p>
               </section>
 
               <section>
-                <h2 className="text-xl md:text-2xl mb-3">{t('legalPages.governance.s2Title')}</h2>
+                <h2 className="text-3xl font-serif text-brand-ink mb-6">{t('legalPages.governance.s2Title')}</h2>
                 <p>
                   {t('legalPages.governance.s2Text')}
                 </p>
               </section>
 
               <section>
-                <h2 className="text-xl md:text-2xl mb-3">{t('legalPages.governance.s3Title')}</h2>
+                <h2 className="text-3xl font-serif text-brand-ink mb-6">{t('legalPages.governance.s3Title')}</h2>
                 <p>
                   {t('legalPages.governance.s3Text')}
                 </p>
               </section>
 
               <section>
-                <h2 className="text-xl md:text-2xl mb-3">{t('legalPages.governance.s4Title')}</h2>
+                <h2 className="text-3xl font-serif text-brand-ink mb-6">{t('legalPages.governance.s4Title')}</h2>
                 <p>
                   {t('legalPages.governance.s4Text')}
                 </p>
               </section>
 
               <section>
-                <h2 className="text-xl md:text-2xl mb-3">{t('legalPages.governance.s5Title')}</h2>
+                <h2 className="text-3xl font-serif text-brand-ink mb-6">{t('legalPages.governance.s5Title')}</h2>
                 <p>
                   {t('legalPages.governance.s5Text')}
                 </p>
               </section>
 
               <section className="pt-12 border-t border-brand-ink/10">
-                <h2 className="text-xl mb-3">{t('legalPages.governance.inquiriesTitle')}</h2>
+                <h2 className="text-2xl font-serif text-brand-ink mb-4">{t('legalPages.governance.inquiriesTitle')}</h2>
                 <p className="font-medium">{t('legalPages.orgName')}</p>
                 <p>{t('legalPages.emailLabel')}: info@mongoliancenter.org</p>
               </section>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
     </div>

@@ -365,11 +365,11 @@ const resources = {
           tag: 'What we work on',
           title: 'Three areas close to our hearts',
           desc: 'This is what we want to move forward.',
-          preservation: 'Culture and language',
+          preservation: 'Cultural Preservation',
           preservationDesc: 'We want to keep Mongolian art, music and language alive in Europe.',
-          bridge: 'Business contacts',
+          bridge: 'Economic Bridge',
           bridgeDesc: 'We want to bring Austrian and Mongolian companies into contact with each other.',
-          exchange: 'Study and exchange',
+          exchange: 'Educational Exchange',
           exchangeDesc: 'We want students and universities in both countries to work together more.'
         },
         donate: 'Donate Now',
@@ -488,7 +488,7 @@ const resources = {
             desc: 'Our board looks at every application personally.'
           },
           step3: {
-            title: 'Membership starts',
+            title: 'Welcome aboard!',
             desc: 'Once you are accepted, your profile shows your membership as active.'
           }
         },
@@ -1116,11 +1116,11 @@ const resources = {
           tag: 'Woran wir arbeiten',
           title: 'Drei Bereiche, die uns am Herzen liegen',
           desc: 'Das möchten wir voranbringen.',
-          preservation: 'Kultur und Sprache',
+          preservation: 'Kulturelle Bewahrung',
           preservationDesc: 'Wir möchten mongolische Kunst, Musik und Sprache in Europa lebendig halten.',
-          bridge: 'Wirtschaftskontakte',
+          bridge: 'Wirtschaftliche Brücke',
           bridgeDesc: 'Wir möchten österreichische und mongolische Unternehmen miteinander in Kontakt bringen.',
-          exchange: 'Studium und Austausch',
+          exchange: 'Bildungsaustausch',
           exchangeDesc: 'Wir möchten, dass Studierende und Universitäten beider Länder mehr zusammenarbeiten.'
         },
         donate: 'Jetzt spenden',
@@ -1336,7 +1336,7 @@ const resources = {
             desc: 'Unser Vorstand sieht sich jede Bewerbung persönlich an.'
           },
           step3: {
-            title: 'Mitgliedschaft beginnt',
+            title: 'Willkommen an Bord!',
             desc: 'Sobald Sie aufgenommen sind, wird Ihre Mitgliedschaft in Ihrem Profil als aktiv angezeigt.'
           }
         },
@@ -1867,11 +1867,11 @@ const resources = {
           tag: 'Бидний ажил',
           title: 'Бидний анхаардаг гурван чиглэл',
           desc: 'Бидний урагшлуулахыг хүсдэг ажлууд.',
-          preservation: 'Соёл, хэл',
+          preservation: 'Соёлын өвийг хадгалах',
           preservationDesc: 'Монгол урлаг, хөгжим, хэлээ Европт амьд байлгахыг бид хүсдэг.',
-          bridge: 'Бизнесийн холбоо',
+          bridge: 'Эдийн засгийн гүүр',
           bridgeDesc: 'Австри, Монголын компаниудыг хооронд нь холбохыг бид хүсдэг.',
-          exchange: 'Суралцах, солилцоо',
+          exchange: 'Боловсролын солилцоо',
           exchangeDesc: 'Хоёр орны оюутнууд, их сургуулиуд илүү их хамтран ажиллаасай гэж бид хүсдэг.'
         },
         donate: 'Хандив өгөх',
@@ -2087,7 +2087,7 @@ const resources = {
             desc: 'Манай удирдах зөвлөл өргөдөл бүртэй биечлэн танилцана.'
           },
           step3: {
-            title: 'Гишүүнчлэл эхэлнэ',
+            title: 'Тавтай морил!',
             desc: 'Өргөдөл тань батлагдмагц гишүүнчлэл тань профайл дээрээ идэвхтэй гэж харагдана.'
           }
         },
@@ -2618,11 +2618,11 @@ const resources = {
           tag: 'Üzerinde çalıştıklarımız',
           title: 'Önem verdiğimiz üç alan',
           desc: 'İlerletmek istediğimiz konular.',
-          preservation: 'Kültür ve dil',
+          preservation: 'Kültürel Koruma',
           preservationDesc: 'Moğol sanatını, müziğini ve dilini Avrupa’da yaşatmak istiyoruz.',
-          bridge: 'İş bağlantıları',
+          bridge: 'Ekonomik Köprü',
           bridgeDesc: 'Avusturyalı ve Moğol şirketleri birbiriyle buluşturmak istiyoruz.',
-          exchange: 'Eğitim ve değişim',
+          exchange: 'Eğitim Değişimi',
           exchangeDesc: 'İki ülkedeki öğrencilerin ve üniversitelerin daha çok birlikte çalışmasını istiyoruz.'
         },
         donate: 'Şimdi Bağış Yapın',
@@ -2741,7 +2741,7 @@ const resources = {
             desc: 'Yönetim kurulumuz her başvuruyu bizzat inceler.'
           },
           step3: {
-            title: 'Üyelik başlar',
+            title: 'Aramıza hoş geldiniz!',
             desc: 'Kabul edildiğinizde üyeliğiniz profilinizde etkin olarak görünür.'
           }
         },

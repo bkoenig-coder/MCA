@@ -27,15 +27,15 @@ export class ErrorBoundary extends Component<Props, State> {
   public render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-white p-6">
-          <div className="w-full max-w-2xl">
-            <h1 className="mb-4 text-3xl">{i18n.t('pagesMisc.errorBoundary.title')}</h1>
-            <p className="mb-6 overflow-auto bg-brand-mist p-4 font-mono text-sm text-slate-800">
+        <div className="min-h-screen flex items-center justify-center bg-brand-paper p-6">
+          <div className="bg-white p-8 rounded-3xl shadow-2xl max-w-2xl w-full text-center">
+            <h1 className="text-3xl font-serif text-brand-ink mb-4">{i18n.t('pagesMisc.errorBoundary.title')}</h1>
+            <p className="text-brand-ink/60 mb-6 font-mono text-sm bg-brand-paper p-4 rounded-xl text-left overflow-auto">
               {this.state.error?.message}
             </p>
             <button
               onClick={() => window.location.reload()}
-              className="min-h-12 rounded bg-brand-blue px-6 font-semibold text-white hover:bg-brand-indigo"
+              className="bg-brand-ink text-white px-8 py-3 rounded-full hover:bg-brand-gold transition-colors"
             >
               {i18n.t('pagesMisc.errorBoundary.reload')}
             </button>

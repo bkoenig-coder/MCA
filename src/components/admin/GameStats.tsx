@@ -88,22 +88,22 @@ export default function GameStats({ scores, events, onDelete }: { scores: GameSc
           <div key={k.label} className={card}>
             <div className={`w-10 h-10 ${k.bg} rounded-xl flex items-center justify-center mb-3`}>{k.icon}</div>
             <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">{k.label}</p>
-            <h3 className="text-2xl font-bold text-slate-900">{k.value}</h3>
+            <h3 className="text-2xl font-serif font-bold text-slate-900">{k.value}</h3>
           </div>
         ))}
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6">
         <div className={card}>
-          <h3 className="text-lg text-slate-900 mb-4">Riders chosen</h3>
+          <h3 className="text-lg font-serif text-slate-900 mb-4">Riders chosen</h3>
           <Bars rows={byCharacter} label={(k) => CHARACTERS[k] || k} />
         </div>
         <div className={card}>
-          <h3 className="text-lg text-slate-900 mb-4">Language of players</h3>
+          <h3 className="text-lg font-serif text-slate-900 mb-4">Language of players</h3>
           <Bars rows={byLang} label={(k) => LANGUAGES[k] || k} />
         </div>
         <div className={card}>
-          <h3 className="text-lg text-slate-900 mb-4">Plays per day</h3>
+          <h3 className="text-lg font-serif text-slate-900 mb-4">Plays per day</h3>
           {days.length === 0 ? (
             <p className="text-sm text-slate-400 italic">No plays recorded yet.</p>
           ) : (
@@ -122,7 +122,7 @@ export default function GameStats({ scores, events, onDelete }: { scores: GameSc
 
       <div className={card}>
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg text-slate-900">Hall of Heroes</h3>
+          <h3 className="text-lg font-serif text-slate-900">Hall of Heroes</h3>
           <span className="text-xs text-slate-500">{scores.length} saved scores</span>
         </div>
         <div className="overflow-x-auto">
@@ -144,7 +144,7 @@ export default function GameStats({ scores, events, onDelete }: { scores: GameSc
               )}
               {scores.map((s, i) => (
                 <tr key={s.id} className="border-b border-slate-50 last:border-0">
-                  <td className="py-2.5 pr-3 text-slate-500">{i + 1}</td>
+                  <td className="py-2.5 pr-3 font-serif text-slate-500">{i + 1}</td>
                   <td className="py-2.5 pr-3 font-semibold text-slate-900">{s.name}</td>
                   <td className="py-2.5 pr-3 font-mono text-slate-800">{s.score}</td>
                   <td className="py-2.5 pr-3 text-slate-500">{fmtDate(s.when)}</td>

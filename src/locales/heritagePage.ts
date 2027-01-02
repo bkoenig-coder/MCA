@@ -5,7 +5,7 @@ const heritagePage = {
       heroBadge: "Heritage",
       heroTitle1: "Mongolian heritage",
       heroTitle2: "and living traditions",
-      heroIntro: 'Music, crafts, script and festivals of Mongolia. UNESCO lists many of these traditions as intangible cultural heritage.',
+      heroIntro: "Music, craft, script and celebration: the traditions that shape Mongolian culture and travel with our community to Austria. Several of them are recognised by UNESCO as intangible cultural heritage.",
       diorama: {
         badge: "Interactive",
         tag: "Steppe life",
@@ -37,7 +37,7 @@ const heritagePage = {
       heroBadge: "Kulturerbe",
       heroTitle1: "Mongolisches Kulturerbe",
       heroTitle2: "und lebendige Traditionen",
-      heroIntro: 'Musik, Handwerk, Schrift und Feste der Mongolei. Viele dieser Traditionen führt die UNESCO als immaterielles Kulturerbe.',
+      heroIntro: "Musik, Handwerk, Schrift und Feste: die Traditionen, die die mongolische Kultur prägen und mit unserer Gemeinschaft nach Österreich gekommen sind. Mehrere davon hat die UNESCO als immaterielles Kulturerbe anerkannt.",
       diorama: {
         badge: "Interaktiv",
         tag: "Leben in der Steppe",
@@ -69,7 +69,7 @@ const heritagePage = {
       heroBadge: "Өв соёл",
       heroTitle1: "Монгол өв соёл",
       heroTitle2: "ба амьд уламжлал",
-      heroIntro: 'Монголын хөгжим, гар урлал, бичиг үсэг, баяр ёслол. Эдгээрийн олонхыг ЮНЕСКО соёлын биет бус өвд бүртгэсэн.',
+      heroIntro: "Хөгжим, урлал, бичиг, баяр наадам: монгол соёлыг бүрдүүлж, манай нийгэмлэгтэй хамт Австрид ирсэн уламжлалууд. Тэдгээрийн зарим нь ЮНЕСКО-гийн биет бус соёлын өвд бүртгэгдсэн.",
       diorama: {
         badge: "Интерактив",
         tag: "Тал нутгийн амьдрал",
@@ -101,7 +101,7 @@ const heritagePage = {
       heroBadge: "Kültürel Miras",
       heroTitle1: "Moğol kültürel mirası",
       heroTitle2: "ve yaşayan gelenekler",
-      heroIntro: 'Moğolistan’ın müziği, el sanatları, yazısı ve bayramları. UNESCO bu geleneklerin birçoğunu somut olmayan kültürel miras olarak kabul ediyor.',
+      heroIntro: "Müzik, el sanatları, yazı ve kutlamalar: Moğol kültürünü biçimlendiren ve topluluğumuzla birlikte Avusturya'ya gelen gelenekler. Bunların birçoğu UNESCO tarafından somut olmayan kültürel miras olarak tanınmaktadır.",
       diorama: {
         badge: "Etkileşimli",
         tag: "Bozkır yaşamı",
