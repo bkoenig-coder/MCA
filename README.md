@@ -15,6 +15,6 @@ View your app in AI Studio: https://ai.studio/apps/8fc0ddc9-4f88-4468-8fd2-8cf21
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+2. For the chat helper, set `GROQ_API_KEY` in [.env.local](.env.local) to a free key from https://console.groq.com/keys
 3. Run the app:
    `npm run dev`
