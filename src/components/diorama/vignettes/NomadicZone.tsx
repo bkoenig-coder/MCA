@@ -1,441 +1,138 @@
-import React, { useState, useRef, useMemo } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { useTranslation } from 'react-i18next';
-import { ZoneLabel } from './ZoneLabel';
-import { CinematicFocusLight } from '../CinematicFocusLight';
-import { VolumetricGlow } from './VolumetricGlow';
+import { smoothstep } from '../noise';
+import { camel, horse, person, sheep, yak } from '../models/figures';
+import { Fire, RoofGlow, Smoke } from '../models/Fire';
+import { eagleOnArm, milkPail, RunningHorse, uurga } from '../models/Moving';
+import { cart, ger, GER_TOP, hitchingLine, larch, morinKhuur } from '../models/places';
+import { ball, clay, sculpt, useTick, V3 } from '../models/sculpt';
 
-import { Brazier } from './ImperialZone';
+const GERS: { at: V3; trim: string; turn: number }[] = [
+  { at: [-5.4, 0, -3.6], trim: '#1f5fa8', turn: 0.22 },
+  { at: [0, 0, -5.9], trim: '#b3261e', turn: 0 },
+  { at: [5.4, 0, -3.9], trim: '#2f8f5b', turn: -0.22 },
+];
 
-interface NomadicZoneProps {
-  onSelect?: () => void;
-  hideLabels?: boolean;
-}
+/** Trodden earth around the fire and on the way to the three doors. */
+export const nomadicGround = (x: number, z: number) => {
+  const fire = 1 - smoothstep(1.7, 2.9, Math.hypot(x, z - 0.9));
+  const way = GERS.reduce((m, { at }) => {
+    const ax = at[0] * 0.92;
+    const az = at[2] + 2.4;
+    const k = Math.min(1, Math.max(0, (x * ax + (z - 0.9) * (az - 0.9)) / (ax * ax + (az - 0.9) ** 2 || 1)));
+    return Math.max(m, 1 - smoothstep(0.35, 0.95, Math.hypot(x - ax * k, z - 0.9 - (az - 0.9) * k)));
+  }, 0);
+  return Math.max(fire, way * 0.85);
+};
 
-export function NomadicZone({ onSelect, hideLabels }: NomadicZoneProps) {
-    const { t } = useTranslation();
-    const [hovered, setHovered] = useState(false);
-const groupRef = useRef<THREE.Group>(null);
-
-  return (
-    <group ref={groupRef} onClick={onSelect} onPointerOver={(e) => { e.stopPropagation(); setHovered(true); document.body.style.cursor = 'pointer'; }} onPointerOut={(e) => { setHovered(false); document.body.style.cursor = 'auto'; }}>
-      
-      
-      {/* Grass Top */}
-      
-
-      {/* Dirt path through village */}
-      <mesh receiveShadow position={[0, 0.06, 0]}>
-        <cylinderGeometry args={[8, 8, 0.05, 6]} />
-        <meshStandardMaterial color="#8b5a2b" roughness={0.9} />
-      </mesh>
-
-      {/* Gers */}
-      <VillageGer position={[-4, 0.1, -4]} />
-      <VillageGer position={[4, 0.1, -5]} />
-      <VillageGer position={[0, 0.1, -7]} />
-      <VillageGer position={[-6, 0.1, 3]} />
-      <VillageGer position={[6, 0.1, 2]} />
-
-      {/* Center Campfire */}
-      <group position={[0, 0.1, 0]}>
-        <Brazier position={[0, 0, 0]} />
-        <FamilyAroundFire />
-      </group>
-
-      {/* Hitching Posts and Horses */}
-      <HitchingPost position={[-8, 0.1, -2]} />
-      
-      {/* Animals */}
-      <WanderingAnimals />
-
-      {/* Carts */}
-      <StorageCart position={[5, 0.1, -2]} />
-      <StorageCart position={[-3, 0.1, -7]} />
-
-      {/* Eagle Hunter */}
-      <EagleHunter position={[8, 0.1, -3]} />
-
-      {/* Children playing */}
-      <ChildrenPlaying position={[-3, 0.1, 5]} />
-
-      {/* Elder playing Morin Khuur */}
-      <MorinKhuurPlayer position={[3, 0.1, 5]} />
-
-      {/* Weather particles (golden fog/dust) */}
-      <DustParticles count={15} />
-
-      {!hideLabels && (
-        <>
-          <CinematicFocusLight hovered={hovered} color="#d4af37" position={[0, 8, 0]} />
-          <ZoneLabel title={t('diorama.nomadic.label')} position={[0, 9, 0]} hide={hideLabels} />
-        </>
-      )}
-    </group>
-  );
-}
-
-function VillageGer({ position }: { position: [number, number, number] }) {
-  return (
-    <group position={position}>
-      {/* Ger Walls */}
-      <mesh castShadow receiveShadow position={[0, 1, 0]}>
-        <cylinderGeometry args={[2.5, 2.5, 2, 6]} />
-        <meshStandardMaterial color="#f5f6fa" roughness={0.9} />
-      </mesh>
-      {/* Roof */}
-      <mesh castShadow receiveShadow position={[0, 2.5, 0]}>
-        <coneGeometry args={[2.7, 1.2, 6]} />
-        <meshStandardMaterial color="#f5f6fa" roughness={0.9} />
-      </mesh>
-      {/* Toono */}
-      <mesh position={[0, 3.15, 0]}>
-        <cylinderGeometry args={[0.5, 0.5, 0.1, 6]} />
-        <meshStandardMaterial color="#e1b12c" />
-      </mesh>
-      {/* Door */}
-      <mesh castShadow position={[0, 1, 2.45]}>
-        <boxGeometry args={[1, 1.6, 0.1]} />
-        <meshStandardMaterial color="#c23616" />
-      </mesh>
-      {/* Smoke */}
-      <ChimneySmoke position={[0, 3.5, 0]} />
-    </group>
-  );
-}
-
-function Campfire() {
-  const fireRef = useRef<THREE.Mesh>(null);
-  const lightRef = useRef<THREE.PointLight>(null);
-
-  useFrame((state) => {
-    if (fireRef.current) {
-      fireRef.current.scale.y = 1 + Math.sin(state.clock.elapsedTime * 10) * 0.2;
-      fireRef.current.rotation.y = state.clock.elapsedTime * 2;
-    }
-    if (lightRef.current) {
-      lightRef.current.intensity = 1.5 + Math.sin(state.clock.elapsedTime * 12) * 0.3;
-    }
-  });
+/** A family camp on the steppe: gers in a row with their doors to the south, herds and daily work. */
+export function NomadicZone() {
+  const still = useMemo(() => {
+    const pail = milkPail();
+    return sculpt([
+      ...GERS.map(({ at, trim, turn }) => ({ g: ger({ trim }), p: at, r: [0, turn, 0] as V3 })),
+      { g: cart(), p: [8.5, 0.05, -0.6], r: [0, -0.5, 0] },
+      { g: hitchingLine(4), p: [-7.6, 0, 2.6], r: [0, 1.1, 0] },
+      { g: horse({ coat: '#b9823f', mane: '#2a1a12', saddle: '#1f5fa8' }), p: [-6.7, 0.03, 1.5], r: [0, -1.9, 0] },
+      { g: horse({ coat: '#5a3220', mane: '#1d120d', saddle: '#b3261e' }), p: [-6.0, 0.03, 3.1], r: [0, -2.1, 0] },
+      { g: horse({ coat: '#e9dcc0', mane: '#f0e6d0' }, { graze: true }), p: [-4.4, 0.03, 6.9], r: [0, 2.3, 0] },
+      // the family around the fire
+      { g: person({ deel: '#1f5fa8', pose: 'sit' }), p: [-1.55, 0.03, 0.3], r: [0, 1.2, 0] },
+      { g: person({ deel: '#a8324a', sash: '#2f8f5b', hat: 'scarf', hatColor: '#efe6d2', pose: 'sit' }), p: [0.1, 0.03, -0.8], r: [0, 0, 0] },
+      { g: person({ deel: '#6a4a8c', pose: 'sit', hat: 'fur', hatColor: '#6a4a8c' }), p: [-1.25, 0.03, 1.9], r: [0, 2.2, 0], s: 0.78 },
+      // an elder plays the horse-head fiddle
+      { g: person({ deel: '#7a4a1e', sash: '#e0a526', hatColor: '#7a4a1e', pose: 'play' }), p: [1.75, 0.03, 0.6], r: [0, -1.1, 0] },
+      { g: morinKhuur(), p: [1.45, 0.14, 0.78], r: [-0.12, -1.1, 0.1], s: 0.52 },
+      // a woman brings fresh milk
+      { g: person({ deel: '#2f8f5b', sash: '#e0a526', hat: 'scarf', hatColor: '#c8281e' }), p: [3.5, 0.03, 0.7], r: [0, -1.5, 0] },
+      { g: pail, p: [3.35, 0.45, 0.45] },
+      // children play shagai (ankle bones)
+      { g: person({ deel: '#d98a1f', pose: 'sit', hat: 'none' }), p: [-2.6, 0.03, 4.6], r: [0, 1.3, 0], s: 0.66 },
+      { g: person({ deel: '#2f7fd6', sash: '#c8281e', pose: 'sit', hat: 'none' }), p: [-1.2, 0.03, 4.9], r: [0, -1.5, 0], s: 0.62 },
+      { g: person({ deel: '#c8415a', pose: 'sit', hat: 'scarf', hatColor: '#f1ece0' }), p: [-1.9, 0.03, 5.6], r: [0, 3.0, 0], s: 0.64 },
+      ...[[-1.95, 4.75], [-1.75, 4.9], [-2.05, 4.98], [-1.85, 5.1]].map(([x, z]) => ({ g: ball(0.055, 6), c: '#f6efdc', p: [x, 0.07, z] as V3, s: [1.3, 0.8, 0.8] as V3 })),
+      // camels and yaks
+      { g: camel(), p: [-8.6, 0.05, -1.8], r: [0, 0.5, 0] },
+      { g: camel('#a57a48'), p: [-9.0, 0.05, 0.9], r: [0, 0.9, 0], s: 0.86 },
+      { g: yak(), p: [8.5, 0.05, 2.6], r: [0, -0.7, 0] },
+      { g: yak('#4a3a30'), p: [7.4, 0.05, 1.5], r: [0, -2.2, 0], s: 0.82 },
+      // larches along the northern edge
+      { g: larch(3.4, '#7f8f34', 1), p: [-3.2, 0.1, -8.9] }, { g: larch(2.7, '#a8932f', 2), p: [-4.6, 0.1, -8.3] }, { g: larch(3.1, '#6f8f3a', 3), p: [3.4, 0.1, -8.8] }, { g: larch(2.3, '#c29a2c', 4), p: [4.5, 0.1, -8.2] },
+    ]);
+  }, []);
 
   return (
     <group>
-      {/* Stones */}
-      <mesh castShadow receiveShadow position={[0, 0.1, 0]}>
-         <torusGeometry args={[0.6, 0.1, 8, 8]} />
-         <meshStandardMaterial color="#7f8fa6" />
-      </mesh>
-      {/* Wood */}
-      <mesh castShadow position={[0, 0.2, 0]} rotation={[0, 0, Math.PI / 4]}>
-         <cylinderGeometry args={[0.05, 0.05, 0.8, 6]} />
-         <meshStandardMaterial color="#353b48" />
-      </mesh>
-      <mesh castShadow position={[0, 0.2, 0]} rotation={[0, Math.PI / 2, Math.PI / 4]}>
-         <cylinderGeometry args={[0.05, 0.05, 0.8, 6]} />
-         <meshStandardMaterial color="#353b48" />
-      </mesh>
-      {/* Fire */}
-      <mesh ref={fireRef} position={[0, 0.5, 0]}>
-         <coneGeometry args={[0.4, 0.8, 6]} />
-         <meshStandardMaterial color="#e84118" emissive="#e84118" emissiveIntensity={2} />
-      </mesh>
-      <VolumetricGlow position={[0, 0.9, 0]} color="#ffaa55" height={5} radius={2} opacity={0.3} />
+      <mesh geometry={still} material={clay} castShadow receiveShadow />
+      {GERS.map(({ at }, i) => (
+        <group key={i} position={at}>
+          <RoofGlow position={[0, GER_TOP() + 0.04, 0]} />
+          <Smoke position={[0.16, GER_TOP() + 0.75, 0.12]} />
+        </group>
+      ))}
+      <Fire position={[0, 0.03, 0.9]} light />
+      <Flock />
+      <Herder />
+      <EagleHunter />
     </group>
   );
 }
 
-function FamilyAroundFire() {
-  return (
-    <group>
-      <Person position={[-1.2, 0, 0]} rotation={[0, Math.PI / 2, 0]} color="#0097e6" />
-      <Person position={[1.2, 0, 0]} rotation={[0, -Math.PI / 2, 0]} color="#c23616" />
-      <Person position={[0, 0, -1.2]} rotation={[0, 0, 0]} scale={0.7} color="#e1b12c" />
-    </group>
-  );
-}
+const WOOL = ['#201a17', '#6b4a30', '#201a17', '#efe8da', '#3a2a20'];
 
-function Person({ position, rotation, color, scale = 1 }: { position: [number, number, number], rotation: [number, number, number], color: string, scale?: number }) {
-  return (
-    <group position={position} rotation={rotation} scale={[scale, scale, scale]}>
-      {/* Sitting Body */}
-      <mesh castShadow position={[0, 0.4, 0]}>
-         <cylinderGeometry args={[0.3, 0.4, 0.8, 6]} />
-         <meshStandardMaterial color={color} />
-      </mesh>
-      {/* Head */}
-      <mesh castShadow position={[0, 1, 0]}>
-         <sphereGeometry args={[0.25, 4, 4]} />
-         <meshStandardMaterial color="#f5cd79" />
-      </mesh>
-    </group>
+/** Sheep that graze: each one wanders a few steps and lowers its head. */
+function Flock() {
+  const group = useRef<THREE.Group>(null);
+  const flock = useMemo(
+    () => Array.from({ length: 15 }, (_, i) => ({ x: 4.1 + ((i * 7) % 5) * 0.84 + (i % 3) * 0.2, z: 4.1 + Math.floor(i / 5) * 0.98 + ((i * 3) % 4) * 0.2, turn: i * 1.9, s: i % 5 === 3 ? 0.62 : 0.92 + (i % 3) * 0.07, face: WOOL[i % 5] })),
+    []
   );
-}
-
-function HitchingPost({ position }: { position: [number, number, number] }) {
-  return (
-    <group position={position} rotation={[0, Math.PI / 4, 0]}>
-      <mesh castShadow position={[-1.5, 0.8, 0]}>
-        <cylinderGeometry args={[0.05, 0.05, 1.6, 6]} />
-        <meshStandardMaterial color="#7158e2" />
-      </mesh>
-      <mesh castShadow position={[1.5, 0.8, 0]}>
-        <cylinderGeometry args={[0.05, 0.05, 1.6, 6]} />
-        <meshStandardMaterial color="#7158e2" />
-      </mesh>
-      <mesh castShadow position={[0, 1.4, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.05, 0.05, 3, 6]} />
-        <meshStandardMaterial color="#7158e2" />
-      </mesh>
-      {/* Tied Horse */}
-      <Horse position={[0, 0.1, -1]} rotation={[0, -Math.PI / 2, 0]} />
-    </group>
-  );
-}
-
-function Horse({ position, rotation }: { position: [number, number, number], rotation: [number, number, number] }) {
-  const horseColor = "#cda434";
-  return (
-    <group position={position} rotation={rotation} scale={0.5}>
-       {/* Body */}
-       <mesh castShadow position={[0, 0, 0]}>
-         <boxGeometry args={[1.8, 0.8, 0.7]} />
-         <meshStandardMaterial color={horseColor} />
-       </mesh>
-       {/* Neck */}
-       <mesh castShadow position={[0.8, 0.6, 0]} rotation={[0, 0, Math.PI / 6]}>
-         <boxGeometry args={[0.8, 0.4, 0.4]} />
-         <meshStandardMaterial color={horseColor} />
-       </mesh>
-       {/* Head */}
-       <mesh castShadow position={[1.2, 0.9, 0]} rotation={[0, 0, -Math.PI / 6]}>
-         <boxGeometry args={[0.5, 0.4, 0.35]} />
-         <meshStandardMaterial color={horseColor} />
-       </mesh>
-       {/* Mane */}
-       <mesh castShadow position={[0.7, 0.8, 0]} rotation={[0, 0, Math.PI / 6]}>
-         <boxGeometry args={[0.7, 0.1, 0.1]} />
-         <meshStandardMaterial color="#2c3e50" />
-       </mesh>
-       {/* Tail */}
-       <mesh castShadow position={[-0.9, -0.1, 0]} rotation={[0, 0, -Math.PI / 8]}>
-         <boxGeometry args={[0.1, 0.8, 0.1]} />
-         <meshStandardMaterial color="#2c3e50" />
-       </mesh>
-       {/* Legs */}
-       <mesh castShadow position={[0.6, -0.6, 0.2]}>
-         <boxGeometry args={[0.15, 0.8, 0.15]} />
-         <meshStandardMaterial color={horseColor} />
-       </mesh>
-       <mesh castShadow position={[0.6, -0.6, -0.2]}>
-         <boxGeometry args={[0.15, 0.8, 0.15]} />
-         <meshStandardMaterial color={horseColor} />
-       </mesh>
-       <mesh castShadow position={[-0.6, -0.6, 0.2]}>
-         <boxGeometry args={[0.15, 0.8, 0.15]} />
-         <meshStandardMaterial color={horseColor} />
-       </mesh>
-       <mesh castShadow position={[-0.6, -0.6, -0.2]}>
-         <boxGeometry args={[0.15, 0.8, 0.15]} />
-         <meshStandardMaterial color={horseColor} />
-       </mesh>
-    </group>
-  );
-}
-
-function Livestock({ position, type }: { position: [number, number, number], type: 'sheep' | 'yak' }) {
-  return (
-    <group position={position}>
-      {type === 'sheep' ? (
-        <mesh castShadow position={[0, 0.4, 0]}>
-          <boxGeometry args={[0.6, 0.4, 0.4]} />
-          <meshStandardMaterial color="#f5f6fa" roughness={1} />
-        </mesh>
-      ) : (
-        <mesh castShadow position={[0, 1, 0]}>
-          <boxGeometry args={[1.5, 1, 0.8]} />
-          <meshStandardMaterial color="#2f3640" roughness={1} />
-        </mesh>
-      )}
-    </group>
-  );
-}
-
-function WanderingAnimals() {
-  return (
-    <group>
-      <Livestock position={[-10, 0.1, 8]} type="yak" />
-      <Livestock position={[-11, 0.1, 6]} type="yak" />
-      <Livestock position={[10, 0.1, -6]} type="sheep" />
-      <Livestock position={[11, 0.1, -5]} type="sheep" />
-      <Livestock position={[9, 0.1, -7]} type="sheep" />
-      <Horse position={[10, 0.1, 8]} rotation={[0, Math.PI / 3, 0]} />
-    </group>
-  );
-}
-
-function StorageCart({ position }: { position: [number, number, number] }) {
-  return (
-    <group position={position}>
-      {/* Cart Base */}
-      <mesh castShadow position={[0, 0.8, 0]}>
-        <boxGeometry args={[2, 0.2, 1.2]} />
-        <meshStandardMaterial color="#574b90" />
-      </mesh>
-      {/* Wheels */}
-      <mesh castShadow position={[-0.6, 0.5, 0.7]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.5, 0.5, 0.1, 6]} />
-        <meshStandardMaterial color="#303952" />
-      </mesh>
-      <mesh castShadow position={[0.6, 0.5, 0.7]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.5, 0.5, 0.1, 6]} />
-        <meshStandardMaterial color="#303952" />
-      </mesh>
-      <mesh castShadow position={[-0.6, 0.5, -0.7]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.5, 0.5, 0.1, 6]} />
-        <meshStandardMaterial color="#303952" />
-      </mesh>
-      <mesh castShadow position={[0.6, 0.5, -0.7]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.5, 0.5, 0.1, 6]} />
-        <meshStandardMaterial color="#303952" />
-      </mesh>
-      {/* Supplies */}
-      <mesh castShadow position={[0, 1.2, 0]}>
-        <boxGeometry args={[1.6, 0.6, 1]} />
-        <meshStandardMaterial color="#c8d6e5" />
-      </mesh>
-    </group>
-  );
-}
-
-function EagleHunter({ position }: { position: [number, number, number] }) {
-  return (
-    <group position={position} rotation={[0, -Math.PI / 4, 0]}>
-      {/* Hunter */}
-      <Person position={[0, 0, 0]} rotation={[0, 0, 0]} color="#192a56" />
-      {/* Arm outstretched */}
-      <mesh castShadow position={[0.4, 0.8, 0]} rotation={[0, 0, -Math.PI / 4]}>
-        <cylinderGeometry args={[0.08, 0.08, 0.6, 6]} />
-        <meshStandardMaterial color="#192a56" />
-      </mesh>
-      {/* Eagle */}
-      <mesh castShadow position={[0.7, 1.1, 0]}>
-        <boxGeometry args={[0.4, 0.4, 0.2]} />
-        <meshStandardMaterial color="#2f3640" />
-      </mesh>
-      <mesh castShadow position={[0.7, 1.2, 0.2]} rotation={[Math.PI / 4, 0, 0]}>
-        <planeGeometry args={[0.8, 0.4]} />
-        <meshStandardMaterial color="#2f3640" side={THREE.DoubleSide} />
-      </mesh>
-    </group>
-  );
-}
-
-function ChildrenPlaying({ position }: { position: [number, number, number] }) {
-  const groupRef = useRef<THREE.Group>(null);
-  
-  useFrame((state) => {
-    if (groupRef.current) {
-      groupRef.current.rotation.y = state.clock.elapsedTime * 0.5;
-    }
+  useTick((t) => {
+    group.current?.children.forEach((c, i) => {
+      const f = flock[i];
+      c.position.x = f.x + Math.sin(t * 0.17 + i) * 0.22;
+      c.position.z = f.z + Math.cos(t * 0.13 + i * 2) * 0.22;
+      c.rotation.y = f.turn + Math.sin(t * 0.2 + i) * 0.5;
+      c.rotation.x = Math.max(0, Math.sin(t * 0.5 + i * 1.3)) * 0.13;
+    });
   });
-
   return (
-    <group position={position}>
-      <group ref={groupRef}>
-        <Person position={[1, 0, 0]} rotation={[0, -Math.PI / 2, 0]} color="#44bd32" scale={0.7} />
-        <Person position={[-1, 0, 0]} rotation={[0, Math.PI / 2, 0]} color="#e1b12c" scale={0.6} />
-      </group>
-    </group>
-  );
-}
-
-function MorinKhuurPlayer({ position }: { position: [number, number, number] }) {
-  return (
-    <group position={position} rotation={[0, -Math.PI / 6, 0]}>
-      <Person position={[0, 0, 0]} rotation={[0, 0, 0]} color="#8c7ae6" />
-      {/* Instrument */}
-      <mesh castShadow position={[0.2, 0.8, 0.2]} rotation={[0, 0, Math.PI / 6]}>
-        <boxGeometry args={[0.1, 0.6, 0.3]} />
-        <meshStandardMaterial color="#b33939" />
-      </mesh>
-    </group>
-  );
-}
-
-function DustParticles({ count }: { count: number }) {
-  const pointsRef = useRef<THREE.Points>(null);
-  
-  const particlesPosition = useMemo(() => {
-    const positions = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 30;     
-      positions[i * 3 + 1] = Math.random() * 5;          
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 30; 
-    }
-    return positions;
-  }, [count]);
-
-  useFrame((state) => {
-    if (pointsRef.current) {
-      const positions = pointsRef.current.geometry.attributes.position.array as Float32Array;
-      for (let i = 0; i < count; i++) {
-        positions[i * 3] += Math.sin(state.clock.elapsedTime + i) * 0.02;
-        positions[i * 3 + 2] += Math.cos(state.clock.elapsedTime + i) * 0.02;
-      }
-      pointsRef.current.geometry.attributes.position.needsUpdate = true;
-    }
-  });
-
-  return (
-    <points ref={pointsRef}>
-      <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          count={count}
-          array={particlesPosition}
-          itemSize={3}
-        />
-      </bufferGeometry>
-      <pointsMaterial
-        size={0.1}
-        color="#fae8c3"
-        transparent
-        opacity={0.6}
-        blending={THREE.AdditiveBlending}
-      />
-    </points>
-  );
-}
-
-function ChimneySmoke({ position }: { position: [number, number, number] }) {
-  const smokeRef = useRef<THREE.Group>(null);
-
-  useFrame((state) => {
-    if (smokeRef.current) {
-      smokeRef.current.children.forEach((child, i) => {
-        child.position.y += 0.02;
-        child.position.x += Math.sin(state.clock.elapsedTime * 2 + i) * 0.01;
-        child.scale.setScalar(1 + child.position.y * 0.2);
-        ((child as THREE.Mesh).material as THREE.Material).opacity = Math.max(0, 0.6 - child.position.y * 0.2);
-        
-        if (child.position.y > 3) {
-          child.position.y = 0;
-          child.position.x = 0;
-          child.scale.setScalar(1);
-        }
-      });
-    }
-  });
-
-  return (
-    <group position={position} ref={smokeRef}>
-      {[0, 1, 2].map((i) => (
-        <mesh key={i} position={[0, i * 1, 0]}>
-          <sphereGeometry args={[0.3, 4, 4]} />
-          <meshBasicMaterial color="#dfe6e9" transparent opacity={0.6} />
-        </mesh>
+    <group ref={group}>
+      {flock.map((f, i) => (
+        <mesh key={i} geometry={sheep(f.face)} material={clay} position={[f.x, 0.03, f.z]} rotation={[0, f.turn, 0]} scale={f.s} castShadow />
       ))}
     </group>
   );
+}
+
+/** The herder rides slowly around the flock with the long catching pole. */
+function Herder() {
+  const ref = useRef<THREE.Group>(null);
+  const pole = useMemo(() => uurga(), []);
+  useTick((t) => {
+    const a = t * 0.13;
+    ref.current?.position.set(5.9 + Math.cos(a) * 2.9, 0.05, 5.0 + Math.sin(a) * 2.3);
+    if (ref.current) ref.current.rotation.y = Math.atan2(-Math.sin(a) * 2.9, Math.cos(a) * 2.3);
+  });
+  return (
+    <group ref={ref} position={[3.1, 0.05, 6.2]} rotation={[0, 1.2, 0]}>
+      <RunningHorse coat={HERDER_HORSE} rider={HERDER} speed={0.4} carry={pole} />
+    </group>
+  );
+}
+const HERDER_HORSE = { coat: '#8a5a34', mane: '#1d120d', saddle: '#2f8f5b' };
+const HERDER = { deel: '#27408b', sash: '#e0a526', hatColor: '#27408b' };
+
+/** An eagle hunter from the western mountains, in a fur hat. */
+function EagleHunter() {
+  const geo = useMemo(
+    () =>
+      sculpt([
+        { g: horse({ coat: '#2f2420', mane: '#120c0a', saddle: '#7a4a1e' }) },
+        { g: person({ deel: '#3a2a22', sash: '#c9a36a', hat: 'fur', hatColor: '#a8324a', pose: 'ride' }), p: [0, 1.4, 0] },
+        { g: eagleOnArm(), p: [0, 1.4, 0] },
+      ]),
+    []
+  );
+  return <mesh geometry={geo} material={clay} position={[9.1, 0.05, -3.9]} rotation={[0, -0.5, 0]} castShadow receiveShadow />;
 }

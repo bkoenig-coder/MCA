@@ -1,9 +1,8 @@
 import { useEffect, useState, Suspense, lazy } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Compass, Info, Loader, Maximize2 } from 'lucide-react';
+import { ArrowRight, Compass, Loader, Maximize2 } from 'lucide-react';
 import CloudHeader from '../components/CloudHeader';
-import { Overlay } from '../components/diorama/Overlay';
 import LazyMount from '../components/LazyMount';
 import GameBanner from '../components/GameBanner';
 import Traditions from '../components/heritage/Traditions';
@@ -24,7 +23,6 @@ const JUMPS = ['traditions', 'script', 'places', 'settlement'];
 
 export default function Heritage() {
   const { t } = useTranslation();
-  const [activeDioramaPopup, setActiveDioramaPopup] = useState<string | null>(null);
   const { hash } = useLocation();
 
   // A link such as /heritage#traditions opens the page at that section
@@ -80,7 +78,7 @@ export default function Heritage() {
             </div>
           </div>
 
-          <div className="relative w-full h-[450px] sm:h-[550px] bg-[#E8EEF5]">
+          <div className="relative w-full h-[560px] sm:h-[600px] bg-[#E8EEF5]">
             <LazyMount className="absolute inset-0" placeholder={
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#E8EEF5] z-20">
                 <Loader className="w-8 h-8 text-[#D4AF37] animate-spin mb-3" />
@@ -93,16 +91,9 @@ export default function Heritage() {
                 <p className="text-xs font-mono tracking-widest text-slate-700 uppercase">{t('heritagePage.diorama.loading')}</p>
               </div>
               }>
-                <DioramaCanvas onSelect={setActiveDioramaPopup} />
+                <DioramaCanvas />
               </Suspense>
             </LazyMount>
-
-            <Overlay activePopup={activeDioramaPopup} onClose={() => setActiveDioramaPopup(null)} />
-
-            <div className="absolute bottom-4 left-4 z-10 flex items-center gap-2 bg-white/90 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-slate-200 text-xs text-slate-700 font-sans shadow-sm pointer-events-none">
-              <Info className="w-3.5 h-3.5 text-[#D4AF37]" />
-              <span>{t('heritagePage.diorama.hint')}</span>
-            </div>
           </div>
         </div>
       </section>

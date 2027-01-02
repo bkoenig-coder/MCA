@@ -13,7 +13,6 @@ import amoxLogo from '../assets/media/amoxlogo.png';
 import delgerLogo from '../assets/media/delgerlogo.png';
 import mcaLogoWideLight from '../assets/media/mca-logo-wide-light.png';
 
-import { Overlay } from '../components/diorama/Overlay';
 import BridgeMap, { BRIDGE_DISTANCE_KM } from '../components/BridgeMap';
 
 import HeroScroll, { useHeroScrollSize } from '../components/HeroScroll';
@@ -28,7 +27,6 @@ export default function Home() {
   const [news, setNews] = useState<any[]>([]);
   const [gallery, setGallery] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activePopup, setActivePopup] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const scrollSize = useHeroScrollSize();
 
@@ -168,7 +166,6 @@ export default function Home() {
           <HeroVideo />
         </div>
 
-        <Overlay activePopup={activePopup} onClose={() => setActivePopup(null)} />
 
         <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full z-20 relative py-12 md:py-0 pointer-events-none">
           <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_360px] gap-12 lg:gap-16 items-center">

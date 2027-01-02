@@ -1,7 +1,7 @@
 import { ReactNode, useLayoutEffect, useMemo, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { fbm, mulberry32, smoothstep } from './noise';
+import { useTick } from './models/sculpt';
 
 const windUniform = { value: 0 };
 
@@ -38,6 +38,7 @@ export function Island({
   seed = 1,
   depth = 5,
   grass = 900,
+  ground,
   children,
 }: {
   radius: number;
@@ -46,18 +47,21 @@ export function Island({
   seed?: number;
   depth?: number;
   grass?: number;
+  /** bare earth, 0..1, for paths, tracks and squares. Must be a stable function. */
+  ground?: (x: number, z: number) => number;
   children?: ReactNode;
 }) {
   const topGeo = useMemo(() => {
-    const rings = 28;
-    const segs = 72;
+    const rings = 40;
+    const segs = 96;
     const pos: number[] = [];
     const col: number[] = [];
     const idx: number[] = [];
-    const grassA = new THREE.Color('#4f8a35');
-    const grassB = new THREE.Color('#7aa545');
-    const dry = new THREE.Color('#a39a52');
+    const grassA = new THREE.Color('#6f9a3e');
+    const grassB = new THREE.Color('#98b653');
+    const dry = new THREE.Color('#c2b163');
     const earth = new THREE.Color('#6b5237');
+    const trodden = new THREE.Color('#b08d5b');
     const tmp = new THREE.Color();
     pos.push(0, 0.02, 0);
     col.push(grassA.r, grassA.g, grassA.b);
@@ -74,6 +78,7 @@ export function Island({
         pos.push(x, y, z);
         const patch = fbm(x * 0.2 + 40, z * 0.2 + 7, seed + 11, 3);
         tmp.copy(grassA).lerp(grassB, patch).lerp(dry, smoothstep(0.55, 0.9, patch) * 0.55);
+        if (ground) tmp.lerp(trodden, ground(x, z) * 0.9);
         tmp.lerp(earth, edge * 0.85);
         col.push(tmp.r, tmp.g, tmp.b);
       }
@@ -94,7 +99,7 @@ export function Island({
     g.setIndex(idx);
     g.computeVertexNormals();
     return g;
-  }, [radius, seed]);
+  }, [radius, seed, ground]);
 
   const cliffGeo = useMemo(() => {
     const rings = 14;
@@ -174,11 +179,11 @@ export function Island({
         p.y = heightAt(p.x, p.z);
         e.set((rnd() - 0.5) * 0.3, rnd() * Math.PI * 2, (rnd() - 0.5) * 0.3);
         q.setFromEuler(e);
-        const h = 0.14 + rnd() * 0.22;
+        const h = ground && ground(p.x, p.z) > 0.35 ? 0.001 : 0.14 + rnd() * 0.22;
         s.set(0.8 + rnd() * 0.8, h / 0.3, 0.8 + rnd() * 0.8);
         m.compose(p, q, s);
         grassRef.current.setMatrixAt(i, m);
-        c.set('#5f9a3a').lerp(new THREE.Color('#a9c45a'), rnd()).multiplyScalar(0.8 + rnd() * 0.35);
+        c.set('#7fa544').lerp(new THREE.Color('#c4cd6a'), rnd()).multiplyScalar(0.8 + rnd() * 0.35);
         grassRef.current.setColorAt(i, c);
       }
       grassRef.current.instanceMatrix.needsUpdate = true;
@@ -193,7 +198,7 @@ export function Island({
         p.copy(place(r, a));
         p.y = heightAt(p.x, p.z) + 0.2;
         q.identity();
-        const sc = 0.05 + rnd() * 0.05;
+        const sc = ground && ground(p.x, p.z) > 0.2 ? 0.001 : 0.05 + rnd() * 0.05;
         s.set(sc, sc, sc);
         m.compose(p, q, s);
         flowerRef.current.setMatrixAt(i, m);
@@ -222,10 +227,10 @@ export function Island({
       rockRef.current.instanceMatrix.needsUpdate = true;
       if (rockRef.current.instanceColor) rockRef.current.instanceColor.needsUpdate = true;
     }
-  }, [radius, seed, grassCount, flowerCount, rockCount]);
+  }, [radius, seed, ground, grassCount, flowerCount, rockCount]);
 
-  useFrame((state) => {
-    windUniform.value = state.clock.elapsedTime;
+  useTick((t) => {
+    windUniform.value = t;
   });
 
   return (

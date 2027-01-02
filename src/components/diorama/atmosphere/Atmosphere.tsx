@@ -12,7 +12,7 @@ const SUN_DISTANCE = 90;
  * Everything eases from one time of day to the next instead of snapping.
  */
 export function Atmosphere({ mood, shadowSize = 2048 }: { mood: Mood; shadowSize?: number }) {
-  const { scene } = useThree();
+  const { scene, camera } = useThree();
   const sunRef = useRef<THREE.DirectionalLight>(null);
   const hemiRef = useRef<THREE.HemisphereLight>(null);
   const starsRef = useRef<THREE.Group>(null);
@@ -72,8 +72,10 @@ export function Atmosphere({ mood, shadowSize = 2048 }: { mood: Mood; shadowSize
     const fog = scene.fog as THREE.Fog | null;
     if (fog) {
       fog.color.copy(cur.fog);
-      fog.near = cur.fogNear;
-      fog.far = cur.fogFar;
+      // on a phone the camera stands farther back: move the haze with it, so the islands stay clear
+      const back = Math.max(0, camera.position.length() - 62);
+      fog.near = cur.fogNear + back;
+      fog.far = cur.fogFar + back;
     }
     (scene as any).environmentIntensity = cur.env;
   });

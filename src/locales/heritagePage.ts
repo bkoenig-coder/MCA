@@ -13,7 +13,6 @@ const heritagePage = {
         title2: "in 3D",
         openFullscreen: "Open full screen",
         loading: "Loading 3D Steppe Environment...",
-        hint: "Drag to rotate • Scroll to zoom • Click markers to read details",
       },
       script: {
         badge: "Language & Calligraphy",
@@ -46,7 +45,6 @@ const heritagePage = {
         title2: "in 3D",
         openFullscreen: "Im Vollbild öffnen",
         loading: "3D-Steppenlandschaft wird geladen ...",
-        hint: "Ziehen zum Drehen • Scrollen zum Zoomen • Markierungen anklicken für Details",
       },
       script: {
         badge: "Sprache & Kalligraphie",
@@ -79,7 +77,6 @@ const heritagePage = {
         title2: "3D хэлбэрээр",
         openFullscreen: "Дэлгэц дүүрэн нээх",
         loading: "3D тал нутгийн орчныг ачаалж байна...",
-        hint: "Эргүүлэхийн тулд чирнэ үү • Томруулахын тулд гүйлгэнэ үү • Дэлгэрэнгүй мэдээлэл авахын тулд тэмдэглэгээг дарна уу",
       },
       script: {
         badge: "Хэл ба уран бичлэг",
@@ -112,7 +109,6 @@ const heritagePage = {
         title2: "3D olarak",
         openFullscreen: "Tam ekranda aç",
         loading: "3D bozkır ortamı yükleniyor...",
-        hint: "Döndürmek için sürükleyin • Yakınlaştırmak için kaydırın • Ayrıntılar için işaretlere tıklayın",
       },
       script: {
         badge: "Dil ve Hat Sanatı",

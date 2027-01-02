@@ -1,492 +1,88 @@
-import React, { useState, useRef, useMemo } from 'react';
-import { useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
-import { useTranslation } from 'react-i18next';
-import { ZoneLabel } from './ZoneLabel';
-import { CinematicFocusLight } from '../CinematicFocusLight';
-import { VolumetricGlow } from './VolumetricGlow';
+import { useMemo } from 'react';
+import { smoothstep } from '../noise';
+import { person, horse } from '../models/figures';
+import { Fire, RoofGlow } from '../models/Fire';
+import { lance, RidersOnTrack } from '../models/Moving';
+import { banner, palace, silverTree, stoneTurtle, throne } from '../models/places';
+import { ball, box, clay, cloth, clothMat, limb, mergeCloth, metal, Part, sculpt, V3 } from '../models/sculpt';
 
-interface ImperialZoneProps {
-  onSelect?: () => void;
-  hideLabels?: boolean;
-}
+const ROUND = 9.9;
 
-export function ImperialZone({ onSelect, hideLabels }: ImperialZoneProps) {
-  const { t } = useTranslation();
-  const [hovered, setHovered] = useState(false);
-  const groupRef = useRef<THREE.Group>(null);
+/** The stone road to the throne and the guards' path around the court. */
+export const imperialGround = (x: number, z: number) => {
+  const road = z > 2 ? 1 - smoothstep(1.35, 1.75, Math.abs(x)) : 0;
+  const round = 1 - smoothstep(0.35, 0.75, Math.abs(Math.hypot(x, z) - ROUND));
+  return Math.max(road, round);
+};
 
-  return (
-    <group ref={groupRef} onClick={onSelect} onPointerOver={(e) => { e.stopPropagation(); setHovered(true); document.body.style.cursor = 'pointer'; }} onPointerOut={(e) => { setHovered(false); document.body.style.cursor = 'auto'; }}>
-      
-      
-      {/* Stone Floor Top */}
-      
+const guard = (coat: string, deel: string) => ({ coat: { coat, mane: '#1d120d', saddle: '#8c2f1b' }, rider: { deel, sash: '#8c2f1b', hat: 'helmet' as const, hatColor: '#c8281e' } });
+const GUARDS = [
+  { ...guard('#5a3220', '#3d4f6b'), at: 0.2 }, { ...guard('#2f2420', '#3d4f6b'), at: 0.52 },
+  { ...guard('#8a5a34', '#5b2a26'), at: 3.3 }, { ...guard('#e9dcc0', '#5b2a26'), at: 3.62 },
+];
 
-      {/* Grand Path to Throne */}
-      <mesh receiveShadow position={[0, 0.06, 6]}>
-        <boxGeometry args={[4, 0.05, 10]} />
-        <meshStandardMaterial color="#636e72" roughness={0.8} />
-      </mesh>
-
-      {/* Stone Stairway to Throne */}
-      <group position={[0, 0, 1]}>
-        {[0, 1, 2, 3].map((step) => (
-          <mesh key={`step-${step}`} receiveShadow castShadow position={[0, step * 0.2 + 0.1, -step * 0.4]}>
-            <boxGeometry args={[6, 0.2, 0.4]} />
-            <meshStandardMaterial color="#2d3436" roughness={0.8} />
-          </mesh>
-        ))}
-      </group>
-
-      {/* Giant Imperial Ger */}
-      <ImperialGer position={[0, 1, -6]} />
-
-      {/* Imperial Throne and Khan */}
-      <group position={[0, 0.8, -0.5]}>
-        <Throne />
-        <ChinggisKhan />
-      </group>
-
-      {/* Giant Sulde Banners */}
-      <SuldeBanner position={[-4, 0.1, -1]} />
-      <SuldeBanner position={[4, 0.1, -1]} />
-
-      {/* Massive Braziers */}
-      <Brazier position={[0, 0.1, 0]} />
-
-      {/* Elite Warriors lining the path */}
-      <EliteWarriorsPath />
-
-      {/* Emissaries Kneeling */}
-      <group position={[0, 0.1, 2.5]}>
-        <KneelingEmissary position={[-1.5, 0, 0]} rotation={[0, -Math.PI / 6, 0]} />
-        <KneelingEmissary position={[1.5, 0, 0]} rotation={[0, Math.PI / 6, 0]} />
-      </group>
-
-      {/* Mounted Horse Guards Patrol */}
-      <PatrolGuards radius={11} count={6} />
-
-      {/* Floating Embers */}
-      <EmbersParticles count={30} />
-      
-      {!hideLabels && (
-        <>
-          <CinematicFocusLight hovered={hovered} color="#d4af37" position={[0, 8, 0]} />
-          <ZoneLabel title={t('diorama.imperial.label')} position={[0, 9, 0]} hide={hideLabels} />
-        </>
-      )}
-    </group>
-  );
-}
-
-function ImperialGer({ position }: { position: [number, number, number] }) {
-  return (
-    <group position={position}>
-      {/* Mega Ger Walls */}
-      <mesh castShadow receiveShadow position={[0, 2, 0]}>
-        <cylinderGeometry args={[6, 6, 4, 6]} />
-        <meshStandardMaterial color="#fdfbf7" roughness={0.9} />
-      </mesh>
-      
-      {/* Mega Ger Roof */}
-      <mesh castShadow receiveShadow position={[0, 5, 0]}>
-        <coneGeometry args={[6.5, 2.5, 6]} />
-        <meshStandardMaterial color="#fdfbf7" roughness={0.9} />
-      </mesh>
-
-      {/* Gold Trim Base */}
-      <mesh castShadow position={[0, 0.1, 0]}>
-        <cylinderGeometry args={[6.1, 6.1, 0.2, 6]} />
-        <meshStandardMaterial color="#d4af37" metalness={0.8} />
-      </mesh>
-
-      {/* Gold Trim Roof */}
-      <mesh castShadow position={[0, 4, 0]}>
-        <cylinderGeometry args={[6.1, 6.1, 0.2, 6]} />
-        <meshStandardMaterial color="#d4af37" metalness={0.8} />
-      </mesh>
-
-      {/* Toono Window */}
-      <mesh position={[0, 6.3, 0]}>
-        <cylinderGeometry args={[1.5, 1.5, 0.2, 6]} />
-        <meshStandardMaterial color="#d4af37" />
-      </mesh>
-
-      {/* Massive Door Entrance */}
-      <mesh castShadow position={[0, 1.5, 5.9]}>
-        <boxGeometry args={[3, 3, 0.5]} />
-        <meshStandardMaterial color="#2d3436" />
-      </mesh>
-      
-      {/* Side Banners hanging from roof */}
-      <mesh castShadow position={[-2, 3, 5.8]}>
-         <planeGeometry args={[0.8, 3]} />
-         <meshStandardMaterial color="#c0392b" side={THREE.DoubleSide} />
-      </mesh>
-      <mesh castShadow position={[2, 3, 5.8]}>
-         <planeGeometry args={[0.8, 3]} />
-         <meshStandardMaterial color="#c0392b" side={THREE.DoubleSide} />
-      </mesh>
-    </group>
-  );
-}
-
-function Throne() {
-  return (
-    <group>
-      {/* Throne Base Layer */}
-      <mesh castShadow position={[0, 0.5, 0]}>
-         <boxGeometry args={[4, 1, 3]} />
-         <meshStandardMaterial color="#d4af37" metalness={0.9} roughness={0.2} />
-      </mesh>
-      {/* Seat */}
-      <mesh castShadow position={[0, 1.2, 0.5]}>
-         <boxGeometry args={[2.5, 0.4, 2]} />
-         <meshStandardMaterial color="#000000" roughness={0.4} /> // Black fur/leather
-      </mesh>
-      {/* Backrest */}
-      <mesh castShadow position={[0, 2.5, -0.3]}>
-         <boxGeometry args={[2.5, 3, 0.4]} />
-         <meshStandardMaterial color="#000000" roughness={0.4} />
-      </mesh>
-      {/* Armrests */}
-      <mesh castShadow position={[-1.1, 1.8, 0.5]}>
-         <boxGeometry args={[0.3, 0.8, 2]} />
-         <meshStandardMaterial color="#d4af37" metalness={0.9} />
-      </mesh>
-      <mesh castShadow position={[1.1, 1.8, 0.5]}>
-         <boxGeometry args={[0.3, 0.8, 2]} />
-         <meshStandardMaterial color="#d4af37" metalness={0.9} />
-      </mesh>
-    </group>
-  );
-}
-
-function ChinggisKhan() {
-  return (
-    <group position={[0, 1.4, 0.5]}>
-      {/* Body Seated */}
-      <mesh castShadow position={[0, 0.8, 0]} rotation={[0.2, 0, 0]}>
-        <boxGeometry args={[1.2, 1.4, 1]} />
-        <meshStandardMaterial color="#c0392b" /> // Crimson royal robe
-      </mesh>
-      {/* Gold Belt/Armor */}
-      <mesh castShadow position={[0, 0.5, 0.2]}>
-        <boxGeometry args={[1.3, 0.3, 1]} />
-        <meshStandardMaterial color="#d4af37" metalness={0.8} />
-      </mesh>
-      {/* Left Arm resting */}
-      <mesh castShadow position={[-0.8, 0.7, 0.3]} rotation={[-0.4, 0, 0.2]}>
-        <capsuleGeometry args={[0.2, 0.8]} />
-        <meshStandardMaterial color="#c0392b" />
-      </mesh>
-      {/* Right Arm resting */}
-      <mesh castShadow position={[0.8, 0.7, 0.3]} rotation={[-0.4, 0, -0.2]}>
-        <capsuleGeometry args={[0.2, 0.8]} />
-        <meshStandardMaterial color="#c0392b" />
-      </mesh>
-      {/* Head */}
-      <mesh castShadow position={[0, 1.8, -0.1]}>
-        <sphereGeometry args={[0.35, 4, 4]} />
-        <meshStandardMaterial color="#d2b48c" />
-      </mesh>
-      {/* Crown/Helmet */}
-      <mesh castShadow position={[0, 2.15, -0.1]}>
-        <coneGeometry args={[0.4, 0.4, 6]} />
-        <meshStandardMaterial color="#111111" metalness={0.4} />
-      </mesh>
-      <mesh castShadow position={[0, 2, -0.1]}>
-        <cylinderGeometry args={[0.42, 0.42, 0.1, 6]} />
-        <meshStandardMaterial color="#d4af37" metalness={0.8} />
-      </mesh>
-    </group>
-  );
-}
-
-function SuldeBanner({ position }: { position: [number, number, number] }) {
-  return (
-    <group position={position}>
-      {/* Pole */}
-      <mesh castShadow position={[0, 3, 0]}>
-         <cylinderGeometry args={[0.1, 0.1, 6, 6]} />
-         <meshStandardMaterial color="#5c4033" />
-      </mesh>
-      {/* Ring base for hair */}
-      <mesh castShadow position={[0, 5.5, 0]}>
-         <torusGeometry args={[0.4, 0.05, 8, 8]} />
-         <meshStandardMaterial color="#d4af37" metalness={0.8} />
-      </mesh>
-      {/* Horse hair top (simplified as a cone/cylinder cluster) */}
-      <mesh castShadow position={[0, 4.5, 0]}>
-         <cylinderGeometry args={[0.4, 0.6, 2, 6]} />
-         <meshStandardMaterial color="#ffffff" roughness={1} /> // Nine White Banners style
-      </mesh>
-      {/* Spear tip */}
-      <mesh castShadow position={[0, 6.2, 0]}>
-         <coneGeometry args={[0.08, 0.6, 6]} />
-         <meshStandardMaterial color="#bdc3c7" metalness={0.8} />
-      </mesh>
-    </group>
-  );
-}
-
-export function Brazier({ position }: { position: [number, number, number] }) {
-  const fireRef = useRef<THREE.Mesh>(null);
-
-  useFrame((state) => {
-    if (fireRef.current) {
-      fireRef.current.scale.y = 1 + Math.sin(state.clock.elapsedTime * 8) * 0.1;
-      fireRef.current.rotation.y = state.clock.elapsedTime * 2;
-    }
-  });
-
-  return (
-    <group position={position}>
-      {/* Base */}
-      <mesh castShadow position={[0, 0.5, 0]}>
-         <cylinderGeometry args={[0.6, 0.8, 1, 6]} />
-         <meshStandardMaterial color="#111111" metalness={0.8} />
-      </mesh>
-      {/* Bowl */}
-      <mesh castShadow position={[0, 1.2, 0]}>
-         <sphereGeometry args={[0.8, 4, 4, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
-         <meshStandardMaterial color="#111111" metalness={0.8} />
-      </mesh>
-      {/* Fire */}
-      <mesh ref={fireRef} position={[0, 1.6, 0]}>
-         <coneGeometry args={[0.6, 1.2, 6]} />
-         <meshStandardMaterial color="#ff4500" emissive="#ff4500" emissiveIntensity={2} />
-      </mesh>
-      <VolumetricGlow position={[0, 2, 0]} color="#ffa050" height={6} radius={2.5} opacity={0.35} />
-    </group>
-  );
-}
-
-function EliteWarriorsPath() {
-  const warriors = [];
-  const zPositions = [3, 5, 7, 9];
-  
-  zPositions.forEach((z) => {
-    // Left side warrior
-    warriors.push(
-      <group key={`w-l-${z}`} position={[-2.5, 0.1, z]} rotation={[0, Math.PI / 2, 0]}>
-        <Warrior />
-      </group>
-    );
-    // Right side warrior
-    warriors.push(
-      <group key={`w-r-${z}`} position={[2.5, 0.1, z]} rotation={[0, -Math.PI / 2, 0]}>
-        <Warrior />
-      </group>
-    );
-  });
-
-  return <group>{warriors}</group>;
-}
-
-function Warrior() {
-  return (
-    <group>
-      {/* Body (Dark Armor) */}
-      <mesh castShadow position={[0, 0.7, 0]}>
-        <cylinderGeometry args={[0.25, 0.3, 1.4, 6]} />
-        <meshStandardMaterial color="#2d3436" roughness={0.7} metalness={0.6} />
-      </mesh>
-      {/* Gold Accents */}
-      <mesh castShadow position={[0, 0.7, 0.05]}>
-        <boxGeometry args={[0.6, 0.4, 0.6]} />
-        <meshStandardMaterial color="#d4af37" metalness={0.8} />
-      </mesh>
-      {/* Head */}
-      <mesh castShadow position={[0, 1.6, 0]}>
-        <sphereGeometry args={[0.2, 4, 4]} />
-        <meshStandardMaterial color="#d2b48c" />
-      </mesh>
-      {/* Elite Helmet */}
-      <mesh castShadow position={[0, 1.75, 0]}>
-        <coneGeometry args={[0.25, 0.4, 6]} />
-        <meshStandardMaterial color="#222222" metalness={0.8} />
-      </mesh>
-      {/* Shield */}
-      <mesh castShadow position={[0.4, 0.8, 0.3]} rotation={[0, Math.PI/2, Math.PI/2]}>
-        <cylinderGeometry args={[0.4, 0.4, 0.1, 6]} />
-        <meshStandardMaterial color="#111111" metalness={0.8} />
-      </mesh>
-      {/* Spear */}
-      <mesh castShadow position={[-0.4, 1.4, 0]} rotation={[0, 0, 0]}>
-        <cylinderGeometry args={[0.03, 0.03, 2.8, 6]} />
-        <meshStandardMaterial color="#5c4033" />
-      </mesh>
-      <mesh castShadow position={[-0.4, 2.8, 0]}>
-        <coneGeometry args={[0.06, 0.4, 6]} />
-        <meshStandardMaterial color="#bdc3c7" metalness={0.8} />
-      </mesh>
-    </group>
-  );
-}
-
-function KneelingEmissary({ position, rotation }: { position: [number, number, number], rotation: [number, number, number] }) {
-  return (
-    <group position={position} rotation={rotation}>
-      {/* Kneeling Body */}
-      <mesh castShadow position={[0, 0.4, 0]} rotation={[0.4, 0, 0]}>
-        <capsuleGeometry args={[0.25, 0.6]} />
-        <meshStandardMaterial color="#2980b9" /> // Rich blue emissary robes
-      </mesh>
-      {/* Head bowing */}
-      <mesh castShadow position={[0, 0.8, 0.3]}>
-         <sphereGeometry args={[0.18, 4, 4]} />
-         <meshStandardMaterial color="#d2b48c" />
-      </mesh>
-    </group>
-  );
-}
-
-function PatrolGuards({ radius, count }: { radius: number, count: number }) {
-  const groupRef = useRef<THREE.Group>(null);
-  
-  useFrame((state) => {
-    if (groupRef.current) {
-      // Rotate the entire group slowly to simulate patrol
-      groupRef.current.rotation.y = state.clock.elapsedTime * 0.1;
-    }
-  });
-
-  const guards = [];
-  for (let i = 0; i < count; i++) {
-    const angle = (i / count) * Math.PI * 2;
-    const x = Math.cos(angle) * radius;
-    const z = Math.sin(angle) * radius;
-    const rotationY = -angle + Math.PI / 2; // Face direction of travel
-
-    guards.push(
-      <group key={`patrol-${i}`} position={[x, 0.1, z]} rotation={[0, rotationY, 0]}>
-         <group scale={0.7} position={[0,0.5,0]}>
-           {/* Body */}
-           <mesh castShadow position={[0, 0, 0]}>
-             <boxGeometry args={[1.8, 0.8, 0.7]} />
-             <meshStandardMaterial color="#111111" />
-           </mesh>
-           {/* Neck */}
-           <mesh castShadow position={[0.8, 0.6, 0]} rotation={[0, 0, Math.PI / 6]}>
-             <boxGeometry args={[0.8, 0.4, 0.4]} />
-             <meshStandardMaterial color="#111111" />
-           </mesh>
-           {/* Head */}
-           <mesh castShadow position={[1.2, 0.9, 0]} rotation={[0, 0, -Math.PI / 6]}>
-             <boxGeometry args={[0.5, 0.4, 0.35]} />
-             <meshStandardMaterial color="#111111" />
-           </mesh>
-           {/* Mane */}
-           <mesh castShadow position={[0.7, 0.8, 0]} rotation={[0, 0, Math.PI / 6]}>
-             <boxGeometry args={[0.7, 0.1, 0.1]} />
-             <meshStandardMaterial color="#2c3e50" />
-           </mesh>
-           {/* Tail */}
-           <mesh castShadow position={[-0.9, -0.1, 0]} rotation={[0, 0, -Math.PI / 8]}>
-             <boxGeometry args={[0.1, 0.8, 0.1]} />
-             <meshStandardMaterial color="#2c3e50" />
-           </mesh>
-           {/* Legs */}
-           <mesh castShadow position={[0.6, -0.6, 0.2]}>
-             <boxGeometry args={[0.15, 0.8, 0.15]} />
-             <meshStandardMaterial color="#111111" />
-           </mesh>
-           <mesh castShadow position={[0.6, -0.6, -0.2]}>
-             <boxGeometry args={[0.15, 0.8, 0.15]} />
-             <meshStandardMaterial color="#111111" />
-           </mesh>
-           <mesh castShadow position={[-0.6, -0.6, 0.2]}>
-             <boxGeometry args={[0.15, 0.8, 0.15]} />
-             <meshStandardMaterial color="#111111" />
-           </mesh>
-           <mesh castShadow position={[-0.6, -0.6, -0.2]}>
-             <boxGeometry args={[0.15, 0.8, 0.15]} />
-             <meshStandardMaterial color="#111111" />
-           </mesh>
-
-           {/* Rider */}
-           <mesh castShadow position={[-0.2, 0.8, 0]} rotation={[0, 0, Math.PI/12]}>
-             <cylinderGeometry args={[0.25, 0.3, 0.9, 6]} />
-             <meshStandardMaterial color="#e74c3c" /> // Red accented armor
-           </mesh>
-           <mesh castShadow position={[-0.4, 1.4, 0]}>
-             <sphereGeometry args={[0.2, 4, 4]} />
-             <meshStandardMaterial color="#d2b48c" />
-           </mesh>
-           {/* Guard Helmet/Hat */}
-           <mesh castShadow position={[-0.4, 1.6, 0]}>
-             <coneGeometry args={[0.25, 0.4, 6]} />
-             <meshStandardMaterial color="#bdc3c7" />
-           </mesh>
-
-           {/* Flag */}
-           <mesh castShadow position={[-0.6, 1.8, 0]}>
-              <cylinderGeometry args={[0.02, 0.02, 2, 6]} />
-              <meshStandardMaterial color="#bdc3c7" />
-           </mesh>
-           <mesh castShadow position={[-0.1, 2.6, 0]}>
-              <planeGeometry args={[1, 0.5]} />
-              <meshStandardMaterial color="#c0392b" side={THREE.DoubleSide} />
-           </mesh>
-         </group>
-      </group>
-    );
-  }
-
-  return <group ref={groupRef}>{guards}</group>;
-}
-
-function EmbersParticles({ count }: { count: number }) {
-  const pointsRef = useRef<THREE.Points>(null);
-  
-  const particlesPosition = useMemo(() => {
-    const positions = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 20;     // x
-      positions[i * 3 + 1] = Math.random() * 8;          // y
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 20; // z
-    }
-    return positions;
-  }, [count]);
-
-  useFrame((state) => {
-    if (pointsRef.current) {
-      const positions = pointsRef.current.geometry.attributes.position.array as Float32Array;
-      for (let i = 0; i < count; i++) {
-        // Move upward and drift
-        positions[i * 3 + 1] += 0.02 + Math.random() * 0.02;
-        positions[i * 3] += Math.sin(state.clock.elapsedTime + i) * 0.01;
-        
-        // Reset if too high
-        if (positions[i * 3 + 1] > 10) {
-          positions[i * 3 + 1] = 0;
-          positions[i * 3] = (Math.random() - 0.5) * 20;
-          positions[i * 3 + 2] = (Math.random() - 0.5) * 20;
-        }
+/** The court of the Mongol Empire: the great ger, the throne and two wonders of Karakorum. */
+export function ImperialZone() {
+  const { still, shiny, flags } = useMemo(() => {
+    const house = palace();
+    const seat = throne();
+    const black = banner(5.2, '#241c1a');
+    const at: V3 = [0, 0, -4.6];
+    const parts: Part[] = [
+      { g: house.felt, p: at },
+      // terrace in front of the door, with steps
+      { g: box(5.6, 0.7, 3.2), c: '#b4ab9a', p: [0, 0.35, 2.1] }, { g: box(5.8, 0.08, 3.4), c: '#c9c0ae', p: [0, 0.71, 2.1] },
+      ...[0, 1, 2].map((i): Part => ({ g: box(3, 0.18, 0.42), c: i % 2 ? '#a89f8e' : '#bdb4a2', p: [0, 0.58 - i * 0.2, 4.0 + i * 0.4] })),
+      { g: box(1.2, 0.02, 3.2), c: '#a8281e', p: [0, 0.76, 2.2] },
+      { g: seat.clay, p: [0, 0.75, 2.0] },
+      // the khan
+      { g: person({ deel: '#f4efe2', sash: '#d9a520', hat: 'pointed', hatColor: '#f4efe2', pose: 'sit' }), p: [0, 1.72, 2.0], s: 1.12 },
+      // envoys
+      { g: person({ deel: '#2f7f8c', pose: 'kneel', hat: 'fur', hatColor: '#2f7f8c' }), p: [-0.72, 0.03, 6.0], r: [0, Math.PI, 0] },
+      { g: person({ deel: '#8c6a2f', pose: 'kneel', hat: 'scarf', hatColor: '#f1ece0' }), p: [0.72, 0.03, 6.0], r: [0, Math.PI, 0] },
+      { g: person({ deel: '#6a4a8c', pose: 'greet', hatColor: '#d9a520' }), p: [2.1, 0.75, 2.9], r: [0, 0.2, 0] },
+      { g: stoneTurtle(), p: [-6.4, 0.03, 4.3], r: [0, 0.5, 0] },
+      { g: black.clay, p: [-3.7, 0, 3.6] }, { g: black.clay, p: [3.7, 0, 3.6] },
+      // cup bearers at the fountain
+      { g: person({ deel: '#a8324a', pose: 'greet', hat: 'scarf', hatColor: '#d9a520' }), p: [4.9, 0.03, 5.5], r: [0, 1.0, 0] },
+      { g: person({ deel: '#1f5fa8', pose: 'greet' }), p: [7.9, 0.03, 3.2], r: [0, -0.9, 0] },
+      { g: horse({ coat: '#f1ead9', mane: '#e4dac2', saddle: '#d9a520' }), p: [-7.6, 0.03, 0.6], r: [0, 0.9, 0] },
+    ];
+    for (const z of [5.5, 6.8, 8.1]) {
+      for (const s of [-1, 1]) {
+        parts.push(
+          { g: person({ deel: '#3d4f6b', sash: '#8c2f1b', hat: 'helmet', hatColor: '#c8281e' }), p: [s * 2.15, 0.03, z], r: [0, -s * (Math.PI / 2), 0], s: 1.04 },
+          limb([s * 2.0, 0, z + 0.33], [s * 2.0, 2.5, z + 0.33], 0.026, 0.02, '#6a3a1e', 6), limb([s * 2.0, 2.5, z + 0.33], [s * 2.0, 2.82, z + 0.33], 0.05, 0.004, '#cfd5dc', 6),
+          { g: ball(0.3, 14), c: '#8c2f1b', p: [s * 1.84, 0.85, z - 0.24], s: [0.2, 1, 1] }, { g: ball(0.09, 8), c: '#d9a520', p: [s * 1.78, 0.85, z - 0.24] }
+        );
       }
-      pointsRef.current.geometry.attributes.position.needsUpdate = true;
     }
-  });
+    const shinyParts: Part[] = [
+      { g: house.gold, p: at }, { g: seat.gold, p: [0, 0.75, 2.0] }, { g: silverTree(), p: [6.5, 0.03, 4.4], s: 1.12 },
+      { g: black.metal, p: [-3.7, 0, 3.6] }, { g: black.metal, p: [3.7, 0, 3.6] },
+    ];
+    const cloths = [];
+    for (const s of [-1, 1]) {
+      for (const [x, z] of [[6.6, -5.2], [8.1, -2.2]]) {
+        parts.push(limb([s * x, 0, z], [s * x, 4.2, z], 0.06, 0.045, '#8c2f1b', 7));
+        shinyParts.push({ g: ball(0.11, 10), c: '#d9a520', p: [s * x, 4.26, z] });
+        cloths.push(cloth(1.5, 0.95, '#2f7fd6', [s * x, 3.65, z], [0, 0.3, 0]), cloth(1.1, 0.2, '#e0a526', [s * x, 3.05, z], [0, 0.3, 0]));
+      }
+    }
+    return { still: sculpt(parts), shiny: sculpt(shinyParts), flags: mergeCloth(cloths) };
+  }, []);
+  const spear = useMemo(() => lance('#1f5fa8'), []);
+  const riders = useMemo(() => GUARDS.map((g) => ({ ...g, carry: spear })), [spear]);
 
   return (
-    <points ref={pointsRef}>
-      <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          count={count}
-          array={particlesPosition}
-          itemSize={3}
-        />
-      </bufferGeometry>
-      <pointsMaterial
-        size={0.15}
-        color="#ff7f50"
-        transparent
-        opacity={0.8}
-        blending={THREE.AdditiveBlending}
-      />
-    </points>
+    <group>
+      <mesh geometry={still} material={clay} castShadow receiveShadow />
+      <mesh geometry={shiny} material={metal} castShadow />
+      <mesh geometry={flags} material={clothMat} castShadow />
+      <RoofGlow position={[0, 5.64, -4.6]} r={0.72} />
+      <Fire kind="bowl" position={[-2.3, 0.75, 3.2]} light />
+      <Fire kind="bowl" position={[2.3, 0.75, 3.2]} />
+      <RidersOnTrack riders={riders} radius={ROUND} speed={0.07} pace={0.4} />
+    </group>
   );
 }
