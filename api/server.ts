@@ -117,51 +117,81 @@ async function notifyAdmin(subject: string, htmlContent: string, replyTo?: strin
   }
 }
 
+// ---------- Chat helper ----------
+// Uses Groq's free plan (GROQ_API_KEY). GEMINI_API_KEY also works, but Google allows only its PAID plan for
+// websites with visitors in the EU. Without a key, or when the daily free limit is used up, the reply is
+// null and the page shows its own prepared answer in the visitor's language.
+const CHAT_LANGUAGES: Record<string, string> = { mn: "Mongolian (Cyrillic script)", de: "German", en: "English", tr: "Turkish" };
+
+const chatInstruction = (language: string) => `You are the friendly helper on the website of the Mongolian Center Austria (Вена дахь Монгол Төв), a small non-profit association in Vienna, founded in 2026.
+
+Answer in the language of the question. If that is unclear, answer in ${CHAT_LANGUAGES[language] || "Mongolian (Cyrillic script)"}.
+Keep it short: two to five sentences of plain text, without Markdown, lists or links.
+
+What you know about the association:
+- It shares Mongolian culture in Austria and brings people together through events, exhibitions and language courses. Dates are on the Events page.
+- Membership: Student is free. Professional is 80 euros a year. Institutional is priced individually. People can apply on the Membership page now, but should not pay yet: the association will write to them once its own bank account is open.
+- Donations: online donations are still being prepared. People who want to help can write to info@mongoliancenter.org.
+- Contact: the Contact page or info@mongoliancenter.org.
+- The Heritage page explains Mongolian traditions such as the ger, morin khuur, shagai and Naadam, and has a 3D tour and a game.
+
+You may answer general questions about Mongolian culture. Politely decline other topics.
+If you do not know something, such as a date, a price or opening hours, say so and point to the Contact page. Never invent facts.
+Never ask for personal data.`;
+
+async function askGroq(key: string, system: string, question: string): Promise<string> {
+  const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+    signal: AbortSignal.timeout(9000),
+    body: JSON.stringify({
+      model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
+      messages: [{ role: "system", content: system }, { role: "user", content: question }],
+      max_completion_tokens: 1200,
+      temperature: 0.4,
+      // these two exist only for the gpt-oss models
+      ...(process.env.GROQ_MODEL && !process.env.GROQ_MODEL.includes("gpt-oss") ? {} : { reasoning_effort: "low", include_reasoning: false }),
+    }),
+  });
+  if (!response.ok) throw new Error(`Groq ${response.status}: ${(await response.text().catch(() => "")).slice(0, 300)}`);
+  const data = await response.json();
+  return String(data?.choices?.[0]?.message?.content || "").trim();
+}
+
+async function askGemini(key: string, system: string, question: string): Promise<string> {
+  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL || "gemini-flash-latest"}:generateContent`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+    signal: AbortSignal.timeout(9000),
+    body: JSON.stringify({
+      system_instruction: { parts: [{ text: system }] },
+      contents: [{ role: "user", parts: [{ text: question }] }],
+      generationConfig: { maxOutputTokens: 1000 },
+    }),
+  });
+  if (!response.ok) throw new Error(`Gemini ${response.status}: ${(await response.text().catch(() => "")).slice(0, 300)}`);
+  const data = await response.json();
+  const parts: { text?: string; thought?: boolean }[] = data?.candidates?.[0]?.content?.parts || [];
+  return parts.filter((p) => !p.thought).map((p) => p.text || "").join("").trim();
+}
+
 app.post("/api/ai/chat", async (req, res) => {
-  const { message, language = 'en' } = req.body || {};
-  if (!message || typeof message !== 'string') {
+  const { message, language } = req.body || {};
+  const question = textField(message, 2000);
+  if (!question) {
     return res.status(400).json({ error: "Valid message string is required" });
   }
 
-  // No reply: the page then shows its own prepared answer in the visitor's language
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return res.json({ reply: null });
+  const groqKey = process.env.GROQ_API_KEY?.trim();
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!groqKey && !geminiKey) return res.json({ reply: null });
 
   try {
-    const systemInstruction = `You are the friendly, knowledgeable AI Assistant for the Mongolian Center Austria (Вена дахь Монгол Төв) located in Vienna, Austria.
-Your role is to assist visitors with information about Mongolian culture, language courses, cultural events, membership options (Student is free, Professional is €80/year, Institutional is priced individually: ask people to write to info@mongoliancenter.org), traditional arts (Ger, Morin Khuur, Shagai, Naadam), and getting involved with our community in Austria.
-Keep responses concise, polite, helpful, and respond in the language the user asks in (or current site language: ${textField(language, 5)}).
-If you do not know something (dates, prices, opening hours), say so and point to the Contact page. Never invent facts.`;
-
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL || "gemini-flash-latest"}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify({
-        system_instruction: {
-          parts: [{ text: systemInstruction }]
-        },
-        contents: [
-          {
-            role: 'user',
-            parts: [{ text: message.slice(0, 2000) }]
-          }
-        ],
-        generationConfig: {
-          maxOutputTokens: 1000,
-        }
-      })
-    });
-
-    if (!response.ok) {
-      console.error("AI chat error:", response.status, (await response.text().catch(() => "")).slice(0, 300));
-      return res.json({ reply: null });
-    }
-
-    const data = await response.json();
-    const parts: { text?: string; thought?: boolean }[] = data?.candidates?.[0]?.content?.parts || [];
-    res.json({ reply: parts.filter((p) => !p.thought).map((p) => p.text || "").join("").trim() || null });
-  } catch (err: any) {
-    console.error("AI chat endpoint error:", err);
+    const system = chatInstruction(textField(language, 5).slice(0, 2).toLowerCase());
+    const reply = groqKey ? await askGroq(groqKey, system, question) : await askGemini(geminiKey!, system, question);
+    res.json({ reply: reply || null });
+  } catch (err) {
+    console.error("Chat helper error:", err instanceof Error ? err.message : err);
     res.json({ reply: null });
   }
 });
