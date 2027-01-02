@@ -28,12 +28,12 @@ function smallerCopies(url: string): string | undefined {
 }
 
 /**
- * A picture from the admin area, in its own colours, or with `bw` in black and white. If it is missing or cannot be loaded, visitors see an
+ * A picture from the admin area, in its own colours. If it is missing or cannot be loaded, visitors see an
  * ornament and not a broken picture.
  * `sizes` says how wide it is shown, so that the browser can load a smaller copy where there is one. For pictures as wide
  * as a phone, 60vw is still sharp and saves most of the download.
  */
-export default function Photo({ src, alt, className = '', eager = false, bw = false, sizes, style }: { src: unknown; alt: string; className?: string; eager?: boolean; bw?: boolean; sizes?: string; style?: CSSProperties }) {
+export default function Photo({ src, alt, className = '', eager = false, sizes, style }: { src: unknown; alt: string; className?: string; eager?: boolean; sizes?: string; style?: CSSProperties }) {
   const url = cleanImageUrl(src);
   const [failed, setFailed] = useState<'no' | 'copy' | 'picture'>('no');
   useEffect(() => setFailed('no'), [url]);
@@ -57,7 +57,7 @@ export default function Photo({ src, alt, className = '', eager = false, bw = fa
       referrerPolicy="no-referrer"
       onError={() => setFailed(copies ? 'copy' : 'picture')}
       style={style}
-      className={cn(bw && 'bw', className)}
+      className={className}
     />
   );
 }
@@ -72,8 +72,8 @@ export function SitePhoto({ id, alt = '', sizes = '100vw', focus, eager = false,
   const medium = Math.min(960, width);
   return (
     <img
-      src={`${address}-medium.webp`}
-      srcSet={`${address}-small.webp 480w, ${address}-medium.webp ${medium}w${width > medium ? `, ${address}-large.webp ${width}w` : ''}`}
+      src={`${address}-medium.webp?v=2`}
+      srcSet={`${address}-small.webp?v=2 480w, ${address}-medium.webp?v=2 ${medium}w${width > medium ? `, ${address}-large.webp?v=2 ${width}w` : ''}`}
       sizes={sizes}
       width={width}
       height={height}

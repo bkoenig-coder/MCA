@@ -214,7 +214,7 @@ export default function Navbar() {
 
           {user ? (
             <Link to="/profile" aria-label={t('siteUi.nav.viewProfile')} className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-white sm:flex">
-              {user.photoURL ? <img src={user.photoURL} alt="" referrerPolicy="no-referrer" className="bw h-full w-full rounded-full object-cover" /> : <UserIcon size={20} aria-hidden="true" />}
+              {user.photoURL ? <img src={user.photoURL} alt="" referrerPolicy="no-referrer" className="h-full w-full rounded-full object-cover" /> : <UserIcon size={20} aria-hidden="true" />}
             </Link>
           ) : (
             <button type="button" onClick={signIn} aria-label={t('siteUi.nav.memberPortalAria')} title={t('siteUi.nav.memberPortal')} className="hidden h-12 w-9 items-center justify-center xl:flex">

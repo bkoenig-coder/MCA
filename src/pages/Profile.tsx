@@ -76,7 +76,7 @@ export default function Profile() {
         <div className={cn(WRAP, PAGE_TOP, 'pb-11 md:pb-16')}>
           <div className="mt-5 flex items-center gap-5 md:mt-10 md:gap-10">
             <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden bg-fg text-bg md:h-44 md:w-44">
-              {user.photoURL ? <img src={user.photoURL} alt="" className="bw h-full w-full object-cover" referrerPolicy="no-referrer" /> : <UserIcon size={54} aria-hidden="true" />}
+              {user.photoURL ? <img src={user.photoURL} alt="" className="h-full w-full object-cover" referrerPolicy="no-referrer" /> : <UserIcon size={54} aria-hidden="true" />}
             </div>
             <div className="min-w-0">
               <h1 className={cn(DETAIL_TITLE, '[overflow-wrap:anywhere]')}>{profile?.displayName || t('pagesMisc.profile.welcome')}</h1>

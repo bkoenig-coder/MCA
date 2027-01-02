@@ -51,7 +51,7 @@ export default function MemberDetails() {
       <DetailTop
         to="/about"
         back={t('pagesMisc.team.back')}
-        picture={<img src={member.image} alt={member.name} className="bw aspect-[4/5] w-full object-cover object-top sm:max-w-[27rem] lg:ml-auto" />}
+        picture={<img src={member.image} alt={member.name} className="aspect-[4/5] w-full object-cover object-top sm:max-w-[27rem] lg:ml-auto" />}
       >
         <h1 className="title-1 [overflow-wrap:anywhere]">{member.name}</h1>
         <p className="mt-3 text-lg font-semibold md:mt-5 md:text-xl">{member.role}</p>
@@ -73,7 +73,7 @@ export default function MemberDetails() {
         <div className="grid gap-5 sm:grid-cols-2">
           {members.filter((other) => other.id !== member.id).map((other) => (
             <Link key={other.id} to={`/team/${other.id}`} className="group flex items-center gap-4 bg-black text-white sm:gap-7">
-              <img src={other.image} alt="" loading="lazy" className="bw h-36 w-28 shrink-0 object-cover object-top sm:h-52 sm:w-40" />
+              <img src={other.image} alt="" loading="lazy" className="h-36 w-28 shrink-0 object-cover object-top sm:h-52 sm:w-40" />
               <span className="min-w-0 py-4 pr-4">
                 <span className="block font-head text-[1.45rem] font-semibold leading-tight underline-offset-4 group-hover:underline md:text-[1.9rem]">{other.name}</span>
                 <span className="mt-1.5 block leading-snug">{other.role}</span>

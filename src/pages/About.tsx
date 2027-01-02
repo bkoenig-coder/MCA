@@ -148,7 +148,7 @@ export default function About() {
         <div className={WRAP}><SectionHeading title={t('about.team.title')} intro={t('about.team.quote').replace(/^"|"$/g, '')} className="mb-8 md:mb-14" /></div>
         <div className="grid grid-cols-2 gap-x-1 gap-y-9 lg:grid-cols-4">
           {team.map((m) => {
-            const portrait = <span className="relative block aspect-[4/5] overflow-hidden"><img src={m.image} alt={m.name} loading="lazy" className={cn('bw object-top', ZOOM)} /></span>;
+            const portrait = <span className="relative block aspect-[4/5] overflow-hidden"><img src={m.image} alt={m.name} loading="lazy" className={cn('object-top', ZOOM)} /></span>;
             const words = 'block px-3.5 pt-4 md:px-6 md:pt-5';
             const name = <h3 className="text-[1.35rem] leading-[1.18] underline-offset-4 group-hover:underline md:text-[1.8rem]">{m.name}</h3>;
             const role = <span className="long-words mt-1.5 block leading-snug text-fg/85">{m.role}</span>;

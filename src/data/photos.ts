@@ -19,7 +19,7 @@ const BYSA4 = { licence: 'CC BY-SA 4.0', licenceUrl: 'https://creativecommons.or
 const BAYARMAGNAI = { by: 'J. Bayarmagnai', ...CC0 };
 
 /**
- * The website's own photos, all made black and white. Each one is in public/media/photos in three widths:
+ * The website's own photos. Each one is in public/media/photos in three widths:
  * <id>-small.webp (480 pixels), <id>-medium.webp (960) and <id>-large.webp (see `size`).
  * To use another photo, replace these three files and its entry here.
  */
