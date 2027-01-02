@@ -145,7 +145,7 @@ export default function Home() {
           {events.length > 0 && (
             <section className="mt-16 grid gap-x-16 gap-y-8 md:mt-24 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:items-center">
               <Link to={`/events/${events[0].id}`} tabIndex={-1} aria-hidden="true" className="group relative -mx-[1.15rem] block h-[17rem] overflow-hidden bg-black sm:mx-0 sm:h-[28rem] lg:h-[34rem]">
-                <Photo src={events[0].imageUrl} sizes="(max-width: 639px) 70vw, (max-width: 1023px) 100vw, 660px" alt="" className={cn(ZOOM, 'object-[50%_30%]')} />
+                <Photo bw src={events[0].imageUrl} sizes="(max-width: 639px) 70vw, (max-width: 1023px) 100vw, 660px" alt="" className={cn(ZOOM, 'object-[50%_30%]')} />
               </Link>
               <div>
                 <h2 className="title-3 text-balance max-sm:long-words md:text-[3.1rem]">{showingPastEvents ? t('siteUi.home.pastTitle') : t('siteUi.home.upcomingTitle')}</h2>

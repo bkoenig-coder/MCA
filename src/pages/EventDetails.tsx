@@ -119,7 +119,7 @@ export default function EventDetails() {
   return (
     <>
       <SEO title={dTitle} description={plain(dDesc).slice(0, 160)} />
-      <DetailTop to="/events" back={t('events.details.back')} picture={allImages.length > 0 && <PhotoSlides photos={allImages} title={plain(dTitle)} auto />}>
+      <DetailTop to="/events" back={t('events.details.back')} picture={allImages.length > 0 && <PhotoSlides photos={allImages} title={plain(dTitle)} auto bw />}>
         <p className="font-semibold">{dCat}</p>
         <h1 className={cn(DETAIL_TITLE, 'mt-2')}>{plain(dTitle)}</h1>
         <ul className="mt-6 border-b border-fg/35 md:mt-8">

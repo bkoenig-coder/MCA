@@ -112,7 +112,7 @@
   }
 }
 
-/* Photos from the admin area are in colour: shown in black and white, with a little more contrast */
+/* For colour photos of events and people: black and white, with a little more contrast. News and gallery keep their colours. */
 .bw {
   filter: grayscale(1) contrast(1.12);
 }
