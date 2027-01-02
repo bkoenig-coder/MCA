@@ -27,7 +27,7 @@ export function SignTracker({ box }: { box: RefObject<HTMLDivElement | null> }) 
   return null;
 }
 
-/** The name signs themselves: real buttons, so they also work with a finger or the keyboard. */
+/** The name signs themselves: real buttons, so they also work with a finger or the keyboard. Phones show the number only, the names stand in a list. */
 export function Signs({ box, hidden, onSelect }: { box: RefObject<HTMLDivElement | null>; hidden: boolean; onSelect: (id: StopId) => void }) {
   const { t } = useTranslation();
   return (
@@ -38,13 +38,14 @@ export function Signs({ box, hidden, onSelect }: { box: RefObject<HTMLDivElement
           type="button"
           onClick={() => onSelect(id)}
           style={{ visibility: 'hidden' }}
-          className="group absolute left-0 top-0 flex flex-col items-center pointer-events-auto cursor-pointer select-none outline-none"
+          aria-label={`${i + 1}. ${t(`diorama.${id}.label`)}`}
+          className="group absolute left-0 top-0 flex flex-col items-center pointer-events-auto cursor-pointer select-none outline-none max-sm:px-2 max-sm:pt-1.5"
         >
-          <span className="flex items-center gap-2 rounded-full bg-brand-paper/95 border border-brand-gold/70 pl-1 pr-3 py-1 shadow-lg transition-colors group-hover:bg-white group-focus-visible:ring-2 group-focus-visible:ring-brand-blue">
-            <span className="grid place-items-center shrink-0 w-6 h-6 rounded-full bg-brand-ink text-white text-xs font-bold tabular-nums">{i + 1}</span>
-            <span className="text-brand-ink text-xs sm:text-sm font-semibold leading-tight text-left sm:whitespace-nowrap max-sm:max-w-[5.2rem]">{t(`diorama.${id}.label`)}</span>
+          <span className="flex items-center gap-2 rounded-full bg-brand-paper/95 border border-brand-gold/70 p-[3px] sm:pl-1 sm:pr-3 sm:py-1 shadow-lg transition-colors group-hover:bg-white group-focus-visible:ring-2 group-focus-visible:ring-brand-blue">
+            <span className="grid place-items-center shrink-0 w-7 h-7 sm:w-6 sm:h-6 rounded-full bg-brand-ink text-white text-sm sm:text-xs font-bold tabular-nums">{i + 1}</span>
+            <span className="hidden sm:inline text-brand-ink text-sm font-semibold leading-tight text-left whitespace-nowrap">{t(`diorama.${id}.label`)}</span>
           </span>
-          <span className="w-px h-4 bg-white/80" aria-hidden="true" />
+          <span className="w-px h-2.5 sm:h-4 bg-white/80" aria-hidden="true" />
           <span className="w-1.5 h-1.5 rounded-full bg-white shadow" aria-hidden="true" />
         </button>
       ))}

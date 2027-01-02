@@ -3,10 +3,11 @@ import { motion } from 'motion/react';
 import { useAuth } from '../contexts/AuthContext';
 import { db, logOut, doc, updateDoc, serverTimestamp } from '../firebase';
 import { toast } from 'sonner';
-import { User as UserIcon, LogOut, Save, Shield, Mail, Calendar, Award } from 'lucide-react';
+import { Award, Calendar, LogOut, Save, Shield, User as UserIcon } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { longDate } from '../lib/dates';
+import { BUTTON_BLUE, PAGE_TOP } from '../components/PageParts';
 
 export default function Profile() {
   const { t } = useTranslation();
@@ -74,114 +75,77 @@ export default function Profile() {
   };
 
   return (
-    <div className="pt-[110px] sm:pt-[158px] xl:pt-[192px] pb-20 bg-white min-h-screen">
-      <div className="max-w-3xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-2xl p-8 md:p-12 shadow-xl border border-brand-ink/5"
-        >
-          <div className="flex flex-col md:flex-row items-center gap-8 mb-12">
-            <div className="relative">
-              <div className="w-24 h-24 md:w-32 md:h-32 rounded-full bg-brand-gold/10 flex items-center justify-center text-brand-gold overflow-hidden border-4 border-white shadow-lg">
-                {user.photoURL ? (
-                  <img src={user.photoURL} alt={displayName} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
-                ) : (
-                  <UserIcon size={48} />
-                )}
-              </div>
-              {isAdmin && (
-                <div className="absolute -bottom-2 -right-2 bg-brand-ink text-brand-gold p-2 rounded-xl shadow-lg" title={t('pagesMisc.profile.admin')}>
-                  <Shield size={16} />
-                </div>
-              )}
-              {profile?.role === 'moderator' && (
-                <div className="absolute -bottom-2 -right-2 bg-blue-500 text-white p-2 rounded-xl shadow-lg" title={t('pagesMisc.profile.moderator')}>
-                  <Shield size={16} />
-                </div>
+    <div className={`${PAGE_TOP} min-h-screen bg-white pb-14 sm:bg-[#FBF6EA] md:pb-20`}>
+      <div className="mx-auto max-w-3xl px-5 pt-8 sm:px-6 sm:pt-12">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="sm:rounded-2xl sm:border sm:border-brand-gold/40 sm:bg-white sm:p-8 md:p-12">
+          <div className="flex items-center gap-4 md:gap-8">
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-indigo text-brand-gold md:h-28 md:w-28">
+              {user.photoURL ? (
+                <img src={user.photoURL} alt={displayName} className="h-full w-full object-cover" referrerPolicy="no-referrer" />
+              ) : (
+                <UserIcon size={40} aria-hidden="true" />
               )}
             </div>
-            <div className="text-center md:text-left flex-1">
-              <h1 className="text-3xl md:text-4xl font-serif text-brand-ink mb-2">
+            <div className="min-w-0">
+              <h1 className="text-[1.9rem] leading-[1.1] text-brand-ink [overflow-wrap:anywhere] md:text-5xl">
                 {profile?.displayName || t('pagesMisc.profile.welcome')}
               </h1>
-              <p className="text-brand-ink/65 text-[15px] font-medium flex items-center justify-center md:justify-start gap-2">
-                <Mail size={14} />
-                {user.email}
-              </p>
+              <p className="mt-1 text-base text-slate-600 [overflow-wrap:anywhere]">{user.email}</p>
+              {(isAdmin || profile?.role === 'moderator') && (
+                <p className="mt-1.5 flex items-center gap-2 text-[15px] font-semibold text-brand-blue">
+                  <Shield size={17} aria-hidden="true" /> {isAdmin ? t('pagesMisc.profile.admin') : t('pagesMisc.profile.moderator')}
+                </p>
+              )}
               {isMember && profile.membershipStatus === 'active' && (
-                <div className="mt-4 inline-flex items-center gap-2 px-3 py-1 bg-brand-gold/10 text-brand-gold rounded-full border border-brand-gold/20">
-                  <Award size={14} />
-                  <span className="text-[15px] font-semibold">{t('pagesMisc.profile.memberBadge', { tier: tierName(profile.membershipTier) })}</span>
-                </div>
+                <p className="mt-1.5 flex items-center gap-2 text-[15px] font-semibold text-brand-gold-deep">
+                  <Award size={17} aria-hidden="true" /> {t('pagesMisc.profile.memberBadge', { tier: tierName(profile.membershipTier) })}
+                </p>
               )}
             </div>
           </div>
 
-          <form onSubmit={handleUpdateProfile} className="space-y-8">
-            <div className="space-y-4">
-              <label htmlFor="profile-name" className="block text-[15px] font-semibold text-brand-ink/60">{t('pagesMisc.profile.fullName')}</label>
-              <div className="relative">
-                <UserIcon className="absolute left-6 top-1/2 -translate-y-1/2 text-brand-gold w-5 h-5" />
-                <input
-                  id="profile-name"
-                  type="text"
-                  required
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  className="w-full pl-16 pr-6 py-5 bg-white rounded-2xl border-none focus:ring-2 focus:ring-brand-gold/20 transition-all text-brand-ink font-medium"
-                  placeholder={t('pagesMisc.profile.fullNamePlaceholder')}
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-              <button
-                type="submit"
-                disabled={isSaving}
-                className="flex items-center justify-center gap-3 bg-brand-ink text-white py-5 rounded-2xl font-semibold text-[15px] hover:bg-brand-gold transition-all disabled:opacity-50 shadow-xl shadow-brand-ink/10"
-              >
-                <Save size={18} />
+          <form onSubmit={handleUpdateProfile} className="mt-8 border-t border-brand-ink/15 pt-6">
+            <label htmlFor="profile-name" className="mb-1.5 block text-base font-semibold text-slate-700">{t('pagesMisc.profile.fullName')}</label>
+            <input
+              id="profile-name"
+              type="text"
+              required
+              autoComplete="name"
+              value={displayName}
+              onChange={(e) => setDisplayName(e.target.value)}
+              className="min-h-[3.25rem] w-full rounded-lg border border-slate-400 bg-white px-4 text-base text-brand-ink placeholder:text-slate-500 focus:border-brand-blue focus:outline-none focus:ring-1 focus:ring-brand-blue"
+              placeholder={t('pagesMisc.profile.fullNamePlaceholder')}
+            />
+            <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:gap-5">
+              <button type="submit" disabled={isSaving} className={`${BUTTON_BLUE} disabled:opacity-50`}>
+                <Save size={19} aria-hidden="true" />
                 {isSaving ? t('pagesMisc.profile.saving') : t('pagesMisc.profile.save')}
               </button>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="flex items-center justify-center gap-3 bg-white text-brand-ink py-5 rounded-2xl font-semibold text-[15px] hover:bg-red-50 hover:text-red-600 transition-all"
-              >
-                <LogOut size={18} />
+              <button type="button" onClick={handleLogout} className="inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-lg px-4 text-[17px] font-semibold text-slate-700 transition-colors hover:text-red-700">
+                <LogOut size={19} aria-hidden="true" />
                 {t('pagesMisc.profile.logOut')}
               </button>
             </div>
           </form>
 
           {isMember && (
-            <div className="mt-12 pt-12 border-t border-brand-ink/5">
-              <h3 className="text-xl font-serif text-brand-ink mb-2">{t('pagesMisc.profile.subscription')}</h3>
-              <div className="bg-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-brand-ink/5">
-                <div>
-                  <p className="font-bold text-brand-ink">{t('pagesMisc.profile.memberBadge', { tier: tierName(profile.membershipTier) })}</p>
-                  <p className="text-base font-medium text-brand-ink/60 mt-1">
-                    {t('pagesMisc.profile.status')} <span className={profile.membershipStatus === 'canceled' ? 'text-brand-ink/65' : 'text-green-600'}>{profile.membershipStatus === 'canceled' ? t('pagesMisc.profile.canceled') : t('pagesMisc.profile.active')}</span>
-                  </p>
-                  {profile.membershipTier !== 'student' && (
-                    <p className="text-sm text-brand-ink/65 mt-2 max-w-sm">
-                      {t('pagesMisc.profile.refundNote')}
-                    </p>
-                  )}
-                </div>
-              </div>
+            <div className="mt-8 border-t border-brand-ink/15 pt-6">
+              <h2 className="text-[1.65rem] leading-tight text-brand-ink md:text-3xl">{t('pagesMisc.profile.subscription')}</h2>
+              <p className="mt-2 text-[17px] font-semibold text-brand-ink">{t('pagesMisc.profile.memberBadge', { tier: tierName(profile.membershipTier) })}</p>
+              <p className="mt-1 text-[17px] text-slate-700">
+                {t('pagesMisc.profile.status')}{' '}
+                <span className={profile.membershipStatus === 'canceled' ? 'text-slate-600' : 'font-semibold text-emerald-700'}>
+                  {profile.membershipStatus === 'canceled' ? t('pagesMisc.profile.canceled') : t('pagesMisc.profile.active')}
+                </span>
+              </p>
+              {profile.membershipTier !== 'student' && <p className="mt-2 max-w-lg text-base leading-relaxed text-slate-600">{t('pagesMisc.profile.refundNote')}</p>}
             </div>
           )}
 
-          <div className="mt-12 pt-12 border-t border-brand-ink/5">
-            <div className="flex items-center gap-4 text-brand-ink/65">
-              <Calendar size={16} />
-              <span className="text-[15px] font-medium">
-                {profile?.createdAt ? t('pagesMisc.profile.memberSince', { date: formatDate(profile.createdAt) }) : t('pagesMisc.profile.memberSinceRecent')}
-              </span>
-            </div>
-          </div>
+          <p className="mt-8 flex items-center gap-3 border-t border-brand-ink/15 pt-6 text-base text-slate-600">
+            <Calendar size={18} aria-hidden="true" className="shrink-0 text-brand-gold-deep" />
+            {profile?.createdAt ? t('pagesMisc.profile.memberSince', { date: formatDate(profile.createdAt) }) : t('pagesMisc.profile.memberSinceRecent')}
+          </p>
         </motion.div>
       </div>
     </div>

@@ -37,9 +37,9 @@ export default function HallOfHeroes() {
   }, []);
 
   return (
-    <div className="max-w-xl mx-auto mt-10 rounded-3xl border border-brand-gold/30 bg-brand-ink text-white p-6 md:p-8 shadow-[0_20px_60px_-25px_rgba(10,17,40,0.6)]">
-      <h2 className="text-2xl font-serif text-brand-gold text-center flex items-center justify-center gap-3 mb-6">
-        <Trophy size={20} />
+    <div className="carpet-field mx-auto mt-6 max-w-xl rounded-2xl p-4 pt-6 text-white md:mt-10 md:p-8">
+      <h2 className="mb-5 flex items-center justify-center gap-3 text-center text-[1.9rem] leading-tight text-brand-gold md:text-4xl">
+        <Trophy size={24} strokeWidth={1.7} aria-hidden="true" />
         {t('heritagePage.runner.hall')}
       </h2>
       {failed ? (
@@ -51,12 +51,12 @@ export default function HallOfHeroes() {
       ) : (
         <ol className="space-y-2.5">
           {rows.map((r, i) => (
-            <li key={r.id} className="flex items-center justify-between rounded-xl bg-white/5 border border-white/10 px-4 py-3">
+            <li key={r.id} className="flex items-center justify-between rounded-xl bg-[#061C3F]/60 px-4 py-3">
               <span className="flex items-center gap-4 min-w-0">
-                <span className={`w-6 text-center font-serif ${i === 0 ? 'text-2xl text-brand-gold' : i === 1 ? 'text-xl text-gray-300' : i === 2 ? 'text-lg text-amber-600' : 'text-white/50'}`}>{i + 1}</span>
+                <span className={`w-6 text-center font-serif ${i === 0 ? 'text-2xl text-brand-gold' : i === 1 ? 'text-xl text-gray-300' : i === 2 ? 'text-lg text-amber-600' : 'text-white/80'}`}>{i + 1}</span>
                 <span className="font-medium truncate">{r.name}</span>
               </span>
-              <span className="font-mono text-sm text-brand-gold bg-brand-gold/10 px-3 py-1 rounded-full">{r.score}</span>
+              <span className="text-[17px] font-semibold tabular-nums text-brand-gold">{r.score}</span>
             </li>
           ))}
         </ol>

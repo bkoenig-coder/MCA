@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, HandHelping, IdCard, Loader2, Mail, Music } from 'lucide-react';
+import { ArrowRight, Loader2, Mail } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
-import { LinkCards, PAGE_TOP } from '../components/PageParts';
+import { BUTTON_BLUE, LinkCards, PAGE_TOP } from '../components/PageParts';
+import SectionHeading from '../components/heritage/SectionHeading';
 import { isMissingTable, listOpenJobs, type Job } from '../services/careers';
 import { longDate } from '../lib/dates';
 
@@ -13,7 +14,7 @@ export const formatDeadline = (date: string | null, locale: string) => longDate(
 export function JobMeta({ job }: { job: Job }) {
   const parts = [job.department, job.location, job.employmentType].filter(Boolean);
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] font-semibold text-slate-500">
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] font-semibold text-slate-600">
       {parts.map((p, i) => (
         <span key={i} className="flex items-center gap-3">
           {i > 0 && <span aria-hidden="true" className="w-1 h-1 rotate-45 bg-brand-gold" />}
@@ -49,13 +50,13 @@ export default function Careers() {
   const locale = t('common.locale', { defaultValue: 'en-GB' });
 
   return (
-    <div className={`${PAGE_TOP} bg-white min-h-screen text-slate-900 font-sans`}>
+    <div className={`${PAGE_TOP} bg-white`}>
       <PageHeader photo="orkhon" tag={t('careers.tag')} title={t('careers.title')} subtitle={t('careers.intro')} />
 
       {/* Open positions */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <h2 className="text-2xl md:text-3xl font-serif text-brand-ink mb-8">{t('careers.openRoles')}</h2>
+      <section className="py-10 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <SectionHeading title={t('careers.openRoles')} className="mb-5 md:mb-10" />
 
           {loading ? (
             <div className="flex justify-center py-16">
@@ -64,9 +65,9 @@ export default function Careers() {
           ) : failed ? (
             <p className="text-slate-600 py-6 border-t border-slate-200">{t('careers.loadError')}</p>
           ) : jobs.length === 0 ? (
-            <div className="rounded-2xl border border-brand-gold/30 bg-[#FBF6EA] p-7 md:p-8">
-              <p className="text-lg text-brand-ink">{t('careers.noRoles')}</p>
-              <p className="mt-2 text-slate-600">{t('careers.noRolesHint')}</p>
+            <div className="rounded-2xl border border-brand-gold/40 bg-[#FBF6EA] p-5 md:p-8">
+              <p className="text-lg font-semibold leading-snug text-brand-ink">{t('careers.noRoles')}</p>
+              <p className="mt-2 text-[17px] leading-relaxed text-slate-700">{t('careers.noRolesHint')}</p>
             </div>
           ) : (
             <ul className="border-b border-slate-200">
@@ -79,19 +80,19 @@ export default function Careers() {
                   transition={{ duration: 0.4, delay: i * 0.05 }}
                   className="border-t border-slate-200"
                 >
-                  <Link to={`/careers/${job.id}`} className="group grid md:grid-cols-[1fr_auto] gap-4 md:gap-10 items-center py-7 px-2 -mx-2 rounded-lg hover:bg-slate-50 transition-colors">
+                  <Link to={`/careers/${job.id}`} className="group grid md:grid-cols-[1fr_auto] gap-3 md:gap-10 items-center py-5 md:py-7 px-2 -mx-2 rounded-lg hover:bg-slate-50 transition-colors">
                     <div>
-                      <h3 className="text-2xl font-serif text-brand-ink group-hover:text-brand-blue transition-colors">{job.title}</h3>
+                      <h3 className="text-[1.65rem] leading-tight text-brand-ink transition-colors group-hover:text-brand-blue md:text-3xl">{job.title}</h3>
                       <div className="mt-2">
                         <JobMeta job={job} />
                       </div>
                       {job.description && (
-                        <p className="mt-3 text-base text-slate-600 leading-relaxed line-clamp-2 max-w-3xl">{job.description}</p>
+                        <p className="mt-2 line-clamp-2 max-w-3xl text-base leading-relaxed text-slate-700 md:mt-3">{job.description}</p>
                       )}
                     </div>
-                    <div className="flex md:flex-col items-center md:items-end justify-between gap-3 text-sm">
+                    <div className="flex md:flex-col items-center md:items-end justify-between gap-3 text-[15px]">
                       {job.deadline && (
-                        <span className="text-slate-500">
+                        <span className="text-slate-600">
                           {t('careers.deadline')}: <span className="text-brand-ink font-medium">{formatDeadline(job.deadline, locale)}</span>
                         </span>
                       )}
@@ -106,26 +107,23 @@ export default function Careers() {
           )}
 
           {/* Other ways to take part */}
-          <h2 className="mt-16 mb-8 text-2xl md:text-3xl font-serif text-brand-ink">{t('siteUi.careers.waysTitle')}</h2>
+          <SectionHeading title={t('siteUi.careers.waysTitle')} className="mb-5 mt-12 md:mb-10 md:mt-20" />
           <LinkCards
             items={[
-              { to: '/contact', icon: <HandHelping size={20} />, title: t('siteUi.careers.volunteer'), text: t('siteUi.careers.volunteerText') },
-              { to: '/contact', icon: <Music size={20} />, title: t('siteUi.careers.show'), text: t('siteUi.careers.showText') },
-              { to: '/membership', icon: <IdCard size={20} />, title: t('siteUi.careers.member'), text: t('siteUi.pages.membershipText') },
+              { to: '/contact', title: t('siteUi.careers.volunteer'), text: t('siteUi.careers.volunteerText') },
+              { to: '/contact', title: t('siteUi.careers.show'), text: t('siteUi.careers.showText') },
+              { to: '/membership', title: t('siteUi.careers.member'), text: t('siteUi.pages.membershipText') },
             ]}
           />
 
           {/* Open application */}
-          <div className="mt-14 rounded-2xl bg-[#F4F8FD] p-7 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="mt-10 flex flex-col justify-between gap-5 rounded-2xl bg-[#FBF6EA] p-5 md:mt-14 md:flex-row md:items-center md:gap-10 md:p-10">
             <div className="max-w-2xl">
-              <h3 className="text-2xl font-serif text-brand-ink mb-2">{t('careers.openAppTitle')}</h3>
-              <p className="text-slate-600 leading-relaxed">{t('careers.openAppText')}</p>
+              <h3 className="text-[1.65rem] leading-tight text-brand-ink md:text-3xl">{t('careers.openAppTitle')}</h3>
+              <p className="mt-2 text-[17px] leading-relaxed text-slate-700">{t('careers.openAppText')}</p>
             </div>
-            <Link
-              to="/contact"
-              className="group shrink-0 inline-flex items-center gap-3 min-h-12 bg-brand-ink text-white px-6 rounded-lg font-semibold hover:bg-brand-blue transition-colors duration-300"
-            >
-              <Mail size={14} /> {t('careers.openAppCta')}
+            <Link to="/contact" className={`${BUTTON_BLUE} shrink-0`}>
+              <Mail size={19} aria-hidden="true" /> {t('careers.openAppCta')}
             </Link>
           </div>
         </div>

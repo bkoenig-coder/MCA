@@ -32,6 +32,7 @@ export default function DioramaStage({
   onFocus,
   onReady,
   embedded = false,
+  clear = false,
   paused = false,
 }: {
   mood: Mood;
@@ -39,6 +40,8 @@ export default function DioramaStage({
   onFocus: (id: StopId | null) => void;
   onReady?: () => void;
   embedded?: boolean;
+  /** no text lies over the scene, so the islands may fill all of it */
+  clear?: boolean;
   /** stops drawing, for example while the scene is scrolled out of view */
   paused?: boolean;
 }) {
@@ -77,7 +80,7 @@ export default function DioramaStage({
       {!(embedded && coarse) && (
         <MapControls makeDefault enableDamping dampingFactor={0.08} enableZoom={!embedded} minPolarAngle={0.2} maxPolarAngle={Math.PI / 2.25} minDistance={7} maxDistance={180} />
       )}
-      <CameraRig focus={focus} intro={!embedded} />
+      <CameraRig focus={focus} intro={!embedded} clear={clear} />
       <SignTracker box={signs} />
       <AdaptiveEvents />
     </Canvas>

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Play, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { MeanderBand } from '../MongolianDesign';
 import { STOPS, StopId } from './world';
 
 /**
@@ -46,6 +47,14 @@ export function TourGuide({ focus, onFocus, full = false }: { focus: StopId | nu
             transition={{ duration: 0.25 }}
             className={`absolute ${full ? 'left-3 bottom-6 right-20 sm:right-auto sm:left-6 lg:left-10 lg:bottom-10' : 'left-3 right-3 bottom-3 sm:right-auto sm:left-5 sm:bottom-5'} flex flex-col items-start gap-2.5`}
           >
+            {/* On phones the islands carry numbers only: here are their names */}
+            <div className="hide-scrollbar pointer-events-auto -ml-3 flex w-[100vw] gap-2 overflow-x-auto px-3 pb-1 sm:hidden">
+              {STOPS.map(({ id }, i) => (
+                <button key={id} type="button" onClick={() => onFocus(id)} className="flex min-h-10 shrink-0 items-center gap-2 rounded-full border border-brand-gold/70 bg-brand-paper/95 pl-1.5 pr-3.5 text-[15px] font-semibold text-brand-ink shadow-md">
+                  <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-brand-ink text-sm font-bold text-white">{i + 1}</span> {t(`diorama.${id}.label`)}
+                </button>
+              ))}
+            </div>
             <button
               type="button"
               onClick={() => onFocus(STOPS[0].id)}
@@ -117,6 +126,60 @@ export function TourGuide({ focus, onFocus, full = false }: { focus: StopId | nu
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+/** The same tour for phones, when it sits inside a page: below the scene, first the list of islands, then one text after the other. */
+export function TourPanel({ focus, onFocus }: { focus: StopId | null; onFocus: (id: StopId | null) => void }) {
+  const { t } = useTranslation();
+  const at = focus ? STOPS.findIndex((s) => s.id === focus) : -1;
+  const last = at === STOPS.length - 1;
+  const button = 'inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg px-4 text-base font-semibold transition-colors';
+  return (
+    <>
+      <MeanderBand className="relative z-10" />
+      <div aria-live="polite" className="carpet-field flex min-h-[19.4rem] flex-col px-5 pb-5 pt-3 text-white">
+        {!focus ? (
+          <>
+            <ol className="divide-y divide-white/15">
+              {STOPS.map(({ id }, i) => (
+                <li key={id}>
+                  <button type="button" onClick={() => onFocus(id)} className="flex min-h-[2.9rem] w-full items-center gap-3.5 text-left font-serif text-[1.35rem] font-semibold leading-tight">
+                    <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-brand-gold font-sans text-sm font-bold text-brand-gold">{i + 1}</span>
+                    {t(`diorama.${id}.label`)}
+                    <ArrowRight size={18} aria-hidden="true" className="ml-auto shrink-0 text-brand-gold" />
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <button type="button" onClick={() => onFocus(STOPS[0].id)} className={`${button} mt-4 flex-none bg-brand-gold text-brand-ink`}>
+              <Play size={17} className="fill-current" aria-hidden="true" /> {t('siteUi.diorama.start')}
+            </button>
+          </>
+        ) : (
+          <>
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-base font-semibold tabular-nums text-brand-gold">{at + 1} / {STOPS.length}</p>
+              <button type="button" onClick={() => onFocus(null)} aria-label={t('siteUi.diorama.overview')} className="-mr-2.5 grid h-11 w-11 place-items-center rounded-full text-white/85">
+                <X size={22} aria-hidden="true" />
+              </button>
+            </div>
+            <h3 className="text-[1.75rem] leading-tight text-white">{t(`diorama.${focus}.title`)}</h3>
+            <p className="mb-5 mt-2 text-[17px] leading-relaxed text-white/90">{t(`diorama.${focus}.content`)}</p>
+            <div className="mt-auto flex gap-3">
+              {at > 0 && (
+                <button type="button" onClick={() => onFocus(STOPS[at - 1].id)} className={`${button} border-2 border-white/70 text-white`}>
+                  <ArrowLeft size={17} aria-hidden="true" /> {t('siteUi.diorama.back')}
+                </button>
+              )}
+              <button type="button" onClick={() => onFocus(last ? null : STOPS[at + 1].id)} className={`${button} bg-brand-gold text-brand-ink`}>
+                {last ? t('siteUi.diorama.overview') : t('siteUi.diorama.next')} {!last && <ArrowRight size={17} aria-hidden="true" />}
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+    </>
   );
 }
 

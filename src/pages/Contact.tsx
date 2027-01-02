@@ -2,16 +2,16 @@ import { motion } from 'motion/react';
 import PageHeader from '../components/PageHeader';
 import { useState, FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Send, Loader2, CheckCircle2, AlertCircle, ArrowUpRight } from 'lucide-react';
+import { AlertCircle, ArrowRight, ArrowUpRight, CheckCircle2, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { EyebrowMark, MeanderBand } from '../components/MongolianDesign';
-import NewsletterForm from '../components/NewsletterForm';
+import { NewsletterSection } from '../components/NewsletterForm';
+import { BUTTON_BLUE, PAGE_TOP } from '../components/PageParts';
 
 const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Schöpfleuthergasse 25, 1210 Wien');
 
 const inputClass =
-  'w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-sm text-brand-ink placeholder:text-slate-400 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors';
-const labelClass = 'block mb-2 text-[15px] font-semibold text-slate-600';
+  'w-full bg-white border border-slate-400 rounded-lg px-4 py-3 text-base text-brand-ink placeholder:text-slate-500 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors';
+const labelClass = 'block mb-1.5 text-base font-semibold text-slate-700';
 
 const TOPIC_KEYS = ['t1', 't2', 't3', 't4', 't5', 't6'] as const;
 
@@ -63,79 +63,56 @@ export default function Contact() {
     }
   };
 
-  const infoCard = 'flex items-start gap-5 py-6 border-b border-slate-200 last:border-b-0';
-  const infoIcon = 'w-11 h-11 rounded-full bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0';
-  const infoLabel = 'text-[15px] font-semibold text-slate-500 mb-1.5';
+  const row = 'flex items-start gap-4 py-3.5 md:py-4';
+  const rowIcon = 'mt-1 shrink-0 text-brand-gold-deep';
+  const rowLabel = 'block text-[15px] text-slate-600';
+  const rowValue = 'block font-serif text-[1.35rem] font-semibold leading-snug text-brand-ink';
 
   return (
-    <div className="pt-[82px] sm:pt-[132px] xl:pt-[160px] bg-white text-slate-900 font-sans">
-      {/* Header */}
+    <div className={`${PAGE_TOP} bg-white`}>
       <PageHeader photo="khoton" tag={t('contactPage.tag')} title={t('contactPage.title')} italic={t('contactPage.titleItalic')} subtitle={t('contactPage.intro')} />
 
-      <section className="py-14 md:py-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <section className="py-10 md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-9 px-5 sm:px-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-y-10 lg:px-8">
           {/* Details */}
-          <motion.aside initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:col-span-5">
-            <p className="font-serif text-2xl text-brand-ink mb-2">{t('siteUi.org.name')}</p>
-            <p className="text-base text-slate-500 mb-4">{t('siteUi.org.legalLine')}</p>
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:col-span-5">
+            <h2 className="text-[1.75rem] leading-tight text-brand-ink md:text-4xl">{t('siteUi.org.name')}</h2>
+            <p className="mt-1.5 text-base text-slate-600">{t('siteUi.org.legalLine')}</p>
 
-            <div className="border-t border-slate-200">
-              <div className={infoCard}>
-                <span className={infoIcon}><MapPin size={20} /></span>
+            <div className="mt-5 divide-y divide-brand-ink/15 border-y border-brand-ink/15 md:mt-7">
+              <div className={row}>
+                <MapPin size={22} aria-hidden="true" className={rowIcon} />
                 <div>
-                  <p className={infoLabel}>{t('contactPage.visit')}</p>
-                  <address className="not-italic text-lg font-serif text-brand-ink leading-snug">
-                    Schöpfleuthergasse 25<br />1210 {t('contact.info.vienna')}
-                  </address>
-                  <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-sm text-brand-blue hover:underline">
-                    {t('contactPage.maps')} <ArrowUpRight size={14} />
+                  <p className={rowLabel}>{t('contactPage.visit')}</p>
+                  <address className={`${rowValue} not-italic`}>Schöpfleuthergasse 25, 1210 {t('contact.info.vienna')}</address>
+                  <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-[17px] font-semibold text-brand-blue transition-colors hover:text-brand-ink">
+                    {t('contactPage.maps')} <ArrowUpRight size={17} aria-hidden="true" />
                   </a>
                 </div>
               </div>
-
-              <div className={infoCard}>
-                <span className={infoIcon}><Mail size={20} /></span>
-                <div>
-                  <p className={infoLabel}>{t('contactPage.email')}</p>
-                  <a href="mailto:info@mongoliancenter.org" className="text-lg font-serif text-brand-ink hover:text-brand-blue break-all">info@mongoliancenter.org</a>
-                </div>
-              </div>
-
-              <div className={infoCard}>
-                <span className={infoIcon}><Phone size={20} /></span>
-                <div>
-                  <p className={infoLabel}>{t('contactPage.phone')}</p>
-                  <a href="tel:+4367761160389" className="text-lg font-serif text-brand-ink hover:text-brand-blue">+43 677 6116 0389</a>
-                </div>
-              </div>
+              <a href="mailto:info@mongoliancenter.org" className={`${row} group`}>
+                <Mail size={22} aria-hidden="true" className={rowIcon} />
+                <span>
+                  <span className={rowLabel}>{t('contactPage.email')}</span>
+                  <span className={`${rowValue} break-all transition-colors group-hover:text-brand-blue`}>info@mongoliancenter.org</span>
+                </span>
+              </a>
+              <a href="tel:+4367761160389" className={`${row} group`}>
+                <Phone size={22} aria-hidden="true" className={rowIcon} />
+                <span>
+                  <span className={rowLabel}>{t('contactPage.phone')}</span>
+                  <span className={`${rowValue} transition-colors group-hover:text-brand-blue`}>+43 677 611 603 89</span>
+                </span>
+              </a>
             </div>
-
-            <p className="mt-6 text-base text-slate-600">{t('siteUi.impact.zvrLabel')} 1673049268 · {t('siteUi.impact.zvrRegister')}</p>
-
-            <div className="mt-8 rounded-2xl bg-[#F4F8FD] p-6">
-              <p className="font-serif text-xl text-brand-ink">{t('siteUi.pages.contactQuick')}</p>
-              <ul className="mt-3 divide-y divide-slate-200">
-                {[
-                  { to: '/membership', title: t('nav.membership'), text: t('siteUi.pages.membershipText') },
-                  { to: '/events', title: t('nav.events'), text: t('siteUi.pages.eventsText') },
-                  { to: '/partners', title: t('partnersPage.navLabel'), text: t('siteUi.pages.partnersText') },
-                ].map((link) => (
-                  <li key={link.to}>
-                    <Link to={link.to} className="group block py-3.5">
-                      <span className="font-semibold text-brand-ink group-hover:text-brand-blue transition-colors">{link.title}</span>
-                      <span className="block text-sm text-slate-600">{link.text}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </motion.aside>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">{t('siteUi.impact.zvrLabel')} 1673049268 · {t('siteUi.impact.zvrRegister')}</p>
+          </motion.div>
 
           {/* Form */}
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="lg:col-span-7">
-            <div className="border border-slate-200 rounded-2xl p-7 md:p-10 border-t-4 border-t-brand-gold bg-white shadow-[0_20px_50px_-28px_rgba(15,23,42,0.25)]">
-              <h2 className="text-2xl md:text-3xl font-serif text-brand-ink">{t('contactPage.formTitle')}</h2>
-              <p className="mt-2 mb-8 text-slate-600">{t('contactPage.formIntro')}</p>
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
+            <div className="-mx-5 bg-[#FBF6EA] px-5 py-9 sm:mx-0 sm:rounded-2xl sm:p-10">
+              <h2 className="text-[1.9rem] leading-tight text-brand-ink md:text-4xl">{t('contactPage.formTitle')}</h2>
+              <p className="mb-6 mt-2 text-[17px] text-slate-700 md:mb-8">{t('contactPage.formIntro')}</p>
 
               {status === 'success' ? (
                 <div role="status" className="text-center py-10">
@@ -143,8 +120,8 @@ export default function Contact() {
                   <p className="text-lg font-serif text-brand-ink max-w-md mx-auto">{t('contactPage.success')}</p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="grid md:grid-cols-2 gap-5">
+                <form onSubmit={handleSubmit} className="space-y-4 md:space-y-5">
+                  <div className="grid gap-4 md:grid-cols-2 md:gap-5">
                     <div>
                       <label className={labelClass} htmlFor="c-first">{t('contactPage.firstName')}</label>
                       <input id="c-first" required maxLength={100} autoComplete="given-name" value={formData.firstName} onChange={(e) => setFormData({ ...formData, firstName: e.target.value })} className={inputClass} />
@@ -182,12 +159,12 @@ export default function Contact() {
                     </label>
                   </div>
 
-                  <label className="flex items-start gap-3 text-sm text-slate-600 cursor-pointer">
-                    <input type="checkbox" checked={formData.subscribe} onChange={(e) => setFormData({ ...formData, subscribe: e.target.checked })} className="mt-0.5 h-4 w-4 accent-[#0066B3]" />
+                  <label className="flex items-start gap-3 cursor-pointer text-base text-slate-700">
+                    <input type="checkbox" checked={formData.subscribe} onChange={(e) => setFormData({ ...formData, subscribe: e.target.checked })} className="mt-1 h-5 w-5 shrink-0 accent-[#0066B3]" />
                     <span>{t('contactPage.newsletter')}</span>
                   </label>
 
-                  <p className="text-sm text-slate-500 leading-relaxed">
+                  <p className="text-[15px] leading-relaxed text-slate-600">
                     {t('contactPage.consent')} <Link to="/privacy" className="underline hover:text-brand-blue">{t('contactPage.nameTitle')}</Link>.
                   </p>
 
@@ -201,7 +178,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={status === 'loading'}
-                    className="w-full bg-brand-ink text-white hover:bg-brand-blue py-4 rounded-lg font-semibold text-[15px] transition-colors flex items-center justify-center gap-3 disabled:opacity-60 group"
+                    className={`${BUTTON_BLUE} group w-full disabled:opacity-60`}
                   >
                     {status === 'loading' ? (
                       <><Loader2 className="animate-spin" size={16} /> {t('contactPage.sending')}</>
@@ -216,19 +193,32 @@ export default function Contact() {
               )}
             </div>
           </motion.div>
+
+          {/* Where to find what */}
+          <div className="lg:col-span-5">
+            <h2 className="mb-3 text-2xl leading-tight text-brand-ink">{t('siteUi.pages.contactQuick')}</h2>
+            <ul className="divide-y divide-brand-ink/15 border-y border-brand-ink/15">
+              {[
+                { to: '/membership', title: t('nav.membership'), text: t('siteUi.pages.membershipText') },
+                { to: '/events', title: t('nav.events'), text: t('siteUi.pages.eventsText') },
+                { to: '/partners', title: t('partnersPage.navLabel'), text: t('siteUi.pages.partnersText') },
+              ].map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className="group flex items-center justify-between gap-5 py-3.5">
+                    <span>
+                      <span className="block text-[17px] font-semibold text-brand-ink transition-colors group-hover:text-brand-blue">{link.title}</span>
+                      <span className="block text-base text-slate-600">{link.text}</span>
+                    </span>
+                    <ArrowRight size={20} aria-hidden="true" className="shrink-0 text-brand-blue transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* Newsletter */}
-      <section className="py-16 md:py-20 px-6 bg-brand-ink text-white relative overflow-hidden">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-serif mb-4">
-            {t('news.newsletter.title')} {t('news.newsletter.titleItalic')}
-          </h2>
-          <p className="text-base text-white/75 leading-relaxed mb-8 max-w-xl mx-auto">{t('news.newsletter.desc')}</p>
-          <NewsletterForm variant="dark" />
-        </div>
-      </section>
+      <NewsletterSection />
     </div>
   );
 }

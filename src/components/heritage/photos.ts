@@ -10,7 +10,8 @@ export interface PhotoCredit {
 
 /**
  * Photos of the Heritage page, all from Wikimedia Commons and cropped.
- * The picture itself is /media/heritage/traditions/<id>.jpg. To use another photo, replace both the file and its credit.
+ * The picture itself is /media/heritage/traditions/<id>.jpg. To use another photo, replace the file, its
+ * smaller copy for phones (/media/phone/<id>.webp, 720 pixels wide) and its credit.
  */
 export const PHOTOS: Record<string, PhotoCredit> = {
   'naadam-festival': { by: 'J. Bayarmagnai', licence: 'CC0', licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/', file: 'BHT4687B.jpg' },

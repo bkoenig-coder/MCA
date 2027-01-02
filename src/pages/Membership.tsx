@@ -6,7 +6,8 @@ import { BANK_TRANSFER_READY } from '../config/donations';
 import { useTranslation } from 'react-i18next';
 import SectionHeading from '../components/heritage/SectionHeading';
 import PartnerLogos from '../components/PartnerLogos';
-import { PAGE_TOP } from '../components/PageParts';
+import { MeanderBand } from '../components/MongolianDesign';
+import { BUTTON_BLUE, BUTTON_GOLD, MoreLink, PAGE_TOP } from '../components/PageParts';
 
 const fade = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' }, transition: { duration: 0.5 } };
 
@@ -54,7 +55,7 @@ export default function Membership() {
         <button
           type="button"
           onClick={toTiers}
-          className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-brand-gold px-8 font-semibold text-brand-ink hover:bg-white transition-colors"
+          className={`${BUTTON_GOLD} group w-full sm:w-auto`}
         >
           {m('benefits.btnPlans')}
           <ArrowRight size={16} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />
@@ -62,55 +63,54 @@ export default function Membership() {
       </PageHeader>
 
       {/* Benefits */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <section className="py-12 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <SectionHeading
             title={`${m('benefits.titleNormal')}${m('benefits.titleItalic')}${m('benefits.titleSuffix')}`}
             intro={m('benefits.desc')}
           />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-x-10 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
             {BENEFITS.map(({ key, icon: Icon }) => (
-              <motion.div key={key} {...fade} className="rounded-2xl border border-slate-200 bg-white p-6">
-                <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">
-                  <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
-                </span>
-                <h3 className="mb-2 font-serif text-xl text-brand-ink">{m(`benefits.${key}.title`)}</h3>
-                <p className="text-slate-600 leading-relaxed">{m(`benefits.${key}.desc`)}</p>
+              <motion.div key={key} {...fade} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-4 border-t border-brand-ink/15 py-4 lg:block lg:py-6">
+                <Icon size={28} strokeWidth={1.6} aria-hidden="true" className="mt-0.5 text-brand-gold-deep" />
+                <div>
+                  <h3 className="text-2xl leading-tight text-brand-ink lg:mt-4">{m(`benefits.${key}.title`)}</h3>
+                  <p className="mt-1 text-base leading-relaxed text-slate-700 md:mt-2 md:text-[17px]">{m(`benefits.${key}.desc`)}</p>
+                </div>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Choose a membership */}
-      <section id="membership-tiers" className="scroll-mt-24 xl:scroll-mt-36 bg-[#0A2A5C] py-14 md:py-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      {/* Choose a membership, on the blue of the opening carpet */}
+      <MeanderBand className="relative z-10" />
+      <section id="membership-tiers" className="carpet-field scroll-mt-20 py-12 sm:scroll-mt-28 md:py-20 xl:scroll-mt-36">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <SectionHeading dark title={`${m('tiers.titleNormal')}${m('tiers.titleItalic')}`} intro={m('tiers.desc')} />
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <div className="mt-7 grid gap-5 md:mt-12 md:gap-6 lg:grid-cols-3">
             {TIERS.map(({ key, icon: Icon, to }) => {
               const main = key === 'professional';
               return (
                 <motion.div
                   key={key}
                   {...fade}
-                  className={`flex flex-col rounded-2xl bg-white p-7 md:p-8 ${main ? 'ring-4 ring-brand-gold' : ''}`}
+                  className={`flex min-w-0 flex-col rounded-2xl bg-white long-words p-5 md:p-8 ${main ? 'ring-4 ring-brand-gold' : ''}`}
                 >
-                  <div className="mb-5 flex min-h-12 items-center justify-between gap-3">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">
-                      <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
-                    </span>
-                    {main && <span className="rounded-full bg-brand-gold px-3.5 py-1.5 text-sm font-semibold text-slate-950">{m('tiers.recommended')}</span>}
+                  <div className="mb-3 flex min-h-10 items-center justify-between gap-3 md:mb-4">
+                    <Icon size={32} strokeWidth={1.5} aria-hidden="true" className="text-brand-gold-deep" />
+                    {main && <span className="rounded-full bg-brand-gold px-3.5 py-1.5 text-[15px] font-semibold text-slate-950">{m('tiers.recommended')}</span>}
                   </div>
-                  <h3 className="font-serif text-2xl text-brand-ink">{m(`tiers.${key}.name`)}</h3>
-                  <p className="mt-2 text-slate-600 leading-relaxed">{m(`tiers.${key}.desc`)}</p>
-                  <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
-                    <span className="font-serif text-4xl md:text-5xl text-brand-ink">{price[key].amount}</span>
-                    {price[key].unit && <span className="text-slate-600">{price[key].unit}</span>}
+                  <h3 className="text-[1.75rem] leading-tight text-brand-ink md:text-3xl">{m(`tiers.${key}.name`)}</h3>
+                  <p className="mt-2 leading-relaxed text-slate-700">{m(`tiers.${key}.desc`)}</p>
+                  <p className="mt-4 flex flex-wrap items-baseline gap-x-2 md:mt-6">
+                    <span className="font-serif text-[2.6rem] font-semibold leading-none text-brand-ink md:text-5xl lg:text-4xl xl:text-5xl">{price[key].amount}</span>
+                    {price[key].unit && <span className="text-slate-700">{price[key].unit}</span>}
                   </p>
                   {main && !BANK_TRANSFER_READY && (
                     <p className="mt-4 rounded-xl bg-[#FBF6EA] border border-brand-gold/40 p-4 text-base text-brand-ink leading-relaxed">{m('tiers.payLater')}</p>
                   )}
-                  <ul className="my-7 space-y-3 border-t border-slate-200 pt-7">
+                  <ul className="my-5 space-y-2.5 border-t border-slate-200 pt-5 md:my-7 md:space-y-3 md:pt-7">
                     {tierBenefits(key).map((benefit) => (
                       <li key={benefit} className="flex items-start gap-3 text-slate-700 leading-relaxed">
                         <Check size={18} aria-hidden="true" className="mt-1 shrink-0 text-brand-gold-deep" /> {benefit}
@@ -119,9 +119,7 @@ export default function Membership() {
                   </ul>
                   <Link
                     to={to}
-                    className={`mt-auto inline-flex min-h-12 items-center justify-center rounded-lg px-5 py-3 text-center font-semibold transition-colors ${
-                      main ? 'bg-brand-gold text-slate-950 hover:bg-amber-400' : 'bg-brand-ink text-white hover:bg-brand-blue'
-                    }`}
+                    className={`${main ? BUTTON_GOLD : BUTTON_BLUE} mt-auto leading-tight`}
                   >
                     {m(`tiers.${key}.cta`)}
                   </Link>
@@ -132,17 +130,19 @@ export default function Membership() {
         </div>
       </section>
 
+      <MeanderBand className="relative z-10" />
+
       {/* How to apply */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+      <section className="py-12 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <SectionHeading title={`${m('process.titleNormal')}${m('process.titleItalic')}`} intro={m('process.desc')} />
-          <ol className="mt-10 grid gap-6 md:grid-cols-3">
+          <ol className="mt-6 grid gap-x-10 md:mt-12 md:grid-cols-3">
             {[1, 2, 3].map((n) => (
-              <motion.li key={n} {...fade} className="flex gap-5 md:block">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-gold text-lg font-semibold text-brand-ink">{n}</span>
-                <div className="md:mt-5">
-                  <h3 className="font-serif text-xl text-brand-ink">{m(`process.step${n}.title`)}</h3>
-                  <p className="mt-2 max-w-sm text-slate-600 leading-relaxed">{m(`process.step${n}.desc`)}</p>
+              <motion.li key={n} {...fade} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 border-t border-brand-ink/15 py-4 md:grid-cols-[3.5rem_minmax(0,1fr)] md:py-7">
+                <span aria-hidden="true" className="font-serif text-[2.75rem] font-semibold leading-[0.85] text-brand-gold-deep md:text-6xl md:leading-[0.8]">{n}</span>
+                <div>
+                  <h3 className="long-words text-2xl leading-tight text-brand-ink">{m(`process.step${n}.title`)}</h3>
+                  <p className="mt-1 max-w-sm text-base leading-relaxed text-slate-700 md:mt-2 md:text-[17px]">{m(`process.step${n}.desc`)}</p>
                 </div>
               </motion.li>
             ))}
@@ -151,17 +151,17 @@ export default function Membership() {
       </section>
 
       {/* Questions */}
-      <section className="bg-[#F4F8FD] py-14 md:py-20">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          <h2 className="font-serif text-3xl md:text-4xl text-brand-ink">{t('siteUi.faq.title')}</h2>
-          <div className="mt-8 space-y-3">
+      <section className="bg-[#FBF6EA] py-12 md:py-20">
+        <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
+          <SectionHeading title={t('siteUi.faq.title')} />
+          <div className="mt-6 divide-y divide-brand-ink/20 border-y border-brand-ink/20 md:mt-10">
             {faq.map((item) => (
-              <details key={item.q} className="group rounded-2xl border border-slate-200 bg-white px-6">
-                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-medium text-brand-ink [&::-webkit-details-marker]:hidden">
+              <details key={item.q} className="group">
+                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-lg font-semibold leading-snug text-brand-ink transition-colors hover:text-brand-blue [&::-webkit-details-marker]:hidden">
                   {item.q}
-                  <ChevronDown size={20} aria-hidden="true" className="shrink-0 text-brand-blue transition-transform group-open:rotate-180" />
+                  <ChevronDown size={22} aria-hidden="true" className="shrink-0 text-brand-blue transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="pb-6 text-slate-600 leading-relaxed">{item.a}</p>
+                <p className="pb-5 text-[17px] leading-relaxed text-slate-700">{item.a}</p>
               </details>
             ))}
           </div>
@@ -169,30 +169,20 @@ export default function Membership() {
       </section>
 
       {/* Partners */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <SectionHeading title={m('partners.title')} intro={m('partners.desc')} />
-          <div className="mt-10">
-            <PartnerLogos />
-          </div>
+      <section className="py-12 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <SectionHeading title={m('partners.title')} intro={m('partners.desc')} className="mb-7 md:mb-10" />
+          <PartnerLogos />
         </div>
       </section>
 
       {/* Last step */}
-      <section className="bg-[#FBF6EA] py-14 md:py-20">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center">
-          <h2 className="font-serif text-3xl md:text-5xl leading-tight text-brand-ink text-balance">
-            {m('finalCta.titleNormal')}
-            {m('finalCta.titleItalic')}
-          </h2>
-          <p className="mt-4 text-lg text-slate-600 leading-relaxed">{m('finalCta.desc')}</p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <button type="button" onClick={toTiers} className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-ink px-8 font-semibold text-white hover:bg-brand-blue transition-colors">
-              {m('finalCta.cta')}
-            </button>
-            <Link to="/contact" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-brand-ink/25 bg-white px-8 font-semibold text-brand-ink hover:border-brand-blue hover:text-brand-blue transition-colors">
-              {t('siteUi.team.write')}
-            </Link>
+      <section className="bg-[#FBF6EA] py-12 md:py-20">
+        <div className="mx-auto max-w-3xl px-5 sm:px-6 sm:text-center lg:px-8">
+          <SectionHeading title={`${m('finalCta.titleNormal')}${m('finalCta.titleItalic')}`} intro={m('finalCta.desc')} className="sm:mx-auto" />
+          <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-center sm:gap-7">
+            <button type="button" onClick={toTiers} className={BUTTON_BLUE}>{m('finalCta.cta')}</button>
+            <MoreLink to="/contact" className="justify-center">{t('siteUi.team.write')}</MoreLink>
           </div>
         </div>
       </section>
