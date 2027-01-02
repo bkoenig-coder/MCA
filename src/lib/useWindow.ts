@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { holdPage } from './holdPage';
 
 const REACHABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])';
 
@@ -14,8 +15,7 @@ export function useWindow(open: boolean, onClose: () => void) {
   useEffect(() => {
     if (!open) return;
     const opener = document.activeElement as HTMLElement | null;
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const letGo = holdPage();
     const reachable = () => [...(panel.current?.querySelectorAll<HTMLElement>(REACHABLE) ?? [])];
     reachable()[0]?.focus();
     const onKey = (e: KeyboardEvent) => {
@@ -32,7 +32,7 @@ export function useWindow(open: boolean, onClose: () => void) {
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = overflow;
+      letGo();
       opener?.focus?.();
     };
   }, [open]);

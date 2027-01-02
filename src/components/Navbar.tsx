@@ -9,6 +9,7 @@ import { signInWithGoogle, logOut, db, collection, query, where, orderBy, onSnap
 import logo from '../assets/media/mca-logo-white.webp';
 import { inLanguage } from '../lib/categories';
 import { longDate } from '../lib/dates';
+import { holdPage } from '../lib/holdPage';
 import { LANGUAGES } from '../lib/languages';
 import { cn, plain } from '../lib/utils';
 import { WRAP } from './PageParts';
@@ -136,16 +137,8 @@ export default function Navbar() {
     document.documentElement.style.setProperty('--strip', nextEvent ? '2.9rem' : '0px');
   }, [nextEvent]);
 
-  // The page behind the open menu stands still; its scrollbar keeps its place, so nothing jumps sideways
-  useEffect(() => {
-    if (!isOpen) return;
-    document.documentElement.style.scrollbarGutter = 'stable';
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.documentElement.style.scrollbarGutter = '';
-      document.body.style.overflow = '';
-    };
-  }, [isOpen]);
+  // The page behind the open menu stands still
+  useEffect(() => (isOpen ? holdPage() : undefined), [isOpen]);
 
   // Close the menu whenever the page changes (links, browser back and forward)
   useEffect(() => {
