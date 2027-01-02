@@ -5,6 +5,7 @@ import { ArrowRight, ExternalLink, X } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import PhotoCredits, { Credit } from './PhotoCredits';
 import { PHOTOS, photoSrc } from './photos';
+import { PILLS } from '../PageParts';
 import { TRADITIONS, Tradition, TraditionCategory } from './traditions';
 
 const CATEGORIES: ('all' | TraditionCategory)[] = ['all', 'music', 'feast', 'craft', 'steppe'];
@@ -41,18 +42,19 @@ function Card({ tradition, wide, onOpen }: { tradition: Tradition; wide: boolean
       type="button"
       onClick={onOpen}
       aria-haspopup="dialog"
-      className={`group text-left bg-white rounded-2xl border border-slate-200 overflow-hidden transition-shadow duration-300 hover:shadow-[0_24px_50px_-24px_rgba(10,17,40,0.45)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-blue flex flex-col ${
-        wide ? 'sm:col-span-2 lg:col-span-3 lg:flex-row' : ''
+      className={`group relative overflow-hidden rounded-xl bg-white text-left transition-shadow duration-300 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:flex sm:flex-col sm:rounded-2xl sm:border sm:border-slate-200 sm:hover:shadow-[0_24px_50px_-24px_rgba(10,17,40,0.45)] ${
+        wide ? 'col-span-2 lg:col-span-3 lg:flex-row' : ''
       }`}
     >
-      <Picture id={tradition.id} className={wide ? 'aspect-[16/10] sm:aspect-[2/1] lg:aspect-auto lg:w-3/5 lg:h-[380px]' : 'aspect-[16/10] w-full'} />
-      <span className={`flex flex-col flex-1 ${wide ? 'p-6 md:p-10 lg:justify-center' : 'p-6'}`}>
-        <span className="text-sm font-medium text-brand-gold-deep mb-1.5">{t(`heritagePage.trad.cat.${tradition.category}`)}</span>
-        <span role="heading" aria-level={3} className={`font-serif font-medium text-brand-ink leading-tight group-hover:text-brand-blue transition-colors ${wide ? 'text-4xl md:text-5xl' : 'text-2xl'}`}>
+      <Picture id={tradition.id} className={wide ? 'aspect-[16/10] sm:aspect-[2/1] lg:aspect-auto lg:w-3/5 lg:h-[380px]' : 'aspect-square w-full sm:aspect-[16/10]'} />
+      {/* phones: the name on the photo; the text opens with a tap */}
+      <span className={`max-sm:absolute max-sm:inset-x-0 max-sm:bottom-0 max-sm:bg-gradient-to-t max-sm:from-[#04142F]/95 max-sm:via-[#04142F]/70 max-sm:to-transparent max-sm:px-3.5 max-sm:pb-3 max-sm:pt-14 sm:flex sm:flex-1 sm:flex-col ${wide ? 'sm:p-6 md:p-10 lg:justify-center' : 'sm:p-6'}`}>
+        <span className="mb-1.5 text-[15px] font-semibold text-brand-gold-deep max-sm:hidden">{t(`heritagePage.trad.cat.${tradition.category}`)}</span>
+        <span role="heading" aria-level={3} className={`block font-serif font-semibold text-white transition-colors sm:text-brand-ink sm:group-hover:text-brand-blue ${wide ? 'text-[1.75rem] leading-[1.1] sm:text-4xl md:text-5xl' : 'text-[1.3rem] leading-[1.12] sm:text-[1.65rem]'}`}>
           {t(`heritagePage.trad.items.${tradition.id}.name`)}
         </span>
-        <span className={`mt-3 text-slate-600 leading-relaxed ${wide ? 'text-base md:text-lg' : 'text-[15px]'}`}>{t(`heritagePage.trad.items.${tradition.id}.text`)}</span>
-        <span className={`flex items-center justify-between gap-4 pt-5 ${wide ? '' : 'mt-auto'}`}>
+        <span className={`mt-3 leading-relaxed text-slate-700 max-sm:hidden ${wide ? 'text-base md:text-lg' : 'text-base'}`}>{t(`heritagePage.trad.items.${tradition.id}.text`)}</span>
+        <span className={`flex items-center justify-between gap-4 pt-5 max-sm:hidden ${wide ? '' : 'mt-auto'}`}>
           <Meta tradition={tradition} />
           <ArrowRight size={18} aria-hidden="true" className="shrink-0 text-brand-blue transition-transform duration-300 group-hover:translate-x-1" />
         </span>
@@ -165,18 +167,18 @@ export default function Traditions() {
   const firstIsWide = shown.length % 3 === 1;
 
   return (
-    <section id="traditions" className="scroll-mt-36 bg-brand-paper py-16 md:py-24">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section id="traditions" className="scroll-mt-20 bg-[#FBF6EA] py-12 sm:scroll-mt-36 md:py-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeading title={t('heritagePage.trad.title')} intro={t('heritagePage.trad.intro')} />
 
-        <div role="group" aria-label={t('heritagePage.trad.filter')} className="flex flex-wrap gap-2 mt-8 mb-8">
+        <div role="group" aria-label={t('heritagePage.trad.filter')} className={`${PILLS} my-6 md:my-8`}>
           {CATEGORIES.map((c) => (
             <button
               key={c}
               type="button"
               aria-pressed={category === c}
               onClick={() => setCategory(c)}
-              className={`min-h-11 px-4 rounded-full text-sm font-medium border transition-colors ${
+              className={`min-h-11 shrink-0 whitespace-nowrap rounded-full border px-4 text-[15px] font-semibold transition-colors ${
                 category === c ? 'bg-brand-indigo border-brand-indigo text-white' : 'bg-white border-slate-300 text-slate-700 hover:border-brand-indigo'
               }`}
             >
@@ -185,15 +187,15 @@ export default function Traditions() {
           ))}
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-5 md:gap-6 lg:grid-cols-3">
           {shown.map((x, i) => (
             <Card key={x.id} tradition={x} wide={firstIsWide && i === 0} onOpen={() => setSelected(x)} />
           ))}
         </div>
 
         {shown.length < matching.length && (
-          <div className="mt-10 text-center">
-            <button type="button" onClick={() => setShowAll(true)} className="min-h-12 px-8 rounded-lg bg-brand-indigo text-white text-base font-semibold hover:bg-brand-blue transition-colors">
+          <div className="mt-6 text-center md:mt-10">
+            <button type="button" onClick={() => setShowAll(true)} className="min-h-[3.25rem] w-full rounded-lg bg-brand-indigo px-8 text-[17px] font-semibold text-white transition-colors hover:bg-brand-blue sm:w-auto">
               {t('heritagePage.trad.showAll', { count: matching.length })}
             </button>
           </div>

@@ -1,11 +1,12 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Landmark, Users, Handshake, Palette, Building2, Gift, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Building2, Check, Gift, Handshake, Landmark, Palette, Users } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
-import { EyebrowMark } from '../components/MongolianDesign';
+import { MeanderBand } from '../components/MongolianDesign';
+import SectionHeading from '../components/heritage/SectionHeading';
 import PartnerLogos from '../components/PartnerLogos';
-import { PAGE_TOP } from '../components/PageParts';
+import { BUTTON_GOLD, BUTTON_OUTLINE, PAGE_TOP } from '../components/PageParts';
 
 const WHAT = [
   { key: 'culture', icon: Palette },
@@ -22,6 +23,9 @@ const WAYS = [
 
 const fade = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' }, transition: { duration: 0.5 } };
 
+/** Icon beside the text on phones, above it on computers */
+const ROW = 'grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-4 border-t border-brand-ink/15 py-4 md:block md:py-6';
+
 export default function Partners() {
   const { t } = useTranslation();
   const p = (k: string) => t(`partnersPage.${k}`);
@@ -31,45 +35,16 @@ export default function Partners() {
       <PageHeader photo="shiveet" tag={p('tag')} title={p('title')} italic={p('titleItalic')} subtitle={p('intro')} />
 
       {/* What we do */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <motion.div {...fade} className="flex items-center gap-3 mb-8">
-            <EyebrowMark />
-            <h2 className="text-[15px] font-semibold text-brand-gold-deep">{p('do.title')}</h2>
-          </motion.div>
-          <div className="grid md:grid-cols-3 gap-6">
+      <section className="py-12 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <SectionHeading title={p('do.title')} />
+          <div className="mt-6 grid gap-x-10 md:mt-12 md:grid-cols-3">
             {WHAT.map(({ key, icon: Icon }) => (
-              <motion.div key={key} {...fade} className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-                <Icon className="text-brand-blue mb-5" size={26} strokeWidth={1.6} />
-                <h3 className="font-serif text-2xl text-brand-ink mb-2">{p(`do.${key}.title`)}</h3>
-                <p className="text-base text-slate-600 leading-relaxed">{p(`do.${key}.text`)}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Who already works with us */}
-      <section className="pb-14 md:pb-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <motion.h2 {...fade} className="font-serif text-3xl md:text-4xl text-brand-ink mb-10">{t('membershipPage.partners.title')}</motion.h2>
-          <PartnerLogos />
-        </div>
-      </section>
-
-      {/* Ways to partner */}
-      <section className="py-14 md:py-20 bg-[#F4F8FD]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <motion.h2 {...fade} className="font-serif text-3xl md:text-4xl text-brand-ink mb-10">{p('ways.title')}</motion.h2>
-          <div className="grid sm:grid-cols-2 gap-6">
-            {WAYS.map(({ key, icon: Icon }) => (
-              <motion.div key={key} {...fade} className="flex gap-5 rounded-2xl bg-white border border-slate-200 p-7">
-                <span className="shrink-0 w-12 h-12 rounded-full bg-brand-blue/10 text-brand-blue flex items-center justify-center">
-                  <Icon size={22} strokeWidth={1.7} />
-                </span>
+              <motion.div key={key} {...fade} className={ROW}>
+                <Icon size={28} strokeWidth={1.6} aria-hidden="true" className="mt-0.5 text-brand-gold-deep" />
                 <div>
-                  <h3 className="font-serif text-xl text-brand-ink mb-1.5">{p(`ways.${key}.title`)}</h3>
-                  <p className="text-base text-slate-600 leading-relaxed">{p(`ways.${key}.text`)}</p>
+                  <h3 className="text-2xl leading-tight text-brand-ink md:mt-4">{p(`do.${key}.title`)}</h3>
+                  <p className="mt-1 text-base leading-relaxed text-slate-700 md:mt-2 md:text-[17px]">{p(`do.${key}.text`)}</p>
                 </div>
               </motion.div>
             ))}
@@ -77,35 +52,54 @@ export default function Partners() {
         </div>
       </section>
 
-      {/* What partners receive */}
-      <section className="py-14 md:py-20">
-        <div className="max-w-4xl mx-auto px-6 lg:px-8">
-          <motion.h2 {...fade} className="font-serif text-3xl md:text-4xl text-brand-ink mb-8">{p('offer.title')}</motion.h2>
-          <ul className="space-y-4">
-            {[1, 2, 3, 4].map((n) => (
-              <motion.li key={n} {...fade} className="flex gap-3 text-slate-700 leading-relaxed">
-                <CheckCircle2 className="text-brand-gold shrink-0 mt-0.5" size={20} />
-                <span>{p(`offer.${n}`)}</span>
-              </motion.li>
-            ))}
-          </ul>
+      {/* Who already works with us */}
+      <section className="bg-[#FBF6EA] py-12 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <SectionHeading title={t('membershipPage.partners.title')} className="mb-7 md:mb-10" />
+          <PartnerLogos />
+        </div>
+      </section>
+
+      {/* Ways to work together, and what partners receive */}
+      <section className="py-12 md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-12 px-5 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <div>
+            <SectionHeading title={p('ways.title')} />
+            <div className="mt-6 border-b border-brand-ink/15 md:mt-10">
+              {WAYS.map(({ key, icon: Icon }) => (
+                <motion.div key={key} {...fade} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-4 border-t border-brand-ink/15 py-4 md:py-5">
+                  <Icon size={28} strokeWidth={1.6} aria-hidden="true" className="mt-0.5 text-brand-gold-deep" />
+                  <div>
+                    <h3 className="text-2xl leading-tight text-brand-ink">{p(`ways.${key}.title`)}</h3>
+                    <p className="mt-1 text-base leading-relaxed text-slate-700 md:text-[17px]">{p(`ways.${key}.text`)}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+          <div>
+            <SectionHeading title={p('offer.title')} />
+            <ul className="mt-6 border-b border-brand-ink/15 md:mt-10">
+              {[1, 2, 3, 4].map((n) => (
+                <motion.li key={n} {...fade} className="flex items-start gap-4 border-t border-brand-ink/15 py-4 text-[17px] leading-relaxed text-slate-800 md:py-5">
+                  <Check size={22} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-gold-deep" /> {p(`offer.${n}`)}
+                </motion.li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
       {/* Call to action */}
-      <section className="relative bg-brand-ink text-white py-16 md:py-20 overflow-hidden">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center">
-          <h2 className="font-serif text-3xl md:text-5xl mb-4">{p('cta.title')}</h2>
-          <p className="text-white/75 mb-8 leading-relaxed">{p('cta.text')}</p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link to="/contact" className="inline-flex items-center justify-center gap-2 bg-brand-gold text-slate-950 min-h-12 px-8 rounded-lg font-semibold hover:bg-amber-400 transition-colors">
-              {p('cta.contact')} <ArrowRight size={14} />
-            </Link>
-            <Link to="/impact" className="inline-flex items-center justify-center border border-white/30 min-h-12 px-8 rounded-lg font-semibold hover:border-brand-gold hover:text-brand-gold transition-colors">
-              {p('cta.donate')}
-            </Link>
+      <MeanderBand className="relative z-10" />
+      <section className="carpet-field py-12 text-white md:py-20">
+        <div className="mx-auto max-w-3xl px-5 sm:px-6 sm:text-center lg:px-8">
+          <SectionHeading dark title={p('cta.title')} intro={p('cta.text')} className="sm:mx-auto" />
+          <div className="mt-7 grid gap-3 sm:flex sm:justify-center">
+            <Link to="/contact" className={BUTTON_GOLD}>{p('cta.contact')}</Link>
+            <Link to="/impact" className={BUTTON_OUTLINE}>{p('cta.donate')}</Link>
           </div>
-          <p className="mt-10 text-base text-white/70 leading-relaxed">{p('facts')}</p>
+          <p className="mt-7 text-base leading-relaxed text-white/85 md:mt-10">{p('facts')}</p>
         </div>
       </section>
     </div>

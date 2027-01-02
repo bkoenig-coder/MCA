@@ -303,7 +303,7 @@ const rows: Row[] = [
 
   // World Heritage places
   ['places.eyebrow', 'UNESCO World Heritage', 'UNESCO-Welterbe', 'ЮНЕСКО-гийн Дэлхийн өв', 'UNESCO Dünya Mirası'],
-  ['places.title', 'Seven places that belong to the world', 'Sieben Orte, die der Welt gehören', 'Дэлхийн өвийн долоон газар', 'Dünyaya ait yedi yer'],
+  ['places.title', 'World Heritage sites in Mongolia', 'Welterbestätten in der Mongolei', 'Монгол дахь Дэлхийн өвийн газрууд', 'Moğolistan’daki Dünya Mirası alanları'],
   [
     'places.intro',
     'From lakes and steppe to the graves of the first steppe empire: these places in Mongolia are protected as World Heritage.',

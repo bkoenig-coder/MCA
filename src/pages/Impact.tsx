@@ -2,44 +2,13 @@ import React, { useState, useEffect } from 'react';
 import PageHeader from '../components/PageHeader';
 import { useSearchParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { Users, HandHeart, Handshake, Landmark, Heart, Globe, ShieldCheck, TrendingUp, ArrowRight, Loader2, CheckCircle2, AlertCircle, Sparkles, Clock } from 'lucide-react';
+import { AlertCircle, ArrowRight, Check, CheckCircle2, Clock, Heart, Loader2, Mail, ShieldCheck } from 'lucide-react';
 import { BANK_TRANSFER_READY, DONATION_PAYPAL_ACCOUNT } from '../config/donations';
 import { useTranslation } from 'react-i18next';
-import { EyebrowMark, SectionSeam } from '../components/MongolianDesign';
-
-const EMBER_PARTICLES = Array.from({ length: 30 }).map((_, i) => ({
-  id: i,
-  size: Math.random() * 3 + 1,
-  left: `${Math.random() * 100}%`,
-  top: `${10 + Math.random() * 90}%`,
-  duration: `${Math.random() * 5 + 4}s`,
-  delay: `${Math.random() * 5}s`,
-  xMove: `${(Math.random() - 0.5) * 80}px`,
-  yMove: `${-(Math.random() * 180 + 120)}px`,
-  color: ['bg-amber-400', 'bg-yellow-500', 'bg-orange-400'][Math.floor(Math.random() * 3)],
-  blur: Math.random() > 0.5 ? 'blur-[1px]' : 'blur-[2px]',
-}));
-
-const EmberBackground = () => (
-  <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-    {EMBER_PARTICLES.map((p) => (
-      <div
-        key={`ember-${p.id}`}
-        className={`absolute rounded-full animate-ember ${p.color} ${p.blur}`}
-        style={{
-          left: p.left,
-          top: p.top,
-          width: `${p.size}px`,
-          height: `${p.size}px`,
-          '--x-move': p.xMove,
-          '--y-move': p.yMove,
-          '--duration': p.duration,
-          '--delay': p.delay,
-        } as React.CSSProperties}
-      />
-    ))}
-  </div>
-);
+import { MeanderBand } from '../components/MongolianDesign';
+import { BUTTON_BLUE, BUTTON_GOLD, BUTTON_OUTLINE, LinkCards, PAGE_TOP } from '../components/PageParts';
+import SectionHeading from '../components/heritage/SectionHeading';
+import { PROJECT_PHOTOS } from '../data/projects';
 
 export default function Impact() {
   const { t } = useTranslation();
@@ -49,7 +18,6 @@ export default function Impact() {
   const [customAmount, setCustomAmount] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
   const [showSuccess, setShowSuccess] = useState(false);
-  const [activeFundFilter, setActiveFundFilter] = useState('All');
 
   useEffect(() => {
     if (searchParams.get('success') === 'true' && searchParams.get('donation') === 'true') {
@@ -93,47 +61,22 @@ export default function Impact() {
     }
   };
 
-  const fundCategories = [
-    { id: 'All', label: t('siteUi.impact.fundAll') },
-    { id: 'Heritage', label: t('siteUi.impact.fundHeritage') },
-    { id: 'Bridge', label: t('siteUi.impact.fundBridge') },
-    { id: 'Exchange', label: t('siteUi.impact.fundExchange') }
-  ];
+  const projects = (['preservation', 'bridge', 'exchange'] as const).map((id) => ({
+    id,
+    title: t(`impact.initiatives.${id}`),
+    desc: t(`impact.initiatives.${id}Desc`),
+    ...PROJECT_PHOTOS[id],
+  }));
 
-  const stats = [
-    { label: t('impact.stats.events'), value: "3+", icon: <Globe className="w-6 h-6" /> },
-    { label: t('impact.stats.members'), value: "+500", icon: <Heart className="w-6 h-6" /> },
-    { label: t('impact.stats.partnerships'), value: "+5", icon: <TrendingUp className="w-6 h-6" /> }
-  ];
-
-  const initiatives = [
-    {
-      id: "preservation",
-      category: "Heritage",
-      title: t('impact.initiatives.preservation'),
-      desc: t('impact.initiatives.preservationDesc'),
-      image: "https://images.unsplash.com/photo-1745155541633-da6d9bb28f5c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-    },
-    {
-      id: "bridge",
-      category: "Bridge",
-      title: t('impact.initiatives.bridge'),
-      desc: t('impact.initiatives.bridgeDesc'),
-      image: "https://images.unsplash.com/photo-1623266880158-c683344cd073?q=80&w=765&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-    },
-    {
-      id: "exchange",
-      category: "Exchange",
-      title: t('impact.initiatives.exchange'),
-      desc: t('impact.initiatives.exchangeDesc'),
-      image: "https://images.unsplash.com/photo-1645539818874-1801c031a86a?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-    }
-  ];
-
-  const filteredInitiatives = initiatives.filter(item => activeFundFilter === 'All' || item.category === activeFundFilter);
+  const ways = [
+    { key: 'w1', to: '/membership' },
+    { key: 'w2', to: '/careers' },
+    { key: 'w3', to: '/contact' },
+    ...(BANK_TRANSFER_READY ? [{ key: 'w4', to: 'mailto:info@mongoliancenter.org?subject=Donation%20by%20bank%20transfer' }] : []),
+  ].map(({ key, to }) => ({ to, title: t(`impact.more.${key}Title`), text: t(`impact.more.${key}Desc`) }));
 
   return (
-    <div className="pt-[82px] sm:pt-[132px] xl:pt-[160px] bg-white text-slate-900 min-h-screen">
+    <div className={`${PAGE_TOP} bg-white`}>
       {/* Success Notification */}
       <AnimatePresence>
         {showSuccess && (
@@ -158,69 +101,31 @@ export default function Impact() {
       <PageHeader photo="herders" tag={t('impact.tag')} title={t('impact.title')} italic={t('impact.titleItalic')} subtitle={t('impact.subtitle')} />
 
       {/* Donation */}
-      <section className="py-16 md:py-24 bg-white relative overflow-hidden">
-        <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="lg:col-span-7"
-            >
-              <div className="flex items-center gap-4 mb-5">
-                <EyebrowMark />
-                <span className="text-[15px] font-semibold text-brand-gold-deep">{t('impact.donation.tag')}</span>
-              </div>
+      <section className="bg-white py-12 md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-7 px-5 sm:px-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:col-span-7">
+            <SectionHeading
+              title={['title1', 'title2', 'title3', 'title4'].map((k) => t(`impact.donation.${k}`)).join(' ')}
+              intro={t('impact.donation.mainDesc')}
+            />
+          </motion.div>
 
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-brand-ink leading-[1.08]">
-                {t('impact.donation.title1')} {t('impact.donation.title2')}{' '}
-                {t('impact.donation.title3')} <span className="italic">{t('impact.donation.title4')}</span>
-              </h2>
-
-              <p className="mt-6 text-base md:text-lg text-slate-600 leading-relaxed max-w-2xl">{t('impact.donation.mainDesc')}</p>
-
-              <div className="mt-10 pt-8 border-t border-slate-200 max-w-2xl">
-                <p className="text-[15px] font-semibold text-slate-500 mb-5">{t('impact.donation.gives')}</p>
-                <ul className="space-y-4">
-                  {['g1', 'g2', 'g3'].map((k) => (
-                    <li key={k} className="flex items-start gap-4">
-                      <span aria-hidden="true" className="mt-2.5 w-2 h-2 rotate-45 bg-brand-gold shrink-0" />
-                      <span className="text-lg font-serif text-brand-ink leading-snug">{t(`impact.donation.${k}`)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <p className="mt-10 font-serif italic text-xl text-brand-blue">{t('impact.donation.thanks')}</p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="lg:col-span-5"
-            >
+          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1">
               {!DONATION_PAYPAL_ACCOUNT ? (
-                <div className="bg-white border border-slate-200 rounded-2xl p-7 md:p-9 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.25)] border-t-4 border-t-brand-gold">
-                  <div className="flex items-center gap-2.5 mb-6">
-                    <Clock className="w-5 h-5 text-brand-gold-deep" />
-                    <span className="text-[15px] font-semibold text-brand-ink">{t('impact.donation.pendingTag')}</span>
-                  </div>
-                  <h3 className="text-3xl font-serif text-brand-ink leading-tight">{t('impact.donation.pendingTitle')}</h3>
-                  <p className="mt-4 text-base text-slate-600 leading-relaxed">{t('impact.donation.pendingText')}</p>
-                  <p className="mt-3 text-base text-slate-600 leading-relaxed">{t('impact.donation.pendingAsk')}</p>
-                  <a
-                    href="mailto:info@mongoliancenter.org?subject=Donation"
-                    className="mt-7 w-full bg-brand-ink hover:bg-brand-blue text-white py-4 rounded-xl font-semibold text-[15px] transition-colors flex items-center justify-center gap-3"
-                  >
-                    {t('impact.donation.pendingCta')} <ArrowRight className="w-4 h-4" />
+                <div className="rounded-2xl border border-brand-gold/40 bg-[#FBF6EA] p-5 md:p-9">
+                  <p className="flex items-center gap-2.5 text-base font-semibold text-brand-gold-deep">
+                    <Clock size={20} aria-hidden="true" /> {t('impact.donation.pendingTag')}
+                  </p>
+                  <h3 className="mt-3 text-[1.75rem] leading-tight text-brand-ink md:text-4xl">{t('impact.donation.pendingTitle')}</h3>
+                  <p className="mt-3 text-[17px] leading-relaxed text-slate-700">{t('impact.donation.pendingText')}</p>
+                  <p className="mt-3 text-[17px] leading-relaxed text-slate-700">{t('impact.donation.pendingAsk')}</p>
+                  <a href="mailto:info@mongoliancenter.org?subject=Donation" className={`${BUTTON_BLUE} mt-6 w-full`}>
+                    <Mail size={19} aria-hidden="true" /> {t('impact.donation.pendingCta')}
                   </a>
-                  <p className="mt-4 text-base text-slate-500 text-center">info@mongoliancenter.org</p>
-                  <p className="mt-3 text-sm text-slate-500 text-center leading-relaxed">{t('impact.donation.taxNote')}</p>
+                  <p className="mt-4 text-[15px] leading-relaxed text-slate-600">{t('impact.donation.taxNote')}</p>
                 </div>
               ) : (
-              <form onSubmit={handleDonateSubmit} className="bg-white border border-slate-200 rounded-2xl p-7 md:p-9 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.25)] border-t-4 border-t-brand-gold">
+              <form onSubmit={handleDonateSubmit} className="rounded-2xl border border-brand-gold/40 bg-[#FBF6EA] p-5 md:p-9">
                 <div className="flex items-center gap-2.5 mb-6">
                   <Heart className="w-5 h-5 text-brand-gold fill-brand-gold" />
                   <span className="text-[15px] font-semibold text-brand-ink">{t('impact.donation.oneTime')}</span>
@@ -304,150 +209,78 @@ export default function Impact() {
               </form>
               )}
             </motion.div>
-          </div>
+
+          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-2xl lg:col-span-7">
+            <h3 className="text-2xl leading-tight text-brand-ink md:text-3xl">{t('impact.donation.gives')}</h3>
+            <ul className="mt-4 border-b border-brand-ink/15">
+              {['g1', 'g2', 'g3'].map((k) => (
+                <li key={k} className="flex items-start gap-3.5 border-t border-brand-ink/15 py-3.5 text-[17px] leading-relaxed text-slate-800 md:text-lg">
+                  <Check size={21} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-gold-deep" /> {t(`impact.donation.${k}`)}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 font-serif text-[1.35rem] font-semibold leading-snug text-brand-blue md:text-2xl">{t('impact.donation.thanks')}</p>
+          </motion.div>
         </div>
       </section>
 
       {/* What we work on */}
-      <section className="py-16 md:py-20 bg-[#F4F8FD] relative overflow-hidden">
-        <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-10 md:mb-12">
-            <div className="inline-flex items-center gap-3 mb-4">
-              <EyebrowMark />
-              <span className="text-[15px] font-semibold text-brand-gold-deep">{t('impact.initiatives.tag')}</span>
-              <EyebrowMark />
-            </div>
-            <h2 className="text-4xl md:text-5xl font-serif text-slate-900 mb-4">{t('impact.initiatives.title')}</h2>
-            <p className="text-base md:text-lg text-slate-600 font-sans font-normal max-w-3xl mx-auto leading-relaxed">{t('impact.initiatives.desc')}</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {filteredInitiatives.map((item, idx) => (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
-                className="bg-white border border-brand-gold/30 rounded-2xl md:rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group shadow-sm hover:shadow-lg hover:border-brand-gold transition-all duration-300"
-              >
-                <div>
-                  <div className="aspect-[16/10] rounded-xl overflow-hidden mb-6 relative bg-slate-900 border border-slate-200">
-                    <img loading="lazy" decoding="async" 
-                      src={item.image} 
-                      alt={item.title} 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="absolute top-4 left-4 bg-slate-950/90 text-brand-gold px-3 py-1 rounded-lg text-[15px] font-semibold border border-brand-gold/40">
-                      0{idx + 1}
-                    </div>
-                  </div>
-
-                  <h3 className="text-2xl font-serif text-slate-900 mb-3 group-hover:text-brand-blue transition-colors duration-300 font-semibold">{item.title}</h3>
-                  <p className="text-base text-slate-600 leading-relaxed mb-6">
-                    {item.desc}
-                  </p>
-                </div>
-
-                <Link 
-                  to={`/initiative/${item.id}`} 
-                  className="inline-flex items-center justify-between text-[15px] font-semibold text-slate-900 hover:text-brand-blue transition-colors pt-4 border-t border-slate-100"
-                >
-                  <span>{t('impact.more.explore')}</span>
-                  <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform text-brand-gold" />
-                </Link>
-              </motion.div>
+      <section className="bg-[#FBF6EA] py-12 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <SectionHeading title={t('impact.initiatives.title')} intro={t('impact.initiatives.desc')} />
+          <div className="mt-6 grid gap-5 md:mt-12 md:grid-cols-3 md:gap-8">
+            {projects.map(({ id, title, desc, src, focus }) => (
+              <Link key={id} to={`/initiative/${id}`} className="group grid grid-cols-[6rem_minmax(0,1fr)] items-start gap-4 min-[370px]:grid-cols-[7.5rem_minmax(0,1fr)] md:block">
+                <span className="block aspect-[4/5] overflow-hidden rounded-xl bg-brand-indigo md:aspect-[4/3]">
+                  <img src={src} alt="" loading="lazy" decoding="async" style={{ objectPosition: focus }} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                </span>
+                <span className="block min-w-0">
+                  <h3 className="text-[1.4rem] leading-tight text-brand-ink transition-colors group-hover:text-brand-blue min-[370px]:text-[1.55rem] md:mt-5 md:text-3xl">{title}</h3>
+                  <p className="mt-1 text-base leading-normal text-slate-700 max-md:line-clamp-5 md:mt-2 md:text-[17px] md:leading-relaxed">{desc}</p>
+                  <span className="mt-3 inline-flex items-center gap-2 text-[17px] font-semibold text-brand-blue max-md:hidden">
+                    {t('impact.more.explore')} <ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+                  </span>
+                </span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* More ways to give */}
-      <section className="py-16 md:py-24 bg-white relative overflow-hidden">
-        <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">
-          <div className="max-w-2xl mb-12">
-            <div className="flex items-center gap-4 mb-4">
-              <EyebrowMark />
-              <span className="text-[15px] font-semibold text-brand-gold-deep">{t('impact.more.tag')}</span>
-            </div>
-            <h2 className="text-3xl md:text-5xl font-serif text-brand-ink leading-tight">{t('impact.more.title')}</h2>
-            <p className="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">{t('impact.more.desc')}</p>
-          </div>
-
-          <div className={`grid gap-6 ${BANK_TRANSFER_READY ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}>
-            {[
-              { key: 'w1', icon: <Users className="w-6 h-6" />, to: '/membership' },
-              { key: 'w2', icon: <HandHeart className="w-6 h-6" />, to: '/careers' },
-              { key: 'w3', icon: <Handshake className="w-6 h-6" />, to: '/contact' },
-              ...(BANK_TRANSFER_READY ? [{ key: 'w4', icon: <Landmark className="w-6 h-6" />, href: 'mailto:info@mongoliancenter.org?subject=Donation%20by%20bank%20transfer' }] : []),
-            ].map((w, i) => {
-              const body = (
-                <>
-                  <div className="text-brand-blue mb-5">{w.icon}</div>
-                  <h3 className="text-xl font-serif text-brand-ink mb-2">{t(`impact.more.${w.key}Title`)}</h3>
-                  <p className="text-base text-slate-600 leading-relaxed flex-1">{t(`impact.more.${w.key}Desc`)}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-brand-ink group-hover:text-brand-blue transition-colors">
-                    {t(`impact.more.${w.key}Cta`)} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                  </span>
-                </>
-              );
-              const cls = 'group flex flex-col h-full p-7 rounded-2xl border border-slate-200 bg-white hover:border-brand-gold hover:shadow-[0_18px_40px_-24px_rgba(15,23,42,0.3)] transition-all';
-              return (
-                <motion.div key={w.key} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }}>
-                  {w.to ? (
-                    <Link to={w.to} className={cls}>{body}</Link>
-                  ) : (
-                    <a href={w.href} className={cls}>{body}</a>
-                  )}
-                </motion.div>
-              );
-            })}
-          </div>
+      {/* More ways to help */}
+      <section className="bg-white py-12 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <SectionHeading title={t('impact.more.title')} intro={t('impact.more.desc')} className="mb-6 md:mb-10" />
+          <LinkCards items={ways} />
         </div>
       </section>
 
-      <SectionSeam />
-      {/* Accountability */}
-      <section className="py-16 md:py-24 bg-brand-ink text-white relative overflow-hidden">
-        <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">
-          <div className="grid lg:grid-cols-12 gap-12 items-center">
-            <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:col-span-7">
-              <div className="flex items-center gap-3 text-brand-gold mb-5">
-                <ShieldCheck size={20} />
-                <span className="text-[15px] font-semibold">{t('impact.trust.tag')}</span>
+      {/* Who the association is */}
+      <MeanderBand className="relative z-10" />
+      <section className="carpet-field py-12 text-white md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-8 px-5 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
+          <div className="lg:col-span-7">
+            <SectionHeading dark title={t('impact.trust.title')} intro={t('impact.trust.desc')} />
+            <div className="mt-8 flex flex-wrap gap-4 max-lg:hidden">
+              <Link to="/governance" className={BUTTON_GOLD}>{t('impact.trust.cta')}</Link>
+              <Link to="/imprint" className={BUTTON_OUTLINE}>{t('impact.trust.cta2')}</Link>
+            </div>
+          </div>
+          <dl className="divide-y divide-white/20 border-y border-white/20 lg:col-span-5">
+            {[
+              { label: t('impact.trust.nameLabel'), value: t('siteUi.org.name') },
+              { label: t('siteUi.impact.zvrLabel'), value: `1673049268 · ${t('siteUi.impact.zvrRegister')}` },
+              { label: t('impact.trust.addressLabel'), value: `Schöpfleuthergasse 25, 1210 ${t('contact.info.vienna')}` },
+            ].map(({ label, value }) => (
+              <div key={label} className="py-3.5 md:py-4">
+                <dt className="text-[15px] text-brand-gold">{label}</dt>
+                <dd className="mt-0.5 text-[17px] leading-relaxed">{value}</dd>
               </div>
-              <h2 className="text-3xl md:text-5xl font-serif leading-tight">{t('impact.trust.title')}</h2>
-              <p className="mt-5 text-base md:text-lg text-white/75 leading-relaxed max-w-xl">{t('impact.trust.desc')}</p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Link to="/governance" className="inline-flex items-center gap-3 bg-brand-gold text-slate-950 hover:bg-amber-400 px-7 py-3.5 rounded-lg text-[15px] font-semibold transition-colors">
-                  {t('impact.trust.cta')} <ArrowRight size={14} />
-                </Link>
-                <Link to="/imprint" className="inline-flex items-center gap-3 border border-white/30 hover:border-brand-gold hover:text-brand-gold px-7 py-3.5 rounded-lg text-[15px] font-semibold transition-colors">
-                  {t('impact.trust.cta2')}
-                </Link>
-              </div>
-            </motion.div>
-
-            <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="lg:col-span-5">
-              <div className="rounded-2xl border border-white/15 bg-white/5 p-8">
-                <p className="text-[15px] font-semibold text-brand-gold mb-5">{t('impact.trust.cardTitle')}</p>
-                <dl className="space-y-4 text-sm">
-                  <div>
-                    <dt className="text-white/50 text-[15px]">{t('impact.trust.nameLabel')}</dt>
-                    <dd className="mt-1 font-serif text-lg">{t('siteUi.org.name')}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-white/50 text-[15px]">{t('siteUi.impact.zvrLabel')}</dt>
-                    <dd className="mt-1">1673049268 · {t('siteUi.impact.zvrRegister')}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-white/50 text-[15px]">{t('impact.trust.addressLabel')}</dt>
-                    <dd className="mt-1">Schöpfleuthergasse 25, 1210 {t('contact.info.vienna')}</dd>
-                  </div>
-                </dl>
-              </div>
-            </motion.div>
+            ))}
+          </dl>
+          <div className="grid gap-3 sm:flex lg:hidden">
+            <Link to="/governance" className={BUTTON_GOLD}>{t('impact.trust.cta')}</Link>
+            <Link to="/imprint" className={BUTTON_OUTLINE}>{t('impact.trust.cta2')}</Link>
           </div>
         </div>
       </section>

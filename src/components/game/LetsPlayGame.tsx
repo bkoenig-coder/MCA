@@ -4,6 +4,7 @@ import { PerformanceMonitor, Sky, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronUp, ChevronRight, Check, Link as LinkIcon, Facebook, Twitter, Linkedin, ShieldCheck, Flame } from 'lucide-react';
+import { BUTTON_GOLD, BUTTON_OUTLINE } from '../PageParts';
 import { db, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from '../../firebase';
 
 /** Records a play for the admin dashboard (the analytics table: path, timestamp, metadata). Never blocks the game. */
@@ -1236,7 +1237,7 @@ export default function LetsPlayGame() {
       ref={container}
       id="lets-play-game-container"
       tabIndex={0}
-      className="relative w-full h-[620px] bg-brand-ink rounded-[32px] overflow-hidden my-6 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)] border border-brand-gold/25 outline-none focus-visible:ring-4 focus-visible:ring-brand-gold/50 cursor-pointer select-none touch-pan-y"
+      className="relative w-full h-[620px] bg-brand-ink rounded-2xl overflow-hidden my-6 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)] border border-brand-gold/25 outline-none focus-visible:ring-4 focus-visible:ring-brand-gold/50 cursor-pointer select-none touch-pan-y"
       onClick={(e) => {
         if ((e.target as HTMLElement).closest('button, input, form')) return;
         if (state === 'START') startGame(e);
@@ -1275,8 +1276,8 @@ export default function LetsPlayGame() {
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(60,30,10,0.35)_100%)]" />
       {flash && <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-sky-300/35" />}
 
-      {/* HUD */}
-      <div className="absolute top-4 left-4 right-4 md:top-6 md:left-6 md:right-6 flex justify-between items-start pointer-events-none gap-3">
+      {/* Score and level, only while playing (they would lie behind the start and end screens) */}
+      <div className={`absolute top-4 left-4 right-4 md:top-6 md:left-6 md:right-6 justify-between items-start pointer-events-none gap-3 ${state === 'PLAYING' ? 'flex' : 'hidden'}`}>
         <div className="flex flex-col gap-2 items-start">
           <div className="bg-brand-ink/80 backdrop-blur text-brand-gold px-5 py-2.5 rounded-full font-serif text-xl border border-brand-gold/30">
             {r('score')}: {hud.score}
@@ -1297,10 +1298,10 @@ export default function LetsPlayGame() {
           )}
         </div>
         <div className="flex flex-col gap-2 items-end">
-          <div className="text-white/80 text-xs uppercase tracking-widest font-bold bg-black/40 px-4 py-2 rounded-full">
+          <div className="text-white text-base font-semibold bg-black/50 px-4 py-2 rounded-full">
             {r('level')} {hud.level}
           </div>
-          {best > 0 && <div className="text-brand-gold/90 text-xs font-semibold bg-black/40 px-4 py-1.5 rounded-full">{r('best')}: {best}</div>}
+          {best > 0 && <div className="text-brand-gold text-[15px] font-semibold bg-black/50 px-4 py-1.5 rounded-full">{r('best')}: {best}</div>}
         </div>
       </div>
 
@@ -1315,15 +1316,15 @@ export default function LetsPlayGame() {
 
       {state === 'START' && (
         <div className="absolute inset-0 bg-gradient-to-b from-brand-ink/70 via-brand-ink/45 to-brand-ink/75 flex flex-col items-center justify-center z-10 text-center pointer-events-none px-4">
-          <h2 className="text-5xl md:text-6xl font-serif text-brand-gold mb-3 italic drop-shadow-lg">{r('title')}</h2>
+          <h2 className="mb-2 text-[2.9rem] leading-none text-brand-gold drop-shadow-lg md:mb-3 md:text-6xl">{r('title')}</h2>
           {challengeScore !== null && (
             <div className="bg-brand-gold/20 border border-brand-gold/50 text-brand-gold px-6 py-2.5 rounded-2xl mb-4 animate-pulse text-sm font-semibold max-w-sm shadow-[0_0_15px_rgba(212,175,55,0.2)]">
               🏆 {r('challenge', { score: challengeScore })}
             </div>
           )}
-          <p className="text-white/85 mb-5 max-w-md">{r('startText')}</p>
+          <p className="mb-5 max-w-md text-[17px] leading-relaxed text-white">{r('startText')}</p>
           <div className="pointer-events-auto mb-6">
-            <div className="text-[11px] uppercase tracking-[0.2em] text-brand-gold/80 mb-2 font-semibold">{r('chooseCharacter')}</div>
+            <div className="mb-2.5 text-base font-semibold text-brand-gold">{r('chooseCharacter')}</div>
             <div className="flex gap-2 md:gap-3 justify-center">
               {CHARACTER_IDS.map((id) => (
                 <button
@@ -1331,26 +1332,26 @@ export default function LetsPlayGame() {
                   type="button"
                   onClick={(e) => { e.stopPropagation(); chooseCharacter(id); }}
                   aria-pressed={character === id}
-                  className={`flex flex-col items-center gap-1.5 w-[74px] md:w-[88px] pt-2 pb-2 rounded-2xl border transition-all ${character === id ? 'border-brand-gold bg-brand-gold/20 scale-105 shadow-[0_0_18px_rgba(212,175,55,0.35)]' : 'border-white/20 bg-black/30 hover:border-brand-gold/60'}`}
+                  className={`flex flex-col items-center gap-1.5 w-[76px] md:w-[92px] pt-2 pb-2 rounded-xl border transition-all ${character === id ? 'border-brand-gold bg-brand-gold/20 scale-105 shadow-[0_0_18px_rgba(212,175,55,0.35)]' : 'border-white/20 bg-black/30 hover:border-brand-gold/60'}`}
                 >
                   <Avatar id={id} />
-                  <span className={`text-[11px] md:text-xs font-semibold ${character === id ? 'text-brand-gold' : 'text-white/80'}`}>{r(`char.${id}`)}</span>
+                  <span className={`text-sm font-semibold ${character === id ? 'text-brand-gold' : 'text-white'}`}>{r(`char.${id}`)}</span>
                 </button>
               ))}
             </div>
           </div>
-          <div className="hidden md:flex gap-10 mb-8 text-white/70 text-sm">
+          <div className="mb-6 hidden gap-10 text-base text-white/85 md:flex">
             <div className="flex flex-col items-center gap-1.5"><span className="text-lg text-white font-mono">A / D / ← / →</span><span>{r('move')}</span></div>
             <div className="flex flex-col items-center gap-1.5"><span className="text-lg text-white font-mono">SPACE / ↑</span><span>{r('jump')}</span></div>
           </div>
-          <p className="md:hidden text-white/70 mb-8 px-6 text-sm">{r('touchHint')}</p>
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-8 text-xs text-white/70">
+          <p className="mb-4 px-2 text-base leading-snug text-white/90 md:hidden">{r('touchHint')}</p>
+          <div className="mb-6 flex flex-wrap justify-center gap-x-6 gap-y-1.5 text-[15px] text-white/90">
             <span><b className="text-brand-gold">◆</b> {r('tipCollect')}</span>
             <span><b className="text-sky-300">◆</b> {r('tipShield')}</span>
           </div>
           <button
             onClick={startGame}
-            className="bg-brand-gold text-brand-ink px-10 py-4 rounded-full text-sm uppercase tracking-[0.2em] font-bold shadow-[0_0_30px_rgba(212,175,55,0.45)] pointer-events-auto hover:bg-white transition-all hover:scale-105"
+            className={`${BUTTON_GOLD} pointer-events-auto w-full max-w-xs`}
           >
             {r('start')}
           </button>
@@ -1360,7 +1361,7 @@ export default function LetsPlayGame() {
       {state === 'GAMEOVER' && (
         <div className="absolute inset-0 bg-[#3a1415]/90 backdrop-blur-md flex flex-col md:flex-row items-center justify-center z-10 gap-8 pointer-events-none p-6 overflow-y-auto w-full">
           <div className="text-center w-full max-w-sm shrink-0">
-            <h2 className="text-5xl font-serif text-white mb-2">{r('gameOver')}</h2>
+            <h2 className="mb-1 text-[2.9rem] leading-none text-white">{r('gameOver')}</h2>
             <p className="text-2xl text-brand-gold mb-2 font-serif">{r('finalScore')}: {finalScore}</p>
             {newBest && <p className="text-amber-300 text-sm font-semibold mb-4">★ {r('newBest')}</p>}
             {!newBest && <div className="mb-4" />}
@@ -1372,16 +1373,16 @@ export default function LetsPlayGame() {
                   value={playerName}
                   onChange={(e) => setPlayerName(e.target.value)}
                   placeholder={r('namePlaceholder')}
-                  className="w-full bg-black/30 border border-brand-gold/30 rounded-full px-6 py-4 text-white placeholder-white/40 focus:outline-none focus:border-brand-gold mb-4 text-center text-lg shadow-inner"
+                  className="mb-3 min-h-[3.25rem] w-full rounded-lg border border-white/60 bg-black/30 px-5 text-center text-lg text-white placeholder:text-white/80 focus:border-brand-gold focus:outline-none"
                   maxLength={15}
                   required
                 />
-                <button type="submit" className="w-full bg-brand-gold text-brand-ink px-10 py-4 rounded-full text-sm uppercase tracking-[0.2em] font-bold hover:bg-white transition-all shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+                <button type="submit" className={`${BUTTON_GOLD} w-full`}>
                   {r('submit')}
                 </button>
               </form>
             ) : (
-              <div className="mb-6 text-brand-gold/80 italic font-serif">
+              <div className="mb-6 font-serif text-xl font-semibold text-brand-gold">
                 {finalScore > 0 && challengeScore !== null
                   ? finalScore >= challengeScore
                     ? `🏆 ${r('beat', { score: challengeScore })}`
@@ -1392,17 +1393,17 @@ export default function LetsPlayGame() {
               </div>
             )}
 
-            <button onClick={startGame} className="bg-white text-brand-ink px-10 py-4 rounded-full text-sm uppercase tracking-[0.2em] font-bold shadow-xl pointer-events-auto hover:bg-brand-gold hover:text-white transition-all hover:scale-105">
+            <button onClick={startGame} className={`${BUTTON_OUTLINE} pointer-events-auto w-full`}>
               {r('playAgain')}
             </button>
 
-            <div className="flex flex-col gap-4 mt-8 pt-8 border-t border-brand-gold/20 pointer-events-auto">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-brand-gold/60">{r('share')}</span>
+            <div className="pointer-events-auto mt-6 flex flex-col gap-3 border-t border-white/25 pt-5">
+              <span className="text-base font-semibold text-white/90">{r('share')}</span>
               <div className="flex gap-2 justify-center">
-                <button onClick={() => handleShare('facebook')} className="w-10 h-10 rounded-full border border-brand-gold/20 flex items-center justify-center text-brand-gold/80 hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] transition-colors" aria-label="Facebook"><Facebook size={16} /></button>
-                <button onClick={() => handleShare('twitter')} className="w-10 h-10 rounded-full border border-brand-gold/20 flex items-center justify-center text-brand-gold/80 hover:bg-[#1DA1F2] hover:text-white hover:border-[#1DA1F2] transition-colors" aria-label="Twitter"><Twitter size={16} /></button>
-                <button onClick={() => handleShare('linkedin')} className="w-10 h-10 rounded-full border border-brand-gold/20 flex items-center justify-center text-brand-gold/80 hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2] transition-colors" aria-label="LinkedIn"><Linkedin size={16} /></button>
-                <button onClick={handleCopyLink} className="w-10 h-10 rounded-full border border-brand-gold/20 flex items-center justify-center text-brand-gold/80 hover:bg-brand-gold hover:text-brand-ink hover:border-brand-gold transition-colors" aria-label="Copy link">{copied ? <Check size={16} /> : <LinkIcon size={16} />}</button>
+                <button onClick={() => handleShare('facebook')} className="w-11 h-11 rounded-full border border-white/40 flex items-center justify-center text-white hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] transition-colors" aria-label="Facebook"><Facebook size={16} /></button>
+                <button onClick={() => handleShare('twitter')} className="w-11 h-11 rounded-full border border-white/40 flex items-center justify-center text-white hover:bg-[#1DA1F2] hover:text-white hover:border-[#1DA1F2] transition-colors" aria-label="Twitter"><Twitter size={16} /></button>
+                <button onClick={() => handleShare('linkedin')} className="w-11 h-11 rounded-full border border-white/40 flex items-center justify-center text-white hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2] transition-colors" aria-label="LinkedIn"><Linkedin size={16} /></button>
+                <button onClick={handleCopyLink} className="w-11 h-11 rounded-full border border-white/40 flex items-center justify-center text-white hover:bg-brand-gold hover:text-brand-ink hover:border-brand-gold transition-colors" aria-label="Copy link">{copied ? <Check size={16} /> : <LinkIcon size={16} />}</button>
               </div>
             </div>
           </div>

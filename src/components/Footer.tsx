@@ -15,6 +15,9 @@ const SOCIAL = [
 const LINK = 'inline-block py-1.5 text-[17px] text-slate-800 underline-offset-4 transition-colors hover:text-brand-blue hover:underline';
 const HEADING = 'mb-1.5 md:mb-3 font-serif text-2xl font-semibold text-brand-ink';
 
+/** German compound words are wider than half a small phone: this lets them break at the right place. */
+const soft = (word: string) => word.replace('Nutzungsbedingungen', 'Nutzungs\u00ADbedingungen').replace('Datenschutzerklärung', 'Datenschutz\u00ADerklärung');
+
 export default function Footer() {
   const { t } = useTranslation();
 
@@ -29,8 +32,8 @@ export default function Footer() {
     { to: '/careers', label: t('nav.careers') },
   ];
   const legal = [
-    { to: '/privacy', label: t('footer.privacy') },
-    { to: '/terms', label: t('footer.terms') },
+    { to: '/privacy', label: soft(t('footer.privacy')) },
+    { to: '/terms', label: soft(t('footer.terms')) },
     { to: '/imprint', label: t('footer.imprint') },
     { to: '/governance', label: t('footer.governance') },
   ];

@@ -7,11 +7,11 @@ import { useTranslation } from 'react-i18next';
 import { plain } from '../lib/utils';
 import { inLanguage } from '../lib/categories';
 import { UlziiSymbol } from '../components/MongolianDesign';
-import { PAGE_TOP } from '../components/PageParts';
+import { PAGE_TOP, PHONE_LIST } from '../components/PageParts';
 import Photo from '../components/Photo';
 import PostCard from '../components/PostCard';
 import { longDate } from '../lib/dates';
-import NewsletterForm from '../components/NewsletterForm';
+import { NewsletterSection } from '../components/NewsletterForm';
 import { getNoiseTile } from '../lib/noise';
 
 const PAGE_SIZE = 9;
@@ -63,6 +63,8 @@ export default function News() {
   const lead = word ? null : found[0];
   const rest = word ? found : found.slice(1);
   const visible = rest.slice(0, shown);
+  // some stories open with their own title: then the lines below the title would only say it twice
+  const repeats = !!lead && plain(inLanguage(lead, 'content', lang)).slice(0, 30) === plain(inLanguage(lead, 'title', lang)).slice(0, 30);
   const photoCount = (p: any): number =>
     (Array.isArray(p?.galleryImages) ? p.galleryImages : String(p?.galleryImages || '').split(/[,;\n]/)).filter((x: unknown) => String(x).trim()).length;
 
@@ -72,12 +74,12 @@ export default function News() {
       <PageHeader photo="shiveet" tag={t('news.tag')} title={t('news.title')} italic={t('news.titleItalic')} subtitle={t('news.subtitle')} />
 
       {/* Newspaper front page: a paper sheet on the page */}
-      <section className="relative mx-auto w-[calc(100%-2rem)] max-w-7xl my-6 md:my-10 px-5 md:px-12 py-8 md:py-12 bg-[#FAF7EF] border border-slate-300 shadow-[0_10px_40px_rgba(15,23,42,0.08)]">
+      <section className="relative mx-auto max-w-7xl border-slate-300 bg-[#FAF7EF] px-5 pb-12 pt-6 sm:my-6 sm:w-[calc(100%-2rem)] sm:border sm:py-8 sm:shadow-[0_10px_40px_rgba(15,23,42,0.08)] md:my-10 md:px-12 md:py-12">
         {/* Paper grain: a small repeating speckle tile (a full-size noise filter is slow on old phones) */}
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none opacity-90" style={{ backgroundImage: getNoiseTile() ?? undefined, backgroundSize: '64px 64px' }} />
 
         {/* Masthead */}
-        <header className="relative mb-8 md:mb-10">
+        <header className="relative mb-6 md:mb-10">
           <div aria-hidden="true" className="border-t-[4px] border-slate-900" />
           <div className="flex items-center justify-between gap-4 py-2.5 text-sm font-sans font-medium text-slate-600">
             <span>{t('events.vienna')}</span>
@@ -85,8 +87,8 @@ export default function News() {
           </div>
           <div aria-hidden="true" className="border-t border-slate-900" />
 
-          <div className="text-center py-4 md:py-5">
-            <p className="font-serif font-semibold text-3xl sm:text-4xl lg:text-5xl text-slate-900 leading-none">
+          <div className="py-3.5 text-center md:py-5">
+            <p className="whitespace-nowrap font-serif text-[2.3rem] font-semibold leading-none text-slate-900 sm:text-4xl lg:text-5xl">
               The MCA Gazette
             </p>
             <p className="mt-2 font-serif italic text-base text-slate-600">{t('news.tagline')}</p>
@@ -101,7 +103,7 @@ export default function News() {
             <Loader2 className="animate-spin text-brand-gold" size={44} />
           </div>
         ) : posts.length > 0 ? (
-          <div className="relative space-y-12 md:space-y-16">
+          <div className="relative space-y-8 md:space-y-16">
             <div className="relative max-w-md">
               <Search size={18} aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
               <input
@@ -116,20 +118,20 @@ export default function News() {
 
             {/* Lead story */}
             {lead && (
-              <article className="border-b border-slate-900 pb-12 md:pb-16">
-                <Link to={`/news/${lead.slug || lead.id}`} className="group grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                  <span className="block aspect-[16/10] overflow-hidden border border-slate-300 bg-slate-100 lg:col-span-7">
+              <article className="border-b border-slate-900 pb-8 md:pb-16">
+                <Link to={`/news/${lead.slug || lead.id}`} className="group grid items-center gap-5 sm:gap-8 lg:grid-cols-12 lg:gap-12">
+                  <span className="-mx-5 block aspect-[16/10] overflow-hidden border-slate-300 bg-slate-100 sm:mx-0 sm:border lg:col-span-7">
                     {!lead.photoPending && <Photo eager src={lead.imageUrl} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
                   </span>
                   <span className="block lg:col-span-5">
-                    <span className="mb-3 block text-sm font-semibold text-brand-gold-deep">{t('news.latest')}</span>
-                    <h2 className="text-3xl md:text-4xl font-serif leading-[1.15] text-slate-900 group-hover:text-[#0066B3] transition-colors">{plain(inLanguage(lead, 'title', lang))}</h2>
-                    <span className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-slate-600">
+                    <span className="mb-2 block text-[15px] font-semibold text-brand-gold-deep md:mb-3">{t('news.latest')}</span>
+                    <h2 className="text-[1.75rem] leading-[1.14] text-slate-900 transition-colors group-hover:text-[#0066B3] md:text-4xl md:leading-[1.15]">{plain(inLanguage(lead, 'title', lang))}</h2>
+                    <span className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-slate-600 md:mt-4">
                       <span>{longDate(lead.createdAt, t('common.locale'))}</span>
                       {photoCount(lead) > 0 && <span>{t('siteUi.news.photos', { n: photoCount(lead) + 1 })}</span>}
                     </span>
-                    <span className="mt-5 font-serif text-base md:text-lg leading-relaxed text-slate-700 line-clamp-5">{plain(inLanguage(lead, 'content', lang))}</span>
-                    <span className="mt-5 inline-flex items-center gap-2 font-semibold text-slate-900 group-hover:text-brand-blue transition-colors">
+                    {!repeats && <span className="mt-3 line-clamp-4 font-serif text-[17px] leading-relaxed text-slate-700 md:mt-5 md:line-clamp-5 md:text-lg">{plain(inLanguage(lead, 'content', lang))}</span>}
+                    <span className="mt-4 inline-flex items-center gap-2 font-semibold text-slate-900 transition-colors group-hover:text-brand-blue md:mt-5">
                       {t('news.readMore')} <ArrowRight size={16} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />
                     </span>
                   </span>
@@ -145,16 +147,16 @@ export default function News() {
               </div>
             ) : rest.length > 0 && (
               <div>
-                {!word && <h2 className="mb-8 border-b border-slate-300 pb-3 font-serif text-2xl md:text-3xl text-slate-900">{t('news.moreNews')}</h2>}
-                <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                {!word && <h2 className="text-[1.75rem] leading-tight text-slate-900 max-sm:mb-4 sm:mb-8 sm:border-b sm:border-slate-300 sm:pb-3 md:text-3xl">{t('news.moreNews')}</h2>}
+                <div className={`${PHONE_LIST} sm:grid-cols-2 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-3`}>
                   {visible.map((post) => <PostCard key={post.id} post={post} />)}
                 </div>
                 {rest.length > visible.length && (
-                  <div className="mt-12 text-center">
+                  <div className="mt-7 text-center md:mt-12">
                     <button
                       type="button"
                       onClick={() => setShown((n) => n + PAGE_SIZE)}
-                      className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-slate-900 bg-white px-8 font-semibold text-slate-900 hover:bg-slate-900 hover:text-white transition-colors"
+                      className="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-lg border sm:w-auto border-slate-900 bg-white px-8 font-semibold text-slate-900 hover:bg-slate-900 hover:text-white transition-colors"
                     >
                       {t('siteUi.news.showMore')} <ChevronDown size={18} aria-hidden="true" />
                     </button>
@@ -171,18 +173,7 @@ export default function News() {
         )}
       </section>
 
-      {/* Broadsheet Newsletter Suite */}
-      <section className="py-16 md:py-24 px-6 bg-[#0A2A5C] text-white relative overflow-hidden">
-        <div className="max-w-4xl mx-auto relative z-10 text-center">
-          <h2 className="text-3xl md:text-5xl font-serif mb-4">
-            {t('news.newsletter.title')} {t('news.newsletter.titleItalic')}
-          </h2>
-          <p className="text-base text-slate-300 font-sans font-normal leading-relaxed mb-8 max-w-2xl mx-auto">
-            {t('news.newsletter.desc')}
-          </p>
-          <NewsletterForm variant="dark" />
-        </div>
-      </section>
+      <NewsletterSection />
     </div>
   );
 }

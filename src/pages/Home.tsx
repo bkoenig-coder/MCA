@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowDown, ArrowRight, Maximize2 } from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { db, collection, onSnapshot, query, orderBy, limit, handleFirestoreError, OperationType } from '../firebase';
@@ -16,7 +16,7 @@ import HeroVideo from '../components/HeroVideo';
 import HeroScroll, { useHeroScrollSize } from '../components/HeroScroll';
 import EventCard from '../components/EventCard';
 import Photo from '../components/Photo';
-import TourBox from '../components/TourBox';
+import TourBox, { FullTourLink } from '../components/TourBox';
 import deutschotekLogo from '../assets/media/deutschoteklogo.jpg';
 import euActiveLogo from '../assets/media/euactivelogo.png';
 import amoxLogo from '../assets/media/amoxlogo.png';
@@ -58,15 +58,6 @@ const GALLERY_SPANS: Record<number, string[]> = {
   4: [BIG, SMALL, SMALL, WIDE],
   5: [BIG, SMALL, SMALL, SMALL, SMALL],
 };
-
-function FullTourLink({ className }: { className: string }) {
-  const { t } = useTranslation();
-  return (
-    <Link to="/diorama" className={`inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-[17px] font-semibold text-brand-blue transition-colors hover:text-brand-ink md:self-auto ${className}`}>
-      <Maximize2 size={17} aria-hidden="true" /> {t('siteUi.home.tour3d.full')}
-    </Link>
-  );
-}
 
 export default function Home() {
   const { t, i18n } = useTranslation();

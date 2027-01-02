@@ -1,15 +1,16 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Gamepad2 } from 'lucide-react';
+import { Play } from 'lucide-react';
+import { BUTTON_GOLD } from './PageParts';
 
 /** A banner that opens the Steppe Runner game page. */
 export default function GameBanner() {
   const { t } = useTranslation();
   return (
-    <section className="px-6 lg:px-8 py-14 max-w-7xl mx-auto">
+    <section className="mx-auto max-w-7xl px-5 py-9 sm:px-6 md:py-14 lg:px-8">
       <Link
         to="/game"
-        className="group grid md:grid-cols-5 overflow-hidden rounded-3xl bg-brand-ink border border-brand-gold/30 shadow-[0_30px_70px_-30px_rgba(10,17,40,0.65)] hover:shadow-[0_40px_80px_-30px_rgba(212,175,55,0.45)] transition-shadow"
+        className="group grid md:grid-cols-5 overflow-hidden rounded-2xl bg-brand-ink border border-brand-gold/30 sm:shadow-[0_30px_70px_-30px_rgba(10,17,40,0.65)] sm:hover:shadow-[0_40px_80px_-30px_rgba(212,175,55,0.45)] transition-shadow"
       >
         <div className="md:col-span-3 md:order-2 bg-black">
           <img
@@ -22,17 +23,13 @@ export default function GameBanner() {
           />
         </div>
 
-        <div className="md:col-span-2 md:order-1 p-8 md:p-10 flex flex-col justify-center bg-[radial-gradient(ellipse_at_20%_20%,#16295a_0%,#0A2A5C_70%)]">
-          <div className="inline-flex self-start items-center gap-2 mb-4 bg-amber-50/95 px-3 py-1 rounded-lg border border-amber-200 text-[15px] font-mono text-amber-900 font-semibold">
-            <Gamepad2 className="w-3.5 h-3.5 text-[#D4AF37]" />
-            {t('heritagePage.game.badge')}
-          </div>
-          <h2 className="text-3xl md:text-4xl font-serif text-white mb-3 leading-tight">
+        <div className="carpet-field flex flex-col justify-center p-5 pb-6 md:order-1 md:col-span-2 md:p-10">
+          <h2 className="mb-2 text-[1.9rem] leading-tight text-white md:mb-3 md:text-4xl">
             {t('heritagePage.game.title')} {t('heritagePage.game.titleNative')}
           </h2>
-          <p className="text-white/80 leading-relaxed mb-7">{t('heritagePage.game.blurb')}</p>
-          <span className="inline-flex self-start items-center gap-2 px-7 py-3.5 bg-[#D4AF37] text-[#0A2A5C] rounded-lg text-[15px] font-semibold group-hover:bg-white transition-colors">
-            {t('heritagePage.game.play')} <ArrowRight size={14} />
+          <p className="mb-5 text-[17px] leading-relaxed text-white/90 md:mb-7">{t('heritagePage.game.blurb')}</p>
+          <span className={`${BUTTON_GOLD} sm:self-start`}>
+            <Play size={18} aria-hidden="true" className="fill-current" /> {t('heritagePage.game.play')}
           </span>
         </div>
       </Link>

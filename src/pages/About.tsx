@@ -3,8 +3,10 @@ import PageHeader from '../components/PageHeader';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Send, ArrowRight, ArrowUpRight, Mail, MapPin, Scale, FileText, ShieldCheck } from 'lucide-react';
-import { EyebrowMark } from '../components/MongolianDesign';
+import { ArrowUpRight, Mail, MapPin, Send } from 'lucide-react';
+import { MeanderBand } from '../components/MongolianDesign';
+import { BUTTON_BLUE, LinkCards, MoreLink, PAGE_TOP } from '../components/PageParts';
+import SectionHeading from '../components/heritage/SectionHeading';
 import margadPic from '../assets/media/margadpic.jpg';
 import berniPic from '../assets/media/bernipic.jpg';
 import chinggisPic from '../assets/media/chinggiskhan1.png';
@@ -16,19 +18,6 @@ const reveal = {
   viewport: { once: true, margin: '-60px' },
   transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
 };
-
-function SectionHeader({ tag, title, intro, center = false }: { tag: string; title: React.ReactNode; intro?: string; center?: boolean }) {
-  return (
-    <div className={center ? 'text-center max-w-3xl mx-auto mb-12 md:mb-14' : 'max-w-3xl mb-12 md:mb-14'}>
-      <div className={`flex items-center gap-4 mb-3 ${center ? 'justify-center' : ''}`}>
-        <EyebrowMark />
-        <span className="text-[15px] font-semibold text-brand-gold-deep">{tag}</span>
-      </div>
-      <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif leading-tight text-brand-ink">{title}</h2>
-      {intro && <p className="mt-5 text-base md:text-lg text-brand-ink/80 leading-relaxed">{intro}</p>}
-    </div>
-  );
-}
 
 export default function About() {
   const { t } = useTranslation();
@@ -73,9 +62,9 @@ export default function About() {
   ];
 
   const principles = [
-    { n: '01', title: t('about.values.title'), desc: t('about.values.desc') },
-    { n: '02', title: t('about.impact.title'), desc: t('about.impact.desc') },
-    { n: '03', title: t('about.heritage'), desc: t('about.founded') },
+    { title: t('about.values.title'), desc: t('about.values.desc') },
+    { title: t('about.impact.title'), desc: t('about.impact.desc') },
+    { title: t('about.heritage'), desc: t('about.founded') },
   ];
 
   const offers = ['networking', 'events', 'visibility', 'insights', 'advocacy', 'mentorship'].map((k) => ({
@@ -99,154 +88,116 @@ export default function About() {
   ];
 
   const governance = [
-    { to: '/governance', icon: Scale, title: t('siteUi.about.govGovernance'), text: t('siteUi.about.govGovernanceText') },
-    { to: '/imprint', icon: FileText, title: t('siteUi.about.govImprint'), text: t('siteUi.about.govImprintText') },
-    { to: '/privacy', icon: ShieldCheck, title: t('siteUi.about.govPrivacy'), text: t('siteUi.about.govPrivacyText') },
+    { to: '/governance', title: t('siteUi.about.govGovernance'), text: t('siteUi.about.govGovernanceText') },
+    { to: '/imprint', title: t('siteUi.about.govImprint'), text: t('siteUi.about.govImprintText') },
+    { to: '/privacy', title: t('siteUi.about.govPrivacy'), text: t('siteUi.about.govPrivacyText') },
   ];
 
   const inputClass =
-    'w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-brand-ink placeholder:text-slate-400 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors text-sm';
-  const labelClass = 'block mb-2 text-[15px] font-semibold text-slate-600';
+    'w-full px-4 py-3 bg-white border border-slate-400 rounded-lg text-brand-ink placeholder:text-slate-500 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors text-base';
+  const labelClass = 'block mb-1.5 text-base font-semibold text-slate-700';
 
   return (
-    <div className="pt-[82px] sm:pt-[132px] xl:pt-[160px] bg-white min-h-screen text-slate-900 font-sans selection:bg-brand-gold/30 selection:text-slate-900">
-      {/* Header */}
+    <div className={`${PAGE_TOP} bg-white`}>
       <PageHeader photo="falcon" tag={t('about.tag')} title={t('about.bridging')} italic={t('about.cultures')} subtitle={t('siteUi.about.heroLead')} />
 
       {/* Facts */}
-      <section className="bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6 py-7 md:py-9">
-            {facts.map((f) => (
-              <div key={f.label} className="border-l-2 border-brand-gold pl-4 md:pl-5">
-                <dt className="text-sm font-semibold text-brand-gold-deep mb-1">{f.label}</dt>
-                <dd className="text-base md:text-lg font-serif text-brand-ink leading-snug">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      <section className="border-b border-slate-200 bg-white">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-x-5 gap-y-5 px-5 py-6 sm:px-6 md:gap-x-6 md:py-9 lg:grid-cols-4 lg:px-8">
+          {facts.map((f) => (
+            <div key={f.label} className="border-l-2 border-brand-gold pl-3.5 md:pl-5">
+              <dt className="text-[15px] text-slate-600">{f.label}</dt>
+              <dd className="mt-0.5 font-serif text-xl font-semibold leading-snug text-brand-ink md:text-2xl">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* Who we are */}
-      <section className="py-14 md:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16">
+      <section className="bg-white py-12 md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
           <motion.div {...reveal} className="lg:col-span-7">
-            <SectionHeader tag={t('siteUi.about.who')} title={t('about.hubTitle')} />
-            <div className="space-y-5 text-base md:text-lg text-brand-ink/80 leading-relaxed -mt-4">
+            <SectionHeading title={t('about.hubTitle')} />
+            <div className="mt-4 space-y-4 text-[17px] leading-relaxed text-slate-700 md:mt-6 md:space-y-5 md:text-lg">
               <p>{t('about.hubDesc1')}</p>
               <p>{t('about.hubDesc2')}</p>
               <p>{t('about.hubDesc3')}</p>
             </div>
           </motion.div>
-
           <motion.aside {...reveal} className="lg:col-span-5">
-            <figure className="overflow-hidden rounded-2xl bg-slate-100">
-              <img src="/media/heritage-stage.jpg" width={1500} height={946} alt={t('siteUi.home.impactAlt')} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
-            </figure>
-            <div className="mt-6 rounded-2xl border border-brand-gold/30 bg-[#FBF6EA] p-7 md:p-8">
-              <h3 className="text-2xl md:text-3xl font-serif text-brand-ink leading-snug mb-3">{t('about.vision.title')}</h3>
-              <p className="text-base md:text-lg text-brand-ink/80 leading-relaxed">{t('about.vision.desc')}</p>
+            <img src="/media/heritage-stage.jpg" width={1500} height={946} alt={t('siteUi.home.impactAlt')} loading="lazy" decoding="async" className="-mx-5 aspect-[4/3] w-[calc(100%+2.5rem)] max-w-none bg-slate-100 object-cover sm:mx-0 sm:w-full sm:rounded-2xl" />
+            <div className="mt-7 border-l-2 border-brand-gold pl-5 sm:mt-6 sm:rounded-2xl sm:border sm:border-brand-gold/40 sm:bg-[#FBF6EA] sm:p-8">
+              <h3 className="text-[1.65rem] leading-tight text-brand-ink md:text-3xl">{t('about.vision.title')}</h3>
+              <p className="mt-2 text-[17px] leading-relaxed text-slate-700 md:text-lg">{t('about.vision.desc')}</p>
             </div>
           </motion.aside>
         </div>
       </section>
 
-      {/* Principles */}
-      <section className="py-14 md:py-20 bg-[#F4F8FD]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <SectionHeader tag={t('about.values.tag')} title={t('siteUi.about.principlesTitle')} />
-          <div className="grid md:grid-cols-3 border-t border-slate-300">
-            {principles.map((p, i) => (
-              <motion.div
-                key={p.n}
-                {...reveal}
-                transition={{ ...reveal.transition, delay: i * 0.08 }}
-                className={`py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0 ${i > 0 ? 'md:border-l border-slate-200' : ''} border-b md:border-b-0 border-slate-200`}
-              >
-                <span className="font-serif text-3xl text-brand-gold-rich">{p.n}</span>
-                <h3 className="mt-4 mb-3 text-2xl font-serif text-brand-ink">{p.title}</h3>
-                <p className="text-base text-slate-600 leading-relaxed">{p.desc}</p>
+      {/* Principles, on the blue of the opening carpet */}
+      <MeanderBand className="relative z-10" />
+      <section className="carpet-field py-12 text-white md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <SectionHeading dark title={t('siteUi.about.principlesTitle')} />
+          <div className="mt-6 divide-y divide-white/20 border-t border-white/20 md:mt-12 md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
+            {principles.map((p) => (
+              <motion.div key={p.title} {...reveal} className="py-5 md:px-8 md:py-9 md:first:pl-0 md:last:pr-0">
+                <h3 className="text-[1.65rem] leading-tight text-brand-gold md:text-3xl">{p.title}</h3>
+                <p className="mt-2 text-[17px] leading-relaxed text-white/90 md:mt-3">{p.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
+      <MeanderBand className="relative z-10" />
 
       {/* What we offer */}
-      <section className="py-14 md:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <SectionHeader tag={t('about.benefitsSection.tag')} title={t('about.benefitsSection.title')} intro={t('about.benefitsSection.desc')} />
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-0">
-            {offers.map((o, i) => (
-              <motion.div
-                key={o.key}
-                {...reveal}
-                transition={{ ...reveal.transition, delay: (i % 3) * 0.08 }}
-                className="py-7 border-t border-slate-200"
-              >
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="w-1.5 h-1.5 rotate-45 bg-brand-gold shrink-0" />
-                  <h3 className="text-xl font-serif text-brand-ink">{o.title}</h3>
-                </div>
-                <p className="text-base text-slate-600 leading-relaxed">{o.desc}</p>
+      <section className="bg-white py-12 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <SectionHeading title={t('about.benefitsSection.title')} intro={t('about.benefitsSection.desc')} />
+          <div className="mt-6 grid gap-x-10 md:mt-12 md:grid-cols-2 lg:grid-cols-3">
+            {offers.map((o) => (
+              <motion.div key={o.key} {...reveal} className="border-t border-brand-ink/15 py-4 md:py-7">
+                <h3 className="text-2xl leading-tight text-brand-ink">{o.title}</h3>
+                <p className="mt-1 text-base leading-relaxed text-slate-700 md:mt-2 md:text-[17px]">{o.desc}</p>
               </motion.div>
             ))}
           </div>
-          <div className="mt-10">
-            <Link to="/membership" className="group inline-flex items-center gap-3 bg-brand-ink text-white px-6 py-3 rounded-lg text-[15px] font-semibold hover:bg-brand-blue transition-colors duration-300">
-              {t('siteUi.about.seeMembership')}
-              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
+          <Link to="/membership" className={`${BUTTON_BLUE} mt-5 w-full sm:w-auto md:mt-8`}>{t('siteUi.about.seeMembership')}</Link>
         </div>
       </section>
 
-      {/* Leadership */}
-      <section className="py-14 md:py-20 bg-[#F4F8FD]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <SectionHeader tag={t('about.team.tag')} title={t('about.team.title')} intro={t('about.team.quote').replace(/^"|"$/g, '')} />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 xl:gap-8">
-            {team.map((m, i) => {
+      {/* The people */}
+      <section className="bg-[#FBF6EA] py-12 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <SectionHeading title={t('about.team.title')} intro={t('about.team.quote').replace(/^"|"$/g, '')} />
+          <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-12 md:gap-x-6 lg:grid-cols-4 xl:gap-x-8">
+            {team.map((m) => {
               const portrait = (
-                <div className="aspect-[4/5] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-                  <img
-                    src={m.image}
-                    alt={m.name}
-                    loading="lazy"
-                    className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700"
-                  />
-                </div>
+                <span className="block aspect-[4/5] overflow-hidden rounded-xl bg-slate-200">
+                  <img src={m.image} alt={m.name} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+                </span>
               );
+              const name = 'mt-3 text-[1.35rem] leading-[1.15] text-brand-ink md:mt-4 md:text-[1.7rem]';
+              const role = 'mt-1 block text-[15px] font-semibold leading-snug text-brand-gold-deep';
               return (
-                <motion.div key={m.id} {...reveal} transition={{ ...reveal.transition, delay: i * 0.1 }}>
+                <motion.div key={m.id} {...reveal} className="min-w-0">
                   {m.company ? (
-                    <div>
+                    <>
                       {portrait}
-                      <div className="pt-5">
-                        <h3 className="text-2xl font-serif text-brand-ink">{m.name}</h3>
-                        <a
-                          href={m.company.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group/job mt-1 inline-block"
-                        >
-                          <span className="block text-[15px] font-semibold text-brand-gold-deep group-hover/job:text-brand-blue transition-colors">
-                            {m.role}
-                          </span>
-                          <span className="mt-1 inline-flex items-center gap-1 text-sm text-brand-ink/75 underline decoration-brand-gold/50 underline-offset-4 group-hover/job:text-brand-blue group-hover/job:decoration-brand-blue transition-colors">
-                            {m.company.name}
-                            <ArrowUpRight size={14} aria-hidden="true" className="shrink-0" />
-                          </span>
-                        </a>
-                      </div>
-                    </div>
+                      <h3 className={name}>{m.name}</h3>
+                      <a href={m.company.url} target="_blank" rel="noopener noreferrer" className="group/job inline-block">
+                        <span className={`${role} transition-colors group-hover/job:text-brand-blue`}>{m.role}</span>
+                        <span className="mt-1 inline-block text-[15px] leading-snug text-slate-700 underline decoration-brand-gold/60 underline-offset-4 transition-colors group-hover/job:text-brand-blue">
+                          {m.company.name} <ArrowUpRight size={14} aria-hidden="true" className="inline" />
+                        </span>
+                      </a>
+                    </>
                   ) : (
                     <Link to={`/team/${m.id}`} className="group block">
                       {portrait}
-                      <div className="pt-5">
-                        <h3 className="text-2xl font-serif text-brand-ink group-hover:text-brand-blue transition-colors">{m.name}</h3>
-                        <p className="mt-1 text-[15px] font-semibold text-brand-gold-deep">{m.role}</p>
-                      </div>
+                      <h3 className={`${name} transition-colors group-hover:text-brand-blue`}>{m.name}</h3>
+                      <span className={role}>{m.role}</span>
                     </Link>
                   )}
                 </motion.div>
@@ -257,65 +208,40 @@ export default function About() {
       </section>
 
       {/* Governance and contact */}
-      <section className="py-14 md:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <SectionHeader tag={t('siteUi.about.govTag')} title={t('siteUi.about.govTitle')} />
-          <div className="grid lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-7 grid sm:grid-cols-3 gap-6">
-              {governance.map((g) => (
-                <Link
-                  key={g.to}
-                  to={g.to}
-                  className="group border border-slate-200 bg-white rounded-xl p-6 hover:border-brand-blue/40 hover:shadow-lg transition-all duration-300"
-                >
-                  <g.icon className="w-6 h-6 text-brand-blue mb-5" />
-                  <h3 className="text-xl font-serif text-brand-ink mb-2">{g.title}</h3>
-                  <p className="text-base text-slate-600 leading-relaxed mb-4">{g.text}</p>
-                  <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-brand-ink group-hover:text-brand-blue transition-colors">
-                    {t('siteUi.about.govOpen')} <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                  </span>
-                </Link>
-              ))}
+      <section className="bg-white py-12 md:py-20">
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <SectionHeading title={t('siteUi.about.govTitle')} className="mb-6 md:mb-10" />
+          <LinkCards items={governance} />
+          <div className="mt-7 flex flex-col gap-4 rounded-2xl bg-[#FBF6EA] p-5 md:mt-8 md:flex-row md:items-center md:justify-between md:gap-10 md:p-8">
+            <div>
+              <h3 className="text-2xl leading-tight text-brand-ink">{t('siteUi.org.name')}</h3>
+              <p className="mt-1 text-base text-slate-600">{t('siteUi.org.legalLine')}</p>
             </div>
-            <div className="lg:col-span-5 border border-slate-200 rounded-xl p-8">
-              <h3 className="text-2xl font-serif text-brand-ink mb-1">{t('siteUi.org.name')}</h3>
-              <p className="text-base text-slate-500 mb-6">{t('siteUi.org.legalLine')}</p>
-              <ul className="space-y-4 text-sm text-brand-ink/85">
-                <li className="flex items-start gap-3">
-                  <MapPin size={16} className="text-brand-blue mt-0.5 shrink-0" />
-                  <span>{t('contact.info.vienna')}</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Mail size={16} className="text-brand-blue mt-0.5 shrink-0" />
-                  <a href="mailto:info@mongoliancenter.org" className="hover:text-brand-blue transition-colors">info@mongoliancenter.org</a>
-                </li>
-              </ul>
-              <Link to="/contact" className="mt-7 group inline-flex items-center gap-2 text-[15px] font-semibold text-brand-ink hover:text-brand-blue transition-colors">
-                {t('siteUi.about.govContact')} <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
+            <ul className="space-y-2 text-base text-brand-ink md:space-y-1.5">
+              <li className="flex items-start gap-3"><MapPin size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-gold-deep" /> {t('contact.info.vienna')}</li>
+              <li className="flex items-start gap-3">
+                <Mail size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-gold-deep" />
+                <a href="mailto:info@mongoliancenter.org" className="transition-colors hover:text-brand-blue">info@mongoliancenter.org</a>
+              </li>
+            </ul>
+            <MoreLink to="/contact">{t('siteUi.about.govContact')}</MoreLink>
           </div>
         </div>
       </section>
 
       {/* Join */}
-      <section className="py-14 md:py-20 bg-[#FBF6EA]">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          <SectionHeader
-            center
-            tag={t('about.join.tag')}
-            title={<>{t('about.join.title')} {t('about.join.titleItalic')}</>}
-            intro={t('about.join.desc')}
-          />
-          <div className="border border-slate-200 rounded-xl p-6 md:p-10 bg-white">
+      <section className="bg-[#FBF6EA] py-12 md:py-20">
+        <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
+          <SectionHeading title={`${t('about.join.title')} ${t('about.join.titleItalic')}`} intro={t('about.join.desc')} className="mb-6 md:mx-auto md:mb-10 md:text-center" />
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-10">
             {isSuccess ? (
               <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-10">
                 <h3 className="text-3xl font-serif mb-3 text-brand-ink">{t('siteUi.about.submittedTitle')}</h3>
                 <p className="text-slate-600">{t('siteUi.about.submittedText')}</p>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-6">
+              <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
+                <div className="grid gap-4 md:grid-cols-2 md:gap-6">
                   <div>
                     <label htmlFor="join-name" className={labelClass}>{t('about.join.form.name')}</label>
                     <input
@@ -357,7 +283,7 @@ export default function About() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-brand-ink text-white hover:bg-brand-blue px-8 py-4 rounded-lg text-[15px] font-semibold transition-colors duration-300 disabled:opacity-50 flex items-center justify-center gap-3 group"
+                  className={`${BUTTON_BLUE} group w-full disabled:opacity-50`}
                 >
                   {isSubmitting ? (
                     <span className="animate-pulse">{t('siteUi.about.submitting')}</span>

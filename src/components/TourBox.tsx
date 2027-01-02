@@ -1,4 +1,7 @@
 import { lazy, Suspense } from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { Maximize2 } from 'lucide-react';
 import LazyMount from './LazyMount';
 import KeepGoing from './KeepGoing';
 
@@ -24,5 +27,15 @@ export default function TourBox({ className = '' }: { className?: string }) {
         </KeepGoing>
       </LazyMount>
     </div>
+  );
+}
+
+/** Opens the tour on a page of its own, over the whole screen. */
+export function FullTourLink({ className = '' }: { className?: string }) {
+  const { t } = useTranslation();
+  return (
+    <Link to="/diorama" className={`inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-[17px] font-semibold text-brand-blue transition-colors hover:text-brand-ink md:self-auto ${className}`}>
+      <Maximize2 size={17} aria-hidden="true" /> {t('siteUi.home.tour3d.full')}
+    </Link>
   );
 }

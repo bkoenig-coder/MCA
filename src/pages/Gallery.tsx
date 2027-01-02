@@ -4,7 +4,8 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import Photo from '../components/Photo';
-import { PAGE_TOP } from '../components/PageParts';
+import { BUTTON_BLUE, PAGE_TOP, PILLS } from '../components/PageParts';
+import SectionHeading from '../components/heritage/SectionHeading';
 import { galleryCategory, inLanguage } from '../lib/categories';
 import { cn } from '@/src/lib/utils';
 import { db, collection, onSnapshot, query, orderBy, handleFirestoreError, OperationType } from '../firebase';
@@ -49,7 +50,7 @@ export default function Gallery() {
     <div className={PAGE_TOP}>
       {/* Header */}
       <PageHeader photo="script" tag={t('gallery.tag')} title={t('gallery.title')} italic={t('gallery.titleItalic')} subtitle={t('gallery.subtitle')}>
-        {categories.length > 2 && <div className="flex flex-wrap gap-3" role="group" aria-label={t('gallery.tag')}>
+        {categories.length > 2 && <div className={PILLS} role="group" aria-label={t('gallery.tag')}>
           {categories.map((cat) => (
             <button
               key={cat.id}
@@ -57,7 +58,7 @@ export default function Gallery() {
               aria-pressed={filter === cat.id}
               onClick={() => setFilter(cat.id)}
               className={cn(
-                'min-h-11 px-5 rounded-full text-sm font-semibold transition-colors border',
+                'min-h-11 shrink-0 whitespace-nowrap rounded-full border px-5 text-[15px] font-semibold transition-colors',
                 filter === cat.id
                   ? 'bg-brand-gold text-brand-ink border-brand-gold'
                   : 'bg-brand-indigo/60 text-white border-white/45 hover:border-white hover:bg-brand-indigo'
@@ -70,14 +71,14 @@ export default function Gallery() {
       </PageHeader>
 
       {/* Gallery Grid */}
-      <section className="py-14 md:py-20 bg-white relative">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <section className="relative bg-white py-8 md:py-20">
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           {loading ? (
             <div className="flex justify-center py-20">
               <div className="w-12 h-12 border-4 border-brand-gold border-t-transparent rounded-full animate-spin" />
             </div>
           ) : filteredArt.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12 md:gap-y-16">
+            <div className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2 md:gap-y-16">
               <AnimatePresence mode="popLayout">
                 {filteredArt.map((art) => {
                   const lang = i18n.language;
@@ -94,13 +95,13 @@ export default function Gallery() {
                     className="group relative"
                   >
                     <Link to={`/gallery/${art.id}`}>
-                      <div className="aspect-[16/10] rounded-2xl overflow-hidden relative">
+                      <div className="relative -mx-5 aspect-[4/3] overflow-hidden bg-brand-indigo sm:mx-0 sm:aspect-[16/10] sm:rounded-2xl">
                         <Photo src={art.imageUrl} alt={dTitle} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                       </div>
-                      <div className="pt-5 px-1">
-                        <span className="text-sm font-medium text-brand-gold-deep">{dCat}</span>
-                        <h3 className="mt-1 text-2xl md:text-3xl font-serif text-brand-ink group-hover:text-brand-blue transition-colors">{dTitle}</h3>
-                        <p className="mt-1.5 text-base text-slate-600">{[dArtist && `${t('gallery.by')} ${dArtist}`, art.year].filter(Boolean).join(' • ')}</p>
+                      <div className="pt-3.5 md:pt-5">
+                        <span className="text-[15px] font-semibold text-brand-gold-deep">{dCat}</span>
+                        <h3 className="mt-0.5 text-[1.65rem] leading-tight md:text-3xl font-serif text-brand-ink group-hover:text-brand-blue transition-colors">{dTitle}</h3>
+                        <p className="mt-1 text-base text-slate-600">{[dArtist && `${t('gallery.by')} ${dArtist}`, art.year].filter(Boolean).join(' • ')}</p>
                       </div>
                     </Link>
                   </motion.div>
@@ -116,16 +117,15 @@ export default function Gallery() {
         </div>
       </section>
 
-      {/* Artist Submission CTA */}
-      <section className="bg-[#FBF6EA] py-14 md:py-20">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-serif leading-tight text-brand-ink text-balance">
-            {t('gallery.submission.title')} {t('gallery.submission.titleItalic')}
-          </h2>
-          <p className="mt-4 text-lg text-slate-600 leading-relaxed">{t('gallery.submission.desc')}</p>
-          <Link to="/contact" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-ink px-8 font-semibold text-white hover:bg-brand-blue transition-colors">
-            {t('gallery.submission.cta')}
-          </Link>
+      {/* For artists */}
+      <section className="bg-[#FBF6EA] py-12 md:py-20">
+        <div className="mx-auto max-w-3xl px-5 sm:px-6 sm:text-center lg:px-8">
+          <SectionHeading
+            title={`${t('gallery.submission.title')} ${t('gallery.submission.titleItalic')}`}
+            intro={t('gallery.submission.desc')}
+            className="sm:mx-auto"
+          />
+          <Link to="/contact" className={`${BUTTON_BLUE} mt-7 w-full sm:w-auto`}>{t('gallery.submission.cta')}</Link>
         </div>
       </section>
     </div>

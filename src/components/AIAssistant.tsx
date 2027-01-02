@@ -47,10 +47,16 @@ export default function AIAssistant() {
 
   // On phones the button waits until the visitor scrolls, so it never covers the buttons of the first screen
   useEffect(() => {
-    const onScroll = () => setAtTop(window.scrollY < 320);
+    // (on pages too short to scroll it is there from the start)
+    const onScroll = () => setAtTop(window.scrollY < 320 && document.documentElement.scrollHeight - window.innerHeight > 480);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const size = new ResizeObserver(onScroll);
+    size.observe(document.body);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      size.disconnect();
+    };
   }, []);
 
   // Canned model messages are stored by kind and translated when shown, so they follow the language switch.
@@ -142,13 +148,15 @@ export default function AIAssistant() {
             key={i}
             onClick={() => handleSelection(buttonText)}
             disabled={!isLatest || isTyping}
-            className="block w-full text-center mt-3 px-4 py-3 bg-white hover:bg-brand-paper border border-brand-ink/20 text-[15px] font-semibold text-brand-ink transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="mt-2.5 block min-h-12 w-full rounded-lg border border-brand-indigo/35 bg-white px-4 py-2.5 text-center text-base font-semibold text-brand-ink transition-colors duration-200 hover:border-brand-indigo hover:bg-[#FBF6EA] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {buttonText}
           </button>
         );
       }
-      return <span key={i} className="whitespace-pre-wrap">{part}</span>;
+      // the line breaks around the buttons are spacing, not text
+      if (!part.trim()) return null;
+      return <span key={i} className="whitespace-pre-wrap">{parts.length > 1 ? part.trimEnd() : part}</span>;
     });
   };
 
@@ -192,27 +200,27 @@ export default function AIAssistant() {
             transition={{ type: 'tween', duration: 0.3, ease: 'easeOut' }}
             role="dialog"
             aria-label={t('siteUi.assistant.dialog')}
-            className="fixed bottom-6 right-6 z-50 w-[350px] sm:w-[400px] h-[520px] max-h-[82vh] bg-white shadow-[0_10px_40px_rgba(0,0,0,0.1)] border border-brand-ink/10 flex flex-col overflow-hidden rounded-xl"
+            className="fixed inset-x-0 bottom-0 z-[90] flex h-[min(36rem,82dvh)] flex-col overflow-hidden rounded-t-2xl border border-brand-ink/10 bg-white shadow-[0_-8px_40px_rgba(6,28,63,0.28)] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:h-[560px] sm:max-h-[82vh] sm:w-[400px] sm:rounded-xl sm:shadow-[0_10px_40px_rgba(6,28,63,0.25)]"
           >
             {/* Header */}
-            <div className="bg-brand-ink text-white px-6 py-4 flex items-center justify-between">
+            <div className="carpet-field flex items-center justify-between py-2.5 pl-5 pr-2.5 text-white">
               <div className="flex items-center gap-3">
                 <MessageSquare className="w-5 h-5 text-brand-gold" />
                 <div>
-                  <h3 className="font-semibold text-[15px]">{t('siteUi.assistant.title')}</h3>
+                  <h3 className="text-2xl leading-tight">{t('siteUi.assistant.title')}</h3>
                 </div>
               </div>
               <button 
                 onClick={() => setIsOpen(false)}
-                className="w-8 h-8 flex items-center justify-center hover:bg-white/10 transition-colors rounded-lg"
+                className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-white/10"
                 aria-label={t('siteUi.assistant.close')}
               >
-                <X size={18} />
+                <X size={22} />
               </button>
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-4 bg-[#FAFAFA]">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-4 flex flex-col gap-3.5 bg-[#FBF6EA] sm:p-5">
               {messages.map((msg, idx) => {
                 const isLatestModelMessage = msg.role === 'model' && idx === messages.length - 1;
                 return (
@@ -221,7 +229,7 @@ export default function AIAssistant() {
                     initial={{ opacity: 0, y: 5 }}
                     animate={{ opacity: 1, y: 0 }}
                     className={cn(
-                      "max-w-[88%] px-4 py-3 text-xs leading-relaxed shadow-sm rounded-xl",
+                      "max-w-[88%] rounded-xl px-4 py-3 text-base leading-relaxed shadow-sm",
                       msg.role === 'user' 
                         ? "bg-brand-ink text-white self-end ml-auto" 
                         : "bg-white border border-brand-ink/10 text-brand-ink self-start"
@@ -255,15 +263,15 @@ export default function AIAssistant() {
                 placeholder={t('siteUi.assistant.placeholder')}
                 aria-label={t('siteUi.assistant.askLabel')}
                 disabled={isTyping}
-                className="flex-1 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-gold text-slate-800 placeholder:text-slate-400"
+                className="min-h-12 min-w-0 flex-1 rounded-lg border border-slate-400 bg-white px-4 text-base text-slate-800 placeholder:text-slate-500 focus:border-brand-blue focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={!inputText.trim() || isTyping}
                 aria-label={t('siteUi.assistant.send')}
-                className="p-2.5 bg-brand-ink text-brand-gold rounded-lg hover:bg-brand-indigo transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-ink text-brand-gold transition-colors hover:bg-brand-indigo disabled:cursor-not-allowed disabled:opacity-40"
               >
-                <Send size={14} />
+                <Send size={19} />
               </button>
             </form>
           </motion.div>

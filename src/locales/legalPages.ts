@@ -33,7 +33,7 @@ const legalPages = {
       governance: {
         title: 'Governance',
         titleAccent: '& Ethics',
-        intro: 'The Mongolian Center in Austria is committed to the highest standards of transparency, accountability, and ethical conduct in all its operations.',
+        intro: 'This page explains how the Mongolian Center in Austria is organised and who is responsible for what.',
         integrityTitle: 'Integrity',
         integrityText: 'We maintain absolute integrity in our financial and operational reporting.',
         inclusivityTitle: 'Inclusivity',
@@ -146,7 +146,7 @@ const legalPages = {
       governance: {
         title: 'Governance',
         titleAccent: '& Ethik',
-        intro: 'Das Mongolische Zentrum in Österreich verpflichtet sich in allen seinen Tätigkeiten zu höchsten Standards an Transparenz, Rechenschaftspflicht und ethischem Verhalten.',
+        intro: 'Diese Seite erklärt, wie das Mongolische Zentrum in Österreich organisiert ist und wer wofür verantwortlich ist.',
         integrityTitle: 'Integrität',
         integrityText: 'Wir wahren in unserer Finanz- und Tätigkeitsberichterstattung unbedingte Integrität.',
         inclusivityTitle: 'Inklusion',
@@ -259,7 +259,7 @@ const legalPages = {
       governance: {
         title: 'Засаглал',
         titleAccent: 'ба ёс зүй',
-        intro: 'Австри дахь Монголын Төв нь бүх үйл ажиллагаандаа ил тод байдал, хариуцлагатай байдал, ёс зүйтэй зан харилцааны хамгийн өндөр стандартыг баримтална.',
+        intro: 'Энэ хуудаст Австри дахь Монголын Төв ямар бүтэцтэй, хэн юуг хариуцдагийг тайлбарлав.',
         integrityTitle: 'Шударга байдал',
         integrityText: 'Бид санхүүгийн болон үйл ажиллагааны тайлангийнхаа шударга байдлыг туйлын чанд хадгална.',
         inclusivityTitle: 'Хүртээмжтэй байдал',
@@ -372,7 +372,7 @@ const legalPages = {
       governance: {
         title: 'Yönetişim',
         titleAccent: 've Etik',
-        intro: 'Avusturya Moğol Merkezi, tüm faaliyetlerinde şeffaflık, hesap verebilirlik ve etik davranış konusunda en yüksek standartlara bağlıdır.',
+        intro: 'Bu sayfa Avusturya Moğol Merkezi’nin nasıl örgütlendiğini ve kimin neden sorumlu olduğunu açıklar.',
         integrityTitle: 'Dürüstlük',
         integrityText: 'Mali ve operasyonel raporlamamızda mutlak dürüstlüğü korur.',
         inclusivityTitle: 'Kapsayıcılık',

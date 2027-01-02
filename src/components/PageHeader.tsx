@@ -27,7 +27,7 @@ export default function PageHeader({
   children?: ReactNode;
 }) {
   const { t } = useTranslation();
-  const center = align === 'center';
+  const center = align === 'center'; // computers only: on phones and tablets the words always start on the left
   const picture = HEADER_PHOTOS[photo];
   return (
     <>
@@ -52,14 +52,14 @@ export default function PageHeader({
         <Cloud shape="drift" pace={18} className="-right-8 top-[8.6rem] w-44 sm:top-[13.5rem] sm:w-64 lg:hidden" />
         <Cloud shape="bank" pace={21} flip className="-bottom-3 right-[3%] hidden w-[21rem] lg:block" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 pt-[13.75rem] sm:pt-[19.5rem] pb-16 lg:py-20 lg:min-h-[460px] flex items-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-[12.75rem] sm:pt-[19.5rem] pb-14 sm:pb-16 lg:py-20 lg:min-h-[460px] flex items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className={`w-full ${center ? 'text-center' : 'max-w-3xl'}`}
+            className={`w-full max-w-3xl ${center ? 'lg:max-w-none lg:text-center' : ''}`}
           >
-            <p className="mb-4 text-[15px] text-white/85">
+            <p className="mb-2 text-[15px] text-white/85 sm:mb-4">
               <Link to="/" className="inline-block py-1 underline-offset-4 hover:underline">{t('nav.home')}</Link>
               <span aria-hidden="true" className="mx-2 text-brand-gold">/</span>
               {tag}
@@ -68,12 +68,12 @@ export default function PageHeader({
               {title}{italic && ` ${italic}`}
             </h1>
             {subtitle && (
-              <p className={`mt-5 text-lg md:text-xl text-white/90 leading-relaxed ${center ? 'max-w-2xl mx-auto' : 'max-w-xl'}`}>{subtitle}</p>
+              <p className={`mt-4 max-w-xl text-pretty text-[17px] leading-relaxed text-white/90 sm:mt-5 sm:text-lg md:text-xl ${center ? 'lg:mx-auto lg:max-w-2xl' : ''}`}>{subtitle}</p>
             )}
-            {children && <div className={`mt-8 ${center ? 'flex justify-center' : ''}`}>{children}</div>}
+            {children && <div className={`mt-6 sm:mt-8 ${center ? 'lg:flex lg:justify-center' : ''}`}>{children}</div>}
           </motion.div>
         </div>
-        <p className="absolute z-10 inset-x-0 bottom-3 max-w-7xl mx-auto px-6 lg:px-8 text-sm leading-none text-white/75">
+        <p className="absolute z-10 inset-x-0 bottom-3 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 text-[13px] sm:text-sm leading-none text-white/75">
           <CreditLine photo={picture} />
         </p>
       </section>

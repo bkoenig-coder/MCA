@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link } from 'react-router-dom';
+import { MeanderBand } from './MongolianDesign';
+import SectionHeading from './heritage/SectionHeading';
 
 interface NewsletterFormProps {
   variant?: 'light' | 'dark';
@@ -44,7 +46,7 @@ export default function NewsletterForm({ variant = 'dark' }: NewsletterFormProps
 
   return (
     <div className="w-full max-w-lg mx-auto">
-      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
         <input 
           type="email" 
           value={email}
@@ -53,16 +55,16 @@ export default function NewsletterForm({ variant = 'dark' }: NewsletterFormProps
           aria-label={t('news.newsletter.placeholder')}
           required
           disabled={status === 'loading' || status === 'success'}
-          className={`flex-1 rounded-full px-8 py-4 transition-all outline-none border ${
+          className={`min-h-[3.25rem] flex-1 rounded-lg border px-5 text-base outline-none transition-colors ${
             isDark 
-              ? 'bg-white/10 border-white/20 text-white placeholder:text-white/30 focus:border-brand-gold' 
-              : 'bg-white border-brand-ink/10 text-brand-ink placeholder:text-brand-ink/30 focus:border-brand-gold'
+              ? 'border-white/50 bg-white/10 text-white placeholder:text-white/75 focus:border-brand-gold' 
+              : 'border-slate-400 bg-white text-brand-ink placeholder:text-slate-500 focus:border-brand-blue'
           }`}
         />
         <button 
           type="submit"
           disabled={status === 'loading' || status === 'success'}
-          className={`px-10 py-4 rounded-full text-[15px]   font-semibold transition-all flex items-center justify-center min-w-[140px] ${
+          className={`flex min-h-[3.25rem] min-w-[140px] items-center justify-center rounded-lg px-8 text-[17px] font-semibold transition-colors ${
             isDark
               ? 'bg-brand-gold text-brand-ink hover:bg-white disabled:bg-white/50'
               : 'bg-brand-ink text-white hover:bg-brand-gold disabled:bg-brand-ink/50'
@@ -76,7 +78,7 @@ export default function NewsletterForm({ variant = 'dark' }: NewsletterFormProps
         </button>
       </form>
 
-      <p className={`mt-3 text-xs text-center leading-relaxed ${isDark ? 'text-white/65' : 'text-brand-ink/65'}`}>
+      <p className={`mt-3 text-sm leading-relaxed sm:text-center ${isDark ? 'text-white/80' : 'text-slate-600'}`}>
         {t('siteUi.newsletter.consent')}{' '}
         <Link to="/privacy" className="underline hover:text-brand-gold transition-colors">{t('footer.privacy')}</Link>
       </p>
@@ -101,5 +103,21 @@ export default function NewsletterForm({ variant = 'dark' }: NewsletterFormProps
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+/** Newsletter sign-up as a full-width section, on the blue of the opening carpet. */
+export function NewsletterSection() {
+  const { t } = useTranslation();
+  return (
+    <>
+      <MeanderBand className="relative z-10" />
+      <section className="carpet-field py-12 text-white md:py-20">
+        <div className="mx-auto max-w-3xl px-5 sm:px-6 sm:text-center">
+          <SectionHeading dark title={`${t('news.newsletter.title')} ${t('news.newsletter.titleItalic')}`} intro={t('news.newsletter.desc')} className="mb-6 sm:mx-auto md:mb-8" />
+          <NewsletterForm variant="dark" />
+        </div>
+      </section>
+    </>
   );
 }
