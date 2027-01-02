@@ -1,27 +1,19 @@
 import { motion, AnimatePresence } from 'motion/react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Globe, LogIn, LogOut, User as UserIcon, ChevronDown, Calendar, ArrowRight, Info, Newspaper, Image as ImageIcon, Heart, Mail, Compass, Shield, Award, ChevronRight, Linkedin, Instagram, Facebook, ArrowLeft, ChevronLeft, Briefcase } from 'lucide-react';
+import { Menu, X, LogIn, LogOut, User as UserIcon, ChevronDown, Calendar, ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { useState, useEffect, useRef } from 'react';
 import { cn } from '@/src/lib/utils';
 import { useAuth } from '../contexts/AuthContext';
 import { signInWithGoogle, logOut, db, collection, query, where, orderBy, onSnapshot, handleFirestoreError, OperationType } from '../firebase';
 import { useTranslation } from 'react-i18next';
-import { UlziiSymbol, MeanderBand } from './MongolianDesign';
-import BridgeMap from './BridgeMap';
+import { MeanderBand } from './MongolianDesign';
 import mcaLogoWide from '../assets/media/mca-logo-wide.png';
-import GB from 'country-flag-icons/react/3x2/GB';
 import AT from 'country-flag-icons/react/3x2/AT';
 import MN from 'country-flag-icons/react/3x2/MN';
-import TR from 'country-flag-icons/react/3x2/TR';
+import { LANGUAGES } from '../lib/languages';
+import SiteMenu from './SiteMenu';
 import { longDate } from '../lib/dates';
-
-const languages = [
-  { code: 'mn', name: 'Монгол', Flag: MN },
-  { code: 'en', name: 'English', Flag: GB },
-  { code: 'de', name: 'Deutsch', Flag: AT },
-  { code: 'tr', name: 'Türkçe', Flag: TR },
-];
 
 /** Accurate flag tile (the flags carry the real Soyombo and colours), with a gold rim and a slow sheen. */
 const FlagTile = ({ children }: { children: React.ReactNode }) => (
@@ -31,43 +23,106 @@ const FlagTile = ({ children }: { children: React.ReactNode }) => (
   </span>
 );
 
-export default function Navbar() {
+/** The four languages by name. In the top strip the button is a word; on phones and tablets it is the round flag beside the menu button. */
+function LanguagePicker({ round }: { round?: boolean }) {
   const { t, i18n } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const current = LANGUAGES.find((lang) => i18n.language?.startsWith(lang.code)) || LANGUAGES[0];
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', onPointer);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <div className="relative" ref={box}>
+      <button
+        type="button"
+        onClick={() => setOpen(!open)}
+        aria-label={t('siteUi.nav.selectLanguage')}
+        aria-expanded={open}
+        className={round
+          ? 'flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-brand-ink/15 bg-white shadow-sm transition-colors hover:border-brand-gold'
+          : 'flex items-center gap-2 py-1 text-white/85 transition-colors hover:text-brand-gold'}
+      >
+        <current.Flag className="h-auto w-5 rounded-[2px] shadow-sm" aria-hidden="true" />
+        {!round && <>{current.name} <ChevronDown size={14} aria-hidden="true" className={cn('text-brand-gold transition-transform', open && 'rotate-180')} /></>}
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.18 }}
+            className="absolute right-0 top-full z-50 mt-2 w-48 rounded-xl border border-white/15 bg-brand-indigo p-1.5 shadow-2xl"
+          >
+            {LANGUAGES.map(({ code, name, Flag }) => (
+              <li key={code}>
+                <button
+                  type="button"
+                  lang={code}
+                  aria-current={code === current.code ? 'true' : undefined}
+                  onClick={() => { i18n.changeLanguage(code); setOpen(false); }}
+                  className={cn('flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-base font-semibold transition-colors', code === current.code ? 'bg-white/10 text-brand-gold' : 'text-white hover:bg-white/10')}
+                >
+                  <Flag className="h-auto w-6 shrink-0 rounded-[2px]" aria-hidden="true" /> {name}
+                </button>
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/** The menu button that is visible at this screen size (one for computers, one for phones). */
+const menuButton = () => Array.from(document.querySelectorAll<HTMLElement>('[data-menu-toggle]')).find((el) => el.offsetParent !== null);
+
+export default function Navbar() {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
-  const [isLangOpen, setIsLangOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [nextEvent, setNextEvent] = useState<any>(null);
   const location = useLocation();
   const { user, isEditor } = useAuth();
-  const langRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
-  const closeBtnRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
 
+  /** The links in the bar itself, left and right of the logo. The opened menu (SiteMenu) lists every page. */
   const navItems = [
-    { name: t('nav.about'), path: '/about', icon: Info },
-    { name: t('nav.events'), path: '/events', icon: Calendar },
-    { name: t('nav.membership'), path: '/membership', icon: Award },
-    { name: t('nav.news'), path: '/news', icon: Newspaper },
-    { name: t('nav.gallery'), path: '/gallery', icon: ImageIcon },
-    { name: t('nav.impact'), path: '/impact', icon: Heart },
-    { name: t('nav.contact'), path: '/contact', icon: Mail },
-    { name: t('nav.heritage'), path: '/heritage', icon: Compass },
-    { name: t('nav.careers'), path: '/careers', icon: Briefcase },
+    { name: t('nav.about'), path: '/about' },
+    { name: t('nav.events'), path: '/events' },
+    { name: t('nav.membership'), path: '/membership' },
+    { name: t('nav.news'), path: '/news' },
+    { name: t('nav.gallery'), path: '/gallery' },
+    { name: t('nav.impact'), path: '/impact' },
+    { name: t('nav.contact'), path: '/contact' },
+    { name: t('nav.heritage'), path: '/heritage' },
   ];
 
-  // The admin link shows for people whose role in the database is admin or moderator
-  if (isEditor) {
-    navItems.push({ name: t('nav.admin'), path: '/admin', icon: Shield });
-  }
+  const signIn = async () => {
+    try {
+      await signInWithGoogle();
+      setIsOpen(false);
+    } catch (error: any) {
+      if (error?.code !== 'auth/popup-closed-by-user') toast.error(t('siteUi.nav.loginFailed'));
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     const handleClickOutside = (event: MouseEvent) => {
-      if (langRef.current && !langRef.current.contains(event.target as Node)) {
-        setIsLangOpen(false);
-      }
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setIsOpen(false);
       }
@@ -100,61 +155,51 @@ export default function Navbar() {
     };
   }, []);
 
+  // The page behind the open menu stands still; its scrollbar keeps its place, so nothing jumps sideways
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (!isOpen) return;
+    document.documentElement.style.scrollbarGutter = 'stable';
+    document.body.style.overflow = 'hidden';
     return () => {
+      document.documentElement.style.scrollbarGutter = '';
       document.body.style.overflow = '';
     };
   }, [isOpen]);
 
-  // Close both menus whenever the page changes (links, browser back and forward)
+  // Close the menu whenever the page changes (links, browser back and forward)
   useEffect(() => {
     setIsOpen(false);
-    setIsLangOpen(false);
   }, [location.pathname]);
 
-  // Keyboard: Escape closes the menus; Tab stays inside the open menu
+  // Keyboard: Escape closes the menu. After the last link of the open menu, Tab returns to the menu button,
+  // so the page behind the menu is never reached by accident.
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setIsLangOpen(false);
         setIsOpen(false);
         return;
       }
-      if (e.key !== 'Tab' || !isOpen || !overlayRef.current) return;
-      const items = overlayRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
-      if (!items.length) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      if (e.key !== 'Tab' || e.shiftKey || !isOpen || !overlayRef.current) return;
+      const items = overlayRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+      if (items.length && document.activeElement === items[items.length - 1]) {
         e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
+        menuButton()?.focus();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isOpen]);
 
-  // Move focus into the menu when it opens, and back to the menu button when it closes
+  // Back to the menu button when the menu closes
   useEffect(() => {
     if (isOpen) {
       wasOpen.current = true;
-      closeBtnRef.current?.focus();
     } else if (wasOpen.current) {
       wasOpen.current = false;
-      const toggles = Array.from(document.querySelectorAll<HTMLElement>('[data-menu-toggle]'));
-      toggles.find((el) => el.offsetParent !== null)?.focus();
+      menuButton()?.focus();
     }
   }, [isOpen]);
 
-  const currentLang = languages.find(l => i18n.language?.startsWith(l.code)) || languages[0];
 
   return (
     <header ref={menuRef} className="fixed top-0 left-0 right-0 z-[100]">
@@ -239,52 +284,12 @@ export default function Navbar() {
           </div>
 
           {/* Right: Language Selector and Sign In */}
-          <div className="hidden sm:flex items-center gap-6 flex-shrink-0 justify-self-end whitespace-nowrap">
-            {/* Language Selection Trigger */}
-            <div className="relative" ref={langRef}>
-              <button 
-                onClick={() => setIsLangOpen(!isLangOpen)}
-                aria-label={t('siteUi.nav.selectLanguage')}
-                aria-expanded={isLangOpen}
-                aria-haspopup="true"
-                className="flex items-center gap-2 text-white/85 hover:text-[#C5A059] transition-all py-1"
-              >
-                <span><currentLang.Flag className="w-5 h-auto rounded-[2px] shadow-sm" aria-hidden="true" /></span>
-                <span className="font-extrabold text-xs">{currentLang.code}</span>
-                <ChevronDown size={10} className={cn('transition-all text-[#C5A059] opacity-70', isLangOpen && 'rotate-180')} />
-              </button>
-
-              <AnimatePresence>
-                {isLangOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    className="absolute right-0 mt-2 w-44 bg-[#0A2A5C]/95 backdrop-blur-md rounded-lg shadow-2xl border border-white/10 overflow-hidden z-50 p-1.5"
-                  >
-                    {languages.map((lang) => (
-                      <button
-                        key={lang.code}
-                        aria-current={i18n.language?.startsWith(lang.code) ? 'true' : undefined}
-                        onClick={() => {
-                          i18n.changeLanguage(lang.code);
-                          setIsLangOpen(false);
-                        }}
-                        className={cn(
-                          'w-full flex items-center justify-between px-3.5 py-2.5 rounded text-[15px] hover:bg-white/5 transition-all text-left',
-                          i18n.language?.startsWith(lang.code) ? 'text-[#C5A059] font-black bg-white/10' : 'text-white/70'
-                        )}
-                      >
-                        <span>{lang.name}</span>
-                        <span><lang.Flag className="w-5 h-auto rounded-[2px] shadow-sm" aria-hidden="true" /></span>
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+          <div className="hidden sm:flex items-center gap-6 flex-shrink-0 justify-self-end whitespace-nowrap text-[14px] xl:text-[15px]">
+            {/* On smaller screens the round flag in the bar below does this */}
+            <div className="hidden xl:flex items-center gap-6">
+              <LanguagePicker />
+              <span className="h-3.5 w-px bg-white/25" />
             </div>
-
-            <span className="h-3 w-px bg-white/10" />
 
             {/* Portal Sign-in inline trigger */}
             <div>
@@ -294,29 +299,21 @@ export default function Navbar() {
                     {user.photoURL ? (
                       <img src={user.photoURL} alt="" className="w-4.5 h-4.5 rounded-full border border-[#C5A059]/40 p-0.5" />
                     ) : (
-                      <UserIcon size={11} className="text-[#C5A059]" />
+                      <UserIcon size={14} className="text-brand-gold" />
                     )}
-                    <span className="text-xs normal-case truncate max-w-[80px]">{user.displayName || t('nav.member')}</span>
+                    <span className="truncate max-w-[9rem]">{user.displayName || t('nav.member')}</span>
                   </Link>
                   <button onClick={() => logOut()} aria-label={t('siteUi.nav.logOut')} className="text-white/40 hover:text-red-400 transition-all">
-                    <LogOut size={11} />
+                    <LogOut size={14} />
                   </button>
                 </div>
               ) : (
                 <button 
-                  onClick={async () => {
-                    try {
-                      await signInWithGoogle();
-                    } catch (error: any) {
-                      if (error?.code !== 'auth/popup-closed-by-user') {
-                        toast.error(t('siteUi.nav.loginFailed'));
-                      }
-                    }
-                  }}
+                  onClick={signIn}
                   aria-label={t('siteUi.nav.memberPortalAria')}
-                  className="flex items-center gap-1.5 text-white/85 hover:text-[#C5A059] transition-all font-bold text-xs"
+                  className="flex items-center gap-2 text-white/85 hover:text-[#C5A059] transition-all"
                 >
-                  <LogIn size={10} className="text-[#C5A059]" />
+                  <LogIn size={14} className="text-[#C5A059]" />
                   <span>{t('siteUi.nav.memberPortal')}</span>
                 </button>
               )}
@@ -329,11 +326,8 @@ export default function Navbar() {
         aria-label={t('footer.navTitle')}
         className={cn(
           'transition-all duration-500 px-4 md:px-10 2xl:px-16 relative w-full bg-white',
-          isOpen ? 'z-[155]' : 'z-[120]',
-          scrolled 
-            ? 'py-2'
-            : 'py-2.5',
-          isOpen && 'border-b-0 bg-white'
+          'z-[120]',
+          scrolled ? 'py-2' : 'py-2.5',
         )}
       >
         <div className="max-w-[1600px] w-full mx-auto flex items-center justify-between relative xl:grid xl:grid-cols-[1fr_auto_1fr] xl:gap-0">
@@ -422,7 +416,7 @@ export default function Navbar() {
                 aria-label={isOpen ? t('siteUi.nav.closeMenu') : t('siteUi.nav.openMenu')}
                 className="flex items-center gap-2 text-[15px] font-semibold py-2.5 px-4 rounded-lg bg-[#0A2A5C] text-white hover:bg-[#0066B3] transition-colors duration-300"
               >
-                {isOpen ? <X size={14} className="text-[#C5A059]" /> : <Menu size={14} className="text-[#C5A059]" />}
+                {isOpen ? <X size={18} className="text-brand-gold" /> : <Menu size={18} className="text-brand-gold" />}
                 <span className="hidden 2xl:inline">{isOpen ? t('siteUi.nav.close') : t('siteUi.nav.menu')}</span>
               </button>
             </div>
@@ -430,19 +424,7 @@ export default function Navbar() {
 
           {/* Mobile Layout Actions Row */}
           <div className="xl:hidden flex items-center gap-2 sm:gap-3 z-10 ml-auto">
-            {/* Lang cycler flag */}
-            <button
-              onClick={() => {
-                const currentIndex = languages.findIndex(l => i18n.language?.startsWith(l.code));
-                const nextIndex = currentIndex !== -1 ? (currentIndex + 1) % languages.length : 0;
-                const nextLang = languages[nextIndex];
-                i18n.changeLanguage(nextLang.code);
-              }}
-              aria-label={t('siteUi.nav.switchLanguage')}
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border flex items-center justify-center text-xs sm:text-sm transition-all duration-300 bg-brand-paper hover:bg-white text-brand-ink border-brand-ink/10 shadow-sm active:scale-90"
-            >
-              <currentLang.Flag className="w-5 h-auto rounded-[2px] shadow-sm" aria-hidden="true" />
-            </button>
+            <LanguagePicker round />
 
             {/* Profile Avatar Trigger */}
             {user && (
@@ -457,253 +439,48 @@ export default function Navbar() {
 
             {/* Burger Trigger */}
             <button 
-              className="w-10 h-10 sm:w-11 sm:h-11 transition-all duration-300 text-white rounded bg-[#0A2A5C] hover:bg-neutral-800 active:scale-95 flex items-center justify-center shadow-sm"
+              className="w-10 h-10 sm:w-11 sm:h-11 transition-all duration-300 text-white rounded-lg bg-[#0A2A5C] hover:bg-brand-blue active:scale-95 flex items-center justify-center shadow-sm"
               onClick={() => setIsOpen(!isOpen)}
               data-menu-toggle
               aria-expanded={isOpen}
               aria-controls="site-menu"
               aria-label={isOpen ? t('siteUi.nav.closeMenu') : t('siteUi.nav.openMenu')}
             >
-              {isOpen ? <X size={15} className="text-[#C5A059]" /> : <Menu size={15} className="text-[#C5A059]" />}
+              {isOpen ? <X size={20} className="text-brand-gold" /> : <Menu size={20} className="text-brand-gold" />}
             </button>
           </div>
 
         </div>
 
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ opacity: 0, backdropFilter: 'blur(0px)' }}
-              animate={{ opacity: 1, backdropFilter: 'blur(16px)' }}
-              exit={{ opacity: 0, backdropFilter: 'blur(0px)' }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              id="site-menu"
-              ref={overlayRef}
-              role="dialog"
-              aria-modal="true"
-              aria-label={t('footer.navTitle')}
-              className="fixed inset-0 h-screen w-full bg-slate-50/98 z-[130] flex flex-col overflow-hidden"
-              style={{ willChange: 'opacity' }}
-            >
-              {/* Executive Top Header inside open Menu Overlay */}
-              <div className="w-full bg-white border-b border-brand-ink/10 py-2.5 sm:py-3 shrink-0 relative z-20 shadow-[0_2px_15px_rgba(0,0,0,0.02)]">
-                <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-8 md:px-12 flex items-center justify-between select-none min-w-0 relative">
-                  {/* Centered full logo */}
-                  <div className="mx-auto flex items-center">
-                    <img src={mcaLogoWide} alt={t('siteUi.org.name')} className="h-9 sm:h-10 w-auto object-contain" />
-                  </div>
-
-                  <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-                    {/* Mobile language picker inside opened overlay */}
-                    <button
-                      onClick={() => {
-                        const currentIndex = languages.findIndex(l => i18n.language?.startsWith(l.code));
-                        const nextIndex = currentIndex !== -1 ? (currentIndex + 1) % languages.length : 0;
-                        const nextLang = languages[nextIndex];
-                        i18n.changeLanguage(nextLang.code);
-                      }}
-                      className="w-10 h-10 rounded-full border flex items-center justify-center text-xs transition-all duration-300 bg-[#0A2A5C]/5 hover:bg-[#0A2A5C]/10 text-brand-ink border-brand-ink/5 shadow-sm active:scale-90"
-                      title={t('siteUi.nav.changeLanguage')}
-                      aria-label={t('siteUi.nav.changeLanguage')}
-                    >
-                      <currentLang.Flag className="w-5 h-auto rounded-[2px] shadow-sm" aria-hidden="true" />
-                    </button>
-
-                    {/* Redundant, Beautiful Back Trigger */}
-                    <button
-                      ref={closeBtnRef}
-                      onClick={() => setIsOpen(false)}
-                      aria-label={t('siteUi.nav.closeMenu')}
-                      className="group flex items-center gap-2 min-h-10 text-[15px] font-sans font-semibold text-white bg-[#0A2A5C] hover:bg-[#0066B3] transition-all py-2.5 px-3.5 sm:px-4.5 rounded shadow-sm hover:shadow active:scale-95"
-                    >
-                      <X size={13} className="text-[#C5A059]" />
-                      <span className="hidden min-[400px]:inline">{t('siteUi.nav.close')}</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <MeanderBand className="shrink-0" />
-
-              {/* Background Cultural Emblem Accent */}
-              <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-20 flex items-center justify-center">
-                <div className="absolute right-[-10%] bottom-[-10%] text-brand-gold/15 transition-transform duration-1000 rotate-[15deg]">
-                  <UlziiSymbol className="w-[300px] h-[300px] md:w-[600px] md:h-[600px] text-brand-gold/10" />
-                </div>
-              </div>
-              <div className="flex-1 w-full max-w-[1600px] mx-auto px-4 sm:px-8 md:px-16 flex flex-col justify-between pb-4 sm:pb-8 h-full min-h-0 relative z-10 pt-3 sm:pt-6">
-                
-                {/* Scrollable menu content grid */}
-                <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar grid grid-cols-1 lg:grid-cols-[1.1fr_2fr] gap-6 lg:gap-16 pt-2 pb-4">
-                  
-                  {/* Left Column: Menu Links */}
-                  <div className="flex flex-col justify-start lg:border-r border-brand-ink/10 lg:pr-12 text-left">
-                     <span className="text-[15px] font-semibold text-brand-gold-deep mb-3 lg:mb-4 block">
-                        {t('footer.navTitle')}
-                     </span>
-                     <div className="flex flex-col">
-                       {navItems.map((item, idx) => {
-                         const isActive = location.pathname === item.path;
-                         return (
-                           <div key={item.path} className="overflow-hidden">
-                             <motion.div
-                               initial={{ opacity: 0, x: -20 }}
-                               animate={{ opacity: 1, x: 0 }}
-                               exit={{ opacity: 0, x: -15 }}
-                               transition={{ duration: 0.4, delay: 0.05 + idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
-                             >
-                               <Link
-                                 to={item.path}
-                                 onClick={() => setIsOpen(false)}
-                                 aria-current={isActive ? 'page' : undefined}
-                                 className="group flex items-center justify-between w-full relative py-2 sm:py-3.5 border-b border-brand-ink/5 hover:bg-[#0A2A5C]/5 px-2 rounded-md transition-all"
-                               >
-                                 <div className="flex items-center gap-3.5">
-                                   <span className={cn("font-serif text-sm w-6 tabular-nums transition-colors duration-300", isActive ? "text-[#0066B3]" : "text-brand-gold")}>{String(idx + 1).padStart(2, '0')}</span>
-                                   <span className={cn(
-                                     "font-serif font-medium text-[#0A2A5C] text-xl sm:text-2xl tracking-normal leading-none transition-all duration-300",
-                                     isActive ? "text-[#0066B3] translate-x-1" : "text-brand-ink group-hover:text-[#0066B3] group-hover:translate-x-1"
-                                   )}>
-                                     {item.name}
-                                   </span>
-                                 </div>
-                                 <div className="flex items-center gap-2">
-                                   {item.path === '/events' && (
-                                     <span className="text-[15px] bg-[#C5A059]/15 text-[#8a6b2a] px-2 py-0.5 rounded font-sans font-semibold">
-                                       {t('siteUi.nav.badgeUpcoming')}
-                                     </span>
-                                   )}
-                                   {item.path === '/membership' && (
-                                     <span className="text-[15px] bg-[#0066B3]/10 text-[#0066B3] px-2 py-0.5 rounded font-sans font-semibold whitespace-nowrap">
-                                        {t('siteUi.nav.badgeJoin')}
-                                     </span>
-                                   )}
-                                   {item.path === '/impact' && (
-                                     <span className="text-[15px] bg-[#DA2032]/10 text-[#DA2032] px-2 py-0.5 rounded font-sans font-semibold whitespace-nowrap">
-                                        {t('siteUi.nav.badgeGive')}
-                                      </span>
-                                   )}                                 </div>
-                               </Link>
-                             </motion.div>
-                           </div>
-                         );
-                       })}
-                     </div>
-                  </div>
-
-                  {/* Right Column: the map, then the message */}
-                  <div className="flex flex-col gap-5 lg:pl-4 border-t lg:border-t-0 border-brand-ink/10 pt-6 lg:pt-0 mt-6 lg:mt-0">
-                     <motion.div
-                       initial={{ opacity: 0, scale: 0.98 }}
-                       animate={{ opacity: 1, scale: 1 }}
-                       transition={{ duration: 0.8, delay: 0.1 }}
-                       className="w-full rounded-xl border border-brand-ink/10 bg-white/80 px-6 py-5"
-                     >
-                       <BridgeMap viennaLabel={t('footer.vienna')} ulaanbaatarLabel={t('footer.ulaanbaatar')} />
-                     </motion.div>
-
-                     <div className="flex flex-col">
-                        <motion.div
-                          initial={{ opacity: 0, y: 15 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.6, delay: 0.1 }}
-                          className="mb-3"
-                        >
-                          <span className="bg-[#0A2A5C] text-white px-2.5 py-1 rounded-md text-[15px] font-sans font-semibold shadow-sm inline-block">
-                            {t('siteUi.nav.featuredBadge')}
-                          </span>
-                        </motion.div>
-                        
-                        <motion.h2 
-                          initial={{ opacity: 0, y: 20 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.7, delay: 0.2 }}
-                          className="font-serif text-2xl sm:text-3xl lg:text-[34px] text-brand-ink leading-tight mb-3"
-                        >
-                          {t('siteUi.nav.featuredTitle')}
-                        </motion.h2>
-
-                        <motion.p 
-                          initial={{ opacity: 0, y: 20 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.8, delay: 0.3 }}
-                          className="font-sans text-sm sm:text-[13px] text-brand-ink/70 max-w-xl leading-relaxed mb-4"
-                        >
-                          {t('siteUi.nav.featuredDesc')}
-                        </motion.p>
-                     </div>
-                  </div>
-                </div>
-
-                {/* Footer Bar: DePaul inspired links & social icons */}
-                <motion.div 
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.8, delay: 0.4 }}
-                  className="w-full pt-3 sm:pt-5 border-t border-brand-ink/10 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 relative z-10 shrink-0 mt-2 sm:mt-4"
-                >
-                  {/* Left: Quick Portal links */}
-                  <div className="flex flex-wrap justify-center sm:justify-start gap-x-4 sm:gap-x-6 text-[15px] font-sans font-semibold text-brand-ink/60">
-                     <Link to="/membership/apply-student" onClick={() => setIsOpen(false)} className="inline-block py-2 hover:text-[#0066B3] transition-colors">{t('siteUi.nav.forStudents')}</Link>
-                     <Link to="/membership/apply-professional" onClick={() => setIsOpen(false)} className="inline-block py-2 hover:text-[#0066B3] transition-colors">{t('siteUi.nav.forCompanies')}</Link>
-                     <Link to="/contact" onClick={() => setIsOpen(false)} className="inline-block py-2 hover:text-[#0066B3] transition-colors">{t('siteUi.nav.forInstitutions')}</Link>
-                  </div>
-
-                  {/* Right: Social icons & Sign in */}
-                  <div className="flex flex-wrap items-center justify-center sm:justify-end gap-5">
-                     <div className="flex gap-4 items-center">
-                        <a href="https://www.linkedin.com/company/mongolian-center-in-austria/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-2 -m-2 text-brand-ink/65 hover:text-brand-gold transition-colors">
-                           <Linkedin size={14} />
-                        </a>
-                        <a href="https://www.instagram.com/mncenteraustria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="p-2 -m-2 text-brand-ink/65 hover:text-brand-gold transition-colors">
-                           <Instagram size={14} />
-                        </a>
-                        <a href="https://www.facebook.com/profile.php?id=61568045031863" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="p-2 -m-2 text-brand-ink/65 hover:text-brand-gold transition-colors">
-                           <Facebook size={14} />
-                        </a>
-                     </div>
-                     
-                     <div className="h-3 w-px bg-brand-ink/10 hidden sm:block" />
-
-                     <div>
-                        {user ? (
-                          <div className="flex items-center gap-3 text-[15px] font-semibold">
-                             <Link to="/profile" onClick={() => setIsOpen(false)} className="text-brand-ink hover:text-brand-gold transition-colors">
-                               {user.displayName}
-                             </Link>
-                             <div className="h-2 w-px bg-brand-ink/20" />
-                             <button onClick={() => { logOut(); setIsOpen(false); }} className="text-brand-ink/65 hover:text-brand-gold transition-colors">
-                               {t('nav.signOut')}
-                             </button>
-                          </div>
-                        ) : (
-                          <button
-                            onClick={async () => {
-                               try {
-                                 await signInWithGoogle();
-                                 setIsOpen(false);
-                               } catch (error: any) {
-                                 if (error?.code !== 'auth/popup-closed-by-user') {
-                                   toast.error(t('siteUi.nav.loginFailed'));
-                                 }
-                               }
-                            }}
-                            className="py-2 text-[15px] font-semibold text-brand-ink hover:text-brand-gold transition-colors flex items-center gap-1.5"
-                          >
-                            <LogIn size={11} /> {t('siteUi.nav.memberAccess')}
-                          </button>
-                        )}
-                     </div>
-                  </div>
-                </motion.div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
         {/* Heritage meander along the lower edge of the bar */}
-        <MeanderBand className="absolute top-full left-0 right-0 pointer-events-none bg-brand-gold/40" />
+        <MeanderBand className="absolute top-full left-0 right-0 pointer-events-none" />
       </nav>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            key="shade"
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            onClick={() => setIsOpen(false)}
+            className="fixed inset-0 z-[105] bg-[#061C3F]/60"
+          />
+        )}
+        {isOpen && (
+          <SiteMenu
+            key="menu"
+            panelRef={overlayRef}
+            onClose={() => setIsOpen(false)}
+            userName={user ? user.displayName || t('nav.member') : undefined}
+            isEditor={isEditor}
+            onSignIn={signIn}
+            onSignOut={() => { logOut(); setIsOpen(false); }}
+          />
+        )}
+      </AnimatePresence>
 
       <style>{`
         @keyframes marquee {
