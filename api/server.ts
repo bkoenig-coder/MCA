@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import express from "express";
 import Stripe from "stripe";
 import dotenv from "dotenv";
@@ -372,19 +373,55 @@ const escAttr = escapeHtml;
 const plainText = (v: string) =>
   v.replace(/<[^>]*>/g, " ").replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[#*_`>~]/g, "").replace(/\s+/g, " ").trim();
 
-// Cover photos are stored inside the database as data: URLs; crawlers need a real image address.
+const SHARE_SIZE = { width: 1200, height: 630 };
+const SHARE_FALLBACK = `${SITE_URL}/og-image.png?v=3`;
+
+/** The address of a cover photo on the web, without anything pasted in behind it by mistake */
+const webAddress = (value: unknown) => String(value || "").trim().match(/^https?:\/\/[^\s"'<>[\]]+/i)?.[0];
+
+/** The cover photo itself: some are stored inside the database as data: URLs, the others are on the web. */
+async function coverPhoto(value: unknown): Promise<Buffer | null> {
+  const src = typeof value === "string" ? value.trim() : "";
+  const inside = /^data:image\/[a-z+.-]+;base64,(.*)$/s.exec(src);
+  if (inside) return Buffer.from(inside[1], "base64");
+  const url = webAddress(src);
+  if (!url) return null;
+  const r = await fetch(url, { signal: AbortSignal.timeout(7000), headers: { Accept: "image/*" } });
+  if (!r.ok || !/^image\//.test(r.headers.get("content-type") || "")) return null;
+  if (Number(r.headers.get("content-length") || 0) > 20_000_000) return null;
+  return Buffer.from(await r.arrayBuffer());
+}
+
+/** The picture for link previews, always a JPEG of 1200 x 630: the whole photo, on a blurred copy of itself where the shape differs. */
+async function sharePicture(photo: Buffer): Promise<Buffer> {
+  const { default: sharp } = await import("sharp");
+  const upright = await sharp(photo, { density: 300 }).rotate().flatten({ background: "#fff" }).resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true }).png().toBuffer();
+  const { width = 1, height = 1 } = await sharp(upright).metadata();
+  const shape = width / height;
+  const jpeg = { quality: 84, mozjpeg: true };
+  // Nearly the same shape as the preview: fill it, which cuts off very little
+  if (shape > 1.45 && shape < 2.4) return sharp(upright).resize({ ...SHARE_SIZE, fit: "cover" }).jpeg(jpeg).toBuffer();
+  const front = await sharp(upright).resize({ ...SHARE_SIZE, fit: "inside" }).toBuffer();
+  return sharp(upright).resize({ ...SHARE_SIZE, fit: "cover" }).blur(28).modulate({ brightness: 0.6 }).composite([{ input: front }]).jpeg(jpeg).toBuffer();
+}
+
 app.get("/api/og/:section/:key.jpg", async (req, res) => {
+  let original: string | undefined;
   try {
     const found = await findShareRow(req.params.section, req.params.key);
-    const src: string = found?.row?.image_url || "";
-    const m = /^data:(image\/[a-z+.-]+);base64,(.*)$/s.exec(src);
-    res.set({ "Cross-Origin-Resource-Policy": "cross-origin", "Cache-Control": "public, max-age=3600, s-maxage=86400" });
-    if (m) return res.status(200).type(m[1]).send(Buffer.from(m[2], "base64"));
-    if (/^https?:\/\//.test(src)) return res.redirect(302, src);
-    return res.redirect(302, `${SITE_URL}/og-image.png?v=3`);
-  } catch {
-    return res.redirect(302, `${SITE_URL}/og-image.png?v=3`);
+    original = webAddress(found?.row?.image_url);
+    const photo = await coverPhoto(found?.row?.image_url);
+    if (photo) {
+      const picture = await sharePicture(photo);
+      res.set({ "Cross-Origin-Resource-Policy": "cross-origin", "Cache-Control": "public, max-age=3600, s-maxage=604800" });
+      return res.status(200).type("image/jpeg").send(picture);
+    }
+  } catch (e) {
+    console.error("Share picture error:", e);
   }
+  // It could not be prepared: the original photo, or else the logo. Kept only briefly, the next try may work.
+  res.set("Cache-Control", "public, max-age=300");
+  return res.redirect(302, original || SHARE_FALLBACK);
 });
 
 /** The built page that the share tags are written into. */
@@ -481,12 +518,12 @@ app.get("*", async (req, res, next) => {
       if (row[f]) { desc = plainText(String(row[f])); break; }
     }
     if (desc.length > 200) desc = desc.substring(0, 197) + "...";
-    const img: string = row.image_url || "";
-    const image = /^https?:\/\//.test(img)
-      ? img
-      : img
-        ? `${SITE_URL}/api/og/${section}/${encodeURIComponent(row.slug && cfg.bySlug ? row.slug : row.id)}.jpg`
-        : `${SITE_URL}/og-image.png?v=3`;
+    const img = String(row.image_url || "");
+    // The short code changes with the photo, so a new photo gets a new address and no old copy is shown
+    const code = crypto.createHash("sha1").update(img).digest("hex").slice(0, 8);
+    const image = img
+      ? `${SITE_URL}/api/og/${section}/${encodeURIComponent(row.slug && cfg.bySlug ? row.slug : row.id)}.jpg?v=${code}`
+      : SHARE_FALLBACK;
     const url = `${SITE_URL}/${section}/${parts.slice(1).join("/")}`;
 
     let html = await baseHtml();
@@ -512,8 +549,11 @@ app.get("*", async (req, res, next) => {
     setTag("property", "og:type", "article");
     setTag("property", "og:url", url);
     setTag("name", "twitter:url", url);
-    // image size is unknown for uploaded photos; drop the fixed logo size so it is not misreported
+    // Facebook shows the picture already at the first share only if the page states its size
     html = html.replace(/<meta\s+property="og:image:(width|height|type)"[^>]*>\s*/g, "");
+    setTag("property", "og:image:width", String(SHARE_SIZE.width));
+    setTag("property", "og:image:height", String(SHARE_SIZE.height));
+    setTag("property", "og:image:type", img ? "image/jpeg" : "image/png");
 
     res.status(200).set({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600" }).end(html);
   } catch (e) {
