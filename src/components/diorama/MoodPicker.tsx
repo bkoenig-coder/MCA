@@ -1,6 +1,7 @@
 import { Moon, Sun, Sunrise, Sunset } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { MOOD_LIST, Mood } from './atmosphere/moods';
+import { cn } from '../../lib/utils';
+import { MOOD_LIST, type Mood } from './atmosphere/moods';
 
 const ICONS = { dawn: Sunrise, day: Sun, sunset: Sunset, night: Moon };
 
@@ -8,7 +9,7 @@ const ICONS = { dawn: Sunrise, day: Sun, sunset: Sunset, night: Moon };
 export function MoodPicker({ mood, onChange, className = '' }: { mood: Mood; onChange: (m: Mood) => void; className?: string }) {
   const { t } = useTranslation();
   return (
-    <div className={`flex items-center gap-1 p-1 rounded-full bg-black/65 backdrop-blur-md border border-white/20 shadow-lg ${className}`} role="radiogroup" aria-label={t('siteUi.diorama.timeOfDay')}>
+    <div className={cn('on-black flex', className)} role="radiogroup" aria-label={t('siteUi.diorama.timeOfDay')}>
       {MOOD_LIST.map((m) => {
         const Icon = ICONS[m];
         const active = m === mood;
@@ -21,12 +22,10 @@ export function MoodPicker({ mood, onChange, className = '' }: { mood: Mood; onC
             onClick={() => onChange(m)}
             aria-label={t(`siteUi.diorama.mood.${m}`)}
             title={t(`siteUi.diorama.mood.${m}`)}
-            className={`flex items-center gap-1.5 min-w-10 min-h-10 justify-center px-3 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
-              active ? 'bg-white text-slate-900' : 'text-white/85 hover:bg-white/15'
-            }`}
+            className={cn('flex h-12 min-w-12 items-center justify-center gap-2 px-3 text-base font-semibold', active ? 'bg-fg text-bg shadow-[inset_0_0_0_2px_#000]' : 'hover:bg-fg/20')}
           >
-            <Icon size={16} aria-hidden="true" />
-            <span className="hidden sm:inline">{t(`siteUi.diorama.mood.${m}`)}</span>
+            <Icon size={19} aria-hidden="true" />
+            <span className="hidden xl:inline">{t(`siteUi.diorama.mood.${m}`)}</span>
           </button>
         );
       })}

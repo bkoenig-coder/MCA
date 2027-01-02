@@ -1,4 +1,6 @@
-import { useEffect, useState, type ImgHTMLAttributes } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
+import { cn } from '../lib/utils';
+import { PHOTOS, type PhotoId } from '../data/photos';
 import { UlziiSymbol } from './MongolianDesign';
 
 /** Cuts off anything that was pasted in behind the address of a picture by mistake (for example forum code). */
@@ -26,11 +28,12 @@ function smallerCopies(url: string): string | undefined {
 }
 
 /**
- * A picture from the admin area. If it is missing or cannot be loaded, visitors see an ornament and not a broken picture.
+ * A picture from the admin area, shown in black and white. If it is missing or cannot be loaded, visitors see an
+ * ornament and not a broken picture.
  * `sizes` says how wide it is shown, so that the browser can load a smaller copy where there is one. For pictures as wide
  * as a phone, 60vw is still sharp and saves most of the download.
  */
-export default function Photo({ src, alt, className = '', eager = false, sizes }: { src: unknown; alt: string; className?: string; eager?: boolean; sizes?: string }) {
+export default function Photo({ src, alt, className = '', eager = false, sizes, style }: { src: unknown; alt: string; className?: string; eager?: boolean; sizes?: string; style?: CSSProperties }) {
   const url = cleanImageUrl(src);
   const [failed, setFailed] = useState<'no' | 'copy' | 'picture'>('no');
   useEffect(() => setFailed('no'), [url]);
@@ -38,8 +41,8 @@ export default function Photo({ src, alt, className = '', eager = false, sizes }
 
   if (!url || failed === 'picture') {
     return (
-      <div role="img" aria-label={alt} className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#EAF3FC] to-[#FBF6EA]">
-        <UlziiSymbol className="w-14 h-14 opacity-70" color="#B8902F" />
+      <div role="img" aria-label={alt} className="on-black flex h-full w-full items-center justify-center">
+        <UlziiSymbol className="h-16 w-16" />
       </div>
     );
   }
@@ -53,18 +56,33 @@ export default function Photo({ src, alt, className = '', eager = false, sizes }
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(copies ? 'copy' : 'picture')}
-      className={className}
+      style={style}
+      className={cn('bw', className)}
     />
   );
 }
 
-/** One of the site's own photos. Phones load a smaller copy: every photo shown this way needs one in public/media/phone (720 pixels wide). */
-export function SitePhoto({ src, ...rest }: ImgHTMLAttributes<HTMLImageElement> & { src: string }) {
-  const name = src.slice(src.lastIndexOf('/') + 1).replace(/\.\w+$/, '');
+/**
+ * One of the website's own photos (see data/photos.ts). The browser chooses among three sizes by `sizes`, the width at
+ * which the photo is shown. `eager` is for the photo at the top of a page, which should appear at once.
+ */
+export function SitePhoto({ id, alt = '', sizes = '100vw', focus, eager = false, className = '' }: { id: PhotoId; alt?: string; sizes?: string; focus?: string; eager?: boolean; className?: string }) {
+  const { size: [width, height], focus: middle } = PHOTOS[id];
+  const address = `/media/photos/${id}`;
+  const medium = Math.min(960, width);
   return (
-    <picture className="contents">
-      <source media="(max-width: 639px)" srcSet={`/media/phone/${name}.webp`} />
-      <img src={src} loading="lazy" decoding="async" {...rest} />
-    </picture>
+    <img
+      src={`${address}-medium.webp`}
+      srcSet={`${address}-small.webp 480w, ${address}-medium.webp ${medium}w${width > medium ? `, ${address}-large.webp ${width}w` : ''}`}
+      sizes={sizes}
+      width={width}
+      height={height}
+      alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchPriority={eager ? 'high' : undefined}
+      decoding="async"
+      style={{ objectPosition: focus ?? middle }}
+      className={cn('object-cover', className)}
+    />
   );
 }

@@ -10,7 +10,7 @@ const detail = groundDetail(9, 1.05);
 
 const river = (z: number) => Math.sin(z * 0.021 + 1.1) * 34 + Math.sin(z * 0.057) * 9 - 14;
 
-/** The steppe far below the islands: rolling hills, bare ridges and a winding river, softened by the haze. */
+/** The steppe far below the islands: rolling hills, bare ridges and a winding river. It stays dark, so the islands shine. */
 export function Steppe() {
   const geo = useMemo(() => {
     const g = new THREE.PlaneGeometry(SIZE, SIZE, STEPS, STEPS).rotateX(-Math.PI / 2);
@@ -48,7 +48,7 @@ export function Steppe() {
   return (
     <mesh geometry={geo}>
       {/* fills the whole picture, so it uses the lightest material */}
-      <meshLambertMaterial vertexColors {...detail} />
+      <meshLambertMaterial vertexColors color="#6f6f6f" {...detail} />
     </mesh>
   );
 }

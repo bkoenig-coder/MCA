@@ -20,7 +20,7 @@ export function renderInline(text: string): ReactNode {
       out.push(<em key={i++}>{m[3]}</em>);
     } else if (m[4] !== undefined && SAFE_LINK.test(m[5])) {
       out.push(
-        <a key={i++} href={m[5]} target="_blank" rel="noopener noreferrer" className="underline decoration-brand-gold underline-offset-4 hover:text-brand-blue">
+        <a key={i++} href={m[5]} target="_blank" rel="noopener noreferrer" className="font-semibold underline decoration-2 underline-offset-4 hover:no-underline">
           {m[4]}
         </a>
       );

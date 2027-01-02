@@ -55,19 +55,11 @@ const Careers = lazy(() => import('./pages/Careers'));
 const CareerDetails = lazy(() => import('./pages/CareerDetails'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
-// Luxury brand fallback loading screen with traditional Mongolian Ulzii motif
+// Shown for a moment while a page is being loaded
 const PageLoader = () => (
-  <div className="flex min-h-[60vh] w-full items-center justify-center bg-brand-paper">
-    <div className="flex flex-col items-center gap-4">
-      <div className="relative flex items-center justify-center">
-        <div className="absolute -inset-4 rounded-full bg-brand-gold/15 animate-ping" />
-        <div className="absolute -inset-2 rounded-full bg-brand-gold/20 animate-pulse" />
-        <UlziiSymbol className="w-12 h-12 text-brand-gold relative z-10 animate-pulse" color="#D4AF37" />
-      </div>
-      <span className="text-[15px] font-sans font-semibold text-brand-gold-deep animate-pulse">
-        Mongolian Center Austria
-      </span>
-    </div>
+  <div role="status" className="on-white flex min-h-screen w-full items-center justify-center">
+    <UlziiSymbol className="h-16 w-16 animate-pulse" />
+    <span className="sr-only">Mongolian Center Austria</span>
   </div>
 );
 
@@ -114,11 +106,11 @@ export default function App() {
       <AuthProvider>
         <Router>
           <SEO />
-          <Toaster position="top-center" richColors />
+          <Toaster position="top-center" theme="dark" toastOptions={{ style: { background: '#000', color: '#fff', border: '2px solid #fff', borderRadius: 0, fontFamily: 'inherit', fontSize: '1.0625rem' } }} />
           <AnalyticsTracker />
           <CookieConsent />
           <CarpetIntro />
-          <div className="min-h-screen flex flex-col selection:bg-brand-indigo/20 selection:text-brand-indigo">
+          <div className="min-h-screen flex flex-col">
             <ScrollToTop />
             <ReturnAfterSignIn />
             <Navbar />

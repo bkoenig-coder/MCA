@@ -796,7 +796,7 @@ const resources = {
       hero: {
         tag: 'Wien • Österreich',
         title: 'Das Mongolische Kultur- &',
-        titleItalic: 'Gemeinschaftszentrum in Wien',
+        titleItalic: 'Gemeinschafts\u00ADzentrum in Wien',
         subtitle: 'Willkommen auf der offiziellen Plattform des Mongolischen Zentrums in Österreich. Wir sind ein gemeinnütziger Verein mit dem Ziel, unser kulturelles Erbe zu bewahren und starke Gemeinschaftsbindungen in Österreich zu fördern. Über diese Website können Sie mehr über unsere Initiativen erfahren, sich über kommende Veranstaltungen informieren und die Entwicklung unseres Projekts verfolgen.',
         ctaEvents: 'Veranstaltungen',
         ctaImpact: 'Unsere Mission',
@@ -1118,7 +1118,7 @@ const resources = {
           desc: 'Das möchten wir voranbringen.',
           preservation: 'Kultur und Sprache',
           preservationDesc: 'Wir möchten mongolische Kunst, Musik und Sprache in Europa lebendig halten.',
-          bridge: 'Wirtschaftskontakte',
+          bridge: 'Wirtschafts\u00ADkontakte',
           bridgeDesc: 'Wir möchten österreichische und mongolische Unternehmen miteinander in Kontakt bringen.',
           exchange: 'Studium und Austausch',
           exchangeDesc: 'Wir möchten, dass Studierende und Universitäten beider Länder mehr zusammenarbeiten.'
@@ -1547,7 +1547,7 @@ const resources = {
       hero: {
         tag: 'Вена • Австри',
         title: 'Вена дахь Монгол соёл,',
-        titleItalic: 'олон нийтийн төв',
+        titleItalic: 'олон\u00A0нийтийн төв',
         subtitle: 'Австри дахь Монголын Төвийн албан ёсны платформд тавтай морилно уу. Бид соёлын өвөө хадгалан хамгаалах, Австри дахь монгол хамт олны холбоо, эв нэгдлийг бэхжүүлэх зорилготой төрийн бус байгууллага юм. Энэ вэбсайтаар дамжуулан та манай санаачилгуудтай танилцаж, удахгүй болох арга хэмжээний мэдээлэл авч, төслийн хөгжлийг дагаж болно.',
         ctaEvents: 'Арга хэмжээнүүд',
         ctaImpact: 'Бидний зорилго',

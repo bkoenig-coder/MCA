@@ -1,12 +1,14 @@
-import { useParams, Link } from 'react-router-dom';
-import { motion } from 'motion/react';
-import { ArrowLeft, Check, Mail } from 'lucide-react';
+import { Link, useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { Mail } from 'lucide-react';
 import margadPic from '../assets/media/margadpic.jpg';
 import berniPic from '../assets/media/bernipic.jpg';
 import chinggisPic from '../assets/media/chinggiskhan1.png';
+import { cn } from '../lib/utils';
+import { DetailTop, Missing, Paragraphs } from '../components/DetailParts';
+import { BUTTON_MAIN, Part } from '../components/PageParts';
+import SectionHeading from '../components/SectionHeading';
 import SEO from '../components/SEO';
-import { BackLink, BUTTON_BLUE, PAGE_TOP, PHONE_LIST } from '../components/PageParts';
-import { useTranslation } from 'react-i18next';
 
 export default function MemberDetails() {
   const { id } = useParams<{ id: string }>();
@@ -41,68 +43,45 @@ export default function MemberDetails() {
 
   const member = members.find(m => m.id === id);
 
-  if (!member) {
-    return (
-      <div className={`${PAGE_TOP} pb-24 min-h-[60vh] flex flex-col items-center justify-center bg-white px-6`}>
-        <h1 className="text-3xl font-serif text-brand-ink mb-6">{t('pagesMisc.team.notFound')}</h1>
-        <Link to="/about" className="flex items-center gap-2 text-brand-gold-deep hover:text-brand-ink transition-colors font-sans text-[15px] font-semibold">
-          <ArrowLeft size={16} /> {t('pagesMisc.team.back')}
-        </Link>
-      </div>
-    );
-  }
+  if (!member) return <Missing text={t('pagesMisc.team.notFound')} to="/about" back={t('pagesMisc.team.back')} />;
 
   return (
-    <div className={`${PAGE_TOP} bg-white min-h-screen`}>
+    <>
       <SEO title={member.name} />
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <BackLink to="/about">{t('pagesMisc.team.back')}</BackLink>
+      <DetailTop
+        to="/about"
+        back={t('pagesMisc.team.back')}
+        picture={<img src={member.image} alt={member.name} className="bw aspect-[4/5] w-full object-cover object-top sm:max-w-[27rem] lg:ml-auto" />}
+      >
+        <h1 className="title-1 [overflow-wrap:anywhere]">{member.name}</h1>
+        <p className="mt-3 text-lg font-semibold md:mt-5 md:text-xl">{member.role}</p>
+        <a href="mailto:info@mongoliancenter.org" className={cn(BUTTON_MAIN, 'mt-7 md:mt-10')}><Mail size={21} aria-hidden="true" /> {t('siteUi.team.write')}</a>
+      </DetailTop>
 
-        <div className="grid items-start gap-7 md:grid-cols-12 md:gap-12 lg:gap-20">
-          <motion.img
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            src={member.image}
-            alt={member.name}
-            className="-mx-5 aspect-[4/5] w-[calc(100%+2.5rem)] max-w-none bg-slate-200 object-cover object-top sm:mx-0 sm:w-full sm:max-w-sm sm:rounded-2xl md:col-span-5 md:max-w-none"
-          />
-
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }} className="md:col-span-7 md:pt-4">
-            <h1 className="text-[2.4rem] leading-[1.06] text-brand-ink md:text-5xl lg:text-6xl">{member.name}</h1>
-            <p className="mt-2 text-[17px] font-semibold text-brand-gold-deep md:mt-3 md:text-lg">{member.role}</p>
-            <p className="mt-4 max-w-2xl whitespace-pre-line text-[17px] leading-relaxed text-slate-700 md:mt-7 md:text-xl">{member.bio}</p>
-
-            <h2 className="mt-8 text-2xl leading-tight text-brand-ink md:mt-10 md:text-3xl">{t('pagesMisc.team.coreFocus')}</h2>
-            <ul className="mt-4 border-b border-brand-ink/15">
-              {member.skills.map((skill) => (
-                <li key={skill} className="flex items-start gap-3.5 border-t border-brand-ink/15 py-3 text-[17px] text-slate-800">
-                  <Check size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-gold-deep" /> {skill}
-                </li>
-              ))}
+      <Part>
+        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <Paragraphs text={member.bio} />
+          <div>
+            <h2 className="text-[1.9rem] md:text-[2.2rem]">{t('pagesMisc.team.coreFocus')}</h2>
+            <ul className="mt-5 border-b-2 border-fg">
+              {member.skills.map((skill) => <li key={skill} className="border-t-2 border-fg py-3.5 text-lg font-semibold leading-snug">{skill}</li>)}
             </ul>
-
-            <a href="mailto:info@mongoliancenter.org" className={`${BUTTON_BLUE} mt-7 w-full sm:w-auto`}>
-              <Mail size={19} aria-hidden="true" /> {t('siteUi.team.write')}
-            </a>
-          </motion.div>
+          </div>
         </div>
 
-        <section className="mt-12 border-slate-200 pb-14 sm:border-t sm:py-12 md:mt-16 md:py-16">
-          <h2 className="mb-4 text-[1.75rem] leading-tight text-brand-ink sm:mb-8 md:text-3xl">{t('siteUi.team.others')}</h2>
-          <div className={`${PHONE_LIST} sm:grid-cols-2 sm:gap-5`}>
-            {members.filter((other) => other.id !== member.id).map((other) => (
-              <Link key={other.id} to={`/team/${other.id}`} className="group flex items-center gap-4 py-4 sm:gap-5 sm:rounded-2xl sm:border sm:border-slate-200 sm:p-4 sm:transition-all sm:duration-300 sm:hover:border-brand-blue/40 sm:hover:shadow-lg">
-                <img src={other.image} alt="" loading="lazy" className="h-24 w-20 shrink-0 rounded-xl bg-slate-100 object-cover object-top" />
-                <span>
-                  <span className="block font-serif text-[1.45rem] font-semibold leading-tight text-brand-ink group-hover:text-brand-blue transition-colors">{other.name}</span>
-                  <span className="mt-1 block text-[15px] font-semibold text-brand-gold-deep">{other.role}</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      </div>
-    </div>
+        <SectionHeading title={t('siteUi.team.others')} small className="mb-6 mt-16 md:mb-10 md:mt-28" />
+        <div className="grid gap-5 sm:grid-cols-2">
+          {members.filter((other) => other.id !== member.id).map((other) => (
+            <Link key={other.id} to={`/team/${other.id}`} className="group flex items-center gap-4 bg-black text-white sm:gap-7">
+              <img src={other.image} alt="" loading="lazy" className="bw h-36 w-28 shrink-0 object-cover object-top sm:h-52 sm:w-40" />
+              <span className="min-w-0 py-4 pr-4">
+                <span className="block font-head text-[1.45rem] font-semibold leading-tight underline-offset-4 group-hover:underline md:text-[1.9rem]">{other.name}</span>
+                <span className="mt-1.5 block leading-snug">{other.role}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </Part>
+    </>
   );
 }

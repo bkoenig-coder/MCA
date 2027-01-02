@@ -1,100 +1,27 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, ExternalLink, X } from 'lucide-react';
-import SectionHeading from './SectionHeading';
-import PhotoCredits, { Credit } from './PhotoCredits';
-import { PHOTOS, photoSrc } from './photos';
+import { ExternalLink, X } from 'lucide-react';
+import { useWindow } from '../../lib/useWindow';
+import { cn } from '../../lib/utils';
+import { BUTTON_MAIN, PART, tab, TABS, TEXT_LINK, WRAP } from '../PageParts';
 import { SitePhoto } from '../Photo';
-import { PILLS } from '../PageParts';
-import { TRADITIONS, Tradition, TraditionCategory } from './traditions';
+import { PhotoCredit } from '../PhotoCredit';
+import { isLarge, ON_PHOTO, places, WALL, wallSizes, ZOOM } from '../PictureWall';
+import SectionHeading from '../SectionHeading';
+import PhotoCredits from './PhotoCredits';
+import { TRADITIONS, type Tradition, type TraditionCategory } from './traditions';
 
 const CATEGORIES: ('all' | TraditionCategory)[] = ['all', 'music', 'feast', 'craft', 'steppe'];
-/** One wide card and two rows of three; the rest opens with the button. */
+/** Two groups of the wall; the rest opens with the button. */
 const FIRST_SHOWN = 7;
 
-function Picture({ id, className = '' }: { id: string; className?: string }) {
-  return (
-    <div className={`overflow-hidden bg-brand-indigo ${className}`}>
-      <SitePhoto src={photoSrc(id)} alt="" style={{ objectPosition: PHOTOS[id].focus ?? '50% 35%' }} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-    </div>
-  );
-}
-
-function Meta({ tradition }: { tradition: Tradition }) {
-  const { t } = useTranslation();
-  return (
-    <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
-      <span>{t('heritagePage.trad.year', { year: tradition.year })}</span>
-      {tradition.urgent && (
-        <span className="inline-flex items-center gap-1.5 font-medium text-[#A32018]">
-          <i aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#C8102E]" />
-          {t('heritagePage.trad.urgent')}
-        </span>
-      )}
-    </span>
-  );
-}
-
-function Card({ tradition, wide, onOpen }: { tradition: Tradition; wide: boolean; onOpen: () => void }) {
-  const { t } = useTranslation();
-  return (
-    <button
-      type="button"
-      onClick={onOpen}
-      aria-haspopup="dialog"
-      className={`group relative overflow-hidden rounded-xl bg-white text-left transition-shadow duration-300 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-blue sm:flex sm:flex-col sm:rounded-2xl sm:border sm:border-slate-200 sm:hover:shadow-[0_24px_50px_-24px_rgba(10,17,40,0.45)] ${
-        wide ? 'col-span-2 lg:col-span-3 lg:flex-row' : ''
-      }`}
-    >
-      <Picture id={tradition.id} className={wide ? 'aspect-[16/10] sm:aspect-[2/1] lg:aspect-auto lg:w-3/5 lg:h-[380px]' : 'aspect-square w-full sm:aspect-[16/10]'} />
-      {/* phones: the name on the photo; the text opens with a tap */}
-      <span className={`max-sm:absolute max-sm:inset-x-0 max-sm:bottom-0 max-sm:bg-gradient-to-t max-sm:from-[#04142F]/95 max-sm:via-[#04142F]/70 max-sm:to-transparent max-sm:px-3.5 max-sm:pb-3 max-sm:pt-14 sm:flex sm:flex-1 sm:flex-col ${wide ? 'sm:p-6 md:p-10 lg:justify-center' : 'sm:p-6'}`}>
-        <span className="mb-1.5 text-[15px] font-semibold text-brand-gold-deep max-sm:hidden">{t(`heritagePage.trad.cat.${tradition.category}`)}</span>
-        <span role="heading" aria-level={3} className={`block font-serif font-semibold text-white transition-colors sm:text-brand-ink sm:group-hover:text-brand-blue ${wide ? 'text-[1.75rem] leading-[1.1] sm:text-4xl md:text-5xl' : 'text-[1.3rem] leading-[1.12] sm:text-[1.65rem]'}`}>
-          {t(`heritagePage.trad.items.${tradition.id}.name`)}
-        </span>
-        <span className={`mt-3 leading-relaxed text-slate-700 max-sm:hidden ${wide ? 'text-base md:text-lg' : 'text-base'}`}>{t(`heritagePage.trad.items.${tradition.id}.text`)}</span>
-        <span className={`flex items-center justify-between gap-4 pt-5 max-sm:hidden ${wide ? '' : 'mt-auto'}`}>
-          <Meta tradition={tradition} />
-          <ArrowRight size={18} aria-hidden="true" className="shrink-0 text-brand-blue transition-transform duration-300 group-hover:translate-x-1" />
-        </span>
-      </span>
-    </button>
-  );
-}
-
+/** The full story of one tradition: the photo beside the text, on phones above it. */
 function Details({ tradition, onClose }: { tradition: Tradition; onClose: () => void }) {
   const { t } = useTranslation();
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const panel = useWindow(true, onClose);
   const text = (field: string) => t(`heritagePage.trad.items.${tradition.id}.${field}`);
   const name = text('name');
-
-  useEffect(() => {
-    const before = document.activeElement as HTMLElement | null;
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key !== 'Tab') return;
-      // Keep the keyboard inside the window while it is open
-      const items = panelRef.current?.querySelectorAll<HTMLElement>('a[href], button');
-      if (!items?.length) return;
-      const edge = e.shiftKey ? items[0] : items[items.length - 1];
-      if (document.activeElement === edge) {
-        e.preventDefault();
-        (e.shiftKey ? items[items.length - 1] : items[0]).focus();
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = overflow;
-      before?.focus?.();
-    };
-  }, [onClose]);
 
   return (
     <motion.div
@@ -103,10 +30,10 @@ function Details({ tradition, onClose }: { tradition: Tradition; onClose: () => 
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
       onClick={onClose}
-      className="fixed inset-0 z-[200] bg-brand-ink/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-6"
+      className="fixed inset-0 z-[200] flex items-end justify-center bg-black/85 sm:items-center sm:p-8"
     >
       <motion.div
-        ref={panelRef}
+        ref={panel}
         role="dialog"
         aria-modal="true"
         aria-label={name}
@@ -115,39 +42,30 @@ function Details({ tradition, onClose }: { tradition: Tradition; onClose: () => 
         exit={{ y: 30 }}
         transition={{ duration: 0.2, ease: 'easeOut' }}
         onClick={(e) => e.stopPropagation()}
-        className="relative bg-white w-full max-w-2xl max-h-[92dvh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col"
+        className="on-white relative flex max-h-[94dvh] w-full max-w-[80rem] flex-col overflow-hidden"
       >
-        <button ref={closeRef} type="button" onClick={onClose} aria-label={t('heritagePage.modal.close')} className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-white text-brand-ink shadow-lg flex items-center justify-center hover:bg-brand-sand transition-colors">
-          <X size={22} />
+        <button type="button" onClick={onClose} aria-label={t('heritagePage.modal.close')} className="absolute right-0 top-0 z-10 flex h-[3.4rem] w-[3.4rem] items-center justify-center bg-black text-white transition-colors hover:bg-white hover:text-black">
+          <X size={27} />
         </button>
-        <div className="overflow-y-auto">
-          <div className="relative">
-            <Picture id={tradition.id} className="h-56 sm:h-80 w-full" />
-            <span className="absolute bottom-2 right-2 max-w-[calc(100%-1rem)] text-xs text-white bg-black/65 px-2.5 py-1 rounded">
-              <Credit id={tradition.id} />
-            </span>
+        <div className="overflow-y-auto overscroll-contain lg:grid lg:min-h-[40rem] lg:grid-cols-2">
+          <div className="relative h-[17rem] bg-black sm:h-[26rem] lg:h-auto">
+            <SitePhoto id={tradition.id} sizes="(max-width: 1023px) 100vw, 640px" className="absolute inset-0 h-full w-full" />
+            <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-[1.15rem] pb-3 pt-14 text-xs text-white sm:px-8"><PhotoCredit id={tradition.id} /></p>
           </div>
-          <div className="p-6 sm:p-9">
-            <p className="text-base font-medium text-brand-gold-deep mb-1.5">{t(`heritagePage.trad.cat.${tradition.category}`)}</p>
-            <h3 className="text-3xl sm:text-4xl font-serif text-brand-ink leading-tight">{name}</h3>
-            <p className="mt-4 text-lg text-slate-700 leading-relaxed">{text('text')}</p>
-            <p className="mt-4 text-base text-slate-600 leading-relaxed">{text('more')}</p>
+          <div className="px-[1.15rem] pb-9 pt-7 sm:p-10 lg:px-14 lg:py-16">
+            <p className="font-semibold">{t(`heritagePage.trad.cat.${tradition.category}`)}</p>
+            <h3 className="title-3 long-words mt-2 uppercase">{name}</h3>
+            <p className="mt-5 text-pretty md:text-xl">{text('text')}</p>
+            <p className="mt-4 text-pretty text-fg/85">{text('more')}</p>
             {tradition.facts && (
-              <ul className="mt-5 space-y-2.5">
-                {['f1', 'f2'].map((field) => (
-                  <li key={field} className="flex gap-3 text-base text-slate-600 leading-relaxed">
-                    <i aria-hidden="true" className="mt-2.5 w-1.5 h-1.5 rotate-45 bg-brand-gold shrink-0" />
-                    {text(field)}
-                  </li>
-                ))}
+              <ul className="mt-6 border-b border-fg/35">
+                {['f1', 'f2'].map((field) => <li key={field} className="border-t border-fg/35 py-3">{text(field)}</li>)}
               </ul>
             )}
-            <div className="mt-7 pt-5 border-t border-slate-200 text-sm text-slate-600 flex flex-col gap-2">
-              <span>{t(tradition.urgent ? 'heritagePage.trad.listUsl' : 'heritagePage.trad.listRl', { year: tradition.year })}</span>
-              <a href={`https://ich.unesco.org/en/${tradition.unesco}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-brand-blue hover:underline self-start">
-                {t('heritagePage.trad.official')} <ExternalLink size={14} aria-hidden="true" />
-              </a>
-            </div>
+            <p className="mt-6 text-sm">{t(tradition.urgent ? 'heritagePage.trad.listUsl' : 'heritagePage.trad.listRl', { year: tradition.year })}</p>
+            <a href={`https://ich.unesco.org/en/${tradition.unesco}`} target="_blank" rel="noopener noreferrer" className={cn(TEXT_LINK, 'mt-1 inline-flex min-h-11 items-center gap-2')}>
+              {t('heritagePage.trad.official')} <ExternalLink size={17} aria-hidden="true" />
+            </a>
           </div>
         </div>
       </motion.div>
@@ -155,7 +73,7 @@ function Details({ tradition, onClose }: { tradition: Tradition; onClose: () => 
   );
 }
 
-/** All of Mongolia's traditions on UNESCO's lists, as cards that open with the full story. */
+/** All of Mongolia's traditions on UNESCO's lists, as a wall of photos. Each one opens the full story. */
 export default function Traditions() {
   const { t } = useTranslation();
   const [category, setCategory] = useState<'all' | TraditionCategory>('all');
@@ -164,42 +82,40 @@ export default function Traditions() {
 
   const matching = TRADITIONS.filter((x) => category === 'all' || x.category === category);
   const shown = category === 'all' && !showAll ? matching.slice(0, FIRST_SHOWN) : matching;
-  // With one card too many for rows of three, the first card takes a whole row
-  const firstIsWide = shown.length % 3 === 1;
+  const place = places(shown.length);
 
   return (
-    <section id="traditions" className="scroll-mt-20 bg-[#FBF6EA] py-12 sm:scroll-mt-36 md:py-24">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+    <section id="traditions" className={cn('on-black scroll-mt-16', PART, 'md:pb-14')}>
+      <div className={WRAP}>
         <SectionHeading title={t('heritagePage.trad.title')} intro={t('heritagePage.trad.intro')} />
-
-        <div role="group" aria-label={t('heritagePage.trad.filter')} className={`${PILLS} my-6 md:my-8`}>
+        <div role="group" aria-label={t('heritagePage.trad.filter')} className={cn(TABS, 'mb-6 mt-6 md:mb-9 md:mt-10')}>
           {CATEGORIES.map((c) => (
-            <button
-              key={c}
-              type="button"
-              aria-pressed={category === c}
-              onClick={() => setCategory(c)}
-              className={`min-h-11 shrink-0 whitespace-nowrap rounded-full border px-4 text-[15px] font-semibold transition-colors ${
-                category === c ? 'bg-brand-indigo border-brand-indigo text-white' : 'bg-white border-slate-300 text-slate-700 hover:border-brand-indigo'
-              }`}
-            >
-              {t(`heritagePage.trad.cat.${c}`)}
+            <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={tab(category === c)}>{t(`heritagePage.trad.cat.${c}`)}</button>
+          ))}
+        </div>
+      </div>
+
+      <div className={WALL}>
+        {shown.map((x, i) => {
+          const large = isLarge(place[i]);
+          const wide = place[i].includes('col-span-2');
+          return (
+            <button key={x.id} type="button" onClick={() => setSelected(x)} aria-haspopup="dialog" className={cn('group relative block overflow-hidden text-left', place[i])}>
+              <SitePhoto id={x.id} sizes={wallSizes(large)} className={ZOOM} />
+              <span className={cn(ON_PHOTO, 'block px-3.5 pb-3 pt-16 md:px-6 md:pb-5', large ? 'text-[1.7rem] md:text-[2.5rem]' : 'text-[1.25rem] md:text-[1.6rem]')}>
+                <span role="heading" aria-level={3} className="long-words block max-sm:line-clamp-3">{t(`heritagePage.trad.items.${x.id}.name`)}</span>
+                <span className={cn('mt-1 block font-sans text-sm font-normal leading-snug md:text-base', !wide && 'max-sm:hidden')}>
+                  {t('heritagePage.trad.year', { year: x.year })}{x.urgent && ` · ${t('heritagePage.trad.urgent')}`}
+                </span>
+              </span>
             </button>
-          ))}
-        </div>
+          );
+        })}
+      </div>
 
-        <div className="grid grid-cols-2 gap-2.5 sm:gap-5 md:gap-6 lg:grid-cols-3">
-          {shown.map((x, i) => (
-            <Card key={x.id} tradition={x} wide={firstIsWide && i === 0} onOpen={() => setSelected(x)} />
-          ))}
-        </div>
-
+      <div className={cn(WRAP, 'mt-8 md:mt-12')}>
         {shown.length < matching.length && (
-          <div className="mt-6 text-center md:mt-10">
-            <button type="button" onClick={() => setShowAll(true)} className="min-h-[3.25rem] w-full rounded-lg bg-brand-indigo px-8 text-[17px] font-semibold text-white transition-colors hover:bg-brand-blue sm:w-auto">
-              {t('heritagePage.trad.showAll', { count: matching.length })}
-            </button>
-          </div>
+          <button type="button" onClick={() => setShowAll(true)} className={cn(BUTTON_MAIN, 'mb-6 max-sm:w-full')}>{t('heritagePage.trad.showAll', { count: matching.length })}</button>
         )}
         <PhotoCredits />
       </div>

@@ -20,6 +20,7 @@ import ContentList, { langState } from '../components/admin/ContentList';
 import { renderInline } from '../lib/renderInline';
 import AdminCareers from '../components/AdminCareers';
 import { autoTranslateRecord } from '../services/translationService';
+import { BUTTON_LINE, BUTTON_MAIN, PAGE_TOP, WRAP } from '../components/PageParts';
 
 // Curated High-Resolution Media Library Presets for Instant 1-Click Selection
 const CURATED_MEDIA_PRESETS = [
@@ -124,28 +125,28 @@ function MultiPhotoUploader({
   const images = parseGalleryImages(galleryImages);
 
   return (
-    <div className="space-y-3 p-4 bg-white rounded-2xl border border-slate-200 shadow-xs">
+    <div className="space-y-3 p-4 bg-white border border-neutral-300">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <label className="text-[10px] font-bold uppercase tracking-widest text-slate-700 block">
+          <label className="text-[13px] font-bold text-neutral-800 block">
             {label}
           </label>
-          <span className="text-[11px] text-slate-500 font-light">
+          <span className="text-sm text-neutral-700">
             Attach high-res photos, field documentation, or event plates.
           </span>
         </div>
         {images.length > 0 && (
-          <span className="text-[11px] bg-amber-100 text-amber-950 font-bold px-2.5 py-0.5 rounded-full border border-amber-300">
-            📸 {images.length} photo{images.length === 1 ? '' : 's'}
+          <span className="text-sm bg-neutral-100 text-black font-bold px-2.5 py-0.5 border border-black">
+            {images.length} photo{images.length === 1 ? '' : 's'}
           </span>
         )}
       </div>
 
       {/* Action Buttons: Device Upload + Presets + Raw Textarea Toggle */}
       <div className="flex flex-wrap items-center gap-2 pt-0.5">
-        <label className="flex items-center gap-1.5 px-3.5 py-2 bg-[#0A1128] hover:bg-slate-800 text-white rounded-xl text-xs font-bold uppercase tracking-wider cursor-pointer shadow-xs transition-all">
-          <Upload size={13} className={isUploading ? "animate-bounce text-brand-gold" : "text-brand-gold"} />
-          <span>{isUploading ? 'Processing & Adding...' : '📁 Upload Photos from Device'}</span>
+        <label className="flex items-center gap-1.5 px-3.5 py-2 bg-black hover:bg-black text-white text-sm font-bold cursor-pointer transition-all">
+          <Upload size={13} className={isUploading ? "animate-bounce" : ""} />
+          <span>{isUploading ? 'Processing & Adding...' : 'Upload Photos from Device'}</span>
           <input
             type="file"
             multiple
@@ -159,16 +160,16 @@ function MultiPhotoUploader({
         <button
           type="button"
           onClick={onOpenPresets}
-          className="flex items-center gap-1.5 px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
+          className="flex items-center gap-1.5 px-3.5 py-2 bg-neutral-100 hover:bg-neutral-200 text-black border border-black text-sm font-bold transition-all cursor-pointer"
         >
-          <ImageIcon size={13} className="text-amber-800" />
-          <span>📸 Curated Presets</span>
+          <ImageIcon size={13} className="text-black" />
+          <span>Curated Presets</span>
         </button>
 
         <button
           type="button"
           onClick={onToggleRaw}
-          className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ml-auto"
+          className="flex items-center gap-1.5 px-3 py-2 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-sm font-bold transition-all cursor-pointer ml-auto"
           title="Toggle direct text editor for URLs"
         >
           <SlidersHorizontal size={12} />
@@ -179,20 +180,20 @@ function MultiPhotoUploader({
       {/* Quick Single URL Input */}
       <div className="flex items-center gap-2 pt-0.5">
         <div className="relative flex-1">
-          <Link2 size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Link2 size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-600" />
           <input
             type="url"
             value={singleUrlInput}
             onChange={e => onSingleUrlChange(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); onAddSingleUrl(); } }}
             placeholder="Or paste an image URL (https://...) and press Add..."
-            className="w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 focus:bg-white focus:ring-2 focus:ring-brand-gold/20"
+            className="w-full pl-8 pr-3 py-2 bg-neutral-100 border border-neutral-500 text-sm text-black focus:bg-white focus:ring-2 focus:ring-black/40"
           />
         </div>
         <button
           type="button"
           onClick={onAddSingleUrl}
-          className="px-4 py-2 bg-slate-800 hover:bg-black text-white text-xs font-bold rounded-xl uppercase tracking-wider cursor-pointer"
+          className="px-4 py-2 bg-black hover:bg-black text-white text-sm font-bold cursor-pointer"
         >
           <Plus size={13} className="inline mr-1" /> Add
         </button>
@@ -201,7 +202,7 @@ function MultiPhotoUploader({
       {/* Direct Raw Textarea (Collapsible) */}
       {showRaw && (
         <div className="pt-2">
-          <label className="text-[9px] font-mono text-slate-500 uppercase block mb-1">
+          <label className="text-[13px] tabular-nums text-neutral-700 block mb-1">
             Direct URLs (one per line or separated by commas):
           </label>
           <textarea
@@ -209,41 +210,41 @@ function MultiPhotoUploader({
             value={galleryImages}
             onChange={e => onRawChange(e.target.value)}
             placeholder="https://images.unsplash.com/photo-1...\nhttps://images.unsplash.com/photo-2..."
-            className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono text-slate-900 focus:bg-white focus:ring-2 focus:ring-brand-gold/20"
+            className="w-full bg-neutral-100 border border-neutral-500 px-3 py-2 text-sm tabular-nums text-black focus:bg-white focus:ring-2 focus:ring-black/40"
           />
         </div>
       )}
 
       {/* Interactive Thumbnail Previews */}
       {images.length > 0 ? (
-        <div className="pt-2 border-t border-slate-200">
+        <div className="pt-2 border-t border-neutral-300">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[10px] uppercase font-mono font-bold text-slate-500">
+            <span className="text-[13px] tabular-nums font-bold text-neutral-700">
               Attached Photo Previews:
             </span>
             <button
               type="button"
               onClick={onClearAll}
-              className="text-[10px] text-red-600 hover:text-red-700 font-bold uppercase tracking-wider cursor-pointer"
+              className="text-[13px] text-red-700 hover:text-red-700 font-bold cursor-pointer"
             >
               Clear All Photos
             </button>
           </div>
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5 max-h-56 overflow-y-auto p-1.5 bg-slate-50 rounded-xl border border-slate-200">
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5 max-h-56 overflow-y-auto p-1.5 bg-neutral-100 border border-neutral-300">
             {images.map((url, idx) => (
-              <div key={idx} className="aspect-square rounded-xl overflow-hidden border border-slate-300 bg-slate-900 shadow-xs relative group">
+              <div key={idx} className="aspect-square overflow-hidden border border-neutral-500 bg-black relative group">
                 <img src={url} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                   <button
                     type="button"
                     onClick={() => onRemovePhoto(idx)}
-                    className="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center text-xs hover:bg-red-700 shadow-sm cursor-pointer"
+                    className="w-6 h-6 bg-red-700 text-white rounded-full flex items-center justify-center text-sm hover:bg-red-700 cursor-pointer"
                     title="Remove photo"
                   >
                     <X size={12} />
                   </button>
                 </div>
-                <span className="absolute bottom-1 left-1 bg-black/80 text-[9px] text-white px-1.5 py-0.5 rounded-md font-mono font-bold">
+                <span className="absolute bottom-1 left-1 bg-black/80 text-[13px] text-white px-1.5 py-0.5 tabular-nums font-bold">
                   #{idx + 1}
                 </span>
               </div>
@@ -251,10 +252,10 @@ function MultiPhotoUploader({
           </div>
         </div>
       ) : (
-        <div className="py-4 text-center border border-dashed border-slate-300 rounded-xl bg-slate-50 text-slate-500">
-          <ImageIcon size={22} className="mx-auto mb-1 text-slate-400" />
-          <p className="text-xs font-medium">No extra gallery photos attached yet</p>
-          <p className="text-[10px] text-slate-400">Click "Upload Photos from Device" or paste a URL above</p>
+        <div className="py-4 text-center border border-dashed border-neutral-500 bg-neutral-100 text-neutral-700">
+          <ImageIcon size={22} className="mx-auto mb-1 text-neutral-600" />
+          <p className="text-sm font-medium">No extra gallery photos attached yet</p>
+          <p className="text-[13px] text-neutral-600">Click "Upload Photos from Device" or paste a URL above</p>
         </div>
       )}
     </div>
@@ -575,7 +576,7 @@ export default function AdminDashboard() {
         titleTr: prev.titleTr || translated.titleTr || srcTitle,
         contentTr: prev.contentTr || translated.contentTr || srcContent
       }));
-      toast.success('✨ All article translations generated!');
+      toast.success('All article translations generated!');
     } catch (err) {
       toast.error('Auto-translation failed');
     } finally {
@@ -617,7 +618,7 @@ export default function AdminDashboard() {
         descriptionTr: prev.descriptionTr || translated.descriptionTr || srcDesc,
         artistTr: prev.artistTr || translated.artistTr || srcArtist
       }));
-      toast.success('✨ All artwork translations generated!');
+      toast.success('All artwork translations generated!');
     } catch (err) {
       toast.error('Auto-translation failed');
     } finally {
@@ -1297,56 +1298,33 @@ export default function AdminDashboard() {
 
   if (!isEditor) {
     return (
-      <div className="pt-[140px] md:pt-[152px] min-h-screen bg-brand-paper flex items-center justify-center p-6 text-center">
-        <div className="max-w-md bg-white p-10 rounded-[32px] border border-brand-ink/10 shadow-lg">
-          <Shield size={48} className="text-brand-gold mx-auto mb-4" />
-          <h2 className="text-2xl font-serif mb-2">Restricted Access</h2>
-          <p className="text-sm text-brand-ink/60 mb-6 font-light">
-            You must be an administrator or editor to access the MCA management studio.
-          </p>
-          <Link to="/" className="inline-block px-6 py-3 bg-brand-ink text-white rounded-xl text-xs uppercase tracking-wider font-bold">
-            Return to Home
-          </Link>
+      <div className={cn('on-black flex min-h-screen items-center', PAGE_TOP)}>
+        <div className={cn(WRAP, 'pb-16')}>
+          <h1 className="title-2">Restricted Access</h1>
+          <p className="mt-4 max-w-[34em] md:text-xl">You must be an administrator or editor to access the MCA management studio.</p>
+          <Link to="/" className={cn(BUTTON_MAIN, 'mt-8')}>Return to Home</Link>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="pt-[140px] md:pt-[152px] min-h-screen bg-[#FAF8F5] text-slate-900 selection:bg-brand-gold/30 selection:text-slate-900 font-sans pb-24">
-      <div className="max-w-7xl mx-auto px-6">
-        
-        {/* Header */}
-        <div className="mb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-          <div>
-            <p className="text-xs uppercase tracking-[0.16em] font-semibold text-brand-gold mb-1">Admin</p>
-            <h1 className="text-3xl sm:text-4xl font-serif text-slate-900">Manage the website</h1>
-            <p className="mt-1 text-sm text-slate-500">Publish news and events, add photos, and look after members.</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              onClick={() => openPostStudio()}
-              className="flex items-center gap-2 px-5 py-2.5 bg-[#0A1128] text-white rounded-xl hover:bg-brand-gold hover:text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
-            >
-              <FileText size={16} /> Write an article
-            </button>
-            <button
-              onClick={() => openEventStudio()}
-              className="flex items-center gap-2 px-5 py-2.5 bg-white text-slate-800 border border-slate-300 rounded-xl hover:border-brand-gold hover:text-brand-gold font-semibold text-sm transition-colors cursor-pointer"
-            >
-              <Calendar size={16} /> New event
-            </button>
-            <button
-              onClick={() => openGalleryStudio()}
-              className="flex items-center gap-2 px-5 py-2.5 bg-white text-slate-800 border border-slate-300 rounded-xl hover:border-brand-gold hover:text-brand-gold font-semibold text-sm transition-colors cursor-pointer"
-            >
-              <ImageIcon size={16} /> Add a photo
-            </button>
+    <div className="min-h-screen bg-neutral-100 pb-24 text-black">
+      <div className={cn('on-black', PAGE_TOP)}>
+        <div className="mx-auto max-w-7xl px-5 pb-8 md:px-6 md:pb-10">
+          <h1 className="title-3 uppercase">Manage the website</h1>
+          <p className="mt-2 text-fg/85">Publish news and events, add photos, and look after members.</p>
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            <button type="button" onClick={() => openPostStudio()} className={BUTTON_MAIN}><FileText size={20} aria-hidden="true" /> Write an article</button>
+            <button type="button" onClick={() => openEventStudio()} className={BUTTON_LINE}><Calendar size={20} aria-hidden="true" /> New event</button>
+            <button type="button" onClick={() => openGalleryStudio()} className={BUTTON_LINE}><ImageIcon size={20} aria-hidden="true" /> Add a photo</button>
           </div>
         </div>
+      </div>
+      <div className="max-w-7xl mx-auto px-5 pt-6 md:px-6">
 
         {/* Tabs */}
-        <div className="mb-8 border-b border-slate-200 overflow-x-auto no-scrollbar">
+        <div className="mb-8 border-b border-neutral-300 overflow-x-auto no-scrollbar">
           <div className="flex gap-1 min-w-max">
             {[
               { id: 'posts', label: 'News', icon: <FileText size={16} />, badge: posts.length },
@@ -1362,16 +1340,16 @@ export default function AdminDashboard() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`relative flex items-center gap-2 px-4 py-3 text-sm font-semibold transition-colors cursor-pointer ${
-                  activeTab === tab.id ? 'text-slate-900' : 'text-slate-500 hover:text-slate-800'
+                className={`relative flex items-center gap-2 px-4 py-3 text-base font-semibold transition-colors cursor-pointer ${
+                  activeTab === tab.id ? 'text-black' : 'text-neutral-700 hover:text-black'
                 }`}
               >
                 {tab.icon}
                 <span>{tab.label}</span>
                 {tab.badge !== null && (
-                  <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${activeTab === tab.id ? 'bg-[#0A1128] text-white' : 'bg-slate-200 text-slate-600'}`}>{tab.badge}</span>
+                  <span className={`px-2 py-0.5 text-sm font-bold ${activeTab === tab.id ? 'bg-black text-white' : 'bg-neutral-200 text-neutral-700'}`}>{tab.badge}</span>
                 )}
-                {activeTab === tab.id && <span className="absolute inset-x-3 -bottom-px h-0.5 bg-brand-gold rounded-full" />}
+                {activeTab === tab.id && <span className="absolute inset-x-3 -bottom-px h-0.5 bg-black" />}
               </button>
             ))}
           </div>
@@ -1391,27 +1369,27 @@ export default function AdminDashboard() {
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {[
-                  { label: 'Total Page Views', value: pageViews.length, icon: <TrendingUp className="text-blue-600" />, color: 'bg-blue-50' },
-                  { label: 'Active Events', value: events.length, icon: <Calendar className="text-amber-600" />, color: 'bg-amber-50' },
-                  { label: 'Event Registrations', value: registrations.length, icon: <Users className="text-purple-600" />, color: 'bg-purple-50' },
-                  { label: 'Community Members', value: users.length, icon: <Shield className="text-emerald-600" />, color: 'bg-emerald-50' },
+                  { label: 'Total Page Views', value: pageViews.length, icon: <TrendingUp />, color: 'bg-neutral-100' },
+                  { label: 'Active Events', value: events.length, icon: <Calendar className="text-black" />, color: 'bg-neutral-100' },
+                  { label: 'Event Registrations', value: registrations.length, icon: <Users />, color: 'bg-neutral-100' },
+                  { label: 'Community Members', value: users.length, icon: <Shield />, color: 'bg-neutral-100' },
                 ].map((stat, i) => (
-                  <div key={i} className="bg-white p-7 rounded-3xl border border-slate-200 shadow-sm">
-                    <div className={`w-12 h-12 ${stat.color} rounded-2xl flex items-center justify-center mb-4`}>
+                  <div key={i} className="bg-white p-7 border border-neutral-300">
+                    <div className={`w-12 h-12 ${stat.color} flex items-center justify-center mb-4`}>
                       {stat.icon}
                     </div>
-                    <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">{stat.label}</p>
-                    <h3 className="text-3xl font-serif font-bold text-slate-900">{stat.value}</h3>
+                    <p className="text-[13px] font-bold text-neutral-700 mb-1">{stat.label}</p>
+                    <h3 className="text-3xl font-head font-bold text-black">{stat.value}</h3>
                   </div>
                 ))}
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <div className="lg:col-span-2 bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+                <div className="lg:col-span-2 bg-white p-8 border border-neutral-300">
                   <div className="flex items-center justify-between mb-8">
-                    <h3 className="text-2xl font-serif text-slate-900">Traffic Activity</h3>
-                    <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">
-                      <div className="w-2.5 h-2.5 rounded-full bg-slate-900" />
+                    <h3 className="text-2xl font-head text-black">Traffic Activity</h3>
+                    <div className="flex items-center gap-2 text-[13px] font-bold text-neutral-700">
+                      <div className="w-2.5 h-2.5 rounded-full bg-black" />
                       Daily Views
                     </div>
                   </div>
@@ -1419,48 +1397,48 @@ export default function AdminDashboard() {
                     {analyticsData.length > 0 ? (
                       <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={analyticsData}>
-                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                          <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#64748b' }} dy={10} />
-                          <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#64748b' }} />
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#d4d4d4" />
+                          <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fontSize: 13, fill: '#525252' }} dy={10} />
+                          <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 13, fill: '#525252' }} />
                           <Tooltip
-                            contentStyle={{ borderRadius: '16px', border: '1px solid #e2e8f0', boxShadow: '0 10px 30px rgba(0,0,0,0.08)', fontSize: '12px', padding: '12px' }}
+                            contentStyle={{ borderRadius: 0, border: '1px solid #d4d4d4', boxShadow: 'none', fontSize: '12px', padding: '12px' }}
                           />
                           <Line
                             type="monotone"
                             dataKey="count"
-                            stroke="#0f172a"
+                            stroke="#000"
                             strokeWidth={3}
-                            dot={{ r: 4, fill: '#0f172a', strokeWidth: 2, stroke: '#fff' }}
+                            dot={{ r: 4, fill: '#000', strokeWidth: 2, stroke: '#fff' }}
                             activeDot={{ r: 6, strokeWidth: 0 }}
                           />
                         </LineChart>
                       </ResponsiveContainer>
                     ) : (
                       <div className="text-center">
-                        <TrendingUp size={40} className="mx-auto text-slate-300 mb-3" />
-                        <p className="text-slate-400 text-sm italic">No traffic recorded yet.</p>
+                        <TrendingUp size={40} className="mx-auto text-neutral-400 mb-3" />
+                        <p className="text-neutral-600 text-base">No traffic recorded yet.</p>
                       </div>
                     )}
                   </div>
                 </div>
 
-                <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
-                  <h3 className="text-2xl font-serif mb-6 text-slate-900">Recent Visits</h3>
+                <div className="bg-white p-8 border border-neutral-300">
+                  <h3 className="text-2xl font-head mb-6 text-black">Recent Visits</h3>
                   <div className="space-y-4">
                     {pageViews.length > 0 ? pageViews.slice(0, 6).map((view, i) => (
-                      <div key={i} className="flex items-start gap-3 pb-4 border-b border-slate-100 last:border-0 last:pb-0">
-                        <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 shrink-0">
+                      <div key={i} className="flex items-start gap-3 pb-4 border-b border-neutral-300 last:border-0 last:pb-0">
+                        <div className="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center text-neutral-700 shrink-0">
                           <ExternalLink size={14} />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-xs font-bold text-slate-900 truncate">{view.page || 'Home'}</p>
-                          <p className="text-[10px] text-slate-500 uppercase tracking-widest mt-0.5">
+                          <p className="text-sm font-bold text-black truncate">{view.page || 'Home'}</p>
+                          <p className="text-[13px] text-neutral-700 mt-0.5">
                             {view.timestamp ? (typeof view.timestamp?.toDate === 'function' ? view.timestamp.toDate() : new Date(view.timestamp)).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Just now'}
                           </p>
                         </div>
                       </div>
                     )) : (
-                      <p className="text-slate-400 text-sm italic text-center py-10">No recent activity.</p>
+                      <p className="text-neutral-600 text-base text-center py-10">No recent activity.</p>
                     )}
                   </div>
                 </div>
@@ -1506,8 +1484,8 @@ export default function AdminDashboard() {
                   href: `/events/${item.id}`,
                   meta: (
                     <>
-                      <span className="flex items-center gap-1"><Clock size={12} className="text-brand-gold" />{item.date} {item.time && `· ${item.time}`}</span>
-                      <span className="flex items-center gap-1"><MapPin size={12} className="text-brand-gold" /><span className="truncate max-w-[220px]">{item.location || 'Vienna'}</span></span>
+                      <span className="flex items-center gap-1"><Clock size={12} />{item.date} {item.time && `· ${item.time}`}</span>
+                      <span className="flex items-center gap-1"><MapPin size={12} /><span className="truncate max-w-[220px]">{item.location || 'Vienna'}</span></span>
                       <span>{item.price > 0 ? `€${(item.price / 100).toFixed(2)}` : 'Free'}</span>
                       <span>{item.registeredCount || 0} registered</span>
                     </>
@@ -1613,27 +1591,27 @@ export default function AdminDashboard() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
-              className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden"
+              className="bg-white border border-neutral-300 overflow-hidden"
             >
-              <div className="p-8 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+              <div className="p-8 border-b border-neutral-300 flex flex-col sm:flex-row justify-between items-center gap-4">
                 <div>
-                  <h3 className="text-2xl font-serif text-slate-900">Event Registrations</h3>
-                  <p className="text-xs text-slate-500 uppercase tracking-widest font-bold">Attendee roster and ticket tracking</p>
+                  <h3 className="text-2xl font-head text-black">Event Registrations</h3>
+                  <p className="text-sm text-neutral-700 font-bold">Attendee roster and ticket tracking</p>
                 </div>
                 <div className="flex items-center gap-3 w-full sm:w-auto">
                   <div className="relative flex-1 sm:w-64">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-600" />
                     <input
                       type="text"
                       placeholder="Search registrations..."
                       value={regSearch}
                       onChange={e => setRegSearch(e.target.value)}
-                      className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900"
+                      className="w-full pl-9 pr-4 py-2 bg-neutral-100 border border-neutral-300 text-sm text-black"
                     />
                   </div>
                   <button
                     onClick={exportToCSV}
-                    className="flex items-center gap-2 px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shrink-0 cursor-pointer"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-neutral-100 hover:bg-neutral-200 text-black text-sm font-bold transition-all shrink-0 cursor-pointer"
                   >
                     <Download size={14} />
                     Export CSV
@@ -1644,44 +1622,44 @@ export default function AdminDashboard() {
               <div className="overflow-x-auto no-scrollbar">
                 <table className="w-full text-left min-w-[700px]">
                   <thead>
-                    <tr className="bg-slate-50 border-b border-slate-200">
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Attendee</th>
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Event Title</th>
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Contact</th>
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Status</th>
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Date</th>
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500 text-right">Action</th>
+                    <tr className="bg-neutral-100 border-b border-neutral-300">
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700">Attendee</th>
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700">Event Title</th>
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700">Contact</th>
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700">Status</th>
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700">Date</th>
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-neutral-300">
                     {filteredRegistrations.map((reg) => (
-                      <tr key={reg.id} className="hover:bg-slate-50/60 transition-colors">
+                      <tr key={reg.id} className="hover:bg-neutral-100 transition-colors">
                         <td className="px-6 py-4">
-                          <p className="text-sm font-bold text-slate-900">{reg.name || 'Anonymous'}</p>
-                          <p className="text-[10px] text-slate-400 font-mono">{reg.userId && reg.userId !== 'guest' ? `UID: ${reg.userId.slice(0, 8)}…` : 'Guest (not signed in)'}</p>
+                          <p className="text-base font-bold text-black">{reg.name || 'Anonymous'}</p>
+                          <p className="text-[13px] text-neutral-600 tabular-nums">{reg.userId && reg.userId !== 'guest' ? `UID: ${reg.userId.slice(0, 8)}…` : 'Guest (not signed in)'}</p>
                         </td>
                         <td className="px-6 py-4">
-                          <p className="text-sm font-serif text-slate-900">{getEventTitle(reg.eventId)}</p>
+                          <p className="text-base font-head text-black">{getEventTitle(reg.eventId)}</p>
                         </td>
                         <td className="px-6 py-4">
-                          <p className="text-xs text-slate-700">{reg.email || getUserEmail(reg.userId)}</p>
-                          {reg.phone && <p className="text-[10px] text-slate-500">{reg.phone}</p>}
+                          <p className="text-sm text-neutral-800">{reg.email || getUserEmail(reg.userId)}</p>
+                          {reg.phone && <p className="text-[13px] text-neutral-700">{reg.phone}</p>}
                         </td>
                         <td className="px-6 py-4">
-                          <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest ${
-                            reg.status === 'paid' || reg.status === 'completed' ? 'bg-emerald-100 text-emerald-800' :
-                            reg.status === 'pending' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'
+                          <span className={`inline-flex items-center gap-1.5 px-3 py-1 text-[13px] font-bold ${
+                            reg.status === 'paid' || reg.status === 'completed' ? 'bg-black text-white' :
+                            reg.status === 'pending' ? 'border border-black bg-white text-black' : 'bg-neutral-300 text-black'
                           }`}>
                             {reg.status || 'confirmed'}
                           </span>
                         </td>
-                        <td className="px-6 py-4 text-slate-500 text-xs font-mono">
+                        <td className="px-6 py-4 text-neutral-700 text-sm tabular-nums">
                           {reg.createdAt ? (typeof reg.createdAt?.toDate === 'function' ? reg.createdAt.toDate() : new Date(reg.createdAt)).toLocaleDateString() : 'N/A'}
                         </td>
                         <td className="px-6 py-4 text-right">
                           <button
                             onClick={() => { setItemToDelete({ id: reg.id, collection: 'registrations' }); setIsDeleteModalOpen(true); }}
-                            className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                            className="p-2 text-neutral-600 hover:text-red-700 hover:bg-red-50 transition-colors cursor-pointer"
                           >
                             <Trash2 size={15} />
                           </button>
@@ -1701,51 +1679,51 @@ export default function AdminDashboard() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
-              className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden"
+              className="bg-white border border-neutral-300 overflow-hidden"
             >
-              <div className="p-8 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="p-8 border-b border-neutral-300 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-2xl font-serif text-slate-900">Community Members</h3>
-                  <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mt-1">Manage user roles and membership status</p>
+                  <h3 className="text-2xl font-head text-black">Community Members</h3>
+                  <p className="text-neutral-700 text-sm font-bold mt-1">Manage user roles and membership status</p>
                 </div>
-                <div className="bg-slate-100 px-5 py-2.5 rounded-xl text-xs font-bold text-slate-800">
-                  Total Users: <span className="text-brand-gold font-mono">{users.length}</span>
+                <div className="bg-neutral-100 px-5 py-2.5 text-sm font-bold text-black">
+                  Total Users: <span className="tabular-nums">{users.length}</span>
                 </div>
               </div>
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left">
                   <thead>
-                    <tr className="bg-slate-50 border-b border-slate-200">
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Member</th>
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Email</th>
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">System Role</th>
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Membership Tier</th>
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Joined</th>
+                    <tr className="bg-neutral-100 border-b border-neutral-300">
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700">Member</th>
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700">Email</th>
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700">System Role</th>
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700">Membership Tier</th>
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700">Joined</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-neutral-300">
                     {users.map((u) => (
-                      <tr key={u.id} className="hover:bg-slate-50/60 transition-colors">
+                      <tr key={u.id} className="hover:bg-neutral-100 transition-colors">
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-full bg-brand-gold/15 flex items-center justify-center text-brand-gold font-bold text-xs">
+                            <div className="w-9 h-9 rounded-full bg-neutral-200 flex items-center justify-center font-bold text-sm">
                               {u.photoURL ? (
                                 <img src={u.photoURL} alt="" className="w-full h-full rounded-full object-cover" referrerPolicy="no-referrer" />
                               ) : (
                                 u.displayName ? u.displayName.charAt(0) : <UserIcon size={14} />
                               )}
                             </div>
-                            <span className="text-sm font-medium text-slate-900">{u.displayName || 'Anonymous'}</span>
+                            <span className="text-base font-medium text-black">{u.displayName || 'Anonymous'}</span>
                           </div>
                         </td>
-                        <td className="px-6 py-4 text-xs text-slate-600 font-mono">{u.email}</td>
+                        <td className="px-6 py-4 text-sm text-neutral-700 tabular-nums">{u.email}</td>
                         <td className="px-6 py-4">
                           <select
                             value={u.role || 'user'}
                             onChange={(e) => handleRoleChange(u.id, e.target.value)}
                             disabled={!isAdmin || u.id === user?.uid}
-                            className="px-3 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-800"
+                            className="px-3 py-1 bg-neutral-100 border border-neutral-300 text-sm font-bold text-black"
                           >
                             <option value="user">User</option>
                             <option value="moderator">Moderator</option>
@@ -1756,7 +1734,7 @@ export default function AdminDashboard() {
                           <select
                             value={u.membershipTier || 'user'}
                             onChange={(e) => handleMembershipTierChange(u.id, e.target.value)}
-                            className="px-3 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-800"
+                            className="px-3 py-1 bg-neutral-100 border border-neutral-300 text-sm font-bold text-black"
                           >
                             <option value="user">Non-Member</option>
                             <option value="student">Student / Youth</option>
@@ -1765,7 +1743,7 @@ export default function AdminDashboard() {
                             <option value="institutional">Institutional</option>
                           </select>
                         </td>
-                        <td className="px-6 py-4 text-xs text-slate-500 font-mono">
+                        <td className="px-6 py-4 text-sm text-neutral-700 tabular-nums">
                           {u.createdAt ? (typeof u.createdAt?.toDate === 'function' ? u.createdAt.toDate() : new Date(u.createdAt)).toLocaleDateString() : 'N/A'}
                         </td>
                       </tr>
@@ -1789,14 +1767,14 @@ export default function AdminDashboard() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
-              className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden"
+              className="bg-white border border-neutral-300 overflow-hidden"
             >
-              <div className="p-8 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="p-8 border-b border-neutral-300 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                  <h3 className="text-2xl font-serif text-slate-900">Membership Applications</h3>
-                  <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mt-1">Review applicant statements and approve tiers</p>
+                  <h3 className="text-2xl font-head text-black">Membership Applications</h3>
+                  <p className="text-neutral-700 text-sm font-bold mt-1">Review applicant statements and approve tiers</p>
                 </div>
-                <div className="bg-amber-50 border border-amber-200 px-4 py-2 rounded-xl text-xs font-bold text-amber-900">
+                <div className="bg-neutral-100 border border-black px-4 py-2 text-sm font-bold text-black">
                   Pending: {applications.filter(a => a.status === 'pending').length}
                 </div>
               </div>
@@ -1804,41 +1782,41 @@ export default function AdminDashboard() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left">
                   <thead>
-                    <tr className="bg-slate-50 border-b border-slate-200">
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Applicant</th>
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Tier</th>
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Details</th>
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Statement</th>
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">Status</th>
-                      <th className="px-6 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-500 text-right">Action</th>
+                    <tr className="bg-neutral-100 border-b border-neutral-300">
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700">Applicant</th>
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700">Tier</th>
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700">Details</th>
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700">Statement</th>
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700">Status</th>
+                      <th className="px-6 py-4 text-[13px] font-bold text-neutral-700 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-neutral-300">
                     {applications.map((app) => (
-                      <tr key={app.id} className="hover:bg-slate-50/60 transition-colors">
+                      <tr key={app.id} className="hover:bg-neutral-100 transition-colors">
                         <td className="px-6 py-4">
-                          <p className="text-sm font-bold text-slate-900">{app.firstName} {app.lastName}</p>
-                          <p className="text-xs text-slate-500 font-mono">{app.userEmail}</p>
+                          <p className="text-base font-bold text-black">{app.firstName} {app.lastName}</p>
+                          <p className="text-sm text-neutral-700 tabular-nums">{app.userEmail}</p>
                         </td>
                         <td className="px-6 py-4">
-                          <span className="px-2.5 py-1 bg-amber-50 text-amber-900 border border-amber-200 rounded text-[10px] font-bold uppercase tracking-widest">
+                          <span className="px-2.5 py-1 bg-neutral-100 text-black border border-black text-[13px] font-bold">
                             {app.tier}
                           </span>
                         </td>
-                        <td className="px-6 py-4 text-xs text-slate-700">
+                        <td className="px-6 py-4 text-sm text-neutral-800">
                           {app.organizationName && <p><strong>Org:</strong> {app.organizationName}</p>}
                           {app.position && <p><strong>Role:</strong> {app.position}</p>}
                           {app.schoolOrUniversity && <p><strong>School:</strong> {app.schoolOrUniversity}</p>}
                         </td>
                         <td className="px-6 py-4">
-                          <p className="text-xs text-slate-600 line-clamp-2 max-w-xs" title={app.statementOfPurpose}>
+                          <p className="text-sm text-neutral-700 line-clamp-2 max-w-xs" title={app.statementOfPurpose}>
                             {app.statementOfPurpose || 'N/A'}
                           </p>
                         </td>
                         <td className="px-6 py-4">
-                          <span className={`px-2.5 py-1 rounded text-[10px] font-bold uppercase tracking-widest ${
-                            app.status === 'approved' ? 'bg-emerald-100 text-emerald-800' :
-                            app.status === 'rejected' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'
+                          <span className={`px-2.5 py-1 text-[13px] font-bold ${
+                            app.status === 'approved' ? 'bg-black text-white' :
+                            app.status === 'rejected' ? 'bg-neutral-300 text-black' : 'border border-black bg-white text-black'
                           }`}>
                             {app.status}
                           </span>
@@ -1848,21 +1826,21 @@ export default function AdminDashboard() {
                             <div className="flex items-center justify-end gap-2">
                               <button
                                 onClick={() => handleReviewApplication(app.id, app.userId, app.tier, 'approved')}
-                                className="p-2 bg-emerald-100 hover:bg-emerald-600 hover:text-white text-emerald-700 rounded-lg transition-colors cursor-pointer"
+                                className="p-2 border border-black bg-white text-black hover:bg-black hover:text-white transition-colors cursor-pointer"
                                 title="Approve"
                               >
                                 <Check size={14} />
                               </button>
                               <button
                                 onClick={() => handleReviewApplication(app.id, app.userId, app.tier, 'rejected')}
-                                className="p-2 bg-rose-100 hover:bg-rose-600 hover:text-white text-rose-700 rounded-lg transition-colors cursor-pointer"
+                                className="p-2 border border-red-700 bg-white text-red-700 hover:bg-red-700 hover:text-white transition-colors cursor-pointer"
                                 title="Reject"
                               >
                                 <X size={14} />
                               </button>
                             </div>
                           ) : (
-                            <span className="text-xs text-slate-400 italic">Reviewed</span>
+                            <span className="text-sm text-neutral-600">Reviewed</span>
                           )}
                         </td>
                       </tr>
@@ -1891,7 +1869,7 @@ export default function AdminDashboard() {
             <button
               type="button"
               onClick={() => { if (JSON.stringify(eventForm) === eventBaseline || window.confirm('You have unsaved changes. Close without saving?')) setIsEventModalOpen(false); }}
-              className="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold uppercase tracking-wider text-xs"
+              className="px-5 py-3 bg-neutral-100 hover:bg-neutral-200 text-black font-bold text-sm"
             >
               Cancel
             </button>
@@ -1899,7 +1877,7 @@ export default function AdminDashboard() {
               type="submit"
               form="event-form"
               disabled={isSubmitting}
-              className="px-7 py-3 rounded-xl bg-[#0A1128] text-white hover:bg-brand-gold hover:text-slate-950 font-bold uppercase tracking-wider text-xs transition-all shadow-md disabled:opacity-50"
+              className="px-7 py-3 bg-black text-white hover:bg-neutral-700 font-bold text-sm transition-all disabled:opacity-50"
             >
               {isSubmitting ? 'Saving…' : isEditing ? 'Save changes' : 'Publish event'}
             </button>
@@ -1908,13 +1886,13 @@ export default function AdminDashboard() {
       >
         <div className="space-y-6">
           {/* Top Control Bar: Mode Toggle & 1-Click Auto Translate */}
-          <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-200">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-neutral-100 border border-neutral-300">
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setEventEditorMode('edit')}
-                className={`px-4 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                  eventEditorMode === 'edit' ? 'bg-[#0A1128] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-200'
+                className={`px-4 py-1.5 text-sm font-bold transition-all cursor-pointer ${
+                  eventEditorMode === 'edit' ? 'bg-black text-white' : 'text-neutral-700 hover:bg-neutral-200'
                 }`}
               >
                 <Edit3 size={13} className="inline mr-1.5" /> Edit Form
@@ -1922,8 +1900,8 @@ export default function AdminDashboard() {
               <button
                 type="button"
                 onClick={() => setEventEditorMode('preview')}
-                className={`px-4 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                  eventEditorMode === 'preview' ? 'bg-[#0A1128] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-200'
+                className={`px-4 py-1.5 text-sm font-bold transition-all cursor-pointer ${
+                  eventEditorMode === 'preview' ? 'bg-black text-white' : 'text-neutral-700 hover:bg-neutral-200'
                 }`}
               >
                 <Eye size={13} className="inline mr-1.5" /> Live Preview
@@ -1934,10 +1912,10 @@ export default function AdminDashboard() {
               type="button"
               onClick={handleAutoTranslateEvent}
               disabled={isTranslating}
-              className="flex items-center gap-2 px-4 py-2 bg-amber-100 hover:bg-brand-gold hover:text-slate-950 text-amber-900 rounded-xl text-xs font-bold uppercase tracking-wider transition-all border border-amber-300 shadow-sm disabled:opacity-50 cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2 bg-white text-black hover:bg-black hover:text-white text-sm font-bold transition-all border border-black disabled:opacity-50 cursor-pointer"
             >
               <Wand2 size={14} className={isTranslating ? "animate-spin" : ""} />
-              <span>{isTranslating ? 'Translating...' : '✨ Auto-Translate All Languages'}</span>
+              <span>{isTranslating ? 'Translating...' : 'Auto-Translate All Languages'}</span>
             </button>
           </div>
 
@@ -1945,7 +1923,7 @@ export default function AdminDashboard() {
             <form id="event-form" onSubmit={handleAddEvent} className="space-y-6">
               
               {/* Media & Key Event Details Strip */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 bg-slate-50 p-6 rounded-3xl border border-slate-200">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 bg-neutral-100 p-6 border border-neutral-300">
                 <div className="md:col-span-8 space-y-4">
                   <CoverImageField
                     label="Cover photo"
@@ -1956,34 +1934,34 @@ export default function AdminDashboard() {
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="text-[10px] font-bold uppercase tracking-widest text-slate-600 mb-1.5 block">Event Date</label>
+                      <label className="text-[13px] font-bold text-neutral-700 mb-1.5 block">Event Date</label>
                       <input
                         required
                         type="date"
                         value={eventForm.date}
                         onChange={e => setEventForm({ ...eventForm, date: e.target.value })}
-                        className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:ring-2 focus:ring-brand-gold/20"
+                        className="w-full bg-white border border-neutral-500 px-4 py-2.5 text-sm text-black focus:ring-2 focus:ring-black/40"
                       />
                     </div>
                     <div>
-                      <label className="text-[10px] font-bold uppercase tracking-widest text-slate-600 mb-1.5 block">Start Time</label>
+                      <label className="text-[13px] font-bold text-neutral-700 mb-1.5 block">Start Time</label>
                       <input
                         required
                         type="time"
                         value={eventForm.time}
                         onChange={e => setEventForm({ ...eventForm, time: e.target.value })}
-                        className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:ring-2 focus:ring-brand-gold/20"
+                        className="w-full bg-white border border-neutral-500 px-4 py-2.5 text-sm text-black focus:ring-2 focus:ring-black/40"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="text-[10px] font-bold uppercase tracking-widest text-slate-600 mb-1.5 block">Category</label>
+                      <label className="text-[13px] font-bold text-neutral-700 mb-1.5 block">Category</label>
                       <select
                         value={eventForm.category}
                         onChange={e => setEventForm({ ...eventForm, category: e.target.value })}
-                        className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900 font-medium"
+                        className="w-full bg-white border border-neutral-500 px-4 py-2.5 text-sm text-black font-medium"
                       >
                         <option value="Cultural Celebration">Cultural Celebration</option>
                         <option value="Masterclass & Workshop">Masterclass & Workshop</option>
@@ -1994,13 +1972,13 @@ export default function AdminDashboard() {
                     </div>
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
-                        <label className="text-[10px] font-bold uppercase tracking-widest text-slate-600">Ticket Price (€)</label>
-                        <label className="flex items-center gap-1.5 text-[10px] font-bold text-slate-600 cursor-pointer">
+                        <label className="text-[13px] font-bold text-neutral-700">Ticket Price (€)</label>
+                        <label className="flex items-center gap-1.5 text-[13px] font-bold text-neutral-700 cursor-pointer">
                           <input
                             type="checkbox"
                             checked={eventForm.price === 0}
                             onChange={(e) => setEventForm({ ...eventForm, price: e.target.checked ? 0 : 15 })}
-                            className="rounded text-brand-gold"
+                            className="h-4 w-4 accent-black"
                           />
                           Free
                         </label>
@@ -2013,19 +1991,19 @@ export default function AdminDashboard() {
                         value={eventForm.price === 0 ? '' : eventForm.price}
                         onChange={e => setEventForm({ ...eventForm, price: Number(e.target.value) })}
                         placeholder={eventForm.price === 0 ? "Free of Charge" : "15.00"}
-                        className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900 disabled:bg-slate-100"
+                        className="w-full bg-white border border-neutral-500 px-4 py-2.5 text-sm text-black disabled:bg-neutral-100"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-[10px] font-bold uppercase tracking-widest text-slate-600 mb-1.5 block">Location</label>
+                    <label className="text-[13px] font-bold text-neutral-700 mb-1.5 block">Location</label>
                     <input
                       required
                       value={eventForm.location}
                       onChange={e => setEventForm({ ...eventForm, location: e.target.value })}
                       placeholder="e.g. Palais Eschenbach, Eschenbachgasse 11, 1010 Wien"
-                      className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900"
+                      className="w-full bg-white border border-neutral-500 px-4 py-2.5 text-sm text-black"
                     />
                   </div>
 
@@ -2049,17 +2027,17 @@ export default function AdminDashboard() {
 
                 {/* Live Image Preview */}
                 <div className="md:col-span-4 flex flex-col justify-center">
-                  <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-slate-200 border border-slate-300 relative shadow-sm">
+                  <div className="aspect-[4/3] overflow-hidden bg-neutral-200 border border-neutral-500 relative">
                     {eventForm.imageUrl ? (
                       <img src={eventForm.imageUrl} alt="" className="w-full h-full object-cover" />
                     ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
+                      <div className="w-full h-full flex flex-col items-center justify-center text-neutral-600">
                         <ImageIcon size={28} />
-                        <span className="text-[9px] uppercase tracking-wider font-bold mt-2">No Photo Set</span>
+                        <span className="text-[13px] font-bold mt-2">No Photo Set</span>
                       </div>
                     )}
                   </div>
-                  <span className="text-[10px] text-center text-slate-500 font-mono mt-2">Cover Preview</span>
+                  <span className="text-[13px] text-center text-neutral-700 tabular-nums mt-2">Cover Preview</span>
                 </div>
               </div>
 
@@ -2083,20 +2061,20 @@ export default function AdminDashboard() {
                   return (
                     <div className="space-y-4" key={eventLangTab}>
                       <div>
-                        <label className="text-[10px] font-bold uppercase tracking-widest text-slate-600 mb-1.5 block">{L.title}</label>
+                        <label className="text-[13px] font-bold text-neutral-700 mb-1.5 block">{L.title}</label>
                         <input
                           value={(eventForm as any)[tf]}
                           onChange={e => setEventForm(prev => ({ ...prev, [tf]: e.target.value }))}
-                          className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-brand-gold/25 outline-none"
+                          className="w-full bg-white border border-neutral-500 px-4 py-3 text-base font-semibold text-black focus:ring-2 focus:ring-black/40 outline-none"
                           placeholder={L.ph[0]}
                         />
                       </div>
                       <div>
-                        <label className="text-[10px] font-bold uppercase tracking-widest text-slate-600 mb-1.5 block">{L.desc}</label>
+                        <label className="text-[13px] font-bold text-neutral-700 mb-1.5 block">{L.desc}</label>
                         <textarea
                           value={(eventForm as any)[df]}
                           onChange={e => setEventForm(prev => ({ ...prev, [df]: e.target.value }))}
-                          className="w-full bg-white border border-slate-300 rounded-xl p-4 text-sm text-slate-900 h-36 leading-relaxed focus:ring-2 focus:ring-brand-gold/25 outline-none"
+                          className="w-full bg-white border border-neutral-500 p-4 text-base text-black h-36 leading-relaxed focus:ring-2 focus:ring-black/40 outline-none"
                           placeholder={L.ph[1]}
                         />
                       </div>
@@ -2108,34 +2086,34 @@ export default function AdminDashboard() {
             </form>
           ) : (
             /* Event Live Card Preview */
-            <div className="p-6 bg-slate-50 rounded-3xl border border-slate-200 space-y-6">
-              <span className="text-[10px] uppercase tracking-widest font-extrabold text-amber-800 block">
+            <div className="p-6 bg-neutral-100 border border-neutral-300 space-y-6">
+              <span className="text-[13px] font-bold text-black block">
                 Live Visitor Card Preview:
               </span>
-              <div className="max-w-md mx-auto bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden">
-                <div className="aspect-[16/9] relative overflow-hidden bg-slate-100">
+              <div className="max-w-md mx-auto bg-white border border-neutral-300 overflow-hidden">
+                <div className="aspect-[16/9] relative overflow-hidden bg-neutral-100">
                   {eventForm.imageUrl && (
                     <img src={eventForm.imageUrl} alt="" className="w-full h-full object-cover" />
                   )}
                   <div className="absolute top-3 left-3">
-                    <span className="px-2.5 py-1 bg-white/95 text-slate-900 text-[10px] uppercase tracking-widest font-extrabold rounded-md shadow-sm border border-slate-200">
+                    <span className="px-2.5 py-1 bg-white/95 text-black text-[13px] font-bold border border-neutral-300">
                       {eventForm.category}
                     </span>
                   </div>
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-bold text-white bg-slate-950/80 backdrop-blur-md px-3 py-1.5 rounded-lg">
+                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-sm font-bold text-white bg-black/80 px-3 py-1.5">
                     <span>{eventForm.date} • {eventForm.time}</span>
-                    <span className="text-brand-gold">{eventForm.price > 0 ? `€${eventForm.price}` : 'FREE'}</span>
+                    <span>{eventForm.price > 0 ? `€${eventForm.price}` : 'FREE'}</span>
                   </div>
                 </div>
                 <div className="p-6 space-y-3">
-                  <h3 className="text-xl font-serif text-slate-900 font-bold">
+                  <h3 className="text-xl font-head text-black font-bold">
                     {eventForm.titleEn || eventForm.titleMn || eventForm.titleDe || 'Untitled Event'}
                   </h3>
-                  <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
+                  <p className="text-sm text-neutral-700 line-clamp-3 leading-relaxed">
                     {eventForm.descriptionEn || eventForm.descriptionMn || eventForm.descriptionDe || 'Event description will appear here...'}
                   </p>
-                  <div className="pt-3 border-t border-slate-100 text-xs text-slate-500 flex items-center gap-1.5">
-                    <MapPin size={13} className="text-brand-gold shrink-0" />
+                  <div className="pt-3 border-t border-neutral-300 text-sm text-neutral-700 flex items-center gap-1.5">
+                    <MapPin size={13} className="shrink-0" />
                     <span>{eventForm.location}</span>
                   </div>
                 </div>
@@ -2160,7 +2138,7 @@ export default function AdminDashboard() {
           const hasCover = !!postForm.imageUrl.trim();
           const langsDone = [postForm.contentMn, postForm.contentEn, postForm.contentDe, postForm.contentTr].filter(c => c.trim()).length;
           const chip = (ok: boolean, label: string) => (
-            <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${ok ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-50 text-slate-500 border-slate-200'}`}>
+            <span className={`inline-flex items-center gap-1 px-2.5 py-1 text-sm font-semibold border ${ok ? 'bg-black text-white border-black' : 'bg-white text-neutral-700 border-neutral-400'}`}>
               {ok ? '✓' : '○'} {label}
             </span>
           );
@@ -2174,15 +2152,15 @@ export default function AdminDashboard() {
               </div>
               <div className="flex flex-wrap items-center justify-end gap-3">
                 {langsDone < 4 && (
-                  <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
-                    <input type="checkbox" checked={translateOnPublish} onChange={e => setTranslateOnPublish(e.target.checked)} className="h-4 w-4 accent-[#0066B3]" />
+                  <label className="flex items-center gap-2 text-sm text-neutral-800 cursor-pointer">
+                    <input type="checkbox" checked={translateOnPublish} onChange={e => setTranslateOnPublish(e.target.checked)} className="h-4 w-4 accent-black" />
                     Translate the missing languages when publishing
                   </label>
                 )}
                 <button
                   type="button"
                   onClick={() => { if (JSON.stringify(postForm) === postBaseline || window.confirm('You have unsaved changes. Close without saving?')) setIsPostModalOpen(false); }}
-                  className="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold uppercase tracking-wider text-xs"
+                  className="px-5 py-3 bg-neutral-100 hover:bg-neutral-200 text-black font-bold text-sm"
                 >
                   Cancel
                 </button>
@@ -2190,7 +2168,7 @@ export default function AdminDashboard() {
                   type="submit"
                   form="post-form"
                   disabled={isSubmitting}
-                  className="px-7 py-3 rounded-xl bg-[#0A1128] text-white hover:bg-brand-gold hover:text-slate-950 font-bold uppercase tracking-wider text-xs transition-all shadow-md disabled:opacity-50"
+                  className="px-7 py-3 bg-black text-white hover:bg-neutral-700 font-bold text-sm transition-all disabled:opacity-50"
                 >
                   {isSubmitting ? 'Publishing…' : isEditing ? 'Save changes' : 'Publish article'}
                 </button>
@@ -2202,20 +2180,20 @@ export default function AdminDashboard() {
         <div className="space-y-5">
           {/* Unsent draft */}
           {!isEditing && postDraftOffer && (
-            <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm text-amber-900">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-neutral-100 border border-black text-base text-black">
               <span>You have an unsent draft from {new Date(postDraftOffer.savedAt).toLocaleString()}.</span>
               <span className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => { setPostForm({ ...postForm, ...postDraftOffer.form }); setPostDraftOffer(null); }}
-                  className="px-4 py-1.5 rounded-lg bg-[#0A1128] text-white text-xs font-bold uppercase tracking-wider"
+                  className="px-4 py-1.5 bg-black text-white text-sm font-bold"
                 >
                   Continue draft
                 </button>
                 <button
                   type="button"
                   onClick={() => { try { localStorage.removeItem(POST_DRAFT_KEY); } catch { /* ignore */ } setPostDraftOffer(null); }}
-                  className="px-4 py-1.5 rounded-lg bg-white border border-amber-300 text-xs font-bold uppercase tracking-wider"
+                  className="px-4 py-1.5 bg-white border border-black text-sm font-bold"
                 >
                   Discard
                 </button>
@@ -2225,18 +2203,18 @@ export default function AdminDashboard() {
 
           {/* Edit / preview and translation */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl">
+            <div className="flex items-center gap-1.5 p-1 bg-neutral-100">
               <button
                 type="button"
                 onClick={() => setPostEditorMode('edit')}
-                className={`px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider cursor-pointer ${postEditorMode === 'edit' ? 'bg-[#0A1128] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-200'}`}
+                className={`px-4 py-1.5 text-sm font-bold cursor-pointer ${postEditorMode === 'edit' ? 'bg-black text-white' : 'text-neutral-700 hover:bg-neutral-200'}`}
               >
                 <Edit3 size={13} className="inline mr-1.5" /> Write
               </button>
               <button
                 type="button"
                 onClick={() => setPostEditorMode('preview')}
-                className={`px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider cursor-pointer ${postEditorMode === 'preview' ? 'bg-[#0A1128] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-200'}`}
+                className={`px-4 py-1.5 text-sm font-bold cursor-pointer ${postEditorMode === 'preview' ? 'bg-black text-white' : 'text-neutral-700 hover:bg-neutral-200'}`}
               >
                 <Eye size={13} className="inline mr-1.5" /> Preview
               </button>
@@ -2246,7 +2224,7 @@ export default function AdminDashboard() {
               type="button"
               onClick={handleAutoTranslatePost}
               disabled={isTranslating}
-              className="flex items-center gap-2 px-4 py-2 bg-amber-100 hover:bg-brand-gold hover:text-slate-950 text-amber-900 rounded-xl text-xs font-bold uppercase tracking-wider border border-amber-300 shadow-sm disabled:opacity-50 cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2 bg-white text-black hover:bg-black hover:text-white text-sm font-bold border border-black disabled:opacity-50 cursor-pointer"
             >
               <Wand2 size={14} className={isTranslating ? "animate-spin" : ""} />
               <span>{isTranslating ? 'Translating…' : 'Translate now'}</span>
@@ -2283,7 +2261,7 @@ export default function AdminDashboard() {
                         key={`t-${postLangTab}`}
                         value={postForm[tf]}
                         onChange={e => setPostForm({ ...postForm, [tf]: e.target.value })}
-                        className="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-xl font-serif font-bold text-slate-900 focus:ring-2 focus:ring-brand-gold/25 outline-none"
+                        className="w-full bg-white border border-neutral-500 px-4 py-3 text-xl font-head font-bold text-black focus:ring-2 focus:ring-black/40 outline-none"
                         placeholder={ph[0]}
                       />
                       <RichTextArea
@@ -2299,7 +2277,7 @@ export default function AdminDashboard() {
               </div>
 
               {/* Photos */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 bg-slate-50 p-5 md:p-6 rounded-3xl border border-slate-200">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 bg-neutral-100 p-5 md:p-6 border border-neutral-300">
                 <div className="md:col-span-5">
                   <CoverImageField
                     label="Cover photo"
@@ -2329,50 +2307,50 @@ export default function AdminDashboard() {
               </div>
 
               {/* Advanced */}
-              <details className="rounded-2xl border border-slate-200 bg-white">
-                <summary className="px-5 py-3 text-xs font-bold uppercase tracking-widest text-slate-600 cursor-pointer">Advanced: web address of the article</summary>
+              <details className="border border-neutral-300 bg-white">
+                <summary className="px-5 py-3 text-sm font-bold text-neutral-700 cursor-pointer">Advanced: web address of the article</summary>
                 <div className="px-5 pb-5">
                   <input
                     value={postForm.slug}
                     onChange={e => setPostForm({ ...postForm, slug: e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '') })}
                     placeholder="Leave empty: it is made from the headline"
-                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-xs font-mono text-slate-900"
+                    className="w-full bg-white border border-neutral-500 px-4 py-2.5 text-sm tabular-nums text-black"
                   />
                 </div>
               </details>
             </form>
           ) : (
             /* Live preview, written the way the site shows it */
-            <div className="p-6 md:p-8 bg-[#FAF8F5] rounded-3xl border border-slate-300 space-y-6">
-              <div className="border-b-2 border-slate-900 pb-4">
-                <h1 className="text-3xl md:text-4xl font-serif font-black text-slate-900 leading-tight">
+            <div className="p-6 md:p-8 bg-neutral-100 border border-neutral-500 space-y-6">
+              <div className="border-b-2 border-black pb-4">
+                <h1 className="text-3xl md:text-4xl font-head font-bold text-black leading-tight">
                   {postForm.titleMn || postForm.titleEn || postForm.titleDe || 'Untitled article'}
                 </h1>
-                <p className="mt-2 text-xs font-mono font-bold text-slate-600">{new Date().toLocaleDateString()} · Preview</p>
+                <p className="mt-2 text-sm tabular-nums font-bold text-neutral-700">{new Date().toLocaleDateString()} · Preview</p>
               </div>
 
               {postForm.imageUrl && (
-                <div className="aspect-[16/9] overflow-hidden rounded-xl bg-slate-200">
+                <div className="aspect-[16/9] overflow-hidden bg-neutral-200">
                   <img src={postForm.imageUrl} alt="" className="w-full h-full object-cover" />
                 </div>
               )}
 
-              <div className="font-serif text-slate-900 text-base leading-relaxed space-y-4">
+              <div className="font-head text-black text-base leading-relaxed space-y-4">
                 {(postForm.contentMn || postForm.contentEn || postForm.contentDe || 'The article text will appear here.').split(/\n\s*\n/).map((block, i) => {
                   const t = block.trim();
-                  if (/^#{1,6}\s/.test(t)) return <h2 key={i} className="font-serif font-black text-2xl mt-6">{renderInline(t.replace(/^#+\s+/, ''))}</h2>;
-                  if (t.startsWith('>')) return <blockquote key={i} className="border-y-2 border-brand-gold py-4 text-xl italic text-center">{renderInline(t.replace(/^>\s*/, ''))}</blockquote>;
+                  if (/^#{1,6}\s/.test(t)) return <h2 key={i} className="font-head font-bold text-2xl mt-6">{renderInline(t.replace(/^#+\s+/, ''))}</h2>;
+                  if (t.startsWith('>')) return <blockquote key={i} className="border-y-2 border-black py-4 text-xl text-center">{renderInline(t.replace(/^>\s*/, ''))}</blockquote>;
                   if (t.startsWith('- ')) return <p key={i} className="pl-4">• {renderInline(t.replace(/^-\s*/, ''))}</p>;
                   return <p key={i} className="whitespace-pre-line">{renderInline(t)}</p>;
                 })}
               </div>
 
               {parseGalleryImages(postForm.galleryImages).length > 0 && (
-                <div className="pt-6 border-t-2 border-slate-900">
-                  <p className="text-xs uppercase tracking-[0.2em] font-bold text-slate-700 mb-3">{parseGalleryImages(postForm.galleryImages).length} more photos</p>
+                <div className="pt-6 border-t-2 border-black">
+                  <p className="text-sm font-bold text-neutral-800 mb-3">{parseGalleryImages(postForm.galleryImages).length} more photos</p>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     {parseGalleryImages(postForm.galleryImages).map((url, idx) => (
-                      <div key={idx} className="aspect-[4/3] rounded overflow-hidden bg-slate-900">
+                      <div key={idx} className="aspect-[4/3] overflow-hidden bg-black">
                         <img src={url} alt="" className="w-full h-full object-cover" />
                       </div>
                     ))}
@@ -2399,7 +2377,7 @@ export default function AdminDashboard() {
             <button
               type="button"
               onClick={() => { if (JSON.stringify(galleryForm) === galleryBaseline || window.confirm('You have unsaved changes. Close without saving?')) setIsGalleryModalOpen(false); }}
-              className="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold uppercase tracking-wider text-xs"
+              className="px-5 py-3 bg-neutral-100 hover:bg-neutral-200 text-black font-bold text-sm"
             >
               Cancel
             </button>
@@ -2407,7 +2385,7 @@ export default function AdminDashboard() {
               type="submit"
               form="gallery-form"
               disabled={isSubmitting}
-              className="px-7 py-3 rounded-xl bg-[#0A1128] text-white hover:bg-brand-gold hover:text-slate-950 font-bold uppercase tracking-wider text-xs transition-all shadow-md disabled:opacity-50"
+              className="px-7 py-3 bg-black text-white hover:bg-neutral-700 font-bold text-sm transition-all disabled:opacity-50"
             >
               {isSubmitting ? 'Saving…' : isEditing ? 'Save changes' : 'Add to gallery'}
             </button>
@@ -2416,13 +2394,13 @@ export default function AdminDashboard() {
       >
         <div className="space-y-6">
           {/* Mode & Auto-Translate */}
-          <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-slate-50 rounded-2xl border border-slate-200">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-neutral-100 border border-neutral-300">
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setGalleryEditorMode('edit')}
-                className={`px-4 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                  galleryEditorMode === 'edit' ? 'bg-[#0A1128] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-200'
+                className={`px-4 py-1.5 text-sm font-bold transition-all cursor-pointer ${
+                  galleryEditorMode === 'edit' ? 'bg-black text-white' : 'text-neutral-700 hover:bg-neutral-200'
                 }`}
               >
                 <Edit3 size={13} className="inline mr-1.5" /> Edit Artwork
@@ -2430,8 +2408,8 @@ export default function AdminDashboard() {
               <button
                 type="button"
                 onClick={() => setGalleryEditorMode('preview')}
-                className={`px-4 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
-                  galleryEditorMode === 'preview' ? 'bg-[#0A1128] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-200'
+                className={`px-4 py-1.5 text-sm font-bold transition-all cursor-pointer ${
+                  galleryEditorMode === 'preview' ? 'bg-black text-white' : 'text-neutral-700 hover:bg-neutral-200'
                 }`}
               >
                 <Eye size={13} className="inline mr-1.5" /> Live Card Preview
@@ -2442,10 +2420,10 @@ export default function AdminDashboard() {
               type="button"
               onClick={handleAutoTranslateGallery}
               disabled={isTranslating}
-              className="flex items-center gap-2 px-4 py-2 bg-amber-100 hover:bg-brand-gold hover:text-slate-950 text-amber-900 rounded-xl text-xs font-bold uppercase tracking-wider transition-all border border-amber-300 shadow-sm disabled:opacity-50 cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2 bg-white text-black hover:bg-black hover:text-white text-sm font-bold transition-all border border-black disabled:opacity-50 cursor-pointer"
             >
               <Wand2 size={14} className={isTranslating ? "animate-spin" : ""} />
-              <span>{isTranslating ? 'Translating...' : '✨ Auto-Translate All Languages'}</span>
+              <span>{isTranslating ? 'Translating...' : 'Auto-Translate All Languages'}</span>
             </button>
           </div>
 
@@ -2453,7 +2431,7 @@ export default function AdminDashboard() {
             <form id="gallery-form" onSubmit={handleAddGalleryItem} className="space-y-6">
               
               {/* Media & Meta Strip */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 bg-slate-50 p-6 rounded-3xl border border-slate-200">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 bg-neutral-100 p-6 border border-neutral-300">
                 <div className="md:col-span-8 space-y-4">
                   <CoverImageField
                     label="Photo"
@@ -2464,11 +2442,11 @@ export default function AdminDashboard() {
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="text-[10px] font-bold uppercase tracking-widest text-slate-600 mb-1.5 block">Category</label>
+                      <label className="text-[13px] font-bold text-neutral-700 mb-1.5 block">Category</label>
                       <select
                         value={galleryForm.category}
                         onChange={e => setGalleryForm({ ...galleryForm, category: e.target.value })}
-                        className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900 font-medium"
+                        className="w-full bg-white border border-neutral-500 px-4 py-2.5 text-sm text-black font-medium"
                       >
                         <option value="Traditional">Traditional Art</option>
                         <option value="Contemporary">Contemporary</option>
@@ -2477,12 +2455,12 @@ export default function AdminDashboard() {
                       </select>
                     </div>
                     <div>
-                      <label className="text-[10px] font-bold uppercase tracking-widest text-slate-600 mb-1.5 block">Year / Period</label>
+                      <label className="text-[13px] font-bold text-neutral-700 mb-1.5 block">Year / Period</label>
                       <input
                         value={galleryForm.year}
                         onChange={e => setGalleryForm({ ...galleryForm, year: e.target.value })}
                         placeholder="e.g. 2026 or 19th Century"
-                        className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900"
+                        className="w-full bg-white border border-neutral-500 px-4 py-2.5 text-sm text-black"
                       />
                     </div>
                   </div>
@@ -2507,17 +2485,17 @@ export default function AdminDashboard() {
 
                 {/* Image Preview Box */}
                 <div className="md:col-span-4 flex flex-col justify-center">
-                  <div className="aspect-[4/3] rounded-2xl overflow-hidden bg-slate-200 border border-slate-300 relative shadow-sm">
+                  <div className="aspect-[4/3] overflow-hidden bg-neutral-200 border border-neutral-500 relative">
                     {galleryForm.imageUrl ? (
                       <img src={galleryForm.imageUrl} alt="" className="w-full h-full object-cover" />
                     ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
+                      <div className="w-full h-full flex flex-col items-center justify-center text-neutral-600">
                         <ImageIcon size={28} />
-                        <span className="text-[9px] uppercase tracking-wider font-bold mt-2">No Image Set</span>
+                        <span className="text-[13px] font-bold mt-2">No Image Set</span>
                       </div>
                     )}
                   </div>
-                  <span className="text-[10px] text-center text-slate-500 font-mono mt-2">Artwork Preview</span>
+                  <span className="text-[13px] text-center text-neutral-700 tabular-nums mt-2">Artwork Preview</span>
                 </div>
               </div>
 
@@ -2543,30 +2521,30 @@ export default function AdminDashboard() {
                     <div className="space-y-4" key={galleryLangTab}>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="text-[10px] font-bold uppercase tracking-widest text-slate-600 mb-1.5 block">{L.title}</label>
+                          <label className="text-[13px] font-bold text-neutral-700 mb-1.5 block">{L.title}</label>
                           <input
                             value={(galleryForm as any)[tf]}
                             onChange={e => setGalleryForm(prev => ({ ...prev, [tf]: e.target.value }))}
-                            className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-brand-gold/25 outline-none"
+                            className="w-full bg-white border border-neutral-500 px-4 py-2.5 text-base font-semibold text-black focus:ring-2 focus:ring-black/40 outline-none"
                             placeholder={L.ph[0]}
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] font-bold uppercase tracking-widest text-slate-600 mb-1.5 block">{L.artist}</label>
+                          <label className="text-[13px] font-bold text-neutral-700 mb-1.5 block">{L.artist}</label>
                           <input
                             value={(galleryForm as any)[af]}
                             onChange={e => setGalleryForm(prev => ({ ...prev, [af]: e.target.value }))}
-                            className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-brand-gold/25 outline-none"
+                            className="w-full bg-white border border-neutral-500 px-4 py-2.5 text-base text-black focus:ring-2 focus:ring-black/40 outline-none"
                             placeholder={L.ph[1]}
                           />
                         </div>
                       </div>
                       <div>
-                        <label className="text-[10px] font-bold uppercase tracking-widest text-slate-600 mb-1.5 block">{L.desc}</label>
+                        <label className="text-[13px] font-bold text-neutral-700 mb-1.5 block">{L.desc}</label>
                         <textarea
                           value={(galleryForm as any)[df]}
                           onChange={e => setGalleryForm(prev => ({ ...prev, [df]: e.target.value }))}
-                          className="w-full bg-white border border-slate-300 rounded-xl p-4 text-sm text-slate-900 h-32 leading-relaxed focus:ring-2 focus:ring-brand-gold/25 outline-none"
+                          className="w-full bg-white border border-neutral-500 p-4 text-base text-black h-32 leading-relaxed focus:ring-2 focus:ring-black/40 outline-none"
                           placeholder={L.ph[2]}
                         />
                       </div>
@@ -2578,29 +2556,29 @@ export default function AdminDashboard() {
             </form>
           ) : (
             /* Gallery Live Card Preview */
-            <div className="p-6 bg-slate-50 rounded-3xl border border-slate-200 space-y-6">
-              <span className="text-[10px] uppercase tracking-widest font-extrabold text-amber-800 block">
+            <div className="p-6 bg-neutral-100 border border-neutral-300 space-y-6">
+              <span className="text-[13px] font-bold text-black block">
                 Live Visitor Showcase Preview:
               </span>
-              <div className="max-w-sm mx-auto bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden">
-                <div className="aspect-[4/3] relative overflow-hidden bg-slate-100">
+              <div className="max-w-sm mx-auto bg-white border border-neutral-300 overflow-hidden">
+                <div className="aspect-[4/3] relative overflow-hidden bg-neutral-100">
                   {galleryForm.imageUrl && (
                     <img src={galleryForm.imageUrl} alt="" className="w-full h-full object-cover" />
                   )}
                   <div className="absolute top-3 left-3">
-                    <span className="px-2.5 py-1 bg-white/95 text-slate-900 text-[10px] uppercase tracking-widest font-extrabold rounded-md shadow-sm border border-slate-200">
+                    <span className="px-2.5 py-1 bg-white/95 text-black text-[13px] font-bold border border-neutral-300">
                       {galleryForm.category}
                     </span>
                   </div>
                 </div>
                 <div className="p-6 space-y-2">
-                  <h3 className="text-xl font-serif text-slate-900 font-bold">
+                  <h3 className="text-xl font-head text-black font-bold">
                     {galleryForm.titleEn || galleryForm.titleMn || galleryForm.titleDe || 'Untitled Artwork'}
                   </h3>
-                  <p className="text-xs text-slate-500 italic">
+                  <p className="text-sm text-neutral-700">
                     {galleryForm.artistEn || galleryForm.artistMn || 'Master Artist'} • {galleryForm.year}
                   </p>
-                  <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed pt-2 border-t border-slate-100">
+                  <p className="text-sm text-neutral-700 line-clamp-3 leading-relaxed pt-2 border-t border-neutral-300">
                     {galleryForm.descriptionEn || galleryForm.descriptionMn || galleryForm.descriptionDe || 'Artwork description will appear here...'}
                   </p>
                 </div>
@@ -2616,19 +2594,19 @@ export default function AdminDashboard() {
       <Modal
         isOpen={isMediaPickerOpen}
         onClose={() => setIsMediaPickerOpen(false)}
-        title="📸 Curated Mongolian Cultural Media Library"
+        title="Curated Mongolian Cultural Media Library"
         className="max-w-4xl"
       >
         <div className="space-y-6">
-          <p className="text-xs text-slate-600 leading-relaxed font-light">
+          <p className="text-sm text-neutral-700 leading-relaxed">
             Click any high-resolution photo preset below to automatically apply it to your current form.
           </p>
 
           <div className="space-y-6 max-h-[60vh] overflow-y-auto pr-2 no-scrollbar">
             {CURATED_MEDIA_PRESETS.map((grp, gIdx) => (
               <div key={gIdx} className="space-y-3">
-                <h4 className="text-xs uppercase tracking-widest font-extrabold text-amber-900 flex items-center gap-2">
-                  <Tag size={12} className="text-brand-gold" />
+                <h4 className="text-sm font-bold text-black flex items-center gap-2">
+                  <Tag size={12} />
                   {grp.category}
                 </h4>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -2636,13 +2614,13 @@ export default function AdminDashboard() {
                     <div
                       key={imgIdx}
                       onClick={() => handleSelectMediaPreset(img.url)}
-                      className="group cursor-pointer rounded-2xl overflow-hidden border-2 border-slate-200 hover:border-brand-gold transition-all shadow-sm relative bg-slate-100"
+                      className="group cursor-pointer overflow-hidden border-2 border-neutral-300 hover:border-black transition-all relative bg-neutral-100"
                     >
                       <div className="aspect-[4/3] overflow-hidden">
                         <img src={img.url} alt={img.label} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                       </div>
                       <div className="p-2 bg-white text-center">
-                        <p className="text-[10px] font-bold text-slate-800 truncate group-hover:text-amber-800 transition-colors">
+                        <p className="text-[13px] font-bold text-black truncate group-hover:text-black transition-colors">
                           {img.label}
                         </p>
                       </div>
@@ -2653,10 +2631,10 @@ export default function AdminDashboard() {
             ))}
           </div>
 
-          <div className="pt-4 border-t border-slate-200 flex justify-end">
+          <div className="pt-4 border-t border-neutral-300 flex justify-end">
             <button
               onClick={() => setIsMediaPickerOpen(false)}
-              className="px-6 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold uppercase tracking-wider text-xs"
+              className="px-6 py-2.5 bg-neutral-100 hover:bg-neutral-200 text-black font-bold text-sm"
             >
               Close Media Library
             </button>
@@ -2673,22 +2651,22 @@ export default function AdminDashboard() {
         title="Confirm Permanent Deletion"
       >
         <div className="text-center py-4">
-          <div className="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center text-rose-600 mx-auto mb-6">
+          <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center text-red-700 mx-auto mb-6">
             <AlertCircle size={32} />
           </div>
-          <p className="text-slate-600 text-sm mb-8 leading-relaxed">
+          <p className="text-neutral-700 text-base mb-8 leading-relaxed">
             Are you sure you want to delete this record? This action will permanently remove it from the live database.
           </p>
           <div className="flex gap-4">
             <button
               onClick={() => setIsDeleteModalOpen(false)}
-              className="flex-1 px-6 py-3 rounded-xl bg-slate-100 text-slate-800 font-bold uppercase tracking-wider text-xs hover:bg-slate-200 transition-colors"
+              className="flex-1 px-6 py-3 bg-neutral-100 text-black font-bold text-sm hover:bg-neutral-200 transition-colors"
             >
               Cancel
             </button>
             <button
               onClick={handleDelete}
-              className="flex-1 px-6 py-3 rounded-xl bg-rose-600 text-white font-bold uppercase tracking-wider text-xs hover:bg-rose-700 transition-colors shadow-md"
+              className="flex-1 px-6 py-3 bg-red-700 text-white font-bold text-sm hover:bg-red-800 transition-colors"
             >
               Delete Permanently
             </button>

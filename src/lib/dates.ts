@@ -34,6 +34,17 @@ export function shortMonth(value: any, locale: string): string {
   return isMongolian(locale) ? `${d.getMonth() + 1}-р сар` : d.toLocaleDateString(locale, { month: 'short' });
 }
 
+/** A date in few characters, for lists: 23 May 2026 · 23.05.2026 · 2026.05.23 */
+export function shortDate(value: any, locale: string): string {
+  const d = toDate(value);
+  if (!d) return '';
+  const two = (n: number) => String(n).padStart(2, '0');
+  const [day, month, year] = [two(d.getDate()), two(d.getMonth() + 1), d.getFullYear()];
+  if (isMongolian(locale)) return `${year}.${month}.${day}`;
+  if (locale.toLowerCase().startsWith('en')) return d.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+  return `${day}.${month}.${year}`;
+}
+
 /** True once the day of an event is over. On the day itself it still counts as upcoming. */
 export function isPast(value: any): boolean {
   const d = toDate(value);

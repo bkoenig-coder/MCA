@@ -4,7 +4,6 @@ import { Search, MapPin, Building2, Globe, Link as LinkIcon, Briefcase } from 'l
 import { Link } from 'react-router-dom';
 
 
-import { EyebrowMark } from '../components/MongolianDesign';
 const MOCK_MEMBERS = [
   {
     id: 1,
@@ -85,9 +84,7 @@ export default function MembersDirectory() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="inline-flex items-center gap-4 mb-8"
           >
-            <EyebrowMark />
             <span className="text-[15px] font-semibold text-brand-gold-deep">Directory</span>
-            <EyebrowMark />
           </motion.div>
 
           <motion.h1 

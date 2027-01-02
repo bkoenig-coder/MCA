@@ -164,8 +164,8 @@ const legalPages = {
         inquiriesTitle: 'Anfragen zur Governance',
       },
       privacy: {
-        title: 'Datenschutz',
-        titleAccent: 'erklärung',
+        title: 'Datenschutz\u00ADerklärung',
+        titleAccent: '',
         intro: 'Zuletzt aktualisiert: Jänner 2027. Diese Erklärung soll den Anforderungen der Datenschutz-Grundverordnung (DSGVO) und des österreichischen Datenschutzgesetzes (DSG) entsprechen.',
         securityTitle: 'Datensicherheit',
         securityText: 'Wir setzen modernste Verschlüsselungs- und Sicherheitsmaßnahmen ein, um Ihre personenbezogenen Daten zu schützen.',
@@ -204,7 +204,7 @@ const legalPages = {
       },
       terms: {
         title: 'Allgemeine',
-        titleAccent: 'Geschäftsbedingungen',
+        titleAccent: 'Geschäfts\u00ADbedingungen',
         intro: 'Zuletzt aktualisiert: April 2026. Diese Bedingungen gelten für alle Besucherinnen, Besucher und Nutzerinnen und Nutzer der Plattform des Mongolischen Zentrums in Österreich.',
         frameworkTitle: 'Rechtlicher Rahmen',
         frameworkText: 'Unsere Leistungen unterliegen dem Recht der Republik Österreich.',

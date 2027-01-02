@@ -1,17 +1,14 @@
-import { motion } from 'motion/react';
-import PageHeader from '../components/PageHeader';
-import { useState, FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, ArrowRight, ArrowUpRight, CheckCircle2, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { ArrowUpRight, Loader2, Mail, MapPin, Phone } from 'lucide-react';
 import { NewsletterSection } from '../components/NewsletterForm';
-import { BUTTON_BLUE, PAGE_TOP } from '../components/PageParts';
+import PageHeader from '../components/PageHeader';
+import { ALERT, BUTTON_MAIN, FIELD, LABEL, LinkRows, Part, TEXT_LINK } from '../components/PageParts';
+import SectionHeading from '../components/SectionHeading';
+import { cn } from '../lib/utils';
 
 const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Schöpfleuthergasse 25, 1210 Wien');
-
-const inputClass =
-  'w-full bg-white border border-slate-400 rounded-lg px-4 py-3 text-base text-brand-ink placeholder:text-slate-500 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors';
-const labelClass = 'block mb-1.5 text-base font-semibold text-slate-700';
 
 const TOPIC_KEYS = ['t1', 't2', 't3', 't4', 't5', 't6'] as const;
 
@@ -63,162 +60,114 @@ export default function Contact() {
     }
   };
 
-  const row = 'flex items-start gap-4 py-3.5 md:py-4';
-  const rowIcon = 'mt-1 shrink-0 text-brand-gold-deep';
-  const rowLabel = 'block text-[15px] text-slate-600';
-  const rowValue = 'block font-serif text-[1.35rem] font-semibold leading-snug text-brand-ink';
+  const row = 'group flex items-start gap-4 border-t-2 border-fg py-5';
+  const value = 'mt-0.5 block font-head text-[1.45rem] font-semibold leading-[1.3] underline-offset-4 [overflow-wrap:anywhere] group-hover:underline md:text-[1.8rem]';
 
   return (
-    <div className={`${PAGE_TOP} bg-white`}>
-      <PageHeader photo="khoton" tag={t('contactPage.tag')} title={t('contactPage.title')} italic={t('contactPage.titleItalic')} subtitle={t('contactPage.intro')} />
+    <>
+      <PageHeader photo="khoton" tag={t('contactPage.tag')} title={`${t('contactPage.title')} ${t('contactPage.titleItalic')}`} subtitle={t('contactPage.intro')} />
 
-      <section className="py-10 md:py-20">
-        <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-9 px-5 sm:px-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-y-10 lg:px-8">
-          {/* Details */}
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:col-span-5">
-            <h2 className="text-[1.75rem] leading-tight text-brand-ink md:text-4xl">{t('siteUi.org.name')}</h2>
-            <p className="mt-1.5 text-base text-slate-600">{t('siteUi.org.legalLine')}</p>
+      {/* Half white with the addresses, half black with the form */}
+      <div className="grid lg:grid-cols-2">
+        <section className="on-white px-[1.15rem] py-[3.75rem] sm:px-8 md:py-[6.25rem] lg:pl-[max(3rem,calc(50vw-42rem))] lg:pr-16">
+          <h2 className="title-3">{t('siteUi.org.name')}</h2>
+          <p className="mt-3 text-fg/85">{t('siteUi.org.legalLine')}</p>
 
-            <div className="mt-5 divide-y divide-brand-ink/15 border-y border-brand-ink/15 md:mt-7">
-              <div className={row}>
-                <MapPin size={22} aria-hidden="true" className={rowIcon} />
+          <div className="mt-8 border-b-2 border-fg md:mt-12">
+            <div className={row}>
+              <MapPin size={25} aria-hidden="true" className="mt-1 shrink-0" />
+              <div>
+                <p>{t('contactPage.visit')}</p>
+                <address className={cn(value, 'not-italic group-hover:no-underline')}>Schöpfleuthergasse 25, 1210 {t('contact.info.vienna')}</address>
+                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className={cn(TEXT_LINK, 'mt-1 inline-flex min-h-11 items-center gap-1.5')}>{t('contactPage.maps')} <ArrowUpRight size={18} aria-hidden="true" /></a>
+              </div>
+            </div>
+            <a href="mailto:info@mongoliancenter.org" className={row}>
+              <Mail size={25} aria-hidden="true" className="mt-1 shrink-0" />
+              <span>{t('contactPage.email')}<span className={value}>info@mongoliancenter.org</span></span>
+            </a>
+            <a href="tel:+4367761160389" className={row}>
+              <Phone size={25} aria-hidden="true" className="mt-1 shrink-0" />
+              <span>{t('contactPage.phone')}<span className={value}>+43 677 611 603 89</span></span>
+            </a>
+          </div>
+          <p className="mt-5 text-sm text-fg/80">{t('siteUi.impact.zvrLabel')} 1673049268 · {t('siteUi.impact.zvrRegister')}</p>
+        </section>
+
+        <section className="on-black px-[1.15rem] py-[3.75rem] sm:px-8 md:py-[6.25rem] lg:pl-16 lg:pr-[max(3rem,calc(50vw-42rem))]">
+          <h2 className="title-3">{t('contactPage.formTitle')}</h2>
+          <p className="mb-8 mt-3 text-fg/85">{t('contactPage.formIntro')}</p>
+
+          {status === 'success' ? (
+            <p role="status" className="border-l-8 border-fg py-2 pl-5 font-head text-[1.7rem] font-medium leading-[1.3]">{t('contactPage.success')}</p>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-4 md:space-y-5">
+              <div className="grid gap-4 md:grid-cols-2">
                 <div>
-                  <p className={rowLabel}>{t('contactPage.visit')}</p>
-                  <address className={`${rowValue} not-italic`}>Schöpfleuthergasse 25, 1210 {t('contact.info.vienna')}</address>
-                  <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-[17px] font-semibold text-brand-blue transition-colors hover:text-brand-ink">
-                    {t('contactPage.maps')} <ArrowUpRight size={17} aria-hidden="true" />
-                  </a>
+                  <label className={LABEL} htmlFor="c-first">{t('contactPage.firstName')}</label>
+                  <input id="c-first" required maxLength={100} autoComplete="given-name" value={formData.firstName} onChange={(e) => setFormData({ ...formData, firstName: e.target.value })} className={FIELD} />
+                </div>
+                <div>
+                  <label className={LABEL} htmlFor="c-last">{t('contactPage.lastName')}</label>
+                  <input id="c-last" required maxLength={100} autoComplete="family-name" value={formData.lastName} onChange={(e) => setFormData({ ...formData, lastName: e.target.value })} className={FIELD} />
                 </div>
               </div>
-              <a href="mailto:info@mongoliancenter.org" className={`${row} group`}>
-                <Mail size={22} aria-hidden="true" className={rowIcon} />
-                <span>
-                  <span className={rowLabel}>{t('contactPage.email')}</span>
-                  <span className={`${rowValue} break-all transition-colors group-hover:text-brand-blue`}>info@mongoliancenter.org</span>
-                </span>
-              </a>
-              <a href="tel:+4367761160389" className={`${row} group`}>
-                <Phone size={22} aria-hidden="true" className={rowIcon} />
-                <span>
-                  <span className={rowLabel}>{t('contactPage.phone')}</span>
-                  <span className={`${rowValue} transition-colors group-hover:text-brand-blue`}>+43 677 611 603 89</span>
-                </span>
-              </a>
-            </div>
-            <p className="mt-4 text-base leading-relaxed text-slate-600">{t('siteUi.impact.zvrLabel')} 1673049268 · {t('siteUi.impact.zvrRegister')}</p>
-          </motion.div>
 
-          {/* Form */}
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
-            <div className="-mx-5 bg-[#FBF6EA] px-5 py-9 sm:mx-0 sm:rounded-2xl sm:p-10">
-              <h2 className="text-[1.9rem] leading-tight text-brand-ink md:text-4xl">{t('contactPage.formTitle')}</h2>
-              <p className="mb-6 mt-2 text-[17px] text-slate-700 md:mb-8">{t('contactPage.formIntro')}</p>
+              <div>
+                <label className={LABEL} htmlFor="c-email">{t('contactPage.yourEmail')}</label>
+                <input id="c-email" type="email" required maxLength={200} autoComplete="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className={FIELD} />
+              </div>
 
-              {status === 'success' ? (
-                <div role="status" className="text-center py-10">
-                  <CheckCircle2 className="w-12 h-12 text-brand-blue mx-auto mb-4" />
-                  <p className="text-lg font-serif text-brand-ink max-w-md mx-auto">{t('contactPage.success')}</p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4 md:space-y-5">
-                  <div className="grid gap-4 md:grid-cols-2 md:gap-5">
-                    <div>
-                      <label className={labelClass} htmlFor="c-first">{t('contactPage.firstName')}</label>
-                      <input id="c-first" required maxLength={100} autoComplete="given-name" value={formData.firstName} onChange={(e) => setFormData({ ...formData, firstName: e.target.value })} className={inputClass} />
-                    </div>
-                    <div>
-                      <label className={labelClass} htmlFor="c-last">{t('contactPage.lastName')}</label>
-                      <input id="c-last" required maxLength={100} autoComplete="family-name" value={formData.lastName} onChange={(e) => setFormData({ ...formData, lastName: e.target.value })} className={inputClass} />
-                    </div>
-                  </div>
+              <div>
+                <label className={LABEL} htmlFor="c-topic">{t('contactPage.topic')}</label>
+                <select id="c-topic" value={formData.topic} onChange={(e) => setFormData({ ...formData, topic: e.target.value })} className={FIELD}>
+                  {TOPIC_KEYS.map((k) => <option key={k} value={k}>{t(`contactPage.${k}`)}</option>)}
+                </select>
+              </div>
 
-                  <div>
-                    <label className={labelClass} htmlFor="c-email">{t('contactPage.yourEmail')}</label>
-                    <input id="c-email" type="email" required maxLength={200} autoComplete="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className={inputClass} />
-                  </div>
+              <div>
+                <label className={LABEL} htmlFor="c-message">{t('contactPage.message')}</label>
+                <textarea id="c-message" required rows={6} maxLength={5000} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} placeholder={t('contactPage.messagePh')} className={cn(FIELD, 'resize-none')} />
+              </div>
 
-                  <div>
-                    <label className={labelClass} htmlFor="c-topic">{t('contactPage.topic')}</label>
-                    <select id="c-topic" value={formData.topic} onChange={(e) => setFormData({ ...formData, topic: e.target.value })} className={inputClass}>
-                      {TOPIC_KEYS.map((k) => (
-                        <option key={k} value={k}>{t(`contactPage.${k}`)}</option>
-                      ))}
-                    </select>
-                  </div>
+              {/* Honeypot: real people never see or fill this */}
+              <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                <label>
+                  Website
+                  <input tabIndex={-1} autoComplete="off" value={formData.website} onChange={(e) => setFormData({ ...formData, website: e.target.value })} />
+                </label>
+              </div>
 
-                  <div>
-                    <label className={labelClass} htmlFor="c-message">{t('contactPage.message')}</label>
-                    <textarea id="c-message" required rows={6} maxLength={5000} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} placeholder={t('contactPage.messagePh')} className={`${inputClass} resize-none`} />
-                  </div>
+              <label className="flex cursor-pointer items-start gap-3">
+                <input type="checkbox" checked={formData.subscribe} onChange={(e) => setFormData({ ...formData, subscribe: e.target.checked })} className="mt-0.5 h-6 w-6 shrink-0 accent-white" />
+                <span>{t('contactPage.newsletter')}</span>
+              </label>
 
-                  {/* Honeypot: real people never see or fill this */}
-                  <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-                    <label>
-                      Website
-                      <input tabIndex={-1} autoComplete="off" value={formData.website} onChange={(e) => setFormData({ ...formData, website: e.target.value })} />
-                    </label>
-                  </div>
+              <p className="text-sm text-fg/85">{t('contactPage.consent')} <Link to="/privacy" className="underline underline-offset-4 hover:no-underline">{t('contactPage.nameTitle')}</Link>.</p>
 
-                  <label className="flex items-start gap-3 cursor-pointer text-base text-slate-700">
-                    <input type="checkbox" checked={formData.subscribe} onChange={(e) => setFormData({ ...formData, subscribe: e.target.checked })} className="mt-1 h-5 w-5 shrink-0 accent-[#0066B3]" />
-                    <span>{t('contactPage.newsletter')}</span>
-                  </label>
+              {status === 'error' && <p role="alert" className={ALERT}>{t('contactPage.error')}</p>}
 
-                  <p className="text-[15px] leading-relaxed text-slate-600">
-                    {t('contactPage.consent')} <Link to="/privacy" className="underline hover:text-brand-blue">{t('contactPage.nameTitle')}</Link>.
-                  </p>
+              <button type="submit" disabled={status === 'loading'} className={cn(BUTTON_MAIN, 'w-full')}>
+                {status === 'loading' ? <><Loader2 className="animate-spin" size={21} /> {t('contactPage.sending')}</> : t('contactPage.send')}
+              </button>
+            </form>
+          )}
+        </section>
+      </div>
 
-                  {status === 'error' && (
-                    <div role="alert" className="p-3.5 bg-red-50 border border-red-200 text-red-600 rounded-lg text-sm flex items-start gap-2.5">
-                      <AlertCircle className="shrink-0 w-4 h-4 mt-0.5" />
-                      <p>{t('contactPage.error')}</p>
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={status === 'loading'}
-                    className={`${BUTTON_BLUE} group w-full disabled:opacity-60`}
-                  >
-                    {status === 'loading' ? (
-                      <><Loader2 className="animate-spin" size={16} /> {t('contactPage.sending')}</>
-                    ) : (
-                      <>
-                        <span>{t('contactPage.send')}</span>
-                        <Send size={14} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                      </>
-                    )}
-                  </button>
-                </form>
-              )}
-            </div>
-          </motion.div>
-
-          {/* Where to find what */}
-          <div className="lg:col-span-5">
-            <h2 className="mb-3 text-2xl leading-tight text-brand-ink">{t('siteUi.pages.contactQuick')}</h2>
-            <ul className="divide-y divide-brand-ink/15 border-y border-brand-ink/15">
-              {[
-                { to: '/membership', title: t('nav.membership'), text: t('siteUi.pages.membershipText') },
-                { to: '/events', title: t('nav.events'), text: t('siteUi.pages.eventsText') },
-                { to: '/partners', title: t('partnersPage.navLabel'), text: t('siteUi.pages.partnersText') },
-              ].map((link) => (
-                <li key={link.to}>
-                  <Link to={link.to} className="group flex items-center justify-between gap-5 py-3.5">
-                    <span>
-                      <span className="block text-[17px] font-semibold text-brand-ink transition-colors group-hover:text-brand-blue">{link.title}</span>
-                      <span className="block text-base text-slate-600">{link.text}</span>
-                    </span>
-                    <ArrowRight size={20} aria-hidden="true" className="shrink-0 text-brand-blue transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      {/* Where to find what */}
+      <Part>
+        <SectionHeading title={t('siteUi.pages.contactQuick')} small className="mb-7 md:mb-10" />
+        <LinkRows
+          items={[
+            { to: '/membership', title: t('nav.membership'), text: t('siteUi.pages.membershipText') },
+            { to: '/events', title: t('nav.events'), text: t('siteUi.pages.eventsText') },
+            { to: '/partners', title: t('partnersPage.navLabel'), text: t('siteUi.pages.partnersText') },
+          ]}
+        />
+      </Part>
 
       <NewsletterSection />
-    </div>
+    </>
   );
 }

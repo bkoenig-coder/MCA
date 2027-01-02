@@ -1,11 +1,13 @@
-import { useParams, Link } from 'react-router-dom';
-import { motion } from 'motion/react';
-import { ArrowLeft, Check } from 'lucide-react';
-import SEO from '../components/SEO';
-import { BackLink, LinkCards, PAGE_TOP } from '../components/PageParts';
-import { PROJECT_PHOTOS } from '../data/projects';
-import { SitePhoto } from '../components/Photo';
+import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Check } from 'lucide-react';
+import { PROJECT_PHOTOS } from '../data/projects';
+import { DetailTop, Missing } from '../components/DetailParts';
+import { LinkRows, Part } from '../components/PageParts';
+import { SitePhoto } from '../components/Photo';
+import { PhotoCredit } from '../components/PhotoCredit';
+import SectionHeading from '../components/SectionHeading';
+import SEO from '../components/SEO';
 
 export default function InitiativeDetails() {
   const { id } = useParams<{ id: string }>();
@@ -22,58 +24,43 @@ export default function InitiativeDetails() {
 
   const initiative = initiatives.find(i => i.id === id);
 
-  if (!initiative) {
-    return (
-      <div className={`${PAGE_TOP} pb-24 min-h-[60vh] flex flex-col items-center justify-center bg-white px-5 text-center`}>
-        <h1 className="text-3xl font-serif text-brand-ink mb-6">{t('pagesMisc.initiative.notFound')}</h1>
-        <Link to="/impact" className="flex items-center gap-2 text-brand-gold-deep hover:text-brand-ink transition-colors font-sans text-[15px] font-semibold">
-          <ArrowLeft size={16} /> {t('pagesMisc.initiative.back')}
-        </Link>
-      </div>
-    );
-  }
+  if (!initiative) return <Missing text={t('pagesMisc.initiative.notFound')} to="/impact" back={t('pagesMisc.initiative.back')} />;
 
   return (
-    <div className={`${PAGE_TOP} bg-white min-h-screen`}>
+    <>
       <SEO title={initiative.title} />
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <BackLink to="/donate">{t('pagesMisc.initiative.back')}</BackLink>
+      <DetailTop
+        to="/impact"
+        back={t('pagesMisc.initiative.back')}
+        picture={
+          <>
+            <SitePhoto {...initiative.photo} eager sizes="(max-width: 1023px) 100vw, 760px" className="h-[19rem] w-full sm:h-[30rem] lg:h-[38rem]" />
+            <p className="mt-2 text-xs text-fg/75 max-sm:px-[1.15rem]"><PhotoCredit id={initiative.photo.id} /></p>
+          </>
+        }
+      >
+        <h1 className="title-2 max-sm:long-words">{initiative.title}</h1>
+        <p className="mt-5 text-pretty md:mt-7 md:text-xl">{initiative.fullDesc}</p>
+      </DetailTop>
 
-        <div className="grid items-start gap-7 md:grid-cols-2 md:gap-12 lg:gap-20">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-            className="-mx-5 aspect-[4/3] overflow-hidden bg-brand-indigo sm:mx-0 sm:rounded-2xl"
-          >
-            <SitePhoto src={initiative.photo.src} alt="" loading="eager" style={{ objectPosition: initiative.photo.focus }} className="h-full w-full object-cover" />
-          </motion.div>
+      <Part>
+        <SectionHeading title={t('pagesMisc.initiative.keyGoals')} />
+        <ul className="mt-7 border-b-2 border-fg md:mt-12">
+          {initiative.goals.map((goal) => (
+            <li key={goal} className="flex items-start gap-4 border-t-2 border-fg py-5 font-head text-[1.5rem] leading-[1.28] md:gap-6 md:py-7 md:text-[2.1rem]">
+              <Check size={30} aria-hidden="true" className="mt-1 shrink-0 md:mt-2" /> {goal}
+            </li>
+          ))}
+        </ul>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}>
-            <h1 className="text-[2.4rem] leading-[1.06] text-brand-ink md:text-5xl lg:text-6xl">{initiative.title}</h1>
-            <p className="mt-4 text-[17px] leading-relaxed text-slate-700 md:mt-6 md:text-xl">{initiative.fullDesc}</p>
-
-            <h2 className="mt-8 text-2xl leading-tight text-brand-ink md:mt-10 md:text-3xl">{t('pagesMisc.initiative.keyGoals')}</h2>
-            <ul className="mt-4 border-b border-brand-ink/15">
-              {initiative.goals.map((goal) => (
-                <li key={goal} className="flex items-start gap-3.5 border-t border-brand-ink/15 py-3.5 text-[17px] leading-relaxed text-slate-800">
-                  <Check size={20} aria-hidden="true" className="mt-1 shrink-0 text-brand-gold-deep" /> {goal}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </div>
-
-        <section className="mt-12 border-slate-200 pb-14 sm:border-t sm:py-12 md:py-16">
-          <h2 className="mb-4 text-[1.75rem] leading-tight text-brand-ink sm:mb-8 md:text-3xl">{t('siteUi.initiative.others')}</h2>
-          <LinkCards
-            items={[
-              ...initiatives.filter((other) => other.id !== initiative.id).map((other) => ({ to: `/initiative/${other.id}`, title: other.title, text: other.desc })),
-              { to: '/partners', title: t('partnersPage.navLabel'), text: t('siteUi.pages.partnersText') },
-            ]}
-          />
-        </section>
-      </div>
-    </div>
+        <SectionHeading title={t('siteUi.initiative.others')} small className="mb-6 mt-16 md:mb-10 md:mt-28" />
+        <LinkRows
+          items={[
+            ...initiatives.filter((other) => other.id !== initiative.id).map((other) => ({ to: `/initiative/${other.id}`, title: other.title, text: other.desc })),
+            { to: '/partners', title: t('partnersPage.navLabel'), text: t('siteUi.pages.partnersText') },
+          ]}
+        />
+      </Part>
+    </>
   );
 }

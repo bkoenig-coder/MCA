@@ -30,20 +30,20 @@ const EMPTY_FORM: JobInput = {
 };
 
 const JOB_BADGE: Record<JobStatus, string> = {
-  draft: 'bg-slate-100 text-slate-600 border-slate-200',
-  open: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  closed: 'bg-amber-50 text-amber-700 border-amber-200',
+  draft: 'bg-white text-black border-black',
+  open: 'bg-black text-white border-black',
+  closed: 'bg-neutral-300 text-black border-neutral-300',
 };
 const APP_STATUSES: ApplicationStatus[] = ['new', 'reviewed', 'shortlisted', 'rejected'];
 const APP_BADGE: Record<ApplicationStatus, string> = {
-  new: 'bg-blue-50 text-blue-700 border-blue-200',
-  reviewed: 'bg-slate-100 text-slate-700 border-slate-200',
-  shortlisted: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  new: 'bg-black text-white border-black',
+  reviewed: 'bg-white text-black border-black',
+  shortlisted: 'bg-neutral-300 text-black border-black',
   rejected: 'bg-red-50 text-red-700 border-red-200',
 };
 
-const field = 'w-full px-3 py-2.5 bg-white border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue';
-const lbl = 'block mb-1.5 text-xs uppercase tracking-[0.1em] font-semibold text-slate-600';
+const field = 'w-full px-3 py-2.5 bg-white border border-neutral-500 text-base focus:outline-none focus:border-black focus:ring-1 focus:ring-black/40';
+const lbl = 'block mb-1.5 text-sm font-semibold text-neutral-700';
 
 const fmt = (iso: string) => (iso ? new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '');
 
@@ -169,14 +169,14 @@ export default function AdminCareers() {
 
   if (missing) {
     return (
-      <div className="bg-white border border-amber-200 rounded-2xl p-8 max-w-3xl">
-        <h3 className="text-xl font-serif font-semibold text-slate-900 mb-3">Careers needs a one-time database setup</h3>
-        <p className="text-slate-600 leading-relaxed">
+      <div className="bg-white border border-black p-8 max-w-3xl">
+        <h3 className="text-xl font-head font-semibold text-black mb-3">Careers needs a one-time database setup</h3>
+        <p className="text-neutral-700 leading-relaxed">
           The tables for roles and applications do not exist yet. In your Supabase project open <b>SQL Editor</b>, create a new query,
-          paste the contents of <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm">supabase-careers.sql</code> (in the project root) and press <b>Run</b>.
+          paste the contents of <code className="px-1.5 py-0.5 bg-neutral-100 text-base">supabase-careers.sql</code> (in the project root) and press <b>Run</b>.
           Then reload this page.
         </p>
-        <button onClick={load} className="mt-5 px-5 py-2.5 bg-[#0A1128] text-white rounded-lg text-xs uppercase tracking-wider font-semibold hover:bg-brand-blue transition-colors">
+        <button onClick={load} className="mt-5 px-5 py-2.5 bg-black text-white text-sm font-semibold hover:bg-black transition-colors">
           Check again
         </button>
       </div>
@@ -186,36 +186,36 @@ export default function AdminCareers() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <div className="inline-flex bg-neutral-100 p-1 border border-neutral-300">
           {(['roles', 'applications'] as const).map((id) => (
             <button
               key={id}
               onClick={() => setTab(id)}
-              className={`px-5 py-2 rounded-lg text-xs uppercase tracking-wider font-semibold transition-all ${tab === id ? 'bg-white shadow-sm text-slate-900' : 'text-slate-600 hover:text-slate-900'}`}
+              className={`px-5 py-2 text-sm font-semibold transition-all ${tab === id ? 'bg-white text-black' : 'text-neutral-700 hover:text-black'}`}
             >
               {id === 'roles' ? `Roles (${jobs.length})` : `Applications (${apps.length})${newCount ? ` · ${newCount} new` : ''}`}
             </button>
           ))}
         </div>
         {tab === 'roles' && !form && (
-          <button onClick={() => setForm({ ...EMPTY_FORM })} className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0A1128] text-white rounded-lg text-xs uppercase tracking-wider font-semibold hover:bg-brand-blue transition-colors">
+          <button onClick={() => setForm({ ...EMPTY_FORM })} className="inline-flex items-center gap-2 px-5 py-2.5 bg-black text-white text-sm font-semibold hover:bg-black transition-colors">
             <Plus size={14} /> New role
           </button>
         )}
         {tab === 'applications' && (
-          <button onClick={exportCsv} disabled={!filteredApps.length} className="inline-flex items-center gap-2 px-5 py-2.5 border border-slate-300 bg-white rounded-lg text-xs uppercase tracking-wider font-semibold text-slate-700 hover:border-brand-blue hover:text-brand-blue transition-colors disabled:opacity-40">
+          <button onClick={exportCsv} disabled={!filteredApps.length} className="inline-flex items-center gap-2 px-5 py-2.5 border border-neutral-500 bg-white text-sm font-semibold text-neutral-800 hover:border-black hover:underline transition-colors disabled:opacity-40">
             <Download size={14} /> Export CSV
           </button>
         )}
       </div>
 
       {loading ? (
-        <p className="text-slate-500 py-10">Loading...</p>
+        <p className="text-neutral-700 py-10">Loading...</p>
       ) : tab === 'roles' ? (
         <>
           {form && (
-            <form onSubmit={onSave} className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 space-y-5">
-              <h3 className="text-xl font-serif font-semibold text-slate-900">{form.id ? 'Edit role' : 'New role'}</h3>
+            <form onSubmit={onSave} className="bg-white border border-neutral-300 p-6 md:p-8 space-y-5">
+              <h3 className="text-xl font-head font-semibold text-black">{form.id ? 'Edit role' : 'New role'}</h3>
               <div className="grid md:grid-cols-2 gap-5">
                 <div className="md:col-span-2">
                   <label className={lbl}>Title *</label>
@@ -259,10 +259,10 @@ export default function AdminCareers() {
                 </div>
               </div>
               <div className="flex gap-3 pt-2">
-                <button type="submit" disabled={saving} className="px-6 py-2.5 bg-[#0A1128] text-white rounded-lg text-xs uppercase tracking-wider font-semibold hover:bg-brand-blue transition-colors disabled:opacity-50">
+                <button type="submit" disabled={saving} className="px-6 py-2.5 bg-black text-white text-sm font-semibold hover:bg-black transition-colors disabled:opacity-50">
                   {saving ? 'Saving...' : 'Save role'}
                 </button>
-                <button type="button" onClick={() => setForm(null)} className="px-6 py-2.5 border border-slate-300 rounded-lg text-xs uppercase tracking-wider font-semibold text-slate-700 hover:bg-slate-50">
+                <button type="button" onClick={() => setForm(null)} className="px-6 py-2.5 border border-neutral-500 text-sm font-semibold text-neutral-800 hover:bg-neutral-100">
                   Cancel
                 </button>
               </div>
@@ -270,32 +270,32 @@ export default function AdminCareers() {
           )}
 
           {jobs.length === 0 && !form ? (
-            <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center text-slate-500">
+            <div className="bg-white border border-neutral-300 p-10 text-center text-neutral-700">
               No roles yet. Click <b>New role</b> to add the first one.
             </div>
           ) : (
-            <div className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-200">
+            <div className="bg-white border border-neutral-300 divide-y divide-neutral-300">
               {jobs.map((job) => (
                 <div key={job.id} className="p-5 md:p-6 flex flex-wrap items-center justify-between gap-4">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-3">
-                      <h4 className="text-lg font-serif font-semibold text-slate-900">{job.title}</h4>
-                      <span className={`px-2.5 py-0.5 rounded-full border text-xs font-semibold capitalize ${JOB_BADGE[job.status]}`}>{job.status}</span>
+                      <h4 className="text-lg font-head font-semibold text-black">{job.title}</h4>
+                      <span className={`px-2.5 py-0.5 border text-sm font-semibold capitalize ${JOB_BADGE[job.status]}`}>{job.status}</span>
                     </div>
-                    <p className="mt-1 text-sm text-slate-500">
+                    <p className="mt-1 text-base text-neutral-700">
                       {[job.department, job.location, job.employmentType].filter(Boolean).join(' · ')}
                       {job.deadline ? ` · apply by ${job.deadline}` : ''}
                       {` · ${appCount[job.id] || 0} application${(appCount[job.id] || 0) === 1 ? '' : 's'}`}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <button onClick={() => toggleStatus(job)} title={job.status === 'open' ? 'Close role' : 'Publish role'} className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:border-brand-blue hover:text-brand-blue">
+                    <button onClick={() => toggleStatus(job)} title={job.status === 'open' ? 'Close role' : 'Publish role'} className="inline-flex items-center gap-1.5 px-3 py-2 border border-neutral-500 text-sm font-semibold text-neutral-800 hover:border-black hover:underline">
                       {job.status === 'open' ? <><EyeOff size={14} /> Close</> : <><Eye size={14} /> Publish</>}
                     </button>
-                    <button onClick={() => { setForm({ id: job.id, title: job.title, department: job.department, location: job.location, employmentType: job.employmentType, description: job.description, requirements: job.requirements, deadline: job.deadline, status: job.status }); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 hover:border-brand-blue hover:text-brand-blue">
+                    <button onClick={() => { setForm({ id: job.id, title: job.title, department: job.department, location: job.location, employmentType: job.employmentType, description: job.description, requirements: job.requirements, deadline: job.deadline, status: job.status }); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="inline-flex items-center gap-1.5 px-3 py-2 border border-neutral-500 text-sm font-semibold text-neutral-800 hover:border-black hover:underline">
                       <Pencil size={14} /> Edit
                     </button>
-                    <button onClick={() => onDeleteJob(job)} className="inline-flex items-center gap-1.5 px-3 py-2 border border-slate-300 rounded-lg text-xs font-semibold text-red-600 hover:border-red-300 hover:bg-red-50">
+                    <button onClick={() => onDeleteJob(job)} className="inline-flex items-center gap-1.5 px-3 py-2 border border-neutral-500 text-sm font-semibold text-red-700 hover:border-red-300 hover:bg-red-50">
                       <Trash2 size={14} /> Delete
                     </button>
                   </div>
@@ -322,25 +322,25 @@ export default function AdminCareers() {
           </div>
 
           {filteredApps.length === 0 ? (
-            <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center text-slate-500">No applications yet.</div>
+            <div className="bg-white border border-neutral-300 p-10 text-center text-neutral-700">No applications yet.</div>
           ) : (
-            <div className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-200">
+            <div className="bg-white border border-neutral-300 divide-y divide-neutral-300">
               {filteredApps.map((a) => (
                 <div key={a.id} className="p-5 md:p-6">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-3">
-                        <h4 className="text-lg font-serif font-semibold text-slate-900">{a.name}</h4>
-                        <span className={`px-2.5 py-0.5 rounded-full border text-xs font-semibold capitalize ${APP_BADGE[a.status]}`}>{a.status}</span>
+                        <h4 className="text-lg font-head font-semibold text-black">{a.name}</h4>
+                        <span className={`px-2.5 py-0.5 border text-sm font-semibold capitalize ${APP_BADGE[a.status]}`}>{a.status}</span>
                       </div>
-                      <p className="mt-1 text-sm text-slate-500">
+                      <p className="mt-1 text-base text-neutral-700">
                         {a.jobTitle || 'Role removed'} &middot; {fmt(a.createdAt)}
                       </p>
-                      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-                        <a href={`mailto:${a.email}`} className="inline-flex items-center gap-1.5 text-brand-blue hover:underline"><Mail size={14} /> {a.email}</a>
-                        {a.phone && <span className="inline-flex items-center gap-1.5 text-slate-600"><Phone size={14} /> {a.phone}</span>}
-                        {a.cvUrl && <a href={a.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand-blue hover:underline"><ExternalLink size={14} /> CV</a>}
-                        {a.linkedinUrl && <a href={a.linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-brand-blue hover:underline"><ExternalLink size={14} /> LinkedIn / portfolio</a>}
+                      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-base">
+                        <a href={`mailto:${a.email}`} className="inline-flex items-center gap-1.5 text-black hover:underline"><Mail size={14} /> {a.email}</a>
+                        {a.phone && <span className="inline-flex items-center gap-1.5 text-neutral-700"><Phone size={14} /> {a.phone}</span>}
+                        {a.cvUrl && <a href={a.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-black hover:underline"><ExternalLink size={14} /> CV</a>}
+                        {a.linkedinUrl && <a href={a.linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-black hover:underline"><ExternalLink size={14} /> LinkedIn / portfolio</a>}
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -349,16 +349,16 @@ export default function AdminCareers() {
                           <option key={s} value={s}>{s}</option>
                         ))}
                       </select>
-                      <button onClick={() => onDeleteApp(a)} title="Delete application" className="p-2.5 border border-slate-300 rounded-lg text-red-600 hover:border-red-300 hover:bg-red-50">
+                      <button onClick={() => onDeleteApp(a)} title="Delete application" className="p-2.5 border border-neutral-500 text-red-700 hover:border-red-300 hover:bg-red-50">
                         <Trash2 size={15} />
                       </button>
                     </div>
                   </div>
                   {a.message && (
                     <div className="mt-4">
-                      <p className={`text-sm text-slate-700 leading-relaxed whitespace-pre-line ${openApp === a.id ? '' : 'line-clamp-3'}`}>{a.message}</p>
+                      <p className={`text-base text-neutral-800 leading-relaxed whitespace-pre-line ${openApp === a.id ? '' : 'line-clamp-3'}`}>{a.message}</p>
                       {a.message.length > 220 && (
-                        <button onClick={() => setOpenApp(openApp === a.id ? null : a.id)} className="mt-1 text-xs font-semibold text-brand-blue hover:underline">
+                        <button onClick={() => setOpenApp(openApp === a.id ? null : a.id)} className="mt-1 text-sm font-semibold text-black hover:underline">
                           {openApp === a.id ? 'Show less' : 'Read more'}
                         </button>
                       )}

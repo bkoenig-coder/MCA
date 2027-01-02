@@ -1,24 +1,18 @@
-import { useState } from 'react';
-import PageHeader from '../components/PageHeader';
-import { motion } from 'motion/react';
+import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowUpRight, Mail, MapPin, Send } from 'lucide-react';
-import { MeanderBand } from '../components/MongolianDesign';
-import { BUTTON_BLUE, LinkCards, MoreLink, PAGE_TOP } from '../components/PageParts';
-import SectionHeading from '../components/heritage/SectionHeading';
+import { ArrowUpRight } from 'lucide-react';
+import { KeyLine } from '../components/MongolianDesign';
+import PageHeader from '../components/PageHeader';
+import { ALERT, BUTTON_MAIN, Column, COLUMNS, FIELD, LABEL, LinkRows, MoreLink, Part, PART, TEXT_LINK, WRAP } from '../components/PageParts';
+import { PhotoSplit } from '../components/PhotoBand';
+import { ZOOM } from '../components/PictureWall';
+import SectionHeading from '../components/SectionHeading';
+import { cn } from '../lib/utils';
 import margadPic from '../assets/media/margadpic.jpg';
 import berniPic from '../assets/media/bernipic.jpg';
 import chinggisPic from '../assets/media/chinggiskhan1.png';
 import delgerPic from '../assets/media/delgerpic.jpg';
-import { SitePhoto } from '../components/Photo';
-
-const reveal = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-60px' },
-  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
-};
 
 export default function About() {
   const { t } = useTranslation();
@@ -27,7 +21,7 @@ export default function About() {
   const [isSuccess, setIsSuccess] = useState(false);
   const [hasError, setHasError] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
     setHasError(false);
@@ -94,212 +88,132 @@ export default function About() {
     { to: '/privacy', title: t('siteUi.about.govPrivacy'), text: t('siteUi.about.govPrivacyText') },
   ];
 
-  const inputClass =
-    'w-full px-4 py-3 bg-white border border-slate-400 rounded-lg text-brand-ink placeholder:text-slate-500 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors text-base';
-  const labelClass = 'block mb-1.5 text-base font-semibold text-slate-700';
-
   return (
-    <div className={`${PAGE_TOP} bg-white`}>
-      <PageHeader photo="falcon" tag={t('about.tag')} title={t('about.bridging')} italic={t('about.cultures')} subtitle={t('siteUi.about.heroLead')} />
+    <>
+      <PageHeader photo="falconry" tag={t('about.tag')} title={`${t('about.bridging')} ${t('about.cultures')}`} subtitle={t('siteUi.about.heroLead')} />
 
       {/* Facts */}
-      <section className="border-b border-slate-200 bg-white">
-        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-x-5 gap-y-5 px-5 py-6 sm:px-6 md:gap-x-6 md:py-9 lg:grid-cols-4 lg:px-8">
+      <section className="on-white">
+        <dl className={cn(WRAP, 'grid grid-cols-2 gap-x-5 gap-y-6 py-9 md:py-14 lg:grid-cols-4 lg:gap-x-9')}>
           {facts.map((f) => (
-            <div key={f.label} className="border-l-2 border-brand-gold pl-3.5 md:pl-5">
-              <dt className="long-words text-[15px] text-slate-600">{f.label}</dt>
-              <dd className="mt-0.5 font-serif text-xl font-semibold leading-snug text-brand-ink md:text-2xl">{f.value}</dd>
+            <div key={f.label} className="border-l-4 border-fg pl-3.5 md:pl-5">
+              <dt className="long-words leading-snug text-fg/80">{f.label}</dt>
+              <dd className="mt-1 font-head text-[1.45rem] font-semibold leading-[1.25] md:text-[1.85rem]">{f.value}</dd>
             </div>
           ))}
         </dl>
       </section>
 
       {/* Who we are */}
-      <section className="bg-white py-12 md:py-20">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
-          <motion.div {...reveal} className="lg:col-span-7">
-            <SectionHeading title={t('about.hubTitle')} />
-            <div className="mt-4 space-y-4 text-[17px] leading-relaxed text-slate-700 md:mt-6 md:space-y-5 md:text-lg">
-              <p>{t('about.hubDesc1')}</p>
-              <p>{t('about.hubDesc2')}</p>
-              <p>{t('about.hubDesc3')}</p>
-            </div>
-          </motion.div>
-          <motion.aside {...reveal} className="lg:col-span-5">
-            <SitePhoto src="/media/heritage-stage.jpg" width={1500} height={946} alt={t('siteUi.home.impactAlt')} className="-mx-5 aspect-[4/3] w-[calc(100%+2.5rem)] max-w-none bg-slate-100 object-cover sm:mx-0 sm:w-full sm:rounded-2xl" />
-            <div className="mt-7 border-l-2 border-brand-gold pl-5 sm:mt-6 sm:rounded-2xl sm:border sm:border-brand-gold/40 sm:bg-[#FBF6EA] sm:p-8">
-              <h3 className="text-[1.65rem] leading-tight text-brand-ink md:text-3xl">{t('about.vision.title')}</h3>
-              <p className="mt-2 text-[17px] leading-relaxed text-slate-700 md:text-lg">{t('about.vision.desc')}</p>
-            </div>
-          </motion.aside>
+      <PhotoSplit photo="stage" focus="44% 40%" alt={t('siteUi.home.impactAlt')}>
+        <SectionHeading title={t('about.hubTitle')} small />
+        <div className="mt-5 space-y-4 text-pretty md:mt-8 md:space-y-5 md:text-xl">
+          <p>{t('about.hubDesc1')}</p>
+          <p>{t('about.hubDesc2')}</p>
+          <p>{t('about.hubDesc3')}</p>
         </div>
-      </section>
+      </PhotoSplit>
 
-      {/* Principles, on the blue of the opening carpet */}
-      <MeanderBand className="relative z-10" />
-      <section className="carpet-field py-12 text-white md:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <SectionHeading dark title={t('siteUi.about.principlesTitle')} />
-          <div className="mt-6 divide-y divide-white/20 border-t border-white/20 md:mt-12 md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
-            {principles.map((p) => (
-              <motion.div key={p.title} {...reveal} className="py-5 md:px-8 md:py-9 md:first:pl-0 md:last:pr-0">
-                <h3 className="text-[1.65rem] leading-tight text-brand-gold md:text-3xl">{p.title}</h3>
-                <p className="mt-2 text-[17px] leading-relaxed text-white/90 md:mt-3">{p.desc}</p>
-              </motion.div>
-            ))}
+      {/* What we want to achieve, and the principles behind it */}
+      <KeyLine />
+      <Part black>
+        <h2 className="text-lg font-semibold normal-case tracking-normal md:text-xl">{t('about.vision.title')}</h2>
+        <p className="mt-3 max-w-[27em] text-pretty font-head text-[1.85rem] font-medium leading-[1.28] sm:text-[2.6rem] lg:mt-5 lg:text-[3.5rem] lg:leading-[1.22]">{t('about.vision.desc')}</p>
+        <h2 className="title-3 mb-6 mt-16 md:mb-10 md:mt-28">{t('siteUi.about.principlesTitle')}</h2>
+        <div className={COLUMNS}>{principles.map((p) => <Column key={p.title} title={p.title} text={p.desc} />)}</div>
+      </Part>
+      <KeyLine />
+
+      {/* What we offer: the title stays in view while the list passes by */}
+      <Part>
+        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <SectionHeading title={t('about.benefitsSection.title')} intro={t('about.benefitsSection.desc')} />
+            <Link to="/membership" className={cn(BUTTON_MAIN, 'mt-8 max-lg:hidden')}>{t('siteUi.about.seeMembership')}</Link>
           </div>
-        </div>
-      </section>
-      <MeanderBand className="relative z-10" />
-
-      {/* What we offer */}
-      <section className="bg-white py-12 md:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <SectionHeading title={t('about.benefitsSection.title')} intro={t('about.benefitsSection.desc')} />
-          <div className="mt-6 grid gap-x-10 md:mt-12 md:grid-cols-2 lg:grid-cols-3">
+          <div className="border-b-2 border-fg">
             {offers.map((o) => (
-              <motion.div key={o.key} {...reveal} className="border-t border-brand-ink/15 py-4 md:py-7">
-                <h3 className="text-2xl leading-tight text-brand-ink">{o.title}</h3>
-                <p className="mt-1 text-base leading-relaxed text-slate-700 md:mt-2 md:text-[17px]">{o.desc}</p>
-              </motion.div>
+              <div key={o.key} className="border-t-2 border-fg py-5 md:py-8">
+                <h3 className="long-words text-[1.7rem] leading-tight md:text-[2.2rem]">{o.title}</h3>
+                <p className="mt-1.5 text-pretty text-fg/85 md:mt-2.5 md:text-xl">{o.desc}</p>
+              </div>
             ))}
           </div>
-          <Link to="/membership" className={`${BUTTON_BLUE} mt-5 w-full sm:w-auto md:mt-8`}>{t('siteUi.about.seeMembership')}</Link>
+          <Link to="/membership" className={cn(BUTTON_MAIN, 'lg:hidden')}>{t('siteUi.about.seeMembership')}</Link>
         </div>
-      </section>
+      </Part>
 
-      {/* The people */}
-      <section className="bg-[#FBF6EA] py-12 md:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <SectionHeading title={t('about.team.title')} intro={t('about.team.quote').replace(/^"|"$/g, '')} />
-          <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-12 md:gap-x-6 lg:grid-cols-4 xl:gap-x-8">
-            {team.map((m) => {
-              const portrait = (
-                <span className="block aspect-[4/5] overflow-hidden rounded-xl bg-slate-200">
-                  <img src={m.image} alt={m.name} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
-                </span>
-              );
-              const name = 'mt-3 text-[1.35rem] leading-[1.15] text-brand-ink md:mt-4 md:text-[1.7rem]';
-              const role = 'long-words mt-1 block text-[15px] font-semibold leading-snug text-brand-gold-deep';
-              return (
-                <motion.div key={m.id} {...reveal} className="min-w-0">
-                  {m.company ? (
-                    <>
-                      {portrait}
-                      <h3 className={name}>{m.name}</h3>
-                      <a href={m.company.url} target="_blank" rel="noopener noreferrer" className="group/job inline-block">
-                        <span className={`${role} transition-colors group-hover/job:text-brand-blue`}>{m.role}</span>
-                        <span className="mt-1 inline-block text-[15px] leading-snug text-slate-700 underline decoration-brand-gold/60 underline-offset-4 transition-colors group-hover/job:text-brand-blue">
-                          {m.company.name} <ArrowUpRight size={14} aria-hidden="true" className="inline" />
-                        </span>
-                      </a>
-                    </>
-                  ) : (
-                    <Link to={`/team/${m.id}`} className="group block">
-                      {portrait}
-                      <h3 className={`${name} transition-colors group-hover:text-brand-blue`}>{m.name}</h3>
-                      <span className={role}>{m.role}</span>
-                    </Link>
-                  )}
-                </motion.div>
-              );
-            })}
-          </div>
+      {/* The people: portraits from edge to edge */}
+      <section className={cn('on-black', PART)}>
+        <div className={WRAP}><SectionHeading title={t('about.team.title')} intro={t('about.team.quote').replace(/^"|"$/g, '')} className="mb-8 md:mb-14" /></div>
+        <div className="grid grid-cols-2 gap-x-1 gap-y-9 lg:grid-cols-4">
+          {team.map((m) => {
+            const portrait = <span className="relative block aspect-[4/5] overflow-hidden"><img src={m.image} alt={m.name} loading="lazy" className={cn('bw object-top', ZOOM)} /></span>;
+            const words = 'block px-3.5 pt-4 md:px-6 md:pt-5';
+            const name = <h3 className="text-[1.35rem] leading-[1.18] underline-offset-4 group-hover:underline md:text-[1.8rem]">{m.name}</h3>;
+            const role = <span className="long-words mt-1.5 block leading-snug text-fg/85">{m.role}</span>;
+            return m.company ? (
+              <div key={m.id} className="min-w-0">
+                {portrait}
+                <a href={m.company.url} target="_blank" rel="noopener noreferrer" className={cn('group', words)}>
+                  {name}
+                  {role}
+                  <span className="mt-1.5 inline-block leading-snug underline underline-offset-4">{m.company.name} <ArrowUpRight size={16} aria-hidden="true" className="inline" /></span>
+                </a>
+              </div>
+            ) : (
+              <Link key={m.id} to={`/team/${m.id}`} className="group block min-w-0">
+                {portrait}
+                <span className={words}>{name}{role}</span>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
       {/* Governance and contact */}
-      <section className="bg-white py-12 md:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <SectionHeading title={t('siteUi.about.govTitle')} className="mb-6 md:mb-10" />
-          <LinkCards items={governance} />
-          <div className="mt-7 flex flex-col gap-4 rounded-2xl bg-[#FBF6EA] p-5 md:mt-8 md:flex-row md:items-center md:justify-between md:gap-10 md:p-8">
-            <div>
-              <h3 className="text-2xl leading-tight text-brand-ink">{t('siteUi.org.name')}</h3>
-              <p className="mt-1 text-base text-slate-600">{t('siteUi.org.legalLine')}</p>
-            </div>
-            <ul className="space-y-2 text-base text-brand-ink md:space-y-1.5">
-              <li className="flex items-start gap-3"><MapPin size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-gold-deep" /> {t('contact.info.vienna')}</li>
-              <li className="flex items-start gap-3">
-                <Mail size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-gold-deep" />
-                <a href="mailto:info@mongoliancenter.org" className="transition-colors hover:text-brand-blue">info@mongoliancenter.org</a>
-              </li>
-            </ul>
-            <MoreLink to="/contact">{t('siteUi.about.govContact')}</MoreLink>
+      <Part>
+        <SectionHeading title={t('siteUi.about.govTitle')} className="mb-7 md:mb-12" />
+        <LinkRows items={governance} />
+        <div className="mt-9 grid gap-x-16 gap-y-3 md:mt-14 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+          <div>
+            <h3 className="text-[1.6rem] leading-tight md:text-[1.9rem]">{t('siteUi.org.name')}</h3>
+            <p className="mt-1.5 text-fg/85">{t('siteUi.org.legalLine')}</p>
+            <p className="mt-3">{t('contact.info.vienna')} · <a href="mailto:info@mongoliancenter.org" className={TEXT_LINK}>info@mongoliancenter.org</a></p>
           </div>
+          <MoreLink to="/contact">{t('siteUi.about.govContact')}</MoreLink>
         </div>
-      </section>
+      </Part>
 
       {/* Join */}
-      <section className="bg-[#FBF6EA] py-12 md:py-20">
-        <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
-          <SectionHeading title={`${t('about.join.title')} ${t('about.join.titleItalic')}`} intro={t('about.join.desc')} className="mb-6 md:mx-auto md:mb-10 md:text-center" />
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-10">
-            {isSuccess ? (
-              <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-10">
-                <h3 className="text-3xl font-serif mb-3 text-brand-ink">{t('siteUi.about.submittedTitle')}</h3>
-                <p className="text-slate-600">{t('siteUi.about.submittedText')}</p>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
-                <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-                  <div>
-                    <label htmlFor="join-name" className={labelClass}>{t('about.join.form.name')}</label>
-                    <input
-                      id="join-name"
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className={inputClass}
-                      placeholder={t('siteUi.about.phName')}
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="join-email" className={labelClass}>{t('about.join.form.email')}</label>
-                    <input
-                      id="join-email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className={inputClass}
-                      placeholder={t('siteUi.about.phEmail')}
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label htmlFor="join-reason" className={labelClass}>{t('about.join.form.reason')}</label>
-                  <textarea
-                    id="join-reason"
-                    required
-                    value={formData.reason}
-                    onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
-                    rows={4}
-                    className={`${inputClass} resize-none`}
-                    placeholder={t('siteUi.about.phReason')}
-                  />
-                </div>
-                {hasError && <p role="alert" className="text-base font-medium text-red-600">{t('contactPage.error')}</p>}
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className={`${BUTTON_BLUE} group w-full disabled:opacity-50`}
-                >
-                  {isSubmitting ? (
-                    <span className="animate-pulse">{t('siteUi.about.submitting')}</span>
-                  ) : (
-                    <>
-                      <span>{t('about.join.form.submit')}</span>
-                      <Send size={14} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                    </>
-                  )}
-                </button>
-              </form>
-            )}
+      <PhotoSplit photo="nauryz" focus="50% 78%" black right>
+        <SectionHeading title={`${t('about.join.title')} ${t('about.join.titleItalic')}`} intro={t('about.join.desc')} />
+        {isSuccess ? (
+          <div role="status" className="mt-8">
+            <h3 className="text-[1.9rem]">{t('siteUi.about.submittedTitle')}</h3>
+            <p className="mt-2">{t('siteUi.about.submittedText')}</p>
           </div>
-        </div>
-      </section>
-    </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+            <div className="grid gap-4 md:grid-cols-2">
+              <div>
+                <label htmlFor="join-name" className={LABEL}>{t('about.join.form.name')}</label>
+                <input id="join-name" type="text" required autoComplete="name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className={FIELD} placeholder={t('siteUi.about.phName')} />
+              </div>
+              <div>
+                <label htmlFor="join-email" className={LABEL}>{t('about.join.form.email')}</label>
+                <input id="join-email" type="email" required autoComplete="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className={FIELD} placeholder={t('siteUi.about.phEmail')} />
+              </div>
+            </div>
+            <div>
+              <label htmlFor="join-reason" className={LABEL}>{t('about.join.form.reason')}</label>
+              <textarea id="join-reason" required rows={4} value={formData.reason} onChange={(e) => setFormData({ ...formData, reason: e.target.value })} className={cn(FIELD, 'resize-none')} placeholder={t('siteUi.about.phReason')} />
+            </div>
+            {hasError && <p role="alert" className={ALERT}>{t('contactPage.error')}</p>}
+            <button type="submit" disabled={isSubmitting} className={cn(BUTTON_MAIN, 'w-full')}>{isSubmitting ? t('siteUi.about.submitting') : t('about.join.form.submit')}</button>
+          </form>
+        )}
+      </PhotoSplit>
+    </>
   );
 }
