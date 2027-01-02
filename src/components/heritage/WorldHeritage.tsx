@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
 import { ExternalLink } from 'lucide-react';
-import { MeanderBand } from '../MongolianDesign';
-import SectionHeading from './SectionHeading';
-import { Credit } from './PhotoCredits';
-import { photoSrc } from './photos';
-import { SitePhoto } from '../Photo';
+import { cn } from '../../lib/utils';
+import { KeyLine } from '../MongolianDesign';
+import { TEXT_LINK } from '../PageParts';
+import { PhotoSplit } from '../PhotoBand';
+import SectionHeading from '../SectionHeading';
 
 /** Mongolia's World Heritage places, in the order in which UNESCO added them. */
 const PLACES = [
@@ -17,38 +17,31 @@ const PLACES = [
   { id: 'xiongnu', year: 2026 },
 ];
 
+/** The seven places beside one tall photo of a deer stone. */
 export default function WorldHeritage() {
   const { t } = useTranslation();
   const p = (k: string) => t(`heritagePage.places.${k}`);
   return (
-    <section id="places" className="carpet-field relative scroll-mt-20 text-white sm:scroll-mt-36">
-      <MeanderBand />
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-6 md:py-24 lg:grid-cols-12 lg:gap-16 lg:px-8">
-        <div className="lg:col-span-5 self-start">
-          <SectionHeading dark title={p('title')} intro={p('intro')} />
-          <a href="https://whc.unesco.org/en/statesparties/mn" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-7 min-h-11 font-semibold text-brand-gold hover:text-white transition-colors">
-            {p('link')} <ExternalLink size={16} aria-hidden="true" />
-          </a>
-          <figure className="mt-6 sm:max-w-sm md:mt-8">
-            <SitePhoto src={photoSrc('deer-stones')} alt={p('items.deer.name')} className="-mx-5 aspect-square w-[calc(100%+2.5rem)] max-w-none object-cover object-[50%_35%] sm:mx-0 sm:object-center sm:aspect-[4/3] sm:w-full sm:rounded-2xl lg:aspect-[4/5]" />
-            <figcaption className="mt-3 text-sm text-white/80">
-              {p('items.deer.name')}. <Credit id="deer-stones" />
-            </figcaption>
-          </figure>
-        </div>
-        <ol className="lg:col-span-7">
+    <div id="places" className="scroll-mt-16">
+      <KeyLine />
+      <PhotoSplit photo="deer-stones" alt={p('items.deer.name')} black>
+        <SectionHeading title={p('title')} intro={p('intro')} />
+        <ol className="mt-8 border-b border-fg/40 md:mt-12">
           {PLACES.map(({ id, year }) => (
-            <li key={id} className="grid grid-cols-[3.75rem_1fr] gap-3 border-t border-white/20 py-4 last:border-b sm:grid-cols-[6.5rem_1fr] sm:gap-4 sm:py-6">
-              <span className="font-serif text-[1.5rem] font-semibold leading-tight text-brand-gold sm:text-3xl">{year}</span>
+            <li key={id} className="grid grid-cols-[5.2rem_minmax(0,1fr)] gap-x-3 border-t border-fg/40 py-4 sm:grid-cols-[8rem_minmax(0,1fr)] md:py-6">
+              <span className="font-head text-[1.9rem] font-light leading-none tabular-nums sm:text-[2.7rem]">{year}</span>
               <div>
-                <h3 className="text-[1.5rem] leading-tight sm:text-3xl">{p(`items.${id}.name`)}</h3>
-                <p className="mt-1 text-base leading-relaxed text-white/85 sm:mt-2 sm:text-[17px]">{p(`items.${id}.text`)}</p>
+                <h3 className="long-words text-[1.5rem] leading-[1.2] md:text-[1.8rem]">{p(`items.${id}.name`)}</h3>
+                <p className="mt-1 text-pretty text-fg/85">{p(`items.${id}.text`)}</p>
               </div>
             </li>
           ))}
         </ol>
-      </div>
-      <MeanderBand />
-    </section>
+        <a href="https://whc.unesco.org/en/statesparties/mn" target="_blank" rel="noopener noreferrer" className={cn(TEXT_LINK, 'mt-6 inline-flex min-h-11 items-center gap-2 self-start')}>
+          {p('link')} <ExternalLink size={17} aria-hidden="true" />
+        </a>
+      </PhotoSplit>
+      <KeyLine />
+    </div>
   );
 }

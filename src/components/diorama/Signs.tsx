@@ -41,12 +41,11 @@ export function Signs({ box, hidden, onSelect }: { box: RefObject<HTMLDivElement
           aria-label={`${i + 1}. ${t(`diorama.${id}.label`)}`}
           className="group absolute left-0 top-0 flex flex-col items-center pointer-events-auto cursor-pointer select-none outline-none max-sm:px-2 max-sm:pt-1.5"
         >
-          <span className="flex items-center gap-2 rounded-full bg-brand-paper/95 border border-brand-gold/70 p-[3px] sm:pl-1 sm:pr-3 sm:py-1 shadow-lg transition-colors group-hover:bg-white group-focus-visible:ring-2 group-focus-visible:ring-brand-blue">
-            <span className="grid place-items-center shrink-0 w-7 h-7 sm:w-6 sm:h-6 rounded-full bg-brand-ink text-white text-sm sm:text-xs font-bold tabular-nums">{i + 1}</span>
-            <span className="hidden sm:inline text-brand-ink text-sm font-semibold leading-tight text-left whitespace-nowrap">{t(`diorama.${id}.label`)}</span>
+          <span className="on-white flex items-center transition-colors group-hover:bg-black group-hover:text-white group-focus-visible:outline-3 group-focus-visible:outline-offset-2 group-focus-visible:outline-white">
+            <span className="on-black grid h-8 w-8 shrink-0 place-items-center text-base font-bold tabular-nums shadow-[inset_0_0_0_2px_#fff] sm:h-9 sm:w-8">{i + 1}</span>
+            <span className="hidden whitespace-nowrap px-3 text-left text-base font-bold leading-tight sm:inline">{t(`diorama.${id}.label`)}</span>
           </span>
-          <span className="w-px h-2.5 sm:h-4 bg-white/80" aria-hidden="true" />
-          <span className="w-1.5 h-1.5 rounded-full bg-white shadow" aria-hidden="true" />
+          <span className="h-2.5 w-0.5 bg-white sm:h-4" aria-hidden="true" />
         </button>
       ))}
     </div>

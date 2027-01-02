@@ -74,19 +74,19 @@ export default function RichTextArea({
   };
 
   const words = value.trim() ? value.trim().split(/\s+/).length : 0;
-  const btn = 'w-8 h-8 inline-flex items-center justify-center rounded-lg bg-white hover:bg-slate-200 text-slate-800 border border-slate-200 cursor-pointer';
+  const btn = 'w-8 h-8 inline-flex items-center justify-center bg-white hover:bg-neutral-200 text-black border border-neutral-300 cursor-pointer';
 
   return (
-    <div className="rounded-xl border border-slate-300 bg-white focus-within:ring-2 focus-within:ring-brand-gold/25 overflow-hidden">
-      <div className="flex flex-wrap items-center gap-1.5 px-3 py-2 bg-slate-100 border-b border-slate-200">
+    <div className="border border-neutral-500 bg-white focus-within:ring-2 focus-within:ring-black/40 overflow-hidden">
+      <div className="flex flex-wrap items-center gap-1.5 px-3 py-2 bg-neutral-100 border-b border-neutral-300">
         <button type="button" title="Bold (Ctrl+B)" onClick={() => wrap('**', 'bold text')} className={btn}><Bold size={15} /></button>
         <button type="button" title="Italic (Ctrl+I)" onClick={() => wrap('*', 'italic text')} className={btn}><Italic size={15} /></button>
-        <span className="w-px h-5 bg-slate-300 mx-1" />
+        <span className="w-px h-5 bg-neutral-300 mx-1" />
         <button type="button" title="Section heading" onClick={() => block('## ', 'Section heading')} className={btn}><Heading2 size={15} /></button>
         <button type="button" title="Pull quote" onClick={() => block('> ', 'A memorable quote')} className={btn}><Quote size={15} /></button>
         <button type="button" title="Bullet point" onClick={() => block('- ', 'List item')} className={btn}><List size={15} /></button>
         <button type="button" title="Link (Ctrl+K)" onClick={link} className={btn}><Link2 size={15} /></button>
-        <span className="ml-auto text-[11px] text-slate-500 font-medium">{words} {words === 1 ? 'word' : 'words'}</span>
+        <span className="ml-auto text-sm text-neutral-700 font-medium">{words} {words === 1 ? 'word' : 'words'}</span>
       </div>
       <textarea
         ref={ref}
@@ -95,9 +95,9 @@ export default function RichTextArea({
         onKeyDown={onKeyDown}
         rows={rows}
         placeholder={placeholder}
-        className="block w-full p-4 text-[15px] font-serif text-slate-900 leading-relaxed resize-y outline-none"
+        className="block w-full p-4 text-base font-head text-black leading-relaxed resize-y outline-none"
       />
-      <p className="px-4 py-2 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-100">
+      <p className="px-4 py-2 text-sm text-neutral-700 bg-neutral-100 border-t border-neutral-300">
         Leave an empty line between paragraphs. Select text and use the buttons above, or press Ctrl+B for bold and Ctrl+I for italic.
       </p>
     </div>

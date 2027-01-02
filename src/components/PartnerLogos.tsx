@@ -1,21 +1,17 @@
 import { partners } from '../data/partners';
+import { cn } from '../lib/utils';
 
-/** Every partner once, in a calm grid. Each logo opens the partner's own website. */
-export default function PartnerLogos() {
+/** Every partner once. Each logo opens the partner's own website. With `names` their names stand below. */
+export default function PartnerLogos({ names, className }: { names?: boolean; className?: string }) {
   return (
-    <ul className="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-5">
+    <ul className={cn('-mx-2.5 flex flex-wrap justify-center gap-y-8 lg:-mx-4', className)}>
       {partners.map((partner) => (
-        <li key={partner.name} className="w-[calc(50%-0.375rem)] sm:w-[calc(33.333%-0.75rem)] lg:w-[calc(25%-1rem)]">
-          <a
-            href={partner.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex h-full flex-col items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3.5 sm:rounded-2xl text-center sm:p-5 transition-all duration-300 hover:border-brand-blue/40 hover:shadow-lg"
-          >
-            <span className="flex h-16 w-full items-center justify-center md:h-20">
-              <img loading="lazy" decoding="async" src={partner.logo} alt="" className="max-h-full max-w-full object-contain" />
+        <li key={partner.name} className="w-1/3 px-2.5 sm:w-1/4 lg:w-[14.28%] lg:px-4">
+          <a href={partner.url} target="_blank" rel="noopener noreferrer" title={partner.name} aria-label={partner.name} className="group block text-center">
+            <span className="flex h-16 items-center justify-center md:h-[5.5rem]">
+              <img src={partner.logo} alt="" loading="lazy" decoding="async" className="h-full w-full object-contain mix-blend-multiply [filter:grayscale(1)_contrast(1.25)] transition-opacity group-hover:opacity-65" />
             </span>
-            <span className="text-sm leading-snug text-slate-600 group-hover:text-brand-blue transition-colors">{partner.name}</span>
+            {names && <span className="mt-3 block text-pretty text-sm leading-snug underline-offset-4 group-hover:underline max-sm:text-xs">{partner.name}</span>}
           </a>
         </li>
       ))}

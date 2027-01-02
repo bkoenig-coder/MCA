@@ -26,9 +26,9 @@ export function langState(lang: 'mn' | 'en' | 'de' | 'tr', text?: string): LangS
 }
 
 const chipStyle: Record<LangState, string> = {
-  ok: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  copy: 'bg-amber-50 text-amber-700 border-amber-200',
-  missing: 'bg-slate-50 text-slate-400 border-slate-200',
+  ok: 'bg-black text-white border-black',
+  copy: 'bg-white text-black border-black',
+  missing: 'bg-white text-neutral-600 border-neutral-400 line-through',
 };
 const chipHint: Record<LangState, string> = {
   ok: 'written',
@@ -63,23 +63,23 @@ export default function ContentList({
   showLangs?: boolean;
 }) {
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 border-b border-slate-200">
+    <div className="bg-white border border-neutral-300 overflow-hidden">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 border-b border-neutral-300">
         <div className="relative w-full sm:w-96">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-600" />
           <input
             type="text"
             placeholder={searchPlaceholder}
             value={search}
             onChange={(e) => onSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-brand-gold/25 focus:bg-white outline-none transition-all text-slate-900 placeholder:text-slate-400"
+            className="w-full pl-10 pr-4 py-2.5 bg-neutral-100 border border-neutral-300 text-base focus:ring-2 focus:ring-black/40 focus:bg-white outline-none transition-all text-black placeholder:text-neutral-600"
           />
         </div>
         <div className="flex items-center gap-4">
-          <span className="text-sm text-slate-500">{rows.length} {rows.length === 1 ? 'item' : 'items'}</span>
+          <span className="text-base text-neutral-700">{rows.length} {rows.length === 1 ? 'item' : 'items'}</span>
           <button
             onClick={onNew}
-            className="flex items-center gap-2 px-5 py-2.5 bg-[#0A1128] text-white rounded-xl hover:bg-brand-gold hover:text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
+            className="flex items-center gap-2 px-5 py-2.5 bg-black text-white hover:bg-neutral-700 font-semibold text-base transition-colors cursor-pointer"
           >
             <Plus size={16} /> {newLabel}
           </button>
@@ -88,24 +88,24 @@ export default function ContentList({
 
       {rows.length === 0 ? (
         <div className="py-16 text-center">
-          <Icon size={36} className="mx-auto text-slate-300 mb-3" />
-          <p className="text-slate-500 text-sm">{emptyText}</p>
-          <button onClick={onNew} className="mt-4 px-5 py-2.5 bg-[#0A1128] text-white rounded-xl text-sm font-semibold">
+          <Icon size={36} className="mx-auto text-neutral-400 mb-3" />
+          <p className="text-neutral-700 text-base">{emptyText}</p>
+          <button onClick={onNew} className="mt-4 px-5 py-2.5 bg-black text-white text-base font-semibold">
             {newLabel}
           </button>
         </div>
       ) : (
-        <ul className="divide-y divide-slate-100">
+        <ul className="divide-y divide-neutral-300">
           {rows.map((r) => (
-            <li key={r.id} className="grid grid-cols-[72px_1fr_auto] md:grid-cols-[104px_1fr_auto_auto] items-center gap-4 p-4 hover:bg-slate-50/70 transition-colors">
-              <div className="w-[72px] md:w-[104px] aspect-[4/3] rounded-lg overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center">
-                {r.thumb ? <img src={r.thumb} alt="" loading="lazy" className="w-full h-full object-cover" /> : <Icon size={22} className="text-slate-300" />}
+            <li key={r.id} className="grid grid-cols-[72px_1fr] md:grid-cols-[104px_1fr_auto_auto] items-center gap-x-4 gap-y-2.5 p-4 hover:bg-neutral-100 transition-colors">
+              <div className="w-[72px] md:w-[104px] aspect-[4/3] overflow-hidden bg-neutral-100 border border-neutral-300 flex items-center justify-center">
+                {r.thumb ? <img src={r.thumb} alt="" loading="lazy" className="w-full h-full object-cover" /> : <Icon size={22} className="text-neutral-400" />}
               </div>
 
               <div className="min-w-0">
-                <p className="font-serif text-lg text-slate-900 leading-snug line-clamp-2">{r.title}</p>
-                <p className="mt-1 text-xs text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-0.5">{r.meta}</p>
-                {r.secondary && <p className="mt-0.5 text-xs text-slate-400 truncate">{r.secondary}</p>}
+                <p className="font-head text-lg text-black leading-snug line-clamp-2">{r.title}</p>
+                <p className="mt-1 text-sm text-neutral-700 flex flex-wrap items-center gap-x-3 gap-y-0.5">{r.meta}</p>
+                {r.secondary && <p className="mt-0.5 text-sm text-neutral-600 truncate">{r.secondary}</p>}
               </div>
 
               {showLangs ? (
@@ -114,7 +114,7 @@ export default function ContentList({
                     <span
                       key={l}
                       title={`${l.toUpperCase()}: ${chipHint[r.langs[l]]}`}
-                      className={`w-8 text-center py-1 rounded-md border text-[11px] font-bold ${chipStyle[r.langs[l]]}`}
+                      className={`w-8 text-center py-1 border text-sm font-bold ${chipStyle[r.langs[l]]}`}
                     >
                       {l.toUpperCase()}
                     </span>
@@ -124,16 +124,16 @@ export default function ContentList({
                 <span className="hidden md:block" />
               )}
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 max-md:col-start-2">
                 {r.href && (
-                  <Link to={r.href} title="View on the website" className="p-2.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900">
+                  <Link to={r.href} title="View on the website" className="p-2.5 text-neutral-700 hover:bg-neutral-200 hover:text-black max-md:order-last">
                     <ExternalLink size={16} />
                   </Link>
                 )}
-                <button onClick={() => onEdit(r.id)} title="Edit" className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-800 hover:border-brand-gold hover:text-brand-gold cursor-pointer">
+                <button onClick={() => onEdit(r.id)} title="Edit" className="flex items-center gap-1.5 px-3.5 py-2 border border-neutral-500 text-base font-semibold text-black hover:bg-black hover:text-white cursor-pointer">
                   <Edit3 size={14} /> Edit
                 </button>
-                <button onClick={() => onDelete(r.id)} title="Delete" className="p-2.5 rounded-lg text-red-600 hover:bg-red-50 cursor-pointer">
+                <button onClick={() => onDelete(r.id)} title="Delete" className="p-2.5 text-red-700 hover:bg-red-50 cursor-pointer">
                   <Trash2 size={16} />
                 </button>
               </div>
@@ -143,8 +143,8 @@ export default function ContentList({
       )}
 
       {showLangs && rows.length > 0 && (
-        <p className="px-4 py-3 border-t border-slate-100 bg-slate-50 text-xs text-slate-500">
-          Language boxes: <span className="text-emerald-700 font-semibold">green</span> = written, <span className="text-amber-700 font-semibold">orange</span> = still Mongolian text (not translated), grey = empty.
+        <p className="px-4 py-3 border-t border-neutral-300 bg-neutral-100 text-sm text-neutral-700">
+          Language boxes: <span className="font-semibold">black</span> = written, <span className="font-semibold">white</span> = still Mongolian text (not translated), <span className="font-semibold line-through">crossed out</span> = empty.
         </p>
       )}
     </div>

@@ -44,27 +44,27 @@ export default function CoverImageField({
   return (
     <div>
       <div className="flex items-center justify-between mb-1.5">
-        <label className="text-[10px] font-bold uppercase tracking-widest text-slate-600">{label}</label>
+        <label className="text-[13px] font-bold text-neutral-700">{label}</label>
         <div className="flex items-center gap-3">
           {onOpenLibrary && (
-            <button type="button" onClick={onOpenLibrary} className="text-[10px] text-amber-800 hover:text-brand-gold font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer">
+            <button type="button" onClick={onOpenLibrary} className="text-[13px] text-black hover:text-black font-bold flex items-center gap-1 cursor-pointer">
               <ImageIcon size={12} /> Media library
             </button>
           )}
-          <button type="button" onClick={() => setShowUrl((v) => !v)} className="text-[10px] text-slate-600 hover:text-brand-blue font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer">
+          <button type="button" onClick={() => setShowUrl((v) => !v)} className="text-[13px] text-neutral-700 hover:underline font-bold flex items-center gap-1 cursor-pointer">
             <Link2 size={12} /> Paste link
           </button>
         </div>
       </div>
 
       {value ? (
-        <div className="relative aspect-[16/9] rounded-2xl overflow-hidden border border-slate-300 bg-slate-200 group">
+        <div className="relative aspect-[16/9] overflow-hidden border border-neutral-500 bg-neutral-200 group">
           <img src={value} alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/45 transition-colors flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100">
-            <button type="button" onClick={() => fileRef.current?.click()} className="px-3 py-2 rounded-lg bg-white text-slate-900 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <button type="button" onClick={() => fileRef.current?.click()} className="px-3 py-2 bg-white text-black text-sm font-bold flex items-center gap-1.5 cursor-pointer">
               <UploadCloud size={14} /> Replace
             </button>
-            <button type="button" onClick={() => onChange('')} className="px-3 py-2 rounded-lg bg-white text-red-600 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <button type="button" onClick={() => onChange('')} className="px-3 py-2 bg-white text-red-700 text-sm font-bold flex items-center gap-1.5 cursor-pointer">
               <Trash2 size={14} /> Remove
             </button>
           </div>
@@ -83,13 +83,13 @@ export default function CoverImageField({
             setOver(false);
             handleFile(e.dataTransfer.files?.[0]);
           }}
-          className={`w-full aspect-[16/9] rounded-2xl border-2 border-dashed flex flex-col items-center justify-center gap-2 text-slate-500 transition-colors cursor-pointer ${
-            over ? 'border-brand-blue bg-brand-blue/5 text-brand-blue' : 'border-slate-300 bg-white hover:border-brand-gold hover:text-slate-800'
+          className={`w-full aspect-[16/9] border-2 border-dashed flex flex-col items-center justify-center gap-2 text-neutral-700 transition-colors cursor-pointer ${
+            over ? 'border-black bg-neutral-200 text-black' : 'border-neutral-500 bg-white hover:border-black hover:text-black'
           }`}
         >
           {busy ? <Loader2 className="animate-spin" size={28} /> : <UploadCloud size={28} />}
-          <span className="text-sm font-semibold">{busy ? 'Preparing photo…' : 'Drop a photo here or click to upload'}</span>
-          <span className="text-xs">{hint || 'JPG, PNG or WebP. It is resized automatically.'}</span>
+          <span className="text-base font-semibold">{busy ? 'Preparing photo…' : 'Drop a photo here or click to upload'}</span>
+          <span className="text-sm">{hint || 'JPG, PNG or WebP. It is resized automatically.'}</span>
         </button>
       )}
 
@@ -97,7 +97,7 @@ export default function CoverImageField({
         <input
           autoFocus
           placeholder="https://… (press Enter)"
-          className="mt-2 w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-xs text-slate-900 focus:ring-2 focus:ring-brand-gold/20"
+          className="mt-2 w-full bg-white border border-neutral-500 px-4 py-2.5 text-sm text-black focus:ring-2 focus:ring-black/40"
           onKeyDown={(e) => {
             if (e.key !== 'Enter') return;
             e.preventDefault();

@@ -1,15 +1,14 @@
-import PageHeader from '../components/PageHeader';
-import { motion } from 'motion/react';
-import { ArrowRight, Newspaper, Users, Megaphone, Handshake, Check, ChevronDown, Building2, GraduationCap, Briefcase } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { BANK_TRANSFER_READY } from '../config/donations';
 import { useTranslation } from 'react-i18next';
-import SectionHeading from '../components/heritage/SectionHeading';
+import { Briefcase, Building2, Check, GraduationCap, Handshake, Megaphone, Newspaper, Plus, Users } from 'lucide-react';
+import { BANK_TRANSFER_READY } from '../config/donations';
+import { KeyLine } from '../components/MongolianDesign';
+import PageHeader from '../components/PageHeader';
+import { BUTTON_LINE, BUTTON_MAIN, Column, COLUMNS, Part } from '../components/PageParts';
 import PartnerLogos from '../components/PartnerLogos';
-import { MeanderBand } from '../components/MongolianDesign';
-import { BUTTON_BLUE, BUTTON_GOLD, MoreLink, PAGE_TOP } from '../components/PageParts';
-
-const fade = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' }, transition: { duration: 0.5 } };
+import { PhotoBand, PhotoSplit } from '../components/PhotoBand';
+import SectionHeading from '../components/SectionHeading';
+import { cn } from '../lib/utils';
 
 const BENEFITS = [
   { key: 'feature1', icon: Users },
@@ -50,142 +49,85 @@ export default function Membership() {
   ];
 
   return (
-    <div className={`min-h-screen bg-white ${PAGE_TOP}`}>
-      <PageHeader photo="orkhon" align="center" tag={m('hero.tag')} title={m('hero.titleNormal')} italic={m('hero.titleItalic')} subtitle={m('hero.subtitle')}>
-        <button
-          type="button"
-          onClick={toTiers}
-          className={`${BUTTON_GOLD} group w-full sm:w-auto`}
-        >
-          {m('benefits.btnPlans')}
-          <ArrowRight size={16} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />
-        </button>
+    <>
+      <PageHeader photo="shagai-shooting" tag={m('hero.tag')} title={`${m('hero.titleNormal')} ${m('hero.titleItalic')}`} subtitle={m('hero.subtitle')}>
+        <button type="button" onClick={toTiers} className={BUTTON_MAIN}>{m('benefits.btnPlans')}</button>
       </PageHeader>
 
       {/* Benefits */}
-      <section className="py-12 md:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <SectionHeading
-            title={`${m('benefits.titleNormal')}${m('benefits.titleItalic')}${m('benefits.titleSuffix')}`}
-            intro={m('benefits.desc')}
-          />
-          <div className="mt-6 grid gap-x-10 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
-            {BENEFITS.map(({ key, icon: Icon }) => (
-              <motion.div key={key} {...fade} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-4 border-t border-brand-ink/15 py-4 lg:block lg:py-6">
-                <Icon size={28} strokeWidth={1.6} aria-hidden="true" className="mt-0.5 text-brand-gold-deep" />
-                <div>
-                  <h3 className="text-2xl leading-tight text-brand-ink lg:mt-4">{m(`benefits.${key}.title`)}</h3>
-                  <p className="mt-1 text-base leading-relaxed text-slate-700 md:mt-2 md:text-[17px]">{m(`benefits.${key}.desc`)}</p>
+      <Part>
+        <SectionHeading title={`${m('benefits.titleNormal')}${m('benefits.titleItalic')}${m('benefits.titleSuffix')}`} intro={m('benefits.desc')} className="mb-8 md:mb-14" />
+        <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-10">
+          {BENEFITS.map(({ key, icon: Icon }) => <Column key={key} icon={<Icon size={40} strokeWidth={1.5} />} title={m(`benefits.${key}.title`)} text={m(`benefits.${key}.desc`)} />)}
+        </div>
+      </Part>
+
+      {/* Choose a membership: three tall cards on black, the recommended one in white */}
+      <KeyLine />
+      <Part black id="membership-tiers">
+        <SectionHeading title={`${m('tiers.titleNormal')}${m('tiers.titleItalic')}`} intro={m('tiers.desc')} className="mb-9 md:mb-14" />
+        <div className="grid gap-5 lg:grid-cols-3 lg:gap-0">
+          {TIERS.map(({ key, icon: Icon, to }) => {
+            const main = key === 'professional';
+            return (
+              <div key={key} className={cn('flex min-w-0 flex-col border-2 border-white p-5 sm:p-9', main ? 'on-white lg:-my-5 lg:py-14' : 'on-black', key === 'student' && 'lg:border-r-0', key === 'institutional' && 'lg:border-l-0')}>
+                <div className="mb-5 flex min-h-11 items-center justify-between gap-3">
+                  <Icon size={42} strokeWidth={1.4} aria-hidden="true" />
+                  {main && <span className="bg-fg px-3.5 py-1.5 font-bold text-bg">{m('tiers.recommended')}</span>}
                 </div>
-              </motion.div>
-            ))}
-          </div>
+                <h3 className="long-words text-[1.9rem] uppercase md:text-[2.3rem]">{m(`tiers.${key}.name`)}</h3>
+                <p className="mt-2 text-pretty text-fg/85">{m(`tiers.${key}.desc`)}</p>
+                <p className="mt-6 flex flex-wrap items-baseline gap-x-3">
+                  <span className="font-head text-[3.4rem] font-bold leading-none md:text-[4rem] lg:text-[3.1rem] xl:text-[4rem]">{price[key].amount}</span>
+                  {price[key].unit && <span>{price[key].unit}</span>}
+                </p>
+                {main && !BANK_TRANSFER_READY && <p className="mt-5 border-2 border-fg p-4 leading-relaxed">{m('tiers.payLater')}</p>}
+                <ul className="my-7 border-b border-fg/40">
+                  {tierBenefits(key).map((benefit) => (
+                    <li key={benefit} className="flex items-start gap-3 border-t border-fg/40 py-3 leading-snug"><Check size={20} aria-hidden="true" className="mt-0.5 shrink-0" /> {benefit}</li>
+                  ))}
+                </ul>
+                <Link to={to} className={cn(BUTTON_MAIN, 'mt-auto')}>{m(`tiers.${key}.cta`)}</Link>
+              </div>
+            );
+          })}
         </div>
-      </section>
-
-      {/* Choose a membership, on the blue of the opening carpet */}
-      <MeanderBand className="relative z-10" />
-      <section id="membership-tiers" className="carpet-field scroll-mt-20 py-12 sm:scroll-mt-28 md:py-20 xl:scroll-mt-36">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <SectionHeading dark title={`${m('tiers.titleNormal')}${m('tiers.titleItalic')}`} intro={m('tiers.desc')} />
-          <div className="mt-7 grid gap-5 md:mt-12 md:gap-6 lg:grid-cols-3">
-            {TIERS.map(({ key, icon: Icon, to }) => {
-              const main = key === 'professional';
-              return (
-                <motion.div
-                  key={key}
-                  {...fade}
-                  className={`flex min-w-0 flex-col rounded-2xl bg-white long-words p-5 md:p-8 ${main ? 'ring-4 ring-brand-gold' : ''}`}
-                >
-                  <div className="mb-3 flex min-h-10 items-center justify-between gap-3 md:mb-4">
-                    <Icon size={32} strokeWidth={1.5} aria-hidden="true" className="text-brand-gold-deep" />
-                    {main && <span className="rounded-full bg-brand-gold px-3.5 py-1.5 text-[15px] font-semibold text-slate-950">{m('tiers.recommended')}</span>}
-                  </div>
-                  <h3 className="text-[1.75rem] leading-tight text-brand-ink md:text-3xl">{m(`tiers.${key}.name`)}</h3>
-                  <p className="mt-2 leading-relaxed text-slate-700">{m(`tiers.${key}.desc`)}</p>
-                  <p className="mt-4 flex flex-wrap items-baseline gap-x-2 md:mt-6">
-                    <span className="font-serif text-[2.6rem] font-semibold leading-none text-brand-ink md:text-5xl lg:text-4xl xl:text-5xl">{price[key].amount}</span>
-                    {price[key].unit && <span className="text-slate-700">{price[key].unit}</span>}
-                  </p>
-                  {main && !BANK_TRANSFER_READY && (
-                    <p className="mt-4 rounded-xl bg-[#FBF6EA] border border-brand-gold/40 p-4 text-base text-brand-ink leading-relaxed">{m('tiers.payLater')}</p>
-                  )}
-                  <ul className="my-5 space-y-2.5 border-t border-slate-200 pt-5 md:my-7 md:space-y-3 md:pt-7">
-                    {tierBenefits(key).map((benefit) => (
-                      <li key={benefit} className="flex items-start gap-3 text-slate-700 leading-relaxed">
-                        <Check size={18} aria-hidden="true" className="mt-1 shrink-0 text-brand-gold-deep" /> {benefit}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    to={to}
-                    className={`${main ? BUTTON_GOLD : BUTTON_BLUE} mt-auto leading-tight`}
-                  >
-                    {m(`tiers.${key}.cta`)}
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <MeanderBand className="relative z-10" />
+      </Part>
+      <KeyLine />
 
       {/* How to apply */}
-      <section className="py-12 md:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <SectionHeading title={`${m('process.titleNormal')}${m('process.titleItalic')}`} intro={m('process.desc')} />
-          <ol className="mt-6 grid gap-x-10 md:mt-12 md:grid-cols-3">
-            {[1, 2, 3].map((n) => (
-              <motion.li key={n} {...fade} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 border-t border-brand-ink/15 py-4 md:grid-cols-[3.5rem_minmax(0,1fr)] md:py-7">
-                <span aria-hidden="true" className="font-serif text-[2.75rem] font-semibold leading-[0.85] text-brand-gold-deep md:text-6xl md:leading-[0.8]">{n}</span>
-                <div>
-                  <h3 className="long-words text-2xl leading-tight text-brand-ink">{m(`process.step${n}.title`)}</h3>
-                  <p className="mt-1 max-w-sm text-base leading-relaxed text-slate-700 md:mt-2 md:text-[17px]">{m(`process.step${n}.desc`)}</p>
-                </div>
-              </motion.li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <Part>
+        <SectionHeading title={`${m('process.titleNormal')}${m('process.titleItalic')}`} intro={m('process.desc')} className="mb-8 md:mb-14" />
+        <div className={COLUMNS}>{[1, 2, 3].map((n) => <Column key={n} number={n} title={m(`process.step${n}.title`)} text={m(`process.step${n}.desc`)} />)}</div>
+      </Part>
 
       {/* Questions */}
-      <section className="bg-[#FBF6EA] py-12 md:py-20">
-        <div className="mx-auto max-w-3xl px-5 sm:px-6 lg:px-8">
-          <SectionHeading title={t('siteUi.faq.title')} />
-          <div className="mt-6 divide-y divide-brand-ink/20 border-y border-brand-ink/20 md:mt-10">
-            {faq.map((item) => (
-              <details key={item.q} className="group">
-                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-lg font-semibold leading-snug text-brand-ink transition-colors hover:text-brand-blue [&::-webkit-details-marker]:hidden">
-                  {item.q}
-                  <ChevronDown size={22} aria-hidden="true" className="shrink-0 text-brand-blue transition-transform group-open:rotate-180" />
-                </summary>
-                <p className="pb-5 text-[17px] leading-relaxed text-slate-700">{item.a}</p>
-              </details>
-            ))}
-          </div>
+      <PhotoSplit photo="airag" focus="45% 50%" black>
+        <SectionHeading title={t('siteUi.faq.title')} />
+        <div className="mt-7 border-b-2 border-fg md:mt-10">
+          {faq.map((item) => (
+            <details key={item.q} className="group border-t-2 border-fg">
+              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold leading-snug underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+                {item.q}
+                <Plus size={26} aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-45" />
+              </summary>
+              <p className="pb-6 pr-8 text-pretty text-fg/85">{item.a}</p>
+            </details>
+          ))}
         </div>
-      </section>
+      </PhotoSplit>
 
       {/* Partners */}
-      <section className="py-12 md:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <SectionHeading title={m('partners.title')} intro={m('partners.desc')} className="mb-7 md:mb-10" />
-          <PartnerLogos />
-        </div>
-      </section>
+      <Part>
+        <SectionHeading title={m('partners.title')} intro={m('partners.desc')} className="mb-9 md:mb-16" />
+        <PartnerLogos names />
+      </Part>
 
       {/* Last step */}
-      <section className="bg-[#FBF6EA] py-12 md:py-20">
-        <div className="mx-auto max-w-3xl px-5 sm:px-6 sm:text-center lg:px-8">
-          <SectionHeading title={`${m('finalCta.titleNormal')}${m('finalCta.titleItalic')}`} intro={m('finalCta.desc')} className="sm:mx-auto" />
-          <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-center sm:gap-7">
-            <button type="button" onClick={toTiers} className={BUTTON_BLUE}>{m('finalCta.cta')}</button>
-            <MoreLink to="/contact" className="justify-center">{t('siteUi.team.write')}</MoreLink>
-          </div>
-        </div>
-      </section>
-    </div>
+      <PhotoBand photo="orkhon" title={`${m('finalCta.titleNormal')}${m('finalCta.titleItalic')}`} text={m('finalCta.desc')}>
+        <button type="button" onClick={toTiers} className={BUTTON_MAIN}>{m('finalCta.cta')}</button>
+        <Link to="/contact" className={BUTTON_LINE}>{t('siteUi.team.write')}</Link>
+      </PhotoBand>
+    </>
   );
 }

@@ -21,7 +21,7 @@ export default function LangTabs<T extends LangId>({
 }) {
   return (
     <div className="flex items-center gap-2 flex-wrap">
-      <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mr-1">Language</span>
+      <span className="text-[13px] font-bold text-neutral-600 mr-1">Language</span>
       {order.map((id) => {
         const l = LANGS.find((x) => x.id === id)!;
         return (
@@ -29,8 +29,8 @@ export default function LangTabs<T extends LangId>({
             key={id}
             type="button"
             onClick={() => onChange(id as T)}
-            className={`px-4 py-1.5 rounded-xl text-xs font-extrabold border transition-all cursor-pointer ${
-              value === id ? 'bg-[#0A1128] text-white border-[#0A1128]' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'
+            className={`px-4 py-1.5 text-sm font-bold border transition-all cursor-pointer ${
+              value === id ? 'bg-black text-white border-black' : 'bg-white text-neutral-800 border-neutral-300 hover:border-black'
             }`}
           >
             {l.label} {done[id] ? '✓' : ''}

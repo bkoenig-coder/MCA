@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { OPEN_SETTINGS_EVENT, readConsent, saveConsent } from '../lib/consent';
 import { afterIntro } from '../lib/intro';
+import { BUTTON_LINE, BUTTON_MAIN, TEXT_LINK } from './PageParts';
+import { cn } from '../lib/utils';
 
 export default function CookieConsent() {
   const { t } = useTranslation();
@@ -33,6 +35,7 @@ export default function CookieConsent() {
     setIsVisible(false);
   };
 
+  const button = 'min-h-12 flex-1 px-3 py-2 text-base md:min-w-32';
   return (
     <AnimatePresence>
       {isVisible && (
@@ -43,28 +46,17 @@ export default function CookieConsent() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.3, ease: 'easeOut' }}
-          className="fixed z-[200] bottom-4 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 sm:w-[380px] bg-white rounded-2xl border border-brand-ink/10 shadow-[0_12px_40px_rgba(10,17,40,0.18)] p-5 font-sans"
+          className="on-white fixed inset-x-3 bottom-3 z-[200] p-5 outline-2 outline-black md:inset-x-0 md:bottom-0 md:flex md:items-center md:justify-between md:gap-10 md:px-8 md:py-4 lg:px-12"
         >
-          <h3 className="font-bold text-base text-brand-ink mb-1.5">{t('cookies.title')}</h3>
-          <p className="text-base text-brand-ink/70 leading-relaxed">
-            {t('cookies.description')}{' '}
-            <Link to="/privacy" className="text-brand-ink underline font-semibold hover:text-[#C5A059] transition-colors">
-              {t('cookies.policy')}
-            </Link>
-          </p>
-          <div className="flex gap-3 mt-4">
-            <button
-              onClick={() => choose(false)}
-              className="flex-1 py-2.5 rounded-full border border-brand-ink/20 text-sm font-semibold text-brand-ink hover:bg-brand-paper transition-colors"
-            >
-              {t('cookies.reject')}
-            </button>
-            <button
-              onClick={() => choose(true)}
-              className="flex-1 py-2.5 rounded-full bg-brand-ink text-white text-sm font-semibold hover:bg-[#C5A059] transition-colors"
-            >
-              {t('cookies.accept')}
-            </button>
+          <div className="md:flex md:items-baseline md:gap-6">
+            <h3 className="text-xl">{t('cookies.title')}</h3>
+            <p className="max-w-[46em] text-pretty text-base max-md:mt-1.5">
+              {t('cookies.description')} <Link to="/privacy" className={TEXT_LINK}>{t('cookies.policy')}</Link>
+            </p>
+          </div>
+          <div className="flex shrink-0 gap-2.5 max-md:mt-4">
+            <button type="button" onClick={() => choose(false)} className={cn(BUTTON_LINE, button)}>{t('cookies.reject')}</button>
+            <button type="button" onClick={() => choose(true)} className={cn(BUTTON_MAIN, button)}>{t('cookies.accept')}</button>
           </div>
         </motion.div>
       )}

@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { EyebrowMark } from './MongolianDesign';
 
 type IconProps = { className?: string };
 
@@ -81,7 +80,6 @@ export default function NaadamGames() {
     <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
       <div className="max-w-2xl mb-12">
         <div className="flex items-center gap-4 mb-3">
-          <EyebrowMark />
           <span className="text-[15px] font-semibold text-brand-gold">
             {t('siteUi.naadam.tag')}
           </span>

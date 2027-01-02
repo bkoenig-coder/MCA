@@ -3,8 +3,9 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { PerformanceMonitor, Sky, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 import { useTranslation } from 'react-i18next';
-import { ChevronLeft, ChevronUp, ChevronRight, Check, Link as LinkIcon, Facebook, Twitter, Linkedin, ShieldCheck, Flame } from 'lucide-react';
-import { BUTTON_GOLD, BUTTON_OUTLINE } from '../PageParts';
+import { BowArrow, ChevronLeft, ChevronUp, ChevronRight, Check, Link as LinkIcon, Facebook, Twitter, Linkedin, ShieldCheck, Flame, Trophy } from 'lucide-react';
+import { cn } from '../../lib/utils';
+import { BUTTON_LINE, BUTTON_MAIN, FIELD } from '../PageParts';
 import { db, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from '../../firebase';
 
 /** Records a play for the admin dashboard (the analytics table: path, timestamp, metadata). Never blocks the game. */
@@ -153,7 +154,8 @@ const mat = (color: string, extra: Partial<THREE.MeshStandardMaterialParameters>
   <meshStandardMaterial color={color} roughness={0.85} {...extra} />
 );
 
-
+/** Things to collect shine white, so they stand out in the black-and-white picture. */
+const PICKUP = { roughness: 0.4, emissive: '#ffffff', emissiveIntensity: 0.55 };
 // ---------------------------------------------------------------------------
 // Riders (cosmetic choice; they all play the same)
 // ---------------------------------------------------------------------------
@@ -182,7 +184,7 @@ const LOOKS: Record<CharacterId, Look> = {
 function Avatar({ id }: { id: CharacterId }) {
   const l = LOOKS[id];
   return (
-    <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+    <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" className="bw">
       <circle cx="24" cy="24" r="23" fill="#16295a" />
       <path d="M8 46 Q10 32 24 32 Q38 32 40 46 Z" fill={l.deel} />
       <rect x="14" y="38" width="20" height="3" fill={l.sash} />
@@ -656,11 +658,11 @@ function Item({ o, shadows, G }: { o: Obj; shadows: boolean; G: React.MutableRef
         <Spin>
           <mesh rotation={[0, 0, Math.PI / 2]}>
             <torusGeometry args={[0.32, 0.05, 8, 18, Math.PI]} />
-            {mat('#d4af37', { metalness: 0.7, roughness: 0.3, emissive: '#7a5a00', emissiveIntensity: 0.4 })}
+            {mat('#ffffff', PICKUP)}
           </mesh>
           <mesh position={[0, 0, 0]}>
             <cylinderGeometry args={[0.012, 0.012, 0.64, 4]} />
-            {mat('#fff7d6')}
+            {mat('#000000')}
           </mesh>
         </Spin>
       )}
@@ -668,15 +670,15 @@ function Item({ o, shadows, G }: { o: Obj; shadows: boolean; G: React.MutableRef
         <Spin>
           <mesh position={[0, -0.18, 0]}>
             <boxGeometry args={[0.3, 0.32, 0.09]} />
-            {mat('#d4af37', { metalness: 0.7, roughness: 0.3, emissive: '#7a5a00', emissiveIntensity: 0.4 })}
+            {mat('#ffffff', PICKUP)}
           </mesh>
           <mesh position={[0, 0.16, 0]}>
             <cylinderGeometry args={[0.035, 0.035, 0.5, 6]} />
-            {mat('#d4af37', { metalness: 0.7, emissive: '#7a5a00', emissiveIntensity: 0.4 })}
+            {mat('#ffffff', PICKUP)}
           </mesh>
           <mesh position={[0, 0.47, 0.03]}>
             <boxGeometry args={[0.1, 0.13, 0.16]} />
-            {mat('#d4af37', { metalness: 0.7, emissive: '#7a5a00', emissiveIntensity: 0.4 })}
+            {mat('#ffffff', PICKUP)}
           </mesh>
         </Spin>
       )}
@@ -685,14 +687,14 @@ function Item({ o, shadows, G }: { o: Obj; shadows: boolean; G: React.MutableRef
           <group rotation={[Math.PI / 2, 0, 0]}>
             <mesh>
               <cylinderGeometry args={[0.4, 0.4, 0.1, 20]} />
-              {mat('#2b6cc4', { metalness: 0.6, roughness: 0.3, emissive: '#10357a', emissiveIntensity: 0.6 })}
+              {mat('#ffffff', PICKUP)}
             </mesh>
             <mesh position={[0, 0.06, 0]}>
               <cylinderGeometry args={[0.15, 0.15, 0.1, 16]} />
-              {mat('#d4af37', { metalness: 0.9, roughness: 0.2 })}
+              {mat('#000000')}
             </mesh>
           </group>
-          <pointLight color="#5aa0ff" distance={4} intensity={1.6} />
+          <pointLight color="#ffffff" distance={4} intensity={1.6} />
         </Spin>
       )}
       {o.type === 'GER' && (
@@ -1230,14 +1232,16 @@ export default function LetsPlayGame() {
     }
   };
 
-  const ctl = 'w-16 h-16 bg-brand-ink/80 backdrop-blur border border-white/20 rounded-full flex items-center justify-center text-white pointer-events-auto active:bg-brand-gold active:text-brand-ink transition-colors shadow-lg';
+  const ctl = 'pointer-events-auto flex h-16 w-16 items-center justify-center border-2 border-white bg-black/80 text-white transition-colors active:bg-white active:text-black';
+  const shareButton = 'flex h-12 w-12 items-center justify-center border-2 border-white text-white transition-colors hover:bg-white hover:text-black';
+  const badge = 'inline-flex items-center gap-1.5 bg-white px-3 py-1.5 font-bold text-black';
 
   return (
     <div
       ref={container}
       id="lets-play-game-container"
       tabIndex={0}
-      className="relative w-full h-[620px] bg-brand-ink rounded-2xl overflow-hidden my-6 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.5)] border border-brand-gold/25 outline-none focus-visible:ring-4 focus-visible:ring-brand-gold/50 cursor-pointer select-none touch-pan-y"
+      className="on-black relative h-[640px] w-full cursor-pointer touch-pan-y select-none overflow-hidden outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-white"
       onClick={(e) => {
         if ((e.target as HTMLElement).closest('button, input, form')) return;
         if (state === 'START') startGame(e);
@@ -1261,6 +1265,7 @@ export default function LetsPlayGame() {
       }}
     >
       <Canvas
+        className="game-view"
         shadows={quality >= 2}
         dpr={[1, quality >= 2 ? 2 : quality === 1 ? 1.5 : 1]}
         frameloop={onScreen ? 'always' : 'never'}
@@ -1272,161 +1277,134 @@ export default function LetsPlayGame() {
         <Scene key={gameKey} G={G} quality={quality} character={character} onHud={setHud} onEnd={onEnd} onShieldHit={onShieldHit} />
       </Canvas>
 
-      {/* warm vignette */}
-      <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(60,30,10,0.35)_100%)]" />
-      {flash && <div aria-hidden="true" className="absolute inset-0 pointer-events-none bg-sky-300/35" />}
+      {flash && <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-white/45" />}
 
       {/* Score and level, only while playing (they would lie behind the start and end screens) */}
-      <div className={`absolute top-4 left-4 right-4 md:top-6 md:left-6 md:right-6 justify-between items-start pointer-events-none gap-3 ${state === 'PLAYING' ? 'flex' : 'hidden'}`}>
-        <div className="flex flex-col gap-2 items-start">
-          <div className="bg-brand-ink/80 backdrop-blur text-brand-gold px-5 py-2.5 rounded-full font-serif text-xl border border-brand-gold/30">
-            {r('score')}: {hud.score}
-          </div>
-          {state === 'PLAYING' && (
-            <div className="flex gap-2 flex-wrap">
-              {hud.combo >= 2 && (
-                <span className="inline-flex items-center gap-1.5 bg-amber-500/90 text-brand-ink text-xs font-bold px-3 py-1.5 rounded-full">
-                  <Flame size={14} /> {r('combo')} ×{hud.mult}
-                </span>
-              )}
-              {hud.shield && (
-                <span className="inline-flex items-center gap-1.5 bg-sky-500/90 text-white text-xs font-bold px-3 py-1.5 rounded-full">
-                  <ShieldCheck size={14} /> {r('shield')}
-                </span>
-              )}
-            </div>
-          )}
-        </div>
-        <div className="flex flex-col gap-2 items-end">
-          <div className="text-white text-base font-semibold bg-black/50 px-4 py-2 rounded-full">
-            {r('level')} {hud.level}
-          </div>
-          {best > 0 && <div className="text-brand-gold text-[15px] font-semibold bg-black/50 px-4 py-1.5 rounded-full">{r('best')}: {best}</div>}
-        </div>
-      </div>
-
-      {/* touch controls */}
       {state === 'PLAYING' && (
-        <div className="absolute inset-x-0 bottom-6 flex justify-center gap-6 z-20 pointer-events-none md:hidden px-4">
-          <button className={ctl} aria-label="Left" onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); act('left'); }} onClick={(e) => e.stopPropagation()}><ChevronLeft size={30} /></button>
-          <button className={ctl} aria-label="Jump" onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); act('jump'); }} onClick={(e) => e.stopPropagation()}><ChevronUp size={30} /></button>
-          <button className={ctl} aria-label="Right" onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); act('right'); }} onClick={(e) => e.stopPropagation()}><ChevronRight size={30} /></button>
+        <div className="pointer-events-none absolute inset-x-4 top-4 flex items-start justify-between gap-3 md:inset-x-6 md:top-6">
+          <div className="flex flex-col items-start gap-2">
+            <p className="bg-black px-4 py-2.5 font-head text-[1.6rem] font-semibold leading-none">{r('score')}: {hud.score}</p>
+            <div className="flex flex-wrap gap-2">
+              {hud.combo >= 2 && <span className={badge}><Flame size={18} aria-hidden="true" /> {r('combo')} ×{hud.mult}</span>}
+              {hud.shield && <span className={badge}><ShieldCheck size={18} aria-hidden="true" /> {r('shield')}</span>}
+            </div>
+          </div>
+          <div className="bg-black px-4 py-2 text-right font-semibold">
+            <p>{r('level')} {hud.level}</p>
+            {best > 0 && <p>{r('best')}: {best}</p>}
+          </div>
+        </div>
+      )}
+
+      {/* Buttons for the thumb */}
+      {state === 'PLAYING' && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-6 z-20 flex justify-center gap-5 px-4 md:hidden">
+          <button className={ctl} aria-label="Left" onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); act('left'); }} onClick={(e) => e.stopPropagation()}><ChevronLeft size={32} /></button>
+          <button className={ctl} aria-label="Jump" onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); act('jump'); }} onClick={(e) => e.stopPropagation()}><ChevronUp size={32} /></button>
+          <button className={ctl} aria-label="Right" onPointerDown={(e) => { e.preventDefault(); e.stopPropagation(); act('right'); }} onClick={(e) => e.stopPropagation()}><ChevronRight size={32} /></button>
         </div>
       )}
 
       {state === 'START' && (
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-ink/70 via-brand-ink/45 to-brand-ink/75 flex flex-col items-center justify-center z-10 text-center pointer-events-none px-4">
-          <h2 className="mb-2 text-[2.9rem] leading-none text-brand-gold drop-shadow-lg md:mb-3 md:text-6xl">{r('title')}</h2>
+        <div className="on-photo pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center bg-[linear-gradient(#000b,#0008_45%,#000d)] px-4 text-center">
+          <h2 className="title-2">{r('title')}</h2>
           {challengeScore !== null && (
-            <div className="bg-brand-gold/20 border border-brand-gold/50 text-brand-gold px-6 py-2.5 rounded-2xl mb-4 animate-pulse text-sm font-semibold max-w-sm shadow-[0_0_15px_rgba(212,175,55,0.2)]">
-              🏆 {r('challenge', { score: challengeScore })}
-            </div>
+            <p className="mt-3 flex items-center gap-2.5 border-2 border-white bg-black px-4 py-2.5 font-semibold"><Trophy size={20} aria-hidden="true" className="shrink-0" /> {r('challenge', { score: challengeScore })}</p>
           )}
-          <p className="mb-5 max-w-md text-[17px] leading-relaxed text-white">{r('startText')}</p>
-          <div className="pointer-events-auto mb-6">
-            <div className="mb-2.5 text-base font-semibold text-brand-gold">{r('chooseCharacter')}</div>
-            <div className="flex gap-2 md:gap-3 justify-center">
+          <p className="mb-5 mt-2 max-w-md">{r('startText')}</p>
+          <div className="pointer-events-auto mb-5">
+            <p className="mb-2.5 font-semibold">{r('chooseCharacter')}</p>
+            <div className="flex justify-center gap-2">
               {CHARACTER_IDS.map((id) => (
                 <button
                   key={id}
                   type="button"
                   onClick={(e) => { e.stopPropagation(); chooseCharacter(id); }}
                   aria-pressed={character === id}
-                  className={`flex flex-col items-center gap-1.5 w-[76px] md:w-[92px] pt-2 pb-2 rounded-xl border transition-all ${character === id ? 'border-brand-gold bg-brand-gold/20 scale-105 shadow-[0_0_18px_rgba(212,175,55,0.35)]' : 'border-white/20 bg-black/30 hover:border-brand-gold/60'}`}
+                  className={cn('flex w-[78px] flex-col items-center gap-1.5 border-2 border-white pb-2 pt-2.5 transition-colors md:w-[104px]', character === id ? 'bg-white text-black' : 'bg-black/70 hover:bg-black')}
                 >
                   <Avatar id={id} />
-                  <span className={`text-sm font-semibold ${character === id ? 'text-brand-gold' : 'text-white'}`}>{r(`char.${id}`)}</span>
+                  <span className="font-semibold">{r(`char.${id}`)}</span>
                 </button>
               ))}
             </div>
           </div>
-          <div className="mb-6 hidden gap-10 text-base text-white/85 md:flex">
-            <div className="flex flex-col items-center gap-1.5"><span className="text-lg text-white font-mono">A / D / ← / →</span><span>{r('move')}</span></div>
-            <div className="flex flex-col items-center gap-1.5"><span className="text-lg text-white font-mono">SPACE / ↑</span><span>{r('jump')}</span></div>
+          <dl className="mb-4 hidden gap-9 md:flex">
+            <div><dt className="text-lg font-bold">A / D / ← / →</dt><dd>{r('move')}</dd></div>
+            <div><dt className="text-lg font-bold">SPACE / ↑</dt><dd>{r('jump')}</dd></div>
+          </dl>
+          <p className="mb-3 px-2 leading-snug md:hidden">{r('touchHint')}</p>
+          <div className="mb-5 flex flex-wrap justify-center gap-x-6 gap-y-1">
+            <span className="inline-flex items-center gap-2"><BowArrow size={19} aria-hidden="true" className="shrink-0" /> {r('tipCollect')}</span>
+            <span className="inline-flex items-center gap-2"><ShieldCheck size={19} aria-hidden="true" className="shrink-0" /> {r('tipShield')}</span>
           </div>
-          <p className="mb-4 px-2 text-base leading-snug text-white/90 md:hidden">{r('touchHint')}</p>
-          <div className="mb-6 flex flex-wrap justify-center gap-x-6 gap-y-1.5 text-[15px] text-white/90">
-            <span><b className="text-brand-gold">◆</b> {r('tipCollect')}</span>
-            <span><b className="text-sky-300">◆</b> {r('tipShield')}</span>
-          </div>
-          <button
-            onClick={startGame}
-            className={`${BUTTON_GOLD} pointer-events-auto w-full max-w-xs`}
-          >
-            {r('start')}
-          </button>
+          <button onClick={startGame} className={cn(BUTTON_MAIN, 'pointer-events-auto w-full max-w-xs')}>{r('start')}</button>
         </div>
       )}
 
       {state === 'GAMEOVER' && (
-        <div className="absolute inset-0 bg-[#3a1415]/90 backdrop-blur-md flex flex-col md:flex-row items-center justify-center z-10 gap-8 pointer-events-none p-6 overflow-y-auto w-full">
-          <div className="text-center w-full max-w-sm shrink-0">
-            <h2 className="mb-1 text-[2.9rem] leading-none text-white">{r('gameOver')}</h2>
-            <p className="text-2xl text-brand-gold mb-2 font-serif">{r('finalScore')}: {finalScore}</p>
-            {newBest && <p className="text-amber-300 text-sm font-semibold mb-4">★ {r('newBest')}</p>}
-            {!newBest && <div className="mb-4" />}
+        <div className="custom-scrollbar pointer-events-none absolute inset-0 z-10 overflow-y-auto bg-black/85">
+          <div className="flex min-h-full flex-col items-center justify-center gap-x-14 gap-y-8 p-5 md:flex-row md:p-8">
+            <div className="w-full max-w-sm shrink-0 text-center">
+              <h2 className="title-3 uppercase">{r('gameOver')}</h2>
+              <p className="mt-2 font-head text-[1.9rem] font-semibold leading-tight">{r('finalScore')}: {finalScore}</p>
+              {newBest && <p className="mt-1 inline-flex items-center gap-2 font-semibold"><Trophy size={19} aria-hidden="true" /> {r('newBest')}</p>}
 
-            {!hasSubmittedScore && finalScore > 0 ? (
-              <form onSubmit={saveScore} className="mb-6 pointer-events-auto">
-                <input
-                  type="text"
-                  value={playerName}
-                  onChange={(e) => setPlayerName(e.target.value)}
-                  placeholder={r('namePlaceholder')}
-                  className="mb-3 min-h-[3.25rem] w-full rounded-lg border border-white/60 bg-black/30 px-5 text-center text-lg text-white placeholder:text-white/80 focus:border-brand-gold focus:outline-none"
-                  maxLength={15}
-                  required
-                />
-                <button type="submit" className={`${BUTTON_GOLD} w-full`}>
-                  {r('submit')}
-                </button>
-              </form>
-            ) : (
-              <div className="mb-6 font-serif text-xl font-semibold text-brand-gold">
-                {finalScore > 0 && challengeScore !== null
-                  ? finalScore >= challengeScore
-                    ? `🏆 ${r('beat', { score: challengeScore })}`
-                    : r('noBeat', { score: challengeScore })
-                  : finalScore > 0
-                    ? r('saved')
-                    : r('tryAgain')}
-              </div>
-            )}
+              {!hasSubmittedScore && finalScore > 0 ? (
+                <form onSubmit={saveScore} className="pointer-events-auto mb-2.5 mt-5">
+                  <input
+                    type="text"
+                    value={playerName}
+                    onChange={(e) => setPlayerName(e.target.value)}
+                    placeholder={r('namePlaceholder')}
+                    aria-label={r('namePlaceholder')}
+                    className={cn(FIELD, 'mb-2.5 text-center')}
+                    maxLength={15}
+                    required
+                  />
+                  <button type="submit" className={cn(BUTTON_MAIN, 'w-full')}>{r('submit')}</button>
+                </form>
+              ) : (
+                <p className="my-5 text-lg font-semibold">
+                  {finalScore > 0 && challengeScore !== null
+                    ? finalScore >= challengeScore
+                      ? r('beat', { score: challengeScore })
+                      : r('noBeat', { score: challengeScore })
+                    : finalScore > 0
+                      ? r('saved')
+                      : r('tryAgain')}
+                </p>
+              )}
 
-            <button onClick={startGame} className={`${BUTTON_OUTLINE} pointer-events-auto w-full`}>
-              {r('playAgain')}
-            </button>
+              <button onClick={startGame} className={cn(BUTTON_LINE, 'pointer-events-auto w-full')}>{r('playAgain')}</button>
 
-            <div className="pointer-events-auto mt-6 flex flex-col gap-3 border-t border-white/25 pt-5">
-              <span className="text-base font-semibold text-white/90">{r('share')}</span>
-              <div className="flex gap-2 justify-center">
-                <button onClick={() => handleShare('facebook')} className="w-11 h-11 rounded-full border border-white/40 flex items-center justify-center text-white hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2] transition-colors" aria-label="Facebook"><Facebook size={16} /></button>
-                <button onClick={() => handleShare('twitter')} className="w-11 h-11 rounded-full border border-white/40 flex items-center justify-center text-white hover:bg-[#1DA1F2] hover:text-white hover:border-[#1DA1F2] transition-colors" aria-label="Twitter"><Twitter size={16} /></button>
-                <button onClick={() => handleShare('linkedin')} className="w-11 h-11 rounded-full border border-white/40 flex items-center justify-center text-white hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2] transition-colors" aria-label="LinkedIn"><Linkedin size={16} /></button>
-                <button onClick={handleCopyLink} className="w-11 h-11 rounded-full border border-white/40 flex items-center justify-center text-white hover:bg-brand-gold hover:text-brand-ink hover:border-brand-gold transition-colors" aria-label="Copy link">{copied ? <Check size={16} /> : <LinkIcon size={16} />}</button>
+              <div className="pointer-events-auto mt-6 border-t-2 border-white pt-4">
+                <p className="mb-3 font-semibold">{r('share')}</p>
+                <div className="flex justify-center gap-2">
+                  <button onClick={() => handleShare('facebook')} className={shareButton} aria-label="Facebook"><Facebook size={20} /></button>
+                  <button onClick={() => handleShare('twitter')} className={shareButton} aria-label="Twitter"><Twitter size={20} /></button>
+                  <button onClick={() => handleShare('linkedin')} className={shareButton} aria-label="LinkedIn"><Linkedin size={20} /></button>
+                  <button onClick={handleCopyLink} className={shareButton} aria-label="Copy link">{copied ? <Check size={20} /> : <LinkIcon size={20} />}</button>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className={`bg-brand-ink/90 border border-brand-gold/30 rounded-3xl p-6 w-full max-w-sm pointer-events-auto relative overflow-hidden ${hasSubmittedScore || finalScore === 0 ? 'block' : 'hidden md:block'}`}>
-            <h3 className="text-xl font-serif text-brand-gold mb-6 text-center flex items-center justify-center gap-2 relative z-10">
-              <span className="w-8 h-px bg-brand-gold/30" />
-              {r('hall')}
-              <span className="w-8 h-px bg-brand-gold/30" />
-            </h3>
-            <div className="space-y-3 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar relative z-10">
+            <div className={cn('pointer-events-auto w-full max-w-sm', !(hasSubmittedScore || finalScore === 0) && 'max-md:hidden')}>
+              <h3 className="mb-3 text-[1.9rem]">{r('hall')}</h3>
               {leaderboard.length === 0 ? (
-                <p className="text-white/50 text-center text-sm italic">{r('noHeroes')}</p>
+                <p className="border-t-2 border-white py-4">{r('noHeroes')}</p>
               ) : (
-                leaderboard.map((entry, i) => (
-                  <div key={i} className="flex justify-between items-center group bg-black/20 rounded-xl p-3 border border-white/5">
-                    <div className="flex items-center gap-4">
-                      <span className={`font-serif ${i === 0 ? 'text-2xl text-brand-gold' : i === 1 ? 'text-xl text-gray-300' : i === 2 ? 'text-lg text-amber-600' : 'text-base text-white/50'} w-6 text-center`}>{i + 1}</span>
-                      <span className="text-white font-medium group-hover:text-brand-gold transition-colors">{entry.name}</span>
-                    </div>
-                    <span className="font-mono text-brand-gold/80 bg-brand-gold/10 px-3 py-1 rounded-full text-sm">{entry.score}</span>
-                  </div>
-                ))
+                <ol className="custom-scrollbar max-h-[21rem] overflow-y-auto border-y-2 border-white pr-2">
+                  {leaderboard.map((entry, i) => (
+                    <li key={i} className="flex items-center justify-between gap-4 border-b border-white/40 py-2.5 last:border-b-0">
+                      <span className="flex min-w-0 items-center gap-4">
+                        <span className={cn('w-7 shrink-0 font-head text-xl', i < 3 ? 'font-bold' : 'font-light')}>{i + 1}</span>
+                        <span className="truncate font-semibold">{entry.name}</span>
+                      </span>
+                      <span className="font-head text-lg">{entry.score}</span>
+                    </li>
+                  ))}
+                </ol>
               )}
             </div>
           </div>

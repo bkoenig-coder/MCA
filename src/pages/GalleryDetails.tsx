@@ -1,13 +1,7 @@
-import { motion } from "motion/react";
 import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
-import SEO from '../components/SEO';
-import { plain } from '../lib/utils';
 import { useTranslation } from "react-i18next";
 import { Share2 } from "lucide-react";
-import { BackLink, BUTTON_BLUE, PAGE_TOP } from "../components/PageParts";
-import { MorePictures } from "../components/Related";
-import { galleryCategory } from "../lib/categories";
 import {
   db,
   doc,
@@ -15,8 +9,15 @@ import {
   handleFirestoreError,
   OperationType,
 } from "../firebase";
-
 import { getFallbackGalleryItem } from "../data/fallbackContent";
+import { galleryCategory } from "../lib/categories";
+import { cn, plain } from '../lib/utils';
+import { DetailTop, DETAIL_TITLE, Paragraphs } from "../components/DetailParts";
+import { BUTTON_LINE, BUTTON_MAIN, Part, Waiting } from "../components/PageParts";
+import { cleanImageUrl } from "../components/Photo";
+import PhotoSlides from "../components/PhotoSlides";
+import { MorePictures } from "../components/Related";
+import SEO from '../components/SEO';
 
 export default function GalleryDetails() {
   const { id } = useParams();
@@ -58,13 +59,7 @@ export default function GalleryDetails() {
     return () => unsubscribe();
   }, [id, navigate]);
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-white">
-        <div className="w-12 h-12 border-4 border-brand-gold border-t-transparent rounded-full animate-spin" />
-      </div>
-    );
-  }
+  if (loading) return <Waiting className="on-black min-h-screen items-center" />;
 
   if (!item) return null;
 
@@ -117,60 +112,24 @@ export default function GalleryDetails() {
     });
   };
 
+  const photos: string[] = Array.from(new Set([item.imageUrl, ...galleryPlates].map(cleanImageUrl).filter(Boolean)));
+
   return (
-    <div className={`${PAGE_TOP} bg-white px-5 pb-14 sm:px-6 md:pb-20`}>
+    <>
       <SEO title={dTitle} description={plain(dDesc).slice(0, 160)} />
-      <div className="mx-auto max-w-5xl">
-        <BackLink to="/gallery">{t('gallery.back')}</BackLink>
+      <DetailTop to="/gallery" back={t('gallery.back')} picture={photos.length > 0 && <PhotoSlides photos={photos} title={dTitle} />}>
+        <p className="font-semibold">{[dCat || t('pagesMisc.gallery.category'), item.year].filter(Boolean).join(' · ')}</p>
+        <h1 className={cn(DETAIL_TITLE, "mt-2 lg:text-[4rem]")}>{dTitle}</h1>
+        <p className="mt-3 text-lg text-fg/85">{dArtist || t('pagesMisc.gallery.anonymous')}</p>
+        <div className="mt-7 flex flex-wrap gap-2.5 md:mt-10">
+          <Link to="/contact" className={BUTTON_MAIN}>{t('pagesMisc.gallery.inquire')}</Link>
+          <button type="button" onClick={share} className={BUTTON_LINE}><Share2 size={20} aria-hidden="true" /> {t('pagesMisc.gallery.shareLabel')}</button>
+        </div>
+      </DetailTop>
 
-        <motion.article initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
-          <header className="mb-5 md:mb-10 lg:text-center">
-            <p className="text-[15px] font-semibold text-brand-gold-deep">{[dCat || t('pagesMisc.gallery.category'), item.year].filter(Boolean).join(' · ')}</p>
-            <h1 className="max-sm:long-words mt-1.5 text-[2.1rem] leading-[1.1] text-brand-ink md:text-5xl lg:mt-3 lg:text-6xl">{dTitle}</h1>
-            <p className="mt-2 text-base text-slate-600 md:mt-4 md:text-lg">{dArtist || t('pagesMisc.gallery.anonymous')}</p>
-          </header>
-
-          {/* The whole picture, on a soft copy of itself */}
-          <div className="relative -mx-5 flex items-center justify-center overflow-hidden bg-brand-indigo sm:mx-0 sm:rounded-xl">
-            <img src={item.imageUrl} alt="" className="pointer-events-none absolute inset-0 h-full w-full scale-110 select-none object-cover opacity-45 blur-2xl" referrerPolicy="no-referrer" />
-            <img src={item.imageUrl} alt={dTitle} className="relative max-h-[78svh] w-full object-contain md:max-h-[40rem]" referrerPolicy="no-referrer" />
-          </div>
-
-          <div className="mx-auto mt-6 max-w-3xl md:mt-12">
-            {dDesc ? (
-              <div className="space-y-5 text-[17px] leading-[1.7] text-slate-800 md:space-y-7 md:text-xl md:leading-[1.75]">
-                {dDesc.split(/\r?\n\s*\r?\n/).map((text: string) => text.trim()).filter(Boolean).map((text: string, n: number) => (
-                  <p key={n} className="whitespace-pre-line [overflow-wrap:anywhere]">{text}</p>
-                ))}
-              </div>
-            ) : (
-              <p className="text-[17px] text-slate-600">{t('pagesMisc.gallery.noDesc')}</p>
-            )}
-
-            <div className="mt-7 flex flex-col gap-2 border-t border-brand-ink/15 pt-6 sm:flex-row sm:items-center sm:gap-6 md:mt-10">
-              <Link to="/contact" className={BUTTON_BLUE}>{t('pagesMisc.gallery.inquire')}</Link>
-              <button type="button" onClick={share} className="inline-flex min-h-12 items-center justify-center gap-2.5 text-[17px] font-semibold text-brand-blue transition-colors hover:text-brand-ink">
-                <Share2 size={19} aria-hidden="true" /> {t('pagesMisc.gallery.shareLabel')}
-              </button>
-            </div>
-
-            {galleryPlates.length > 0 && (
-              <div className="mt-10 md:mt-16">
-                <h2 className="text-[1.75rem] leading-tight text-brand-ink md:text-4xl">{t('pagesMisc.gallery.moreImages', { count: galleryPlates.length })}</h2>
-                <div className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-5">
-                  {galleryPlates.map((url: string, n: number) => (
-                    <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="group block aspect-[4/3] overflow-hidden rounded-lg bg-brand-indigo">
-                      <img loading="lazy" decoding="async" src={url} alt={t('pagesMisc.gallery.plateAlt', { title: dTitle, n: n + 1 })} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </motion.article>
-      </div>
+      <Part>{dDesc ? <Paragraphs text={dDesc} className="max-w-[48rem]" /> : <p>{t('pagesMisc.gallery.noDesc')}</p>}</Part>
 
       <MorePictures id={item.id} />
-    </div>
+    </>
   );
 }

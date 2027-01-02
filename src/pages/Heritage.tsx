@@ -1,17 +1,20 @@
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import PageHeader from '../components/PageHeader';
-import { BUTTON_BLUE, MoreLink, PAGE_TOP, PILLS } from '../components/PageParts';
-import TourBox, { FullTourLink } from '../components/TourBox';
 import GameBanner from '../components/GameBanner';
-import SectionHeading from '../components/heritage/SectionHeading';
-import Traditions from '../components/heritage/Traditions';
+import { KeyLine } from '../components/MongolianDesign';
+import PageHeader from '../components/PageHeader';
+import { BUTTON_LINE, BUTTON_MAIN, tab, TABS } from '../components/PageParts';
+import { PhotoSplit } from '../components/PhotoBand';
+import SectionHeading from '../components/SectionHeading';
+import TourBox from '../components/TourBox';
 import ScriptSection from '../components/heritage/ScriptSection';
+import Traditions from '../components/heritage/Traditions';
 import WorldHeritage from '../components/heritage/WorldHeritage';
 import heritagePage from '../locales/heritagePage';
 import heritageTraditions from '../locales/heritageTraditions';
 import { registerTranslations } from '../locales/register';
+import { cn } from '../lib/utils';
 
 // The heritage text is downloaded with this page, not with the whole site
 registerTranslations(heritagePage);
@@ -31,14 +34,10 @@ export default function Heritage() {
   }, [hash]);
 
   return (
-    <div className={`${PAGE_TOP} bg-white`}>
-      <PageHeader photo="ovoo" tag={t('heritagePage.heroBadge')} title={t('heritagePage.heroTitle1')} italic={t('heritagePage.heroTitle2')} subtitle={t('heritagePage.heroIntro')}>
-        <nav aria-label={t('heritagePage.jump.label')} className={PILLS}>
-          {JUMPS.map((id) => (
-            <a key={id} href={`#${id}`} className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-white/45 bg-brand-indigo/60 px-4 text-[15px] font-semibold text-white hover:border-white hover:bg-brand-indigo transition-colors">
-              {t(`heritagePage.jump.${id}`)}
-            </a>
-          ))}
+    <>
+      <PageHeader photo="sacred-sites" tag={t('heritagePage.heroBadge')} title={`${t('heritagePage.heroTitle1')} ${t('heritagePage.heroTitle2')}`} subtitle={t('heritagePage.heroIntro')}>
+        <nav aria-label={t('heritagePage.jump.label')} className={TABS}>
+          {JUMPS.map((id) => <a key={id} href={`#${id}`} className={cn(tab(false), 'inline-flex items-center border-fg/40 text-fg')}>{t(`heritagePage.jump.${id}`)}</a>)}
         </nav>
       </PageHeader>
 
@@ -46,30 +45,19 @@ export default function Heritage() {
       <ScriptSection />
       <WorldHeritage />
 
-      {/* The steppe settlement in 3D */}
-      <section id="settlement" className="scroll-mt-20 pb-4 pt-12 sm:scroll-mt-36 sm:pb-8 md:pt-20">
-        <div className="mx-auto mb-7 flex max-w-7xl flex-col justify-between gap-4 px-5 sm:px-6 md:mb-10 md:flex-row md:items-end lg:px-8">
-          <SectionHeading title={`${t('heritagePage.diorama.title1')} ${t('heritagePage.diorama.title2')}`} intro={t('siteUi.home.tour3d.desc')} />
-          <FullTourLink className="max-sm:hidden" />
-        </div>
-        <div className="mx-auto max-w-[88rem] sm:px-6 lg:px-8">
-          <TourBox className="sm:rounded-2xl" />
-        </div>
-        <FullTourLink className="mx-5 mt-3 sm:hidden" />
-      </section>
-
-      <GameBanner />
-
       {/* An invitation to people who keep a tradition alive */}
-      <section className="bg-[#FBF6EA] py-12 md:py-20">
-        <div className="mx-auto max-w-3xl px-5 sm:px-6 sm:text-center">
-          <SectionHeading title={t('heritagePage.invite.title')} intro={t('heritagePage.invite.text')} className="sm:mx-auto" />
-          <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-center sm:gap-7">
-            <Link to="/contact" className={BUTTON_BLUE}>{t('heritagePage.invite.write')}</Link>
-            <MoreLink to="/events" className="justify-center">{t('heritagePage.invite.events')}</MoreLink>
-          </div>
+      <PhotoSplit photo="urtiin-duu" right>
+        <SectionHeading title={t('heritagePage.invite.title')} intro={t('heritagePage.invite.text')} />
+        <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+          <Link to="/contact" className={BUTTON_MAIN}>{t('heritagePage.invite.write')}</Link>
+          <Link to="/events" className={BUTTON_LINE}>{t('heritagePage.invite.events')}</Link>
         </div>
-      </section>
-    </div>
+      </PhotoSplit>
+
+      {/* The steppe settlement in 3D, and the game */}
+      <TourBox id="settlement" title={`${t('heritagePage.diorama.title1')} ${t('heritagePage.diorama.title2')}`} text={t('siteUi.home.tour3d.desc')} />
+      <KeyLine />
+      <GameBanner />
+    </>
   );
 }

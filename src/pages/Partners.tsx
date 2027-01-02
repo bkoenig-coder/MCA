@@ -1,12 +1,12 @@
-import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Building2, Check, Gift, Handshake, Landmark, Palette, Users } from 'lucide-react';
+import { Building2, Gift, Handshake, Landmark, Palette, Users } from 'lucide-react';
+import { KeyLine } from '../components/MongolianDesign';
 import PageHeader from '../components/PageHeader';
-import { MeanderBand } from '../components/MongolianDesign';
-import SectionHeading from '../components/heritage/SectionHeading';
+import { BUTTON_LINE, BUTTON_MAIN, Column, COLUMNS, Part } from '../components/PageParts';
 import PartnerLogos from '../components/PartnerLogos';
-import { BUTTON_GOLD, BUTTON_OUTLINE, PAGE_TOP } from '../components/PageParts';
+import { PhotoBand } from '../components/PhotoBand';
+import SectionHeading from '../components/SectionHeading';
 
 const WHAT = [
   { key: 'culture', icon: Palette },
@@ -21,87 +21,61 @@ const WAYS = [
   { key: 'partner', icon: Handshake },
 ] as const;
 
-const fade = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' }, transition: { duration: 0.5 } };
-
-/** Icon beside the text on phones, above it on computers */
-const ROW = 'grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-4 border-t border-brand-ink/15 py-4 md:block md:py-6';
-
 export default function Partners() {
   const { t } = useTranslation();
   const p = (k: string) => t(`partnersPage.${k}`);
 
   return (
-    <div className={`bg-white ${PAGE_TOP}`}>
-      <PageHeader photo="shiveet" tag={p('tag')} title={p('title')} italic={p('titleItalic')} subtitle={p('intro')} />
+    <>
+      <PageHeader photo="mongolian-ger" tag={p('tag')} title={`${p('title')} ${p('titleItalic')}`} subtitle={p('intro')} />
 
       {/* What we do */}
-      <section className="py-12 md:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <SectionHeading title={p('do.title')} />
-          <div className="mt-6 grid gap-x-10 md:mt-12 md:grid-cols-3">
-            {WHAT.map(({ key, icon: Icon }) => (
-              <motion.div key={key} {...fade} className={ROW}>
-                <Icon size={28} strokeWidth={1.6} aria-hidden="true" className="mt-0.5 text-brand-gold-deep" />
-                <div>
-                  <h3 className="text-2xl leading-tight text-brand-ink md:mt-4">{p(`do.${key}.title`)}</h3>
-                  <p className="mt-1 text-base leading-relaxed text-slate-700 md:mt-2 md:text-[17px]">{p(`do.${key}.text`)}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Part>
+        <SectionHeading title={p('do.title')} className="mb-8 md:mb-14" />
+        <div className={COLUMNS}>{WHAT.map(({ key, icon: Icon }) => <Column key={key} icon={<Icon size={40} strokeWidth={1.5} />} title={p(`do.${key}.title`)} text={p(`do.${key}.text`)} />)}</div>
+      </Part>
+
+      {/* Ways to work together: one row each, in very large letters */}
+      <KeyLine />
+      <Part black>
+        <SectionHeading title={p('ways.title')} className="mb-8 md:mb-14" />
+        <ul className="border-b-2 border-fg">
+          {WAYS.map(({ key, icon: Icon }) => (
+            <li key={key} className="grid grid-cols-[2.4rem_minmax(0,1fr)] gap-x-4 border-t-2 border-fg py-6 md:grid-cols-[4.5rem_minmax(0,6fr)_minmax(0,5fr)] md:items-center md:gap-x-8 md:py-9">
+              <Icon strokeWidth={1.4} aria-hidden="true" className="h-9 w-9 md:h-14 md:w-14" />
+              <h3 className="long-words text-[1.8rem] leading-[1.15] md:text-[2.9rem]">{p(`ways.${key}.title`)}</h3>
+              <p className="mt-2 text-pretty text-fg/85 max-md:col-start-2 md:mt-0">{p(`ways.${key}.text`)}</p>
+            </li>
+          ))}
+        </ul>
+      </Part>
+      <KeyLine />
+
+      {/* What partners receive */}
+      <Part>
+        <SectionHeading title={p('offer.title')} className="mb-8 md:mb-14" />
+        <ol className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-10">
+          {[1, 2, 3, 4].map((n) => (
+            <li key={n} className="border-t-2 border-fg pb-8 pt-5 md:pb-10">
+              <span aria-hidden="true" className="block font-head text-[3.4rem] font-light leading-none md:text-[5rem]">{n}</span>
+              <p className="mt-3 text-pretty md:mt-6 md:text-xl">{p(`offer.${n}`)}</p>
+            </li>
+          ))}
+        </ol>
+      </Part>
 
       {/* Who already works with us */}
-      <section className="bg-[#FBF6EA] py-12 md:py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <SectionHeading title={t('membershipPage.partners.title')} className="mb-7 md:mb-10" />
-          <PartnerLogos />
-        </div>
-      </section>
-
-      {/* Ways to work together, and what partners receive */}
-      <section className="py-12 md:py-20">
-        <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-12 px-5 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div>
-            <SectionHeading title={p('ways.title')} />
-            <div className="mt-6 border-b border-brand-ink/15 md:mt-10">
-              {WAYS.map(({ key, icon: Icon }) => (
-                <motion.div key={key} {...fade} className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-x-4 border-t border-brand-ink/15 py-4 md:py-5">
-                  <Icon size={28} strokeWidth={1.6} aria-hidden="true" className="mt-0.5 text-brand-gold-deep" />
-                  <div>
-                    <h3 className="text-2xl leading-tight text-brand-ink">{p(`ways.${key}.title`)}</h3>
-                    <p className="mt-1 text-base leading-relaxed text-slate-700 md:text-[17px]">{p(`ways.${key}.text`)}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <SectionHeading title={p('offer.title')} />
-            <ul className="mt-6 border-b border-brand-ink/15 md:mt-10">
-              {[1, 2, 3, 4].map((n) => (
-                <motion.li key={n} {...fade} className="flex items-start gap-4 border-t border-brand-ink/15 py-4 text-[17px] leading-relaxed text-slate-800 md:py-5">
-                  <Check size={22} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-gold-deep" /> {p(`offer.${n}`)}
-                </motion.li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <Part className="pt-0 md:pt-0">
+        <SectionHeading title={t('membershipPage.partners.title')} className="mb-9 md:mb-16" />
+        <PartnerLogos names />
+      </Part>
 
       {/* Call to action */}
-      <MeanderBand className="relative z-10" />
-      <section className="carpet-field py-12 text-white md:py-20">
-        <div className="mx-auto max-w-3xl px-5 sm:px-6 sm:text-center lg:px-8">
-          <SectionHeading dark title={p('cta.title')} intro={p('cta.text')} className="sm:mx-auto" />
-          <div className="mt-7 grid gap-3 sm:flex sm:justify-center">
-            <Link to="/contact" className={BUTTON_GOLD}>{p('cta.contact')}</Link>
-            <Link to="/impact" className={BUTTON_OUTLINE}>{p('cta.donate')}</Link>
-          </div>
-          <p className="mt-7 text-base leading-relaxed text-white/85 md:mt-10">{p('facts')}</p>
-        </div>
-      </section>
-    </div>
+      <PhotoBand photo="shiveet" title={p('cta.title')} text={p('cta.text')}>
+        <Link to="/contact" className={BUTTON_MAIN}>{p('cta.contact')}</Link>
+        <Link to="/impact" className={BUTTON_LINE}>{p('cta.donate')}</Link>
+        <p className="mt-5 w-full text-sm text-fg/85">{p('facts')}</p>
+      </PhotoBand>
+    </>
   );
 }
