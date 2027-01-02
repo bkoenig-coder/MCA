@@ -18,7 +18,7 @@ export default function PostCard({ post }: { post: any }) {
           {!post.photoPending && <Photo src={post.imageUrl} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />}
         </span>
         <span className="mb-2 text-sm font-medium text-slate-600">{longDate(post.createdAt, t('common.locale'))}</span>
-        <h3 className="font-serif text-xl md:text-2xl font-bold leading-snug text-slate-900 group-hover:text-[#0066B3] transition-colors line-clamp-3">{title}</h3>
+        <h3 className="font-serif text-xl md:text-2xl leading-snug text-slate-900 group-hover:text-[#0066B3] transition-colors line-clamp-3">{title}</h3>
         <p className="mt-3 flex-1 font-serif text-base leading-relaxed text-slate-700 line-clamp-3">{plain(inLanguage(post, 'content', lang))}</p>
         <span className="mt-4 inline-flex items-center gap-2 font-semibold text-slate-900 group-hover:text-brand-blue transition-colors">
           {t('news.readMore')} <ArrowRight size={15} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />

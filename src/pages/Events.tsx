@@ -196,7 +196,7 @@ export default function Events() {
                             </li>
                           </ul>
                           {event.capacity > 0 && (
-                            <p className="mt-3 text-sm text-slate-600">{t('pagesMisc.events.spotsFilled', { registered: event.registeredCount || 0, capacity: event.capacity })}</p>
+                            <p className="mt-3 text-base text-slate-600">{t('pagesMisc.events.spotsFilled', { registered: event.registeredCount || 0, capacity: event.capacity })}</p>
                           )}
 
                           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -294,16 +294,16 @@ export default function Events() {
               ) : (
                 <>
                   <div className="mb-8">
-                    <span className="inline-block px-3 py-1 bg-brand-gold/10 text-brand-gold-deep rounded-lg text-xs uppercase tracking-widest font-bold mb-4">
+                    <span className="inline-block px-3 py-1 bg-brand-gold/10 text-brand-gold-deep rounded-lg text-[15px] font-semibold mb-4">
                       {selectedEvent.price === 0 ? t('pagesMisc.eventReg.tagFree') : t('pagesMisc.eventReg.tag')}
                     </span>
                     <h3 className="text-3xl font-serif text-brand-ink mb-2">{loc(selectedEvent, 'title')}</h3>
-                    <p className="text-brand-ink/60 text-sm">{t('pagesMisc.eventReg.intro')}</p>
+                    <p className="text-brand-ink/60 text-base">{t('pagesMisc.eventReg.intro')}</p>
                   </div>
 
                   <form onSubmit={submitRegistration} className="space-y-5">
                     <div>
-                      <label htmlFor="reg-name" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.fullName')}</label>
+                      <label htmlFor="reg-name" className="text-[15px] font-semibold text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.fullName')}</label>
                       <input 
                         required
                         type="text"
@@ -314,7 +314,7 @@ export default function Events() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="reg-email" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.email')}</label>
+                      <label htmlFor="reg-email" className="text-[15px] font-semibold text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.email')}</label>
                       <input 
                         required
                         type="email"
@@ -325,7 +325,7 @@ export default function Events() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="reg-phone" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.phone')}</label>
+                      <label htmlFor="reg-phone" className="text-[15px] font-semibold text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.phone')}</label>
                       <input 
                         type="tel"
                         id="reg-phone"
@@ -335,7 +335,7 @@ export default function Events() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="reg-notes" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.notes')}</label>
+                      <label htmlFor="reg-notes" className="text-[15px] font-semibold text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.notes')}</label>
                       <textarea 
                         id="reg-notes"
                         value={registrationForm.notes}
@@ -345,12 +345,12 @@ export default function Events() {
                       />
                     </div>
                     
-                    {error && <p role="alert" className="text-sm text-red-600 font-medium">{error}</p>}
+                    {error && <p role="alert" className="text-base text-red-600 font-medium">{error}</p>}
 
                     <button 
                       type="submit"
                       disabled={isRegistering}
-                      className="w-full bg-brand-ink text-white px-8 py-4 rounded-lg text-xs uppercase tracking-[0.1em] font-medium hover:bg-brand-gold transition-all disabled:opacity-50 shadow-xl flex items-center justify-center gap-3 mt-4"
+                      className="w-full bg-brand-ink text-white px-8 py-4 rounded-lg text-[15px] font-medium hover:bg-brand-gold transition-all disabled:opacity-50 shadow-xl flex items-center justify-center gap-3 mt-4"
                     >
                       {isRegistering ? <Loader2 className="animate-spin" size={18} /> : t('pagesMisc.eventReg.submit')}
                     </button>

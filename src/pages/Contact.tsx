@@ -11,7 +11,7 @@ const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIC
 
 const inputClass =
   'w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-sm text-brand-ink placeholder:text-slate-400 focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-colors';
-const labelClass = 'block mb-2 text-xs uppercase tracking-[0.12em] font-semibold text-slate-600';
+const labelClass = 'block mb-2 text-[15px] font-semibold text-slate-600';
 
 const TOPIC_KEYS = ['t1', 't2', 't3', 't4', 't5', 't6'] as const;
 
@@ -65,10 +65,10 @@ export default function Contact() {
 
   const infoCard = 'flex items-start gap-5 py-6 border-b border-slate-200 last:border-b-0';
   const infoIcon = 'w-11 h-11 rounded-full bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0';
-  const infoLabel = 'text-xs uppercase tracking-[0.14em] font-semibold text-slate-500 mb-1.5';
+  const infoLabel = 'text-[15px] font-semibold text-slate-500 mb-1.5';
 
   return (
-    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white text-slate-900 font-sans">
+    <div className="pt-[82px] sm:pt-[132px] xl:pt-[160px] bg-white text-slate-900 font-sans">
       {/* Header */}
       <PageHeader photo="khoton" tag={t('contactPage.tag')} title={t('contactPage.title')} italic={t('contactPage.titleItalic')} subtitle={t('contactPage.intro')} />
 
@@ -77,7 +77,7 @@ export default function Contact() {
           {/* Details */}
           <motion.aside initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:col-span-5">
             <p className="font-serif text-2xl text-brand-ink mb-2">{t('siteUi.org.name')}</p>
-            <p className="text-sm text-slate-500 mb-4">{t('siteUi.org.legalLine')}</p>
+            <p className="text-base text-slate-500 mb-4">{t('siteUi.org.legalLine')}</p>
 
             <div className="border-t border-slate-200">
               <div className={infoCard}>
@@ -110,7 +110,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <p className="mt-6 text-sm text-slate-600">{t('siteUi.impact.zvrLabel')} 1673049268 · {t('siteUi.impact.zvrRegister')}</p>
+            <p className="mt-6 text-base text-slate-600">{t('siteUi.impact.zvrLabel')} 1673049268 · {t('siteUi.impact.zvrRegister')}</p>
 
             <div className="mt-8 rounded-2xl bg-[#F4F8FD] p-6">
               <p className="font-serif text-xl text-brand-ink">{t('siteUi.pages.contactQuick')}</p>
@@ -187,7 +187,7 @@ export default function Contact() {
                     <span>{t('contactPage.newsletter')}</span>
                   </label>
 
-                  <p className="text-xs text-slate-500 leading-relaxed">
+                  <p className="text-sm text-slate-500 leading-relaxed">
                     {t('contactPage.consent')} <Link to="/privacy" className="underline hover:text-brand-blue">{t('contactPage.nameTitle')}</Link>.
                   </p>
 
@@ -201,7 +201,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={status === 'loading'}
-                    className="w-full bg-brand-ink text-white hover:bg-brand-blue py-4 rounded-lg uppercase tracking-[0.16em] font-semibold text-xs transition-colors flex items-center justify-center gap-3 disabled:opacity-60 group"
+                    className="w-full bg-brand-ink text-white hover:bg-brand-blue py-4 rounded-lg font-semibold text-[15px] transition-colors flex items-center justify-center gap-3 disabled:opacity-60 group"
                   >
                     {status === 'loading' ? (
                       <><Loader2 className="animate-spin" size={16} /> {t('contactPage.sending')}</>
@@ -223,7 +223,7 @@ export default function Contact() {
       <section className="py-16 md:py-20 px-6 bg-brand-ink text-white relative overflow-hidden">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-serif mb-4">
-            {t('news.newsletter.title')} <span className="italic text-brand-gold">{t('news.newsletter.titleItalic')}</span>
+            {t('news.newsletter.title')} {t('news.newsletter.titleItalic')}
           </h2>
           <p className="text-base text-white/75 leading-relaxed mb-8 max-w-xl mx-auto">{t('news.newsletter.desc')}</p>
           <NewsletterForm variant="dark" />

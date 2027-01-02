@@ -133,7 +133,7 @@ export default function AIAssistant() {
             key={i}
             onClick={() => handleSelection(buttonText)}
             disabled={!isLatest || isTyping}
-            className="block w-full text-center mt-3 px-4 py-3 bg-white hover:bg-brand-paper border border-brand-ink/20 text-xs font-bold uppercase tracking-widest text-brand-ink transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="block w-full text-center mt-3 px-4 py-3 bg-white hover:bg-brand-paper border border-brand-ink/20 text-[15px] font-semibold text-brand-ink transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {buttonText}
           </button>
@@ -167,7 +167,7 @@ export default function AIAssistant() {
               className="relative z-10 flex items-center gap-2 px-5 py-3 bg-brand-ink text-white shadow-[0_10px_20px_rgba(0,0,0,0.15)] transition-all duration-300 border border-brand-ink/20 hover:bg-white hover:text-brand-ink hover:border-brand-ink"
             >
               <MessageSquare className="w-4 h-4 text-brand-gold" />
-              <span className="hidden sm:inline font-bold text-xs uppercase tracking-widest">{t('siteUi.assistant.support')}</span>
+              <span className="hidden sm:inline font-semibold text-[15px]">{t('siteUi.assistant.support')}</span>
             </motion.button>
           </motion.div>
         )}
@@ -190,7 +190,7 @@ export default function AIAssistant() {
               <div className="flex items-center gap-3">
                 <MessageSquare className="w-5 h-5 text-brand-gold" />
                 <div>
-                  <h3 className="font-bold text-sm uppercase tracking-wider">{t('siteUi.assistant.title')}</h3>
+                  <h3 className="font-semibold text-[15px]">{t('siteUi.assistant.title')}</h3>
                 </div>
               </div>
               <button 

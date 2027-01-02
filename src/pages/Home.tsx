@@ -1,112 +1,77 @@
-import { motion, AnimatePresence } from 'motion/react';
-import HeroVideo from '../components/HeroVideo';
-import React, { lazy, Suspense, useState, useEffect, useRef } from 'react';
-import { cn, plain } from '../lib/utils';
-import { ArrowRight, Heart, Users, Handshake, ChevronLeft, ChevronRight, Award, Landmark, Briefcase, Maximize2 } from 'lucide-react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { motion } from 'motion/react';
+import { ArrowDown, ArrowRight, Maximize2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { UlziiSymbol, MongolianLine, SoyomboSymbol, ArcherSymbol, MongolianFormalFrame, MongolianKhasDivider, MeanderBand, EyebrowMark } from '../components/MongolianDesign';
-import { db, collection, onSnapshot, query, orderBy, limit, where, handleFirestoreError, OperationType } from '../firebase';
+import { db, collection, onSnapshot, query, orderBy, limit, handleFirestoreError, OperationType } from '../firebase';
+import { plain } from '../lib/utils';
+import { inLanguage } from '../lib/categories';
+import { longDate } from '../lib/dates';
+import { MeanderBand } from '../components/MongolianDesign';
+import { Cloud, CloudRow } from '../components/Clouds';
+import { WovenFrame } from '../components/WovenFrame';
+import { BUTTON_BLUE, BUTTON_GOLD, BUTTON_OUTLINE, MoreLink, PAGE_TOP } from '../components/PageParts';
+import SectionHeading from '../components/heritage/SectionHeading';
+import HeroVideo from '../components/HeroVideo';
+import HeroScroll, { useHeroScrollSize } from '../components/HeroScroll';
+import EventCard from '../components/EventCard';
+import Photo from '../components/Photo';
+import LazyMount from '../components/LazyMount';
+import KeepGoing from '../components/KeepGoing';
 import deutschotekLogo from '../assets/media/deutschoteklogo.jpg';
 import euActiveLogo from '../assets/media/euactivelogo.png';
 import amoxLogo from '../assets/media/amoxlogo.png';
 import delgerLogo from '../assets/media/delgerlogo.png';
-import mcaLogoWideLight from '../assets/media/mca-logo-wide-light.png';
-
-import LazyMount from '../components/LazyMount';
-import KeepGoing from '../components/KeepGoing';
-
-import HeroScroll, { useHeroScrollSize } from '../components/HeroScroll';
-import SectionHeading from '../components/heritage/SectionHeading';
-import EventCard from '../components/EventCard';
 
 // The 3D code is large, so it is not part of the first download
 const DioramaCanvas = lazy(() => import('../components/diorama/DioramaCanvas'));
 
+const TRADITIONS = [
+  { key: 'naadam', src: '/media/heritage/traditions/naadam-festival.jpg', focus: '80% 55%', span: 'col-span-2 md:col-span-4' },
+  { key: 'eagles', src: '/media/heritage/traditions/falconry.jpg', focus: '45% 50%', span: 'md:col-span-2' },
+  { key: 'khoomei', src: '/media/heritage/traditions/khoomei-throat-singing.jpg', focus: '50% 15%', span: 'md:col-span-2' },
+  { key: 'ger', src: '/media/heritage/traditions/mongolian-ger.jpg', focus: '50% 60%', span: 'col-span-2 md:col-span-4' },
+];
+
+const WORK = [
+  { key: 'people', src: '/media/heritage/traditions/shagai-shooting.jpg', focus: '50% 40%', to: '/events' },
+  { key: 'culture', src: '/media/heritage/traditions/bichig-script.jpg', focus: '60% 60%', to: '/events' },
+  { key: 'help', src: '/media/headers/herders.webp', focus: '50% 50%', to: '/impact' },
+];
+
+const MEMBERSHIPS = ['professional', 'student', 'institutional'];
+
+const PARTNERS: { name: string; src: string; url: string; mark?: string }[] = [
+  { name: 'Embassy of Mongolia in Vienna', src: '/embassy logo.png', url: 'https://vienna.embassy.mn/' },
+  { name: 'Deutschothek Sprachschule', src: deutschotekLogo, url: 'https://deutschothek.com/' },
+  { name: 'Verein für aktiv Leben und Bildung', src: euActiveLogo, url: 'https://www.euactive.org/' },
+  { name: 'Verein der mongolischen StudentInnen in Österreich', src: amoxLogo, url: 'https://www.facebook.com/MongolianStudentAssociationInAustria' },
+  { name: 'Gmax Mongolischer Kinder-und Jugendverein', src: '/gmax logo.jpg', url: 'https://www.facebook.com/gmax.gmax.9406' },
+  { name: 'Delger Mongolian Placement', src: delgerLogo, url: 'https://www.delger-placement.at/' },
+  { name: 'ISCA – International Sport and Culture Association', src: '/media/isca-logo.svg', mark: 'ISCA', url: 'https://www.isca.org/' },
+];
+
+/** Place of each picture in the gallery, by how many there are: one large picture, the others fill up the space beside it. */
+const BIG = 'col-span-2 lg:row-span-2 h-72 sm:h-96 lg:h-auto';
+const WIDE = 'col-span-2 h-56 sm:h-72 lg:h-[19rem]';
+const SMALL = 'h-48 sm:h-64 lg:h-[19rem]';
+const GALLERY_SPANS: Record<number, string[]> = {
+  1: ['col-span-2 lg:col-span-4 h-72 sm:h-96 lg:h-[30rem]'],
+  2: [WIDE, WIDE],
+  3: [BIG, WIDE, WIDE],
+  4: [BIG, SMALL, SMALL, WIDE],
+  5: [BIG, SMALL, SMALL, SMALL, SMALL],
+};
+
 export default function Home() {
   const { t, i18n } = useTranslation();
+  const lang = i18n.language;
   const [events, setEvents] = useState<any[]>([]);
   const [showingPastEvents, setShowingPastEvents] = useState(false);
   const [news, setNews] = useState<any[]>([]);
   const [gallery, setGallery] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isMobile, setIsMobile] = useState(false);
   const scrollSize = useHeroScrollSize();
-
-  const membershipSlides = [
-    {
-      icon: Award,
-      title: t('homeMembership.slides.professional.title'),
-      benefits: [
-        t('homeMembership.slides.professional.benefit1'),
-        t('homeMembership.slides.professional.benefit2'),
-        t('homeMembership.slides.professional.benefit3'),
-        t('homeMembership.slides.professional.benefit4')
-      ],
-      path: "/membership/apply-professional",
-      image: "https://images.unsplash.com/photo-1515169067868-5387ec356754?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      color: "text-brand-gold",
-      bgClass: "bg-brand-gold",
-      accentBorder: "border-brand-gold/30",
-      accentBgHover: "group-hover:bg-brand-gold/30"
-    },
-    {
-      icon: Users,
-      title: t('homeMembership.slides.student.title'),
-      benefits: [
-        t('homeMembership.slides.student.benefit1'),
-        t('homeMembership.slides.student.benefit2'),
-        t('homeMembership.slides.student.benefit3'),
-        t('homeMembership.slides.student.benefit4')
-      ],
-      path: "/membership/apply-student",
-      image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop",
-      color: "text-blue-400",
-      bgClass: "bg-blue-400",
-      accentBorder: "border-blue-400/30",
-      accentBgHover: "group-hover:bg-blue-400/30"
-    },
-    {
-      icon: Handshake,
-      title: t('homeMembership.slides.institutional.title'),
-      benefits: [
-        t('homeMembership.slides.institutional.benefit1'),
-        t('homeMembership.slides.institutional.benefit2'),
-        t('homeMembership.slides.institutional.benefit3'),
-        t('homeMembership.slides.institutional.benefit4')
-      ],
-      path: "/membership/apply-institutional",
-      image: "https://images.unsplash.com/photo-1571645163064-77faa9676a46?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-      color: "text-emerald-400",
-      bgClass: "bg-emerald-400",
-      accentBorder: "border-emerald-400/30",
-      accentBgHover: "group-hover:bg-emerald-400/30"
-    }
-  ];
-
-
-
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-  const newsScrollRef = useRef<HTMLDivElement>(null);
-  const galleryScrollRef = useRef<HTMLDivElement>(null);
-
-  const scrollLeft = (ref: React.RefObject<HTMLDivElement>) => {
-    if (ref.current) {
-      ref.current.scrollBy({ left: -400, behavior: 'smooth' });
-    }
-  };
-
-  const scrollRight = (ref: React.RefObject<HTMLDivElement>) => {
-    if (ref.current) {
-      ref.current.scrollBy({ left: 400, behavior: 'smooth' });
-    }
-  };
 
   useEffect(() => {
     const today = new Date().toISOString().split('T')[0];
@@ -129,7 +94,7 @@ export default function Home() {
       setLoading(false);
     });
 
-    const qNews = query(collection(db, 'posts'), orderBy('createdAt', 'desc'), limit(12));
+    const qNews = query(collection(db, 'posts'), orderBy('createdAt', 'desc'), limit(4));
     const unsubNews = onSnapshot(qNews, (snapshot) => {
       if (!snapshot.empty) {
         setNews(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
@@ -141,7 +106,7 @@ export default function Home() {
       setNews([]);
     });
 
-    const qGallery = query(collection(db, 'gallery'), orderBy('createdAt', 'desc'), limit(12));
+    const qGallery = query(collection(db, 'gallery'), orderBy('createdAt', 'desc'), limit(5));
     const unsubGallery = onSnapshot(qGallery, (snapshot) => {
       if (!snapshot.empty) {
         setGallery(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
@@ -156,106 +121,63 @@ export default function Home() {
     return () => { unsubscribe(); unsubNews(); unsubGallery(); };
   }, []);
 
+  const [lead, ...moreNews] = news;
+  const storyPath = (post: any) => `/news/${post.slug || post.id}`;
+
   return (
-    <div className="pt-20">
-      
-      {/* Hero Section */}
-      <section className="relative min-h-[85vh] md:h-[calc(100vh-7rem)] md:min-h-[600px] flex items-center overflow-hidden bg-[#050B14] group">
-        <div className="absolute inset-0 z-0">
-          {/* Subtle gradient overlay to ensure text readability */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#050B14]/80 via-[#050B14]/70 to-[#050B14]/80 md:bg-gradient-to-r md:from-[#050B14]/90 md:via-[#050B14]/75 md:via-55% md:to-[#050B14]/20 z-10 pointer-events-none" />
-          
-          {/* Background video: poster first, then a light 16-second loop */}
+    <div className={`${PAGE_TOP} bg-white`}>
+      {/* Opening: the caravan video, the gilded script panel, and clouds along the woven border */}
+      <section className="relative overflow-hidden bg-brand-indigo text-white">
+        <div className="absolute inset-0">
           <HeroVideo />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#082B61]/80 via-[#082B61]/55 to-[#082B61]/45 md:bg-gradient-to-r md:from-[#082B61]/85 md:via-[#082B61]/50 md:via-45% md:to-transparent md:to-80%" />
         </div>
+        <Cloud shape="puff" pace={17} className="bottom-4 left-[19%] hidden w-64 md:block" />
+        <Cloud shape="bank" pace={23} className="-bottom-2 -left-24 w-72 md:-left-16 md:w-[27rem]" />
+        <Cloud shape="sun" pace={14} flip className="-bottom-1 right-[29%] hidden w-48 lg:block" />
+        <Cloud shape="drift" pace={19} className="bottom-5 right-[13%] hidden w-72 md:block" />
+        <Cloud shape="bank" pace={21} flip className="-bottom-2 -right-24 w-60 md:-right-20 md:w-[26rem]" />
 
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full z-20 relative py-12 md:py-0 pointer-events-none">
-          <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] xl:grid-cols-[minmax(0,1fr)_360px] gap-12 lg:gap-16 items-center">
-            <div className="flex flex-col">
-              <div className="flex items-start gap-6 md:gap-0">
-                <div className="flex-1 pointer-events-auto">
-                  <motion.div
-                    initial={{ opacity: 0, x: -30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <div className="flex items-center gap-3 sm:gap-4 mb-4 md:mb-8 max-w-full overflow-hidden">
-                      <div className="h-px w-8 sm:w-12 bg-brand-gold/40 shrink-0" />
-                      <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold whitespace-nowrap">
-                        {t('hero.tag')}
-                      </span>
-                    </div>
-                    <h1 className={cn(
-                      "font-serif font-normal tracking-tight text-white mb-6 md:mb-10 drop-shadow-lg",
-                      "text-3xl sm:text-4xl",
-                      "md:text-5xl lg:text-5xl xl:text-6xl 2xl:text-7xl leading-[1.18] md:leading-[1.1] text-balance"
-                    )}>
-                      {t('hero.title')} <br />
-                      <span className="italic text-brand-gold font-light">{t('hero.titleItalic')}</span>
-                    </h1>
-                    <p className="text-sm md:text-base lg:text-lg text-white/80 max-w-2xl mb-8 md:mb-12 leading-relaxed font-normal pt-0 drop-shadow-md">
-                      {t('hero.subtitle')}
-                    </p>
-                  </motion.div>
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-6 pb-40 pt-10 md:pb-48 md:pt-16 lg:min-h-[calc(100svh-184px)] lg:grid-cols-[minmax(0,1fr)_300px] lg:px-8 lg:pb-40 xl:grid-cols-[minmax(0,1fr)_350px] xl:gap-16">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
+            <h1 className="text-[2.75rem] font-semibold leading-[1.02] text-white [text-shadow:0_2px_18px_rgba(4,20,48,0.55)] sm:text-6xl xl:text-7xl">
+              {t('hero.title')} <span className="block text-brand-gold">{t('hero.titleItalic')}</span>
+            </h1>
+            <div className="mt-6 flow-root">
+              {scrollSize !== 'desktop' && (
+                <div className="float-right mb-2 ml-5 mt-1 md:ml-10">
+                  <HeroScroll size={scrollSize} />
                 </div>
-
-                {/* Gilded script panel: phone (small, beside the text) and tablet. Only the size that fits is rendered. */}
-                {scrollSize === 'mini' && (
-                  <div className="relative flex-shrink-0 pt-8">
-                    <HeroScroll size="mini" />
-                  </div>
-                )}
-                {scrollSize === 'compact' && (
-                  <div className="relative flex-shrink-0 pt-6 ml-4">
-                    <HeroScroll size="compact" />
-                  </div>
-                )}
-              </div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8, duration: 0.5 }}
-                className="flex flex-col sm:flex-row flex-wrap xl:flex-nowrap gap-3 md:gap-4 relative z-20 pointer-events-auto"
-              >
-                <Link to="/events" className="btn-shimmer w-full sm:w-auto flex-1 text-center bg-brand-gold text-slate-950 px-7 py-3.5 md:py-4 rounded-lg text-xs md:text-xs uppercase tracking-[0.14em] font-semibold hover:bg-amber-400 hover:shadow-[0_0_25px_rgba(212,175,55,0.4)] transition-all shadow-lg group whitespace-nowrap flex items-center justify-center gap-2">
-                  <span>{t('hero.ctaEvents')}</span>
-                  <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                </Link>
-                <Link to="/membership" className="w-full sm:w-auto flex-1 text-center border border-brand-gold/60 text-white hover:text-brand-gold hover:border-brand-gold px-7 py-3.5 md:py-4 rounded-lg text-xs md:text-xs uppercase tracking-[0.14em] font-semibold transition-all whitespace-nowrap bg-slate-950/45 flex items-center justify-center">
-                  {t('homeMembership.btnApply')}
-                </Link>
-                <Link to="/diorama" className="w-full sm:w-auto flex-1 text-center border border-white/20 text-white/90 hover:text-white hover:border-white/40 px-6 py-3.5 md:py-4 rounded-lg text-xs md:text-xs uppercase tracking-[0.14em] font-semibold transition-all shadow-sm flex items-center justify-center gap-2 group whitespace-nowrap bg-slate-950/45">
-                  <SoyomboSymbol className="w-3.5 h-3.5 text-brand-gold group-hover:rotate-12 transition-transform duration-300" />
-                  <span>{t('siteUi.home.tour')}</span>
-                </Link>
-              </motion.div>
+              )}
+              <p className="text-lg leading-relaxed text-white [text-shadow:0_1px_10px_rgba(4,20,48,0.7)] md:max-w-2xl md:text-xl md:leading-relaxed">{t('siteUi.home.lead')}</p>
             </div>
-
-            {/* Gilded script panel (desktop: its own column) */}
-            {scrollSize === 'desktop' && (
-              <div className="flex items-center justify-center relative w-full py-4 pointer-events-none">
-                <HeroScroll />
-              </div>
-            )}
-          </div>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <Link to="/events" className={BUTTON_GOLD}>{t('hero.ctaEvents')}</Link>
+              <Link to="/membership" className={BUTTON_OUTLINE}>{t('homeMembership.btnApply')}</Link>
+              <a href="#tour" className="inline-flex min-h-11 items-center justify-center gap-2 px-2 text-[17px] font-semibold text-white underline decoration-brand-gold decoration-2 underline-offset-[6px] hover:text-brand-gold">
+                {t('siteUi.home.tour')} <ArrowDown size={17} aria-hidden="true" />
+              </a>
+            </div>
+          </motion.div>
+          {scrollSize === 'desktop' && <HeroScroll />}
         </div>
       </section>
+      <MeanderBand className="relative z-10" />
 
       {/* The 3D tour: a still picture first, the heavy 3D part loads once the visitor scrolls to it */}
-      <section id="tour" className="py-12 md:py-24 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-5 mb-7 md:mb-10">
-          <SectionHeading eyebrow={t('siteUi.home.tour3d.tag')} title={t('siteUi.home.tour3d.title')} intro={t('siteUi.home.tour3d.desc')} />
-          <Link to="/diorama" className="inline-flex items-center gap-2 min-h-11 shrink-0 self-start md:self-auto font-semibold text-brand-blue hover:text-brand-indigo transition-colors">
+      <section id="tour" className="relative scroll-mt-28 overflow-hidden bg-white pb-20 pt-14 md:pb-28 md:pt-20">
+        <div className="mx-auto mb-10 flex max-w-7xl flex-col justify-between gap-4 px-6 md:mb-14 md:flex-row md:items-end lg:px-8">
+          <SectionHeading title={t('siteUi.home.tour3d.title')} intro={t('siteUi.home.tour3d.desc')} />
+          <Link to="/diorama" className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start text-[17px] font-semibold text-brand-blue transition-colors hover:text-brand-ink md:mr-64 md:self-auto lg:mr-72">
             <Maximize2 size={17} aria-hidden="true" /> {t('siteUi.home.tour3d.full')}
           </Link>
         </div>
-        <div className="max-w-[88rem] mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
-          <div className="relative h-[560px] lg:h-[640px] overflow-hidden rounded-2xl md:rounded-3xl bg-[#b4b99a] shadow-xl">
+        <div className="relative mx-auto max-w-[88rem] px-3 sm:px-6 lg:px-8">
+          <Cloud shape="drift" pace={19} flip className="-top-16 right-2 z-10 w-44 md:-top-28 md:right-14 md:w-72" />
+          <div className="relative h-[560px] overflow-hidden rounded-2xl bg-[#b4b99a] shadow-[0_30px_60px_-30px_rgba(11,33,73,0.55)] lg:h-[660px]">
             <picture>
               <source media="(min-width: 640px)" srcSet="/media/tour-poster-wide.webp" />
-              <img src="/media/tour-poster-phone.webp" alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+              <img src="/media/tour-poster-phone.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             </picture>
             <LazyMount className="absolute inset-0" rootMargin="0px">
               <KeepGoing>
@@ -265,498 +187,169 @@ export default function Home() {
               </KeepGoing>
             </LazyMount>
           </div>
+          <Cloud shape="bank" pace={22} className="-bottom-16 -left-16 z-10 w-60 md:-bottom-24 md:left-0 md:w-96" />
         </div>
       </section>
 
-      {news.length > 0 && (<>
-      {/* Featured News Carousel */}
-      <section className="py-12 md:py-24 bg-[#FBF6EA] relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-10">
-          <div>
-            <div className="flex items-center gap-4 mb-3">
-              <EyebrowMark />
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('news.ourVoice')}</span>
+      {/* News: one main story with the next three beside it */}
+      {lead && (
+        <section className="bg-[#FBF6EA] py-14 md:py-24">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 md:mb-12">
+              <SectionHeading title={t('news.featuredNews')} />
+              <MoreLink to="/news">{t('news.allNews')}</MoreLink>
             </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif leading-tight text-brand-ink">
-              {(() => {
-                const parts = t('news.featuredNews').split(' ');
-                const last = parts.pop();
-                const first = parts.join(' ');
-                return (
-                  <>
-                    {first} <span className="italic text-brand-gold-rich">{last}</span>
-                  </>
-                );
-              })()}
-            </h2>
-          </div>
-          <div className="flex gap-4 sm:gap-6">
-            <Link to="/news" className="relative text-xs md:text-xs uppercase tracking-[0.2em] font-bold text-brand-ink hover:text-brand-blue transition-colors flex items-center gap-2 border-b border-brand-ink/10 pb-1 after:content-[''] after:absolute after:inset-x-0 after:-inset-y-3">{t('news.allNews')} <ArrowRight size={12}/></Link>
-          </div>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
-          <div 
-            ref={newsScrollRef}
-            className="flex gap-6 overflow-x-auto pb-8 hide-scrollbar"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          >
-            {news.map((item, index) => {
-              const lang = i18n.language;
-              const dTitle = plain(lang === 'mn' ? (item.titleMn || item.title) : lang === 'de' ? (item.titleDe || item.title) : lang === 'tr' ? (item.titleTr || item.titleEn || item.title) : (item.titleEn || item.title));
-              const dContent = lang === 'mn' ? (item.contentMn || item.content) : lang === 'de' ? (item.contentDe || item.content) : lang === 'tr' ? (item.contentTr || item.contentEn || item.content) : (item.contentEn || item.content);
-              return (
-              <motion.div 
-                key={item.id} 
-                className="w-[85vw] md:w-[350px] shrink-0 flex"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.4, delay: index * 0.05, ease: "easeOut" }}
-              >
-                <Link to={`/news/${item.slug || item.id}`} className="group flex flex-col h-full bg-white rounded-xl overflow-hidden border border-slate-200 hover:border-brand-blue/40 hover:shadow-lg transition-all duration-300">
-                    <div className="relative aspect-[16/10] overflow-hidden bg-brand-ink">
-                      {item.imageUrl && (
-                        <img src={item.imageUrl} alt={dTitle} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" referrerPolicy="no-referrer" />
-                      )}
-                    </div>
-                    <div className="flex flex-col flex-1 p-6">
-                      <span className="text-xs uppercase tracking-[0.14em] font-semibold text-brand-gold-deep mb-3">{t('news.featuredTag')}</span>
-                      <h3 className="text-xl font-serif text-brand-ink mb-3 line-clamp-2 leading-snug">{dTitle}</h3>
-                      <p className="text-sm text-slate-600 leading-relaxed line-clamp-3 mb-6">{plain(item.excerpt || dContent)}</p>
-                      <span className="mt-auto inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-semibold text-brand-ink group-hover:text-brand-blue transition-colors">
-                        {t('news.readStory')} <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                      </span>
-                    </div>
-                  </Link>
-              </motion.div>
-              );
-            })}
-          </div>
-          
-          <div className="flex justify-center gap-4 mt-4">
-             <button type="button" aria-label={t('pagesMisc.common.previous')} onClick={() => scrollLeft(newsScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
-                <ChevronLeft className="w-5 h-5" />
-             </button>
-             <button type="button" aria-label={t('pagesMisc.common.next')} onClick={() => scrollRight(newsScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
-                <ChevronRight className="w-5 h-5" />
-             </button>
-          </div>
-        </div>
-      </section>
-      </>)}
-
-      {(loading || events.length > 0) && (
-        <>
-          {/* Featured Events Preview - Dynamic List */}
-        <section className="py-12 md:py-24 bg-white relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
-              <div>
-                <div className="flex items-center gap-4 mb-3">
-                  <EyebrowMark />
-                  <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{showingPastEvents ? t('siteUi.home.pastEvents') : t('highlight.tag')}</span>
-                </div>
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif leading-tight text-brand-ink">
-                  {showingPastEvents ? t('siteUi.home.pastTitle') : <>{t('highlight.title')} <span className="italic text-brand-gold-rich">{t('highlight.titleItalic')}</span></>}
-                </h2>
-              </div>
-              <Link to="/events" className="relative text-xs md:text-xs uppercase tracking-[0.2em] font-bold text-brand-ink hover:text-brand-blue transition-colors flex items-center gap-2 border-b border-brand-ink/10 pb-1 after:content-[''] after:absolute after:inset-x-0 after:-inset-y-3">
-                {t('highlight.cta')} <ArrowRight size={14} />
+            <div className="grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-14">
+              <Link to={storyPath(lead)} className="group block">
+                <span className="block aspect-[16/10] overflow-hidden rounded-xl bg-brand-indigo">
+                  {!lead.photoPending && <Photo src={lead.imageUrl} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />}
+                </span>
+                <span className="mt-5 block text-base text-slate-600">{longDate(lead.createdAt, t('common.locale'))}</span>
+                <h3 className="mt-1.5 text-3xl leading-[1.12] text-brand-ink transition-colors group-hover:text-brand-blue md:text-[2.5rem]">{plain(inLanguage(lead, 'title', lang))}</h3>
+                <p className="mt-3 line-clamp-3 text-lg leading-relaxed text-slate-700">{plain(inLanguage(lead, 'content', lang))}</p>
               </Link>
+              <div className="divide-y divide-brand-ink/15 border-t border-brand-ink/15 lg:border-t-0">
+                {moreNews.map((post) => (
+                  <Link key={post.id} to={storyPath(post)} className="group grid grid-cols-[118px_minmax(0,1fr)] items-start gap-5 py-6 sm:grid-cols-[180px_minmax(0,1fr)] lg:first:pt-0">
+                    <span className="block aspect-[4/3] overflow-hidden rounded-lg bg-brand-indigo">
+                      {!post.photoPending && <Photo src={post.imageUrl} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />}
+                    </span>
+                    <span className="block min-w-0">
+                      <span className="block text-[15px] text-slate-600">{longDate(post.createdAt, t('common.locale'))}</span>
+                      <h3 className="mt-1 line-clamp-5 text-[1.35rem] leading-[1.18] text-brand-ink transition-colors group-hover:text-brand-blue sm:text-2xl sm:leading-[1.16]">{plain(inLanguage(post, 'title', lang))}</h3>
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </div>
-
-            {loading ? (
-              <div className="flex justify-center py-20 min-h-[200px]">
-                {/* Spinner removed */}
-              </div>
-            ) : (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {events.slice(0, 3).map((event) => <EventCard key={event.id} event={event} />)}
-              </div>
-            )}
           </div>
         </section>
-        </>
       )}
 
-      {/* Heritage: a first look at the traditions */}
-      <section className="relative bg-brand-indigo text-white">
-        <MeanderBand />
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-14 md:py-24 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-5">
-            <SectionHeading dark eyebrow={t('siteUi.home.heritage.tag')} title={t('siteUi.home.heritage.title')} intro={t('siteUi.home.heritage.text')} />
-            <Link to="/heritage" className="group mt-8 inline-flex items-center justify-center gap-3 min-h-12 px-7 rounded-lg bg-brand-gold text-brand-ink font-semibold hover:bg-white transition-colors">
-              {t('siteUi.home.heritage.cta')} <ArrowRight size={16} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />
-            </Link>
+      {/* Events: the next three, or the last three when none are planned */}
+      {(loading || events.length > 0) && (
+        <section className="bg-white pb-10 pt-14 md:pb-16 md:pt-24">
+          <div className="mx-auto min-h-[200px] max-w-7xl px-6 lg:px-8">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 md:mb-12">
+              <SectionHeading title={showingPastEvents ? t('siteUi.home.pastTitle') : `${t('highlight.title')} ${t('highlight.titleItalic')}`} />
+              <MoreLink to="/events">{t('highlight.cta')}</MoreLink>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+              {events.map((event) => <EventCard key={event.id} event={event} />)}
+            </div>
           </div>
-          <div className="lg:col-span-7 grid grid-cols-2 gap-4 md:gap-5">
-            {[
-              { key: 'naadam', src: '/media/heritage/traditions/naadam-festival.jpg', pos: '80% 50%' },
-              { key: 'eagles', src: '/media/heritage/traditions/falconry.jpg', pos: '50% 50%' },
-              { key: 'khoomei', src: '/media/heritage/traditions/khoomei-throat-singing.jpg', pos: '50% 20%' },
-              { key: 'ger', src: '/media/heritage/traditions/mongolian-ger.jpg', pos: '50% 50%' },
-            ].map(({ key, src, pos }) => (
-              <Link key={key} to="/heritage#traditions" className="group relative overflow-hidden rounded-2xl aspect-[4/3] bg-black">
-                <img src={src} alt="" loading="lazy" style={{ objectPosition: pos }} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                <span className="absolute inset-x-0 bottom-0 pt-14 pb-3 px-4 md:pb-4 md:px-5 bg-gradient-to-t from-black/85 to-transparent font-serif text-xl md:text-2xl leading-tight">{t(`siteUi.home.heritage.${key}`)}</span>
+        </section>
+      )}
+
+      {/* Heritage: a first look at the traditions, on the blue of the opening carpet */}
+      <CloudRow className="bg-white" />
+      <MeanderBand className="relative z-10" />
+      <section className="carpet-field py-14 text-white md:py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="grid gap-x-14 gap-y-6 lg:grid-cols-2 lg:items-end">
+            <SectionHeading dark title={t('siteUi.home.heritage.title')} />
+            <p className="max-w-xl text-lg leading-relaxed text-white/90">{t('siteUi.home.heritage.text')}</p>
+          </div>
+          <div className="mt-10 grid grid-cols-2 gap-3 md:mt-12 md:grid-cols-6 md:gap-4">
+            {TRADITIONS.map(({ key, src, focus, span }) => (
+              <Link key={key} to="/heritage#traditions" className={`group relative h-52 overflow-hidden rounded-xl bg-brand-navy md:h-72 lg:h-80 ${span}`}>
+                <img src={src} alt="" loading="lazy" style={{ objectPosition: focus }} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#04142F]/90 to-transparent px-4 pb-3 pt-16 font-serif text-2xl font-semibold leading-tight md:px-6 md:pb-5 md:text-3xl">{t(`siteUi.home.heritage.${key}`)}</span>
               </Link>
             ))}
           </div>
-        </div>
-        <MeanderBand />
-      </section>
-
-      {/* Membership Highlights CTA Section - Simplified NGO grid */}
-      <section className="py-10 md:py-14 bg-white relative overflow-hidden border-b border-brand-ink/5">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col lg:flex-row lg:items-center justify-between gap-6"
-          >
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-4 mb-2">
-                <EyebrowMark />
-                <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('homeMembership.tag')}</span>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-serif text-brand-ink mb-2 leading-tight">
-                {t('homeMembership.titleNormal')}<span className="italic text-brand-gold-rich">{t('homeMembership.titleItalic')}</span>
-              </h2>
-              <p className="text-sm md:text-base text-brand-ink/80 leading-relaxed">
-                {t('homeMembership.desc')}
-              </p>
-            </div>
-            <Link to="/membership" className="group shrink-0 inline-flex items-center justify-center gap-3 bg-brand-ink text-white px-6 py-3 rounded-lg text-xs uppercase tracking-[0.14em] font-semibold hover:bg-brand-blue transition-colors duration-300">
-              {t('homeMembership.btnExplore')}
-              <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform duration-300" />
-            </Link>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-4 mt-6">
-            {membershipSlides.map((slide, i) => {
-              const Icon = slide.icon;
-              return (
-                <motion.div
-                  key={slide.title}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  <Link
-                    to={slide.path}
-                    className="group flex items-center gap-4 bg-white border border-slate-200 hover:border-brand-blue/40 rounded-xl px-5 py-4 transition-colors duration-300"
-                  >
-                    <div className="w-10 h-10 rounded-lg bg-brand-blue/10 flex items-center justify-center text-brand-blue shrink-0">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-lg font-serif text-brand-ink leading-tight">{slide.title}</h3>
-                      <p className="text-sm text-slate-500 truncate">{slide.benefits[0]}</p>
-                    </div>
-                    <ArrowRight size={16} className="text-brand-blue shrink-0 group-hover:translate-x-1 transition-transform duration-300" />
-                  </Link>
-                </motion.div>
-              );
-            })}
-          </div>
+          <Link to="/heritage" className={`${BUTTON_GOLD} mt-10`}>{t('siteUi.home.heritage.cta')}</Link>
         </div>
       </section>
+      <MeanderBand className="relative z-10" />
 
-      {gallery.length > 0 && (<>
-      {/* Featured Gallery Carousel */}
-      <section className="py-12 md:py-24 bg-[#FBF6EA] relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-10">
+      {/* Membership */}
+      <section className="relative overflow-hidden bg-white py-14 md:py-24">
+        <Cloud shape="puff" pace={18} className="-left-14 bottom-8 hidden w-72 lg:block" />
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20 lg:px-8">
           <div>
-            <div className="flex items-center gap-4 mb-3">
-              <EyebrowMark />
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('gallery.ourVision')}</span>
-            </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif leading-tight text-brand-ink">
-              {(() => {
-                const parts = t('gallery.featuredGallery').split(' ');
-                const last = parts.pop();
-                const first = parts.join(' ');
-                return (
-                  <>
-                    {first} <span className="italic text-brand-gold-rich">{last}</span>
-                  </>
-                );
-              })()}
-            </h2>
+            <SectionHeading title={`${t('homeMembership.titleNormal')}${t('homeMembership.titleItalic')}`} intro={t('homeMembership.desc')} />
+            <Link to="/membership" className={`${BUTTON_BLUE} mt-8`}>{t('homeMembership.btnExplore')}</Link>
           </div>
-          <div className="flex gap-4 sm:gap-6">
-              <Link to="/gallery" className="relative text-xs md:text-xs uppercase tracking-[0.2em] font-bold text-brand-ink hover:text-brand-blue transition-colors flex items-center gap-2 border-b border-brand-ink/10 pb-1 after:content-[''] after:absolute after:inset-x-0 after:-inset-y-3">{t('gallery.allGallery')} <ArrowRight size={12}/></Link>
-          </div>
-        </div>
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
-          <div 
-            ref={galleryScrollRef}
-            className="flex gap-6 overflow-x-auto pb-8 hide-scrollbar"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          >
-            {gallery.map((item, index) => {
-              const lang = i18n.language;
-              const dTitle = lang === 'mn' ? (item.titleMn || item.title) : lang === 'de' ? (item.titleDe || item.title) : lang === 'tr' ? (item.titleTr || item.titleEn || item.title) : (item.titleEn || item.title);
-              return (
-              <motion.div 
-                key={item.id} 
-                className="min-w-[85vw] md:min-w-[350px] shrink-0"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.4, delay: index * 0.05, ease: "easeOut" }}
-              >
-                  <Link to={`/gallery/${item.id}`} className="group relative rounded-2xl overflow-hidden h-[340px] md:h-[450px] block bg-brand-ink shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] hover:shadow-[0_40px_60px_-20px_rgba(0,0,0,0.25)] ring-1 ring-black/5 hover:ring-white/20 transition-all duration-300">
-                    {item.imageUrl && (
-                      <motion.img 
-                        initial={{ scale: 1.1, opacity: 0 }}
-                        whileInView={{ scale: 1, opacity: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, ease: "easeOut" }}
-                        src={item.imageUrl} alt={dTitle} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-80" referrerPolicy="no-referrer" />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/90 via-black/20 to-transparent transition-opacity duration-300 group-hover:opacity-80" />
-                    
-                    {/* Subtle Border Glow */}
-                    <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/10 group-hover:ring-white/20 transition-colors duration-300 pointer-events-none" />
-
-                    <div className="absolute bottom-6 left-6 right-6 z-10 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                      <h3 className="text-xl font-serif text-white mb-2 line-clamp-2 drop-shadow-md">{dTitle}</h3>
-                      <div className="flex items-center gap-2 text-brand-gold font-bold text-xs uppercase tracking-widest group-hover:translate-x-2 transition-transform duration-300 drop-shadow-sm">{t('gallery.viewCapture')} <ArrowRight size={12}/></div>
-                    </div>
-                  </Link>
-              </motion.div>
-              );
-            })}
-          </div>
-
-          <div className="flex justify-center gap-4 mt-4">
-             <button type="button" aria-label={t('pagesMisc.common.previous')} onClick={() => scrollLeft(galleryScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
-                <ChevronLeft className="w-5 h-5" />
-             </button>
-             <button type="button" aria-label={t('pagesMisc.common.next')} onClick={() => scrollRight(galleryScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
-                <ChevronRight className="w-5 h-5" />
-             </button>
-          </div>
-        </div>
-      </section>
-      </>)}
-
-      {/* Pillars Section - Redesigned for Prestige & Impact */}
-      <section className="py-12 md:py-24 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="mb-12 md:mb-16"
-          >
-            <div className="flex items-center gap-4 mb-6 md:mb-8">
-              <EyebrowMark />
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('siteUi.home.foundation.tag')}</span>
-            </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif leading-tight text-brand-ink">
-              {t('siteUi.home.foundation.titleNormal')}<span className="italic text-brand-gold-rich">{t('siteUi.home.foundation.titleItalic')}</span>
-            </h2>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-6 md:gap-0 border-0 md:border border-brand-ink/5 rounded-2xl md:rounded-2xl overflow-hidden md:shadow-lg">
-            {[
-              {
-                title: t('pillars.community.title'),
-                desc: t('pillars.community.desc'),
-                image: "https://images.unsplash.com/photo-1749704492960-c17ed9b91db5?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-                number: "01",
-                link: "/events",
-                accent: "bg-brand-gold"
-              },
-              {
-                title: t('pillars.arts.title'),
-                desc: t('pillars.arts.desc'),
-                image: "https://images.unsplash.com/photo-1605509818829-ac62b9142944?q=80&w=1000&auto=format&fit=crop",
-                number: "02",
-                link: "/gallery",
-                accent: "bg-brand-indigo"
-              },
-              {
-                title: t('pillars.impact.title'),
-                desc: t('pillars.impact.desc'),
-                image: "https://images.unsplash.com/photo-1548089195-9167dd374516?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-                number: "03",
-                link: "/impact",
-                accent: "bg-brand-gold"
-              }
-            ].map((pillar, idx) => (
-              <Link
-                key={idx}
-                to={pillar.link}
-                className="group flex flex-col justify-between bg-white border border-brand-ink/5 md:border-r md:border-y-0 md:border-l-0 last:border-r-0 p-6 md:p-12 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 relative block md:min-h-[380px]"
-              >
-                <div>
-                  <span className="font-serif text-4xl md:text-6xl text-brand-gold-rich transition-colors duration-300 font-bold block mb-3 md:mb-6">
-                    {pillar.number}
-                  </span>
-
-                  <h3 className="text-2xl md:text-3xl font-serif text-brand-ink mb-3 md:mb-4 font-normal">
-                    {pillar.title}
-                  </h3>
-
-                  <p className="text-sm md:text-base text-brand-ink/70 font-normal leading-relaxed mb-4 md:mb-6">
-                    {pillar.desc}
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between mt-auto pt-4 md:pt-6 border-t border-brand-ink/5 text-xs uppercase tracking-widest font-bold text-brand-ink group-hover:text-brand-blue transition-colors duration-300">
-                  <span>{t('siteUi.home.foundation.learnMore')}</span>
-                  <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                </div>
+          <div className="border-b border-brand-ink/20">
+            {MEMBERSHIPS.map((key) => (
+              <Link key={key} to={`/membership/apply-${key}`} className="group flex items-center justify-between gap-6 border-t border-brand-ink/20 py-6 md:py-7">
+                <span className="min-w-0">
+                  <h3 className="text-[1.7rem] leading-tight text-brand-ink transition-colors group-hover:text-brand-blue md:text-3xl">{t(`homeMembership.slides.${key}.title`)}</h3>
+                  <span className="mt-1 block text-[17px] leading-relaxed text-slate-700">{t(`homeMembership.slides.${key}.benefit1`)}</span>
+                </span>
+                <ArrowRight size={22} aria-hidden="true" className="shrink-0 text-brand-blue transition-transform group-hover:translate-x-1" />
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-
-      {/* Impact CTA - Immersive & Urgent */}
-      <section className="py-12 md:py-24 bg-[#FBF6EA] relative overflow-hidden">
-        {/* Subtle Background Accents */}
-        
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <motion.div 
-            initial={{ opacity: 0, y: 100, scale: 0.95 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-brand-ink rounded-2xl md:rounded-2xl overflow-hidden flex flex-col lg:flex-row shadow-lg relative md:transform-gpu md:will-change-transform"
-          >
-            {/* Decorative Symbol Overlay */}
-
-
-            <div className="lg:w-3/5 p-6 md:p-20 lg:p-28 flex flex-col justify-center relative z-10">
-              <motion.div
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4, duration: 0.8 }}
-                className="flex items-center gap-4 mb-8 md:mb-12"
-              >
-                <EyebrowMark />
-                <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold">
-                  {t('nav.impact')}
-                </span>
-              </motion.div>
-
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white mb-8 md:mb-10 leading-[1.1] tracking-tight transition-all duration-500 hover:text-brand-gold hover:drop-shadow-lg">
-                {t('impactCta.title')}
-              </h2>
-
-              <motion.p 
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.6, duration: 1 }}
-                className="text-lg md:text-xl text-white/75 mb-10 md:mb-12 font-normal leading-relaxed max-w-2xl"
-              >
-                {t('impactCta.desc')}
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.7, duration: 0.5 }}
-              >
-                <Link 
-                  to="/impact" 
-                  className="group w-full sm:w-fit inline-flex items-center justify-center gap-6 bg-brand-gold text-brand-ink px-8 py-4 rounded-lg text-xs uppercase tracking-[0.14em] font-semibold hover:bg-white transition-all duration-500 shadow-lg shadow-brand-gold/20"
-                >
-                  {t('impactCta.cta')}
-                  <div className="w-8 h-8 rounded-full bg-brand-ink/10 flex items-center justify-center group-hover:bg-brand-ink group-hover:text-white transition-all">
-                    <Heart size={14} fill="currentColor" />
-                  </div>
+      {/* Gallery */}
+      {gallery.length > 0 && (
+        <section className="bg-[#FBF6EA] py-14 md:py-24">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 md:mb-12">
+              <SectionHeading title={t('gallery.featuredGallery')} />
+              <MoreLink to="/gallery">{t('gallery.allGallery')}</MoreLink>
+            </div>
+            <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+              {gallery.map((item, i) => (
+                <Link key={item.id} to={`/gallery/${item.id}`} className={`group relative overflow-hidden rounded-xl bg-brand-indigo ${GALLERY_SPANS[gallery.length]?.[i] || SMALL}`}>
+                  <Photo src={item.imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <span className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#04142F]/90 to-transparent px-4 pb-3 pt-16 font-serif font-semibold leading-tight text-white ${i === 0 ? 'text-2xl md:px-6 md:pb-5 md:text-3xl' : 'text-xl'}`}>{plain(inLanguage(item, 'title', lang))}</span>
                 </Link>
-              </motion.div>
+              ))}
             </div>
+          </div>
+        </section>
+      )}
 
-            <div className="lg:w-2/5 relative min-h-[240px] lg:min-h-full overflow-hidden">
-              <motion.div
-                initial={{ scale: 1.3, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 2, ease: "easeOut" }}
-                className="absolute inset-0"
-              >
-                <img 
-                  src="/media/heritage-stage.jpg" 
-                  alt={t('siteUi.home.impactAlt')} 
-                  loading="lazy"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-brand-ink via-brand-ink/10 to-transparent" />
-              </motion.div>
-              
-            </div>
-          </motion.div>
+      {/* What the association does */}
+      <section className="bg-white py-14 md:py-24">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <SectionHeading title={t('siteUi.home.do.title')} />
+          <div className="mt-8 grid gap-10 md:mt-12 md:grid-cols-3 md:gap-8">
+            {WORK.map(({ key, src, focus, to }) => (
+              <Link key={key} to={to} className="group block">
+                <span className="block aspect-[4/3] overflow-hidden rounded-xl bg-brand-indigo">
+                  <img src={src} alt="" loading="lazy" style={{ objectPosition: focus }} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                </span>
+                <h3 className="mt-5 text-3xl leading-tight text-brand-ink transition-colors group-hover:text-brand-blue">{t(`siteUi.home.do.${key}`)}</h3>
+                <p className="mt-2 text-[17px] leading-relaxed text-slate-700">{t(`siteUi.home.do.${key}Text`)}</p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
-      {/* Partners Marquee Section - Corporate Refactor */}
-      <section className="py-10 md:py-12 bg-white relative overflow-hidden border-y border-gray-200">
-        <div className="text-center mb-6 relative z-20">
-          <h3 className="text-xs md:text-xs font-bold uppercase tracking-[0.2em] text-gray-500">
-            {t('siteUi.home.partnersTitle')}
-          </h3>
-          <div className="w-8 h-0.5 bg-[#760000] mx-auto mt-2.5" />
-        </div>
 
-        {/* Gradient Fades for Smooth Edges */}
-        <div className="absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-        <div className="absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
-        
-        <div className="flex overflow-hidden relative">
-          <motion.div 
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{ duration: isMobile ? 8 : 20, ease: "linear", repeat: Infinity }}
-            className="flex w-max relative z-20"
-          >
-            {[...Array(2)].map((_, groupIndex) => (
-              <div key={groupIndex} className="flex items-start gap-12 md:gap-20 px-6 md:px-10">
-                {[
-                  { name: 'Embassy of Mongolia in Vienna', src: '/embassy logo.png', url: 'https://vienna.embassy.mn/' },
-                  { name: 'Deutschothek Sprachschule', src: deutschotekLogo, url: 'https://deutschothek.com/' },
-                  { name: 'Verein für aktiv Leben und Bildung', src: euActiveLogo, url: 'https://www.euactive.org/' },
-                  { name: 'Verein der mongolischen StudentInnen in Österreich', src: amoxLogo, url: 'https://www.facebook.com/MongolianStudentAssociationInAustria' },
-                  { name: 'Gmax Mongolischer Kinder-und Jugendverein', src: '/gmax logo.jpg', url: 'https://www.facebook.com/gmax.gmax.9406' },
-                  { name: 'Delger Mongolian Placement', src: delgerLogo, url: 'https://www.delger-placement.at/' },
-                  { name: 'ISCA – International Sport and Culture Association', src: '/media/isca-logo.svg', mark: 'ISCA', url: 'https://www.isca.org/' }
-                ].map((partner: { name: string; src: string; url: string; mark?: string }, idx) => (
-                  <a 
-                    key={`${groupIndex}-${idx}`} 
-                    href={partner.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={partner.name}
-                    className="flex flex-col items-center justify-center gap-2.5 group cursor-pointer opacity-75 hover:opacity-100 transition-all duration-300 hover:scale-105"
-                  >
-                    <div className="flex items-center justify-center h-14 md:h-16 min-w-[150px] md:min-w-[180px] group-hover:-translate-y-0.5 transition-transform duration-300 will-change-transform">
-                      {partner.src ? (
-                        <img 
-                          src={partner.src} 
-                          alt={partner.name} 
-                          loading="lazy"
-                          className="h-full w-auto max-h-[56px] md:max-h-[64px] object-contain transition-all duration-300" 
-                        />
-                      ) : (
-                        <span className="font-serif text-3xl md:text-4xl font-semibold tracking-[0.12em] text-brand-blue">{partner.mark}</span>
-                      )}
-                    </div>
-                    <span className="font-sans font-medium text-sm leading-snug text-center text-gray-600 group-hover:text-[#760000] transition-colors duration-300 max-w-[190px]">
-                      {partner.name}
+      {/* How to help */}
+      <section className="overflow-hidden bg-[#FBF6EA] py-14 md:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:px-8">
+          <div className="relative">
+            <img src="/media/heritage-stage.jpg" alt={t('siteUi.home.impactAlt')} loading="lazy" className="aspect-[3/2] w-full rounded-xl object-cover" />
+            <Cloud shape="bank" pace={21} flip className="-bottom-10 -right-10 w-52 md:-bottom-14 md:-right-16 md:w-80" />
+          </div>
+          <div>
+            <SectionHeading title={t('impactCta.title')} intro={t('impactCta.desc')} />
+            <Link to="/impact" className={`${BUTTON_GOLD} mt-8`}>{t('impactCta.cta')}</Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Partners */}
+      <section className="overflow-hidden bg-white py-12 md:py-16">
+        <h2 className="px-6 text-center text-3xl text-brand-ink md:text-4xl">{t('siteUi.home.partnersTitle')}</h2>
+        <div className="mt-8 flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_7%,#000_93%,transparent)]">
+          <motion.div animate={{ x: ['0%', '-50%'] }} transition={{ duration: 45, ease: 'linear', repeat: Infinity }} className="flex w-max">
+            {[0, 1].map((group) => (
+              <div key={group} aria-hidden={group > 0 ? true : undefined} className="flex items-start gap-10 px-5 md:gap-16 md:px-8">
+                {PARTNERS.map((partner) => (
+                  <a key={partner.name} href={partner.url} target="_blank" rel="noopener noreferrer" tabIndex={group > 0 ? -1 : undefined} className="group flex w-44 flex-col items-center gap-3 md:w-52">
+                    <span className="flex h-20 items-center justify-center md:h-24">
+                      <img src={partner.src} alt="" loading="lazy" className="max-h-full w-auto max-w-full object-contain" />
                     </span>
+                    <span className="text-center text-[15px] font-medium leading-snug text-slate-700 group-hover:text-brand-blue">{partner.name}</span>
                   </a>
                 ))}
               </div>
@@ -765,69 +358,32 @@ export default function Home() {
         </div>
       </section>
 
-{/* Partnership invitation */}
-      <section className="relative overflow-hidden bg-[#0A1128] text-white py-14 md:py-28">
-        {/* Gold frame */}
-        <div aria-hidden="true" className="absolute inset-x-4 md:inset-x-10 top-8 bottom-8 border border-brand-gold/25 pointer-events-none" />
-
-        <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="text-center max-w-3xl mx-auto"
-          >
-            <div className="flex items-center justify-center gap-4 mb-4">
-              <EyebrowMark />
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold">{t('collab.tag')}</span>
-              <EyebrowMark />
-            </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-medium leading-tight text-white mb-5">
-              {t('collab.titleNormal')}<span className="italic text-brand-gold">{t('collab.titleItalic')}</span>
-            </h2>
-            <p className="text-base md:text-lg text-white/75 leading-relaxed">{t('collab.desc')}</p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-3 gap-4 md:gap-6 mt-8 md:mt-14">
-            {[
-              { key: 'institutions', icon: Landmark, to: '/contact' },
-              { key: 'businesses', icon: Briefcase, to: '/membership' },
-              { key: 'individuals', icon: Users, to: '/membership' },
-            ].map(({ key, icon: Icon, to }, i) => (
-              <motion.div
-                key={key}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
-              >
-                <Link
-                  to={to}
-                  className="group flex flex-col h-full rounded-xl border border-white/10 bg-white/[0.04] p-5 md:p-7 hover:border-brand-gold/50 hover:bg-white/[0.07] transition-colors duration-300"
-                >
-                  <Icon className="w-6 h-6 md:w-7 md:h-7 text-brand-gold mb-3 md:mb-5" />
-                  <h3 className="text-xl md:text-2xl font-serif font-medium text-white mb-2">{t(`collab.${key}.title`)}</h3>
-                  <p className="text-sm text-white/70 leading-relaxed mb-4 md:mb-6">{t(`collab.${key}.text`)}</p>
-                  <span className="mt-auto inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-semibold text-brand-gold">
-                    {t('collab.learnMore')} <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                  </span>
+      {/* Partnership: an invitation laid out on a woven carpet */}
+      <section className="bg-white px-3 pb-16 md:px-8 md:pb-28">
+        <div className="carpet-field relative mx-auto max-w-7xl text-white shadow-[0_30px_60px_-30px_rgba(11,33,73,0.6)]">
+          <WovenFrame u={0.72} inset={0} />
+          <div className="relative px-[3.75rem] py-20 md:px-24 md:py-28 lg:px-32">
+            <SectionHeading dark title={`${t('collab.titleNormal')}${t('collab.titleItalic')}`} intro={t('collab.desc')} className="mx-auto text-center" />
+            <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-3 md:gap-12">
+              {[
+                { key: 'institutions', to: '/contact' },
+                { key: 'businesses', to: '/membership' },
+                { key: 'individuals', to: '/membership' },
+              ].map(({ key, to }) => (
+                <Link key={key} to={to} className="group block">
+                  <h3 className="text-3xl leading-tight text-brand-gold">{t(`collab.${key}.title`)}</h3>
+                  <p className="mt-2 text-[17px] leading-relaxed text-white/90">{t(`collab.${key}.text`)}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-[17px] font-semibold text-white underline decoration-brand-gold decoration-2 underline-offset-[6px] group-hover:text-brand-gold">{t('collab.learnMore')}</span>
                 </Link>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="mt-8 md:mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link to="/contact" className="btn-shimmer inline-flex items-center justify-center gap-2 bg-brand-gold text-slate-950 px-8 py-4 rounded-lg text-xs uppercase tracking-[0.14em] font-semibold hover:bg-amber-400 transition-colors">
-              {t('collab.ctaPartner')} <ArrowRight size={14} />
-            </Link>
-            <Link to="/membership" className="inline-flex items-center justify-center gap-2 border border-white/30 text-white px-8 py-4 rounded-lg text-xs uppercase tracking-[0.14em] font-semibold hover:border-brand-gold hover:text-brand-gold transition-colors">
-              {t('collab.ctaMember')}
-            </Link>
+              ))}
+            </div>
+            <div className="mt-12 flex flex-col justify-center gap-4 sm:flex-row md:mt-16">
+              <Link to="/contact" className={BUTTON_GOLD}>{t('collab.ctaPartner')}</Link>
+              <Link to="/membership" className={BUTTON_OUTLINE}>{t('collab.ctaMember')}</Link>
+            </div>
           </div>
         </div>
       </section>
-
-          </div>
+    </div>
   );
 }

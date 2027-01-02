@@ -13,7 +13,7 @@ export const formatDeadline = (date: string | null, locale: string) => longDate(
 export function JobMeta({ job }: { job: Job }) {
   const parts = [job.department, job.location, job.employmentType].filter(Boolean);
   return (
-    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-[0.12em] font-semibold text-slate-500">
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] font-semibold text-slate-500">
       {parts.map((p, i) => (
         <span key={i} className="flex items-center gap-3">
           {i > 0 && <span aria-hidden="true" className="w-1 h-1 rotate-45 bg-brand-gold" />}
@@ -86,7 +86,7 @@ export default function Careers() {
                         <JobMeta job={job} />
                       </div>
                       {job.description && (
-                        <p className="mt-3 text-sm md:text-base text-slate-600 leading-relaxed line-clamp-2 max-w-3xl">{job.description}</p>
+                        <p className="mt-3 text-base text-slate-600 leading-relaxed line-clamp-2 max-w-3xl">{job.description}</p>
                       )}
                     </div>
                     <div className="flex md:flex-col items-center md:items-end justify-between gap-3 text-sm">
@@ -95,7 +95,7 @@ export default function Careers() {
                           {t('careers.deadline')}: <span className="text-brand-ink font-medium">{formatDeadline(job.deadline, locale)}</span>
                         </span>
                       )}
-                      <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-semibold text-brand-ink group-hover:text-brand-blue transition-colors">
+                      <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-brand-ink group-hover:text-brand-blue transition-colors">
                         {t('careers.viewRole')} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                       </span>
                     </div>

@@ -221,18 +221,18 @@ export default function NewsDetails() {
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-2 mb-2">
               <UlziiSymbol className="w-4 h-4 text-brand-gold" />
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-slate-500">
+              <span className="text-[15px] font-semibold text-slate-500">
                 {t("pagesMisc.newsDetails.banner")}
               </span>
               <UlziiSymbol className="w-4 h-4 text-brand-gold" />
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-black text-slate-900 leading-[1.08] tracking-tight my-4">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif font-black text-slate-900 leading-[1.08] my-4">
               {dTitle}
             </h1>
 
             {/* Newspaper Dateline Strip */}
-            <div className="border-t-2 border-b-2 border-slate-900 my-4 py-2.5 flex flex-wrap items-center justify-center sm:justify-between gap-x-5 gap-y-1 text-xs md:text-xs uppercase tracking-[0.2em] font-sans font-semibold text-slate-800 gap-2">
+            <div className="border-t-2 border-b-2 border-slate-900 my-4 py-2.5 flex flex-wrap items-center justify-center sm:justify-between gap-x-5 gap-y-1 text-[15px] font-sans font-semibold text-slate-800 gap-2">
               <div>{t("pagesMisc.newsDetails.byline")}</div>
               <div>{t("pagesMisc.newsDetails.place")}</div>
               <div>
@@ -301,7 +301,7 @@ export default function NewsDetails() {
 
                 {/* Top Right Plate Counter Badge */}
                 {uniquePhotos.length > 1 && (
-                  <div className="absolute top-3 right-3 z-20 bg-slate-900/80 backdrop-blur-sm text-amber-200 text-xs font-sans font-semibold uppercase tracking-widest px-2.5 py-1 rounded border border-amber-400/20 shadow-sm">
+                  <div className="absolute top-3 right-3 z-20 bg-slate-900/80 backdrop-blur-sm text-amber-200 text-[15px] font-sans font-semibold px-2.5 py-1 rounded border border-amber-400/20 shadow-sm">
                     {t("pagesMisc.newsDetails.photoCounter", { current: currentSlide + 1, total: uniquePhotos.length })}
                   </div>
                 )}
@@ -364,7 +364,7 @@ export default function NewsDetails() {
                   <ZoomIn size={12} className="opacity-0 group-hover/cap:opacity-100 text-brand-gold transition-opacity" />
                 </button>
                 {uniquePhotos.length > 1 && (
-                  <span className="text-xs font-sans uppercase tracking-widest text-slate-500 font-bold">
+                  <span className="text-[15px] font-sans text-slate-500 font-semibold">
                     {t("pagesMisc.newsDetails.archive", { current: currentSlide + 1, total: uniquePhotos.length })}
                   </span>
                 )}
@@ -398,7 +398,7 @@ export default function NewsDetails() {
 
           {/* Social Share Bar */}
           <div className="flex items-center justify-between border-y border-slate-200 py-3 mb-10 text-slate-600">
-            <span className="text-xs uppercase tracking-widest font-semibold text-slate-500">
+            <span className="text-[15px] font-semibold text-slate-500">
               {t("pagesMisc.newsDetails.shareArticle")}
             </span>
             <div className="flex gap-2">
@@ -492,7 +492,7 @@ export default function NewsDetails() {
                   return (
                     <h2
                       key={pIdx}
-                      className="font-serif font-black text-2xl md:text-3xl text-slate-900 mt-10 mb-4 tracking-tight border-b-2 border-slate-900 pb-1"
+                      className="font-serif font-black text-2xl md:text-3xl text-slate-900 mt-10 mb-4 border-b-2 border-slate-900 pb-1"
                     >
                       {renderInline(headingText)}
                     </h2>
@@ -531,7 +531,7 @@ export default function NewsDetails() {
           {/* Newspaper End Ornament */}
           <div className="mt-12 pt-6 border-t-2 border-slate-900 text-center flex flex-col items-center justify-center">
             <UlziiSymbol className="w-8 h-8 text-brand-gold/60 mb-2" />
-            <span className="text-xs font-sans uppercase tracking-[0.18em] font-semibold text-slate-500">
+            <span className="text-[15px] font-sans font-semibold text-slate-500">
               — {t("pagesMisc.newsDetails.end")} —
             </span>
           </div>
@@ -559,7 +559,7 @@ export default function NewsDetails() {
               <div className="flex items-center gap-3">
                 <UlziiSymbol className="w-5 h-5 text-brand-gold shrink-0" />
                 <div>
-                  <span className="text-xs uppercase font-sans tracking-[0.25em] font-semibold text-amber-300 block">
+                  <span className="text-[15px] font-sans font-semibold text-amber-300 block">
                     {t("pagesMisc.newsDetails.lightboxHeader")}
                   </span>
                   <span className="text-xs text-white/70 font-serif truncate max-w-[240px] sm:max-w-md block">
@@ -645,7 +645,7 @@ export default function NewsDetails() {
               className="z-10 max-w-[98vw] mx-auto w-full text-center flex flex-col items-center gap-2 pb-1"
               onClick={(e) => e.stopPropagation()}
             >
-              <p className="font-serif italic text-xs sm:text-sm text-slate-300">
+              <p className="font-serif italic text-sm text-slate-300">
                 {t("pagesMisc.newsDetails.caption")}
               </p>
 

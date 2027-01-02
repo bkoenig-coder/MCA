@@ -133,7 +133,7 @@ export default function Impact() {
   const filteredInitiatives = initiatives.filter(item => activeFundFilter === 'All' || item.category === activeFundFilter);
 
   return (
-    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white text-slate-900 min-h-screen">
+    <div className="pt-[82px] sm:pt-[132px] xl:pt-[160px] bg-white text-slate-900 min-h-screen">
       {/* Success Notification */}
       <AnimatePresence>
         {showSuccess && (
@@ -147,8 +147,8 @@ export default function Impact() {
               <CheckCircle2 className="text-brand-gold" size={24} />
             </div>
             <div>
-              <p className="font-extrabold text-sm">{t('impact.donation.successTitle')}</p>
-              <p className="text-xs text-slate-300">{t('impact.donation.successDesc')}</p>
+              <p className="font-extrabold text-base">{t('impact.donation.successTitle')}</p>
+              <p className="text-sm text-slate-300">{t('impact.donation.successDesc')}</p>
             </div>
           </motion.div>
         )}
@@ -169,18 +169,18 @@ export default function Impact() {
             >
               <div className="flex items-center gap-4 mb-5">
                 <EyebrowMark />
-                <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('impact.donation.tag')}</span>
+                <span className="text-[15px] font-semibold text-brand-gold-deep">{t('impact.donation.tag')}</span>
               </div>
 
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-brand-ink leading-[1.08] tracking-tight">
-                {t('impact.donation.title1')} <span className="italic text-brand-gold-rich">{t('impact.donation.title2')}</span>{' '}
+              <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-brand-ink leading-[1.08]">
+                {t('impact.donation.title1')} {t('impact.donation.title2')}{' '}
                 {t('impact.donation.title3')} <span className="italic">{t('impact.donation.title4')}</span>
               </h2>
 
               <p className="mt-6 text-base md:text-lg text-slate-600 leading-relaxed max-w-2xl">{t('impact.donation.mainDesc')}</p>
 
               <div className="mt-10 pt-8 border-t border-slate-200 max-w-2xl">
-                <p className="text-xs uppercase tracking-[0.16em] font-semibold text-slate-500 mb-5">{t('impact.donation.gives')}</p>
+                <p className="text-[15px] font-semibold text-slate-500 mb-5">{t('impact.donation.gives')}</p>
                 <ul className="space-y-4">
                   {['g1', 'g2', 'g3'].map((k) => (
                     <li key={k} className="flex items-start gap-4">
@@ -205,25 +205,25 @@ export default function Impact() {
                 <div className="bg-white border border-slate-200 rounded-2xl p-7 md:p-9 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.25)] border-t-4 border-t-brand-gold">
                   <div className="flex items-center gap-2.5 mb-6">
                     <Clock className="w-5 h-5 text-brand-gold-deep" />
-                    <span className="text-xs uppercase tracking-[0.16em] font-semibold text-brand-ink">{t('impact.donation.pendingTag')}</span>
+                    <span className="text-[15px] font-semibold text-brand-ink">{t('impact.donation.pendingTag')}</span>
                   </div>
                   <h3 className="text-3xl font-serif text-brand-ink leading-tight">{t('impact.donation.pendingTitle')}</h3>
                   <p className="mt-4 text-base text-slate-600 leading-relaxed">{t('impact.donation.pendingText')}</p>
                   <p className="mt-3 text-base text-slate-600 leading-relaxed">{t('impact.donation.pendingAsk')}</p>
                   <a
                     href="mailto:info@mongoliancenter.org?subject=Donation"
-                    className="mt-7 w-full bg-brand-ink hover:bg-brand-blue text-white py-4 rounded-xl uppercase tracking-[0.16em] font-semibold text-xs transition-colors flex items-center justify-center gap-3"
+                    className="mt-7 w-full bg-brand-ink hover:bg-brand-blue text-white py-4 rounded-xl font-semibold text-[15px] transition-colors flex items-center justify-center gap-3"
                   >
                     {t('impact.donation.pendingCta')} <ArrowRight className="w-4 h-4" />
                   </a>
-                  <p className="mt-4 text-sm text-slate-500 text-center">info@mongoliancenter.org</p>
-                  <p className="mt-3 text-xs text-slate-500 text-center leading-relaxed">{t('impact.donation.taxNote')}</p>
+                  <p className="mt-4 text-base text-slate-500 text-center">info@mongoliancenter.org</p>
+                  <p className="mt-3 text-sm text-slate-500 text-center leading-relaxed">{t('impact.donation.taxNote')}</p>
                 </div>
               ) : (
               <form onSubmit={handleDonateSubmit} className="bg-white border border-slate-200 rounded-2xl p-7 md:p-9 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.25)] border-t-4 border-t-brand-gold">
                 <div className="flex items-center gap-2.5 mb-6">
                   <Heart className="w-5 h-5 text-brand-gold fill-brand-gold" />
-                  <span className="text-xs uppercase tracking-[0.16em] font-semibold text-brand-ink">{t('impact.donation.oneTime')}</span>
+                  <span className="text-[15px] font-semibold text-brand-ink">{t('impact.donation.oneTime')}</span>
                 </div>
 
                 <div role="radiogroup" aria-label={t('impact.donation.chooseAmount')} className="grid grid-cols-2 gap-3">
@@ -283,7 +283,7 @@ export default function Impact() {
                 <button
                   type="submit"
                   disabled={loadingAmount !== null}
-                  className="mt-6 w-full bg-brand-gold hover:bg-amber-400 text-slate-950 py-4 rounded-xl uppercase tracking-[0.16em] font-semibold text-xs transition-colors flex items-center justify-center gap-3 disabled:opacity-70 group"
+                  className="mt-6 w-full bg-brand-gold hover:bg-amber-400 text-slate-950 py-4 rounded-xl font-semibold text-[15px] transition-colors flex items-center justify-center gap-3 disabled:opacity-70 group"
                 >
                   {loadingAmount !== null ? (
                     <><Loader2 className="animate-spin w-5 h-5" /> {t('siteUi.impact.processing')}</>
@@ -296,11 +296,11 @@ export default function Impact() {
                   )}
                 </button>
 
-                <p className="mt-5 flex items-center justify-center gap-2 text-xs text-slate-500">
+                <p className="mt-5 flex items-center justify-center gap-2 text-sm text-slate-500">
                   <ShieldCheck className="w-4 h-4 text-brand-blue" /> {t('impact.donation.secure')}
                 </p>
-                <p className="mt-3 text-xs text-slate-500 text-center leading-relaxed">{t('impact.donation.impactNote')}</p>
-                <p className="mt-2 text-xs text-slate-400 text-center leading-relaxed">{t('impact.donation.taxNote')}</p>
+                <p className="mt-3 text-sm text-slate-500 text-center leading-relaxed">{t('impact.donation.impactNote')}</p>
+                <p className="mt-2 text-sm text-slate-400 text-center leading-relaxed">{t('impact.donation.taxNote')}</p>
               </form>
               )}
             </motion.div>
@@ -314,10 +314,10 @@ export default function Impact() {
           <div className="text-center mb-10 md:mb-12">
             <div className="inline-flex items-center gap-3 mb-4">
               <EyebrowMark />
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('impact.initiatives.tag')}</span>
+              <span className="text-[15px] font-semibold text-brand-gold-deep">{t('impact.initiatives.tag')}</span>
               <EyebrowMark />
             </div>
-            <h2 className="text-4xl md:text-5xl font-serif text-slate-900 mb-4 tracking-tight">{t('impact.initiatives.title')}</h2>
+            <h2 className="text-4xl md:text-5xl font-serif text-slate-900 mb-4">{t('impact.initiatives.title')}</h2>
             <p className="text-base md:text-lg text-slate-600 font-sans font-normal max-w-3xl mx-auto leading-relaxed">{t('impact.initiatives.desc')}</p>
           </div>
 
@@ -339,7 +339,7 @@ export default function Impact() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       referrerPolicy="no-referrer"
                     />
-                    <div className="absolute top-4 left-4 bg-slate-950/90 text-brand-gold px-3 py-1 rounded-lg text-xs uppercase tracking-widest font-semibold border border-brand-gold/40">
+                    <div className="absolute top-4 left-4 bg-slate-950/90 text-brand-gold px-3 py-1 rounded-lg text-[15px] font-semibold border border-brand-gold/40">
                       0{idx + 1}
                     </div>
                   </div>
@@ -352,7 +352,7 @@ export default function Impact() {
 
                 <Link 
                   to={`/initiative/${item.id}`} 
-                  className="inline-flex items-center justify-between text-xs uppercase tracking-[0.18em] font-semibold text-slate-900 hover:text-brand-blue transition-colors pt-4 border-t border-slate-100"
+                  className="inline-flex items-center justify-between text-[15px] font-semibold text-slate-900 hover:text-brand-blue transition-colors pt-4 border-t border-slate-100"
                 >
                   <span>{t('impact.more.explore')}</span>
                   <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform text-brand-gold" />
@@ -369,7 +369,7 @@ export default function Impact() {
           <div className="max-w-2xl mb-12">
             <div className="flex items-center gap-4 mb-4">
               <EyebrowMark />
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('impact.more.tag')}</span>
+              <span className="text-[15px] font-semibold text-brand-gold-deep">{t('impact.more.tag')}</span>
             </div>
             <h2 className="text-3xl md:text-5xl font-serif text-brand-ink leading-tight">{t('impact.more.title')}</h2>
             <p className="mt-4 text-base md:text-lg text-slate-600 leading-relaxed">{t('impact.more.desc')}</p>
@@ -386,8 +386,8 @@ export default function Impact() {
                 <>
                   <div className="text-brand-blue mb-5">{w.icon}</div>
                   <h3 className="text-xl font-serif text-brand-ink mb-2">{t(`impact.more.${w.key}Title`)}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed flex-1">{t(`impact.more.${w.key}Desc`)}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-semibold text-brand-ink group-hover:text-brand-blue transition-colors">
+                  <p className="text-base text-slate-600 leading-relaxed flex-1">{t(`impact.more.${w.key}Desc`)}</p>
+                  <span className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-brand-ink group-hover:text-brand-blue transition-colors">
                     {t(`impact.more.${w.key}Cta`)} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
                   </span>
                 </>
@@ -415,15 +415,15 @@ export default function Impact() {
             <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:col-span-7">
               <div className="flex items-center gap-3 text-brand-gold mb-5">
                 <ShieldCheck size={20} />
-                <span className="text-xs uppercase tracking-[0.18em] font-semibold">{t('impact.trust.tag')}</span>
+                <span className="text-[15px] font-semibold">{t('impact.trust.tag')}</span>
               </div>
               <h2 className="text-3xl md:text-5xl font-serif leading-tight">{t('impact.trust.title')}</h2>
               <p className="mt-5 text-base md:text-lg text-white/75 leading-relaxed max-w-xl">{t('impact.trust.desc')}</p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link to="/governance" className="inline-flex items-center gap-3 bg-brand-gold text-slate-950 hover:bg-amber-400 px-7 py-3.5 rounded-lg text-xs uppercase tracking-[0.14em] font-semibold transition-colors">
+                <Link to="/governance" className="inline-flex items-center gap-3 bg-brand-gold text-slate-950 hover:bg-amber-400 px-7 py-3.5 rounded-lg text-[15px] font-semibold transition-colors">
                   {t('impact.trust.cta')} <ArrowRight size={14} />
                 </Link>
-                <Link to="/imprint" className="inline-flex items-center gap-3 border border-white/30 hover:border-brand-gold hover:text-brand-gold px-7 py-3.5 rounded-lg text-xs uppercase tracking-[0.14em] font-semibold transition-colors">
+                <Link to="/imprint" className="inline-flex items-center gap-3 border border-white/30 hover:border-brand-gold hover:text-brand-gold px-7 py-3.5 rounded-lg text-[15px] font-semibold transition-colors">
                   {t('impact.trust.cta2')}
                 </Link>
               </div>
@@ -431,18 +431,18 @@ export default function Impact() {
 
             <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="lg:col-span-5">
               <div className="rounded-2xl border border-white/15 bg-white/5 p-8">
-                <p className="text-xs uppercase tracking-[0.16em] font-semibold text-brand-gold mb-5">{t('impact.trust.cardTitle')}</p>
+                <p className="text-[15px] font-semibold text-brand-gold mb-5">{t('impact.trust.cardTitle')}</p>
                 <dl className="space-y-4 text-sm">
                   <div>
-                    <dt className="text-white/50 text-xs uppercase tracking-[0.12em]">{t('impact.trust.nameLabel')}</dt>
+                    <dt className="text-white/50 text-[15px]">{t('impact.trust.nameLabel')}</dt>
                     <dd className="mt-1 font-serif text-lg">{t('siteUi.org.name')}</dd>
                   </div>
                   <div>
-                    <dt className="text-white/50 text-xs uppercase tracking-[0.12em]">{t('siteUi.impact.zvrLabel')}</dt>
+                    <dt className="text-white/50 text-[15px]">{t('siteUi.impact.zvrLabel')}</dt>
                     <dd className="mt-1">1673049268 · {t('siteUi.impact.zvrRegister')}</dd>
                   </div>
                   <div>
-                    <dt className="text-white/50 text-xs uppercase tracking-[0.12em]">{t('impact.trust.addressLabel')}</dt>
+                    <dt className="text-white/50 text-[15px]">{t('impact.trust.addressLabel')}</dt>
                     <dd className="mt-1">Schöpfleuthergasse 25, 1210 {t('contact.info.vienna')}</dd>
                   </div>
                 </dl>

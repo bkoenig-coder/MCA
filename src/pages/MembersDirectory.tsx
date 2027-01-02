@@ -86,7 +86,7 @@ export default function MembersDirectory() {
             className="inline-flex items-center gap-4 mb-8"
           >
             <EyebrowMark />
-            <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">Directory</span>
+            <span className="text-[15px] font-semibold text-brand-gold-deep">Directory</span>
             <EyebrowMark />
           </motion.div>
 
@@ -94,9 +94,9 @@ export default function MembersDirectory() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-            className="text-4xl md:text-6xl font-serif text-brand-ink mb-6 tracking-tight"
+            className="text-4xl md:text-6xl font-serif text-brand-ink mb-6"
           >
-            Our <span className="italic text-brand-gold-rich">Members</span>
+            Our Members
           </motion.h1>
 
           <motion.p 
@@ -127,7 +127,7 @@ export default function MembersDirectory() {
               <button 
                 key={type}
                 onClick={() => setFilterType(type)}
-                className={`whitespace-nowrap px-6 py-4 rounded-lg text-xs uppercase tracking-[0.14em] font-bold transition-all duration-300 ${
+                className={`whitespace-nowrap px-6 py-4 rounded-lg text-[15px]   font-semibold transition-all duration-300 ${
                   filterType === type 
                     ? 'bg-brand-gold text-brand-ink' 
                     : 'bg-white text-brand-ink/60 hover:bg-brand-ink/5'
@@ -153,7 +153,7 @@ export default function MembersDirectory() {
                 <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center text-2xl font-serif text-brand-gold border border-brand-ink/5 shadow-sm group-hover:scale-110 transition-transform duration-300">
                   {member.logo}
                 </div>
-                <span className={`px-3 py-1 rounded-lg text-xs uppercase tracking-[0.14em] font-bold ${
+                <span className={`px-3 py-1 rounded-lg text-[15px]   font-semibold ${
                   member.type === 'Institutional' ? 'bg-brand-ink/5 text-brand-ink' : 
                   member.type === 'Professional' ? 'bg-brand-gold/10 text-brand-gold' : 
                   'bg-white text-brand-ink/65 border border-brand-ink/10'
@@ -202,7 +202,7 @@ export default function MembersDirectory() {
              </p>
              <Link 
                to="/membership"
-               className="inline-block px-8 py-4 bg-brand-gold text-brand-ink rounded-lg text-xs uppercase tracking-[0.18em] font-semibold hover:bg-white transition-colors duration-300"
+               className="inline-block px-8 py-4 bg-brand-gold text-brand-ink rounded-lg text-[15px] font-semibold hover:bg-white transition-colors duration-300"
              >
                Become a Member
              </Link>

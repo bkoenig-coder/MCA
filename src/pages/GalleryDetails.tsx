@@ -118,16 +118,16 @@ export default function GalleryDetails() {
           {/* Header */}
           <header className="mb-10 md:mb-12 text-center max-w-4xl mx-auto flex flex-col items-center">
             <div className="flex items-center justify-center gap-4 mb-6">
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-[#b82736] bg-[#b82736]/10 px-3 py-1 rounded-sm">
+              <span className="text-[15px] font-semibold text-[#b82736] bg-[#b82736]/10 px-3 py-1 rounded-sm">
                 {dCat || t("pagesMisc.gallery.category")}
               </span>
               <div className="h-px w-6 bg-brand-ink/20" />
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-ink/65">
+              <span className="text-[15px] font-semibold text-brand-ink/65">
                 {item.year || ""}
               </span>
             </div>
 
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.1] mb-8 text-brand-ink px-4 tracking-tight drop-shadow-sm">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.1] mb-8 text-brand-ink px-4 drop-shadow-sm">
               {dTitle}
             </h1>
 
@@ -136,7 +136,7 @@ export default function GalleryDetails() {
                 <span className="text-sm font-bold text-brand-ink leading-tight">
                   {dArtist || t("pagesMisc.gallery.anonymous")}
                 </span>
-                <span className="text-xs text-brand-ink/65 uppercase tracking-widest font-bold">
+                <span className="text-[15px] text-brand-ink/65 font-semibold">
                   {t("pagesMisc.gallery.featured")}
                 </span>
               </div>
@@ -167,7 +167,7 @@ export default function GalleryDetails() {
             {/* Left Sidebar (Meta/Social) */}
             <aside className="hidden lg:flex flex-col gap-4 sticky top-32 h-fit items-center text-brand-ink/65 pt-2">
               <span
-                className="text-xs uppercase tracking-widest font-bold text-brand-ink/65 mb-2 rotate-180"
+                className="text-[15px] font-semibold text-brand-ink/65 mb-2 rotate-180"
                 style={{ writingMode: "vertical-rl" }}
               >
                 {t("pagesMisc.gallery.shareArtwork")}
@@ -202,7 +202,7 @@ export default function GalleryDetails() {
               <div className="flex justify-center mb-16">
                 <Link
                   to="/contact"
-                  className="flex items-center gap-3 px-8 py-4 bg-brand-ink text-white rounded-sm text-xs uppercase tracking-widest font-bold hover:bg-brand-gold transition-all shadow-xl shadow-brand-ink/20"
+                  className="flex items-center gap-3 px-8 py-4 bg-brand-ink text-white rounded-sm text-[15px] font-semibold hover:bg-brand-gold transition-all shadow-xl shadow-brand-ink/20"
                 >
                   {t("pagesMisc.gallery.inquire")}
                 </Link>
@@ -233,7 +233,7 @@ export default function GalleryDetails() {
               {galleryPlates.length > 0 && (
                 <div className="mt-16 pt-10 border-t border-brand-ink/10">
                   <div className="flex items-center justify-between mb-8">
-                    <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-ink font-sans">
+                    <span className="text-[15px] font-semibold text-brand-ink font-sans">
                       {t("pagesMisc.gallery.moreImages", { count: galleryPlates.length })}
                     </span>
                   </div>
@@ -248,7 +248,7 @@ export default function GalleryDetails() {
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                           />
                         </div>
-                        <p className="font-serif italic text-xs text-slate-600 pt-2 text-center border-t border-slate-100 mt-2">
+                        <p className="font-serif italic text-sm text-slate-600 pt-2 text-center border-t border-slate-100 mt-2">
                           {t("pagesMisc.gallery.detail", { n: gIdx + 1 })}
                         </p>
                       </div>

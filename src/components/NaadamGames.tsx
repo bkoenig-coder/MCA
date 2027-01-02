@@ -82,13 +82,13 @@ export default function NaadamGames() {
       <div className="max-w-2xl mb-12">
         <div className="flex items-center gap-4 mb-3">
           <EyebrowMark />
-          <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold">
+          <span className="text-[15px] font-semibold text-brand-gold">
             {t('siteUi.naadam.tag')}
           </span>
         </div>
         <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif leading-tight text-brand-ink mb-5">
           {t('siteUi.naadam.titleNormal')}
-          <span className="italic text-brand-gold">{t('siteUi.naadam.titleItalic')}</span>
+          {t('siteUi.naadam.titleItalic')}
         </h2>
         <p className="text-base md:text-lg text-brand-ink/80 leading-relaxed">
           {t('siteUi.naadam.desc')}
@@ -107,8 +107,8 @@ export default function NaadamGames() {
           >
             <Icon className="w-14 h-14 text-brand-blue mb-6 transition-transform duration-500 group-hover:-translate-y-0.5" />
             <h3 className="text-2xl font-serif text-brand-ink mb-1">{title}</h3>
-            <p className="text-xs uppercase tracking-[0.14em] font-semibold text-brand-gold mb-4">{mn}</p>
-            <p className="text-sm text-slate-600 leading-relaxed">{text}</p>
+            <p className="text-[15px] font-semibold text-brand-gold mb-4">{mn}</p>
+            <p className="text-base text-slate-600 leading-relaxed">{text}</p>
           </motion.div>
         ))}
       </div>

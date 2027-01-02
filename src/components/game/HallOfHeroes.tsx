@@ -43,11 +43,11 @@ export default function HallOfHeroes() {
         {t('heritagePage.runner.hall')}
       </h2>
       {failed ? (
-        <p className="text-center text-sm text-red-300">{t('heritagePage.runner.loadError')}</p>
+        <p className="text-center text-base text-red-300">{t('heritagePage.runner.loadError')}</p>
       ) : rows === null ? (
-        <p className="text-center text-sm text-white/50">…</p>
+        <p className="text-center text-base text-white/50">…</p>
       ) : rows.length === 0 ? (
-        <p className="text-center text-sm text-white/60 italic">{t('heritagePage.runner.noHeroes')}</p>
+        <p className="text-center text-base text-white/60 italic">{t('heritagePage.runner.noHeroes')}</p>
       ) : (
         <ol className="space-y-2.5">
           {rows.map((r, i) => (

@@ -46,7 +46,7 @@ export default function CookieConsent() {
           className="fixed z-[200] bottom-4 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 sm:w-[380px] bg-white rounded-2xl border border-brand-ink/10 shadow-[0_12px_40px_rgba(10,17,40,0.18)] p-5 font-sans"
         >
           <h3 className="font-bold text-base text-brand-ink mb-1.5">{t('cookies.title')}</h3>
-          <p className="text-sm text-brand-ink/70 leading-relaxed">
+          <p className="text-base text-brand-ink/70 leading-relaxed">
             {t('cookies.description')}{' '}
             <Link to="/privacy" className="text-brand-ink underline font-semibold hover:text-[#C5A059] transition-colors">
               {t('cookies.policy')}
