@@ -15,6 +15,7 @@ import GB from 'country-flag-icons/react/3x2/GB';
 import AT from 'country-flag-icons/react/3x2/AT';
 import MN from 'country-flag-icons/react/3x2/MN';
 import TR from 'country-flag-icons/react/3x2/TR';
+import { longDate } from '../lib/dates';
 
 const languages = [
   { code: 'mn', name: 'Монгол', Flag: MN },
@@ -208,7 +209,7 @@ export default function Navbar() {
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="text-xs uppercase tracking-[0.3em] font-extrabold text-[#0A1128]/80">
-                      {new Date(nextEvent.date).toLocaleDateString(t('common.locale'), { day: 'numeric', month: 'long', year: 'numeric' })}
+                      {longDate(nextEvent.date, t('common.locale'))}
                     </span>
                     <ArrowRight size={10} className="group-hover:translate-x-1.5 transition-transform text-[#0A1128]" />
                   </div>

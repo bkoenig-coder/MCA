@@ -332,6 +332,21 @@ export async function deleteDoc(docRef: DocRef) {
 let channelCounter = 0;
 
 // Real-time snapshot listener / initial load
+/** All news texts, without their pictures. Some pictures are stored inside the table and make the full list slow to load. */
+export async function getPostTexts(): Promise<any[]> {
+  const columns = [...TABLE_COLUMNS.posts].filter((c) => c !== 'image_url' && c !== 'gallery_images');
+  const { data, error } = await supabase.from('posts').select(columns.join(',')).order('created_at', { ascending: false });
+  if (error || !data) return [];
+  return data.map((row: any) => ({ ...normalizeDocumentData('posts', row), photoPending: true }));
+}
+
+/** The pictures of a few news posts, as { id: picture }. */
+export async function getPostPhotos(ids: string[]): Promise<Record<string, string>> {
+  if (ids.length === 0) return {};
+  const { data } = await supabase.from('posts').select('id,image_url').in('id', ids);
+  return Object.fromEntries((data || []).map((row: any) => [row.id, row.image_url || '']));
+}
+
 export function onSnapshot(
   target: DocRef | CollectionRef | QueryRef,
   onNext: (snap: any) => void,

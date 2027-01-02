@@ -2,15 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Loader2, Mail } from 'lucide-react';
-import { EyebrowMark, MeanderBand } from '../components/MongolianDesign';
+import { ArrowRight, HandHelping, IdCard, Loader2, Mail, Music } from 'lucide-react';
+import CloudHeader from '../components/CloudHeader';
+import { LinkCards, PAGE_TOP } from '../components/PageParts';
 import { isMissingTable, listOpenJobs, type Job } from '../services/careers';
+import { longDate } from '../lib/dates';
 
-export function formatDeadline(date: string | null, locale: string) {
-  if (!date) return '';
-  const d = new Date(date + 'T00:00:00');
-  return isNaN(d.getTime()) ? date : d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
-}
+export const formatDeadline = (date: string | null, locale: string) => longDate(date, locale);
 
 export function JobMeta({ job }: { job: Job }) {
   const parts = [job.department, job.location, job.employmentType].filter(Boolean);
@@ -51,21 +49,8 @@ export default function Careers() {
   const locale = t('common.locale', { defaultValue: 'en-GB' });
 
   return (
-    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white min-h-screen text-slate-900 font-sans">
-      {/* Header */}
-      <section className="relative border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-14 md:py-20">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl">
-            <div className="flex items-center gap-4 mb-4">
-              <EyebrowMark />
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('careers.tag')}</span>
-            </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif text-brand-ink leading-tight">{t('careers.title')}</h1>
-            <p className="mt-5 text-base md:text-lg text-brand-ink/80 leading-relaxed">{t('careers.intro')}</p>
-          </motion.div>
-        </div>
-        <MeanderBand className="absolute bottom-0 inset-x-0 translate-y-1/2 bg-brand-gold/40" />
-      </section>
+    <div className={`${PAGE_TOP} bg-white min-h-screen text-slate-900 font-sans`}>
+      <CloudHeader tag={t('careers.tag')} title={t('careers.title')} subtitle={t('careers.intro')} />
 
       {/* Open positions */}
       <section className="py-14 md:py-20">
@@ -79,7 +64,7 @@ export default function Careers() {
           ) : failed ? (
             <p className="text-slate-600 py-6 border-t border-slate-200">{t('careers.loadError')}</p>
           ) : jobs.length === 0 ? (
-            <div className="border-t border-slate-200 py-10">
+            <div className="rounded-2xl border border-brand-gold/30 bg-[#FBF6EA] p-7 md:p-8">
               <p className="text-lg text-brand-ink">{t('careers.noRoles')}</p>
               <p className="mt-2 text-slate-600">{t('careers.noRolesHint')}</p>
             </div>
@@ -120,15 +105,25 @@ export default function Careers() {
             </ul>
           )}
 
+          {/* Other ways to take part */}
+          <h2 className="mt-16 mb-8 text-2xl md:text-3xl font-serif text-brand-ink">{t('siteUi.careers.waysTitle')}</h2>
+          <LinkCards
+            items={[
+              { to: '/contact', icon: <HandHelping size={20} />, title: t('siteUi.careers.volunteer'), text: t('siteUi.careers.volunteerText') },
+              { to: '/contact', icon: <Music size={20} />, title: t('siteUi.careers.show'), text: t('siteUi.careers.showText') },
+              { to: '/membership', icon: <IdCard size={20} />, title: t('siteUi.careers.member'), text: t('siteUi.pages.membershipText') },
+            ]}
+          />
+
           {/* Open application */}
-          <div className="mt-14 rounded-xl border border-slate-200 p-8 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="mt-14 rounded-2xl bg-[#F4F8FD] p-7 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-2xl">
               <h3 className="text-2xl font-serif text-brand-ink mb-2">{t('careers.openAppTitle')}</h3>
               <p className="text-slate-600 leading-relaxed">{t('careers.openAppText')}</p>
             </div>
             <Link
               to="/contact"
-              className="group shrink-0 inline-flex items-center gap-3 bg-brand-ink text-white px-6 py-3 rounded-lg text-xs uppercase tracking-[0.14em] font-semibold hover:bg-brand-blue transition-colors duration-300"
+              className="group shrink-0 inline-flex items-center gap-3 min-h-12 bg-brand-ink text-white px-6 rounded-lg font-semibold hover:bg-brand-blue transition-colors duration-300"
             >
               <Mail size={14} /> {t('careers.openAppCta')}
             </Link>

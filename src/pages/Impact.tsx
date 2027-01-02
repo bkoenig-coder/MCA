@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Users, HandHeart, Handshake, Landmark, Heart, Globe, ShieldCheck, TrendingUp, ArrowRight, Loader2, CheckCircle2, AlertCircle, Sparkles, Clock } from 'lucide-react';
 import { BANK_TRANSFER_READY, DONATION_PAYPAL_ACCOUNT } from '../config/donations';
 import { useTranslation } from 'react-i18next';
-import { UlziiSymbol, SoyomboSymbol, ArcherSymbol, MongolianLine, MongolianFormalFrame, MongolianKhasDivider, EyebrowMark, SectionSeam } from '../components/MongolianDesign';
+import { EyebrowMark, SectionSeam } from '../components/MongolianDesign';
 
 const EMBER_PARTICLES = Array.from({ length: 30 }).map((_, i) => ({
   id: i,
@@ -308,11 +308,10 @@ export default function Impact() {
         </div>
       </section>
 
-      <SectionSeam />
-      {/* Bright Cultural Heritage Funds & Initiatives */}
-      <section className="py-16 md:py-24 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-16">
+      {/* What we work on */}
+      <section className="py-16 md:py-20 bg-[#F4F8FD] relative overflow-hidden">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-10 md:mb-12">
             <div className="inline-flex items-center gap-3 mb-4">
               <EyebrowMark />
               <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('impact.initiatives.tag')}</span>
@@ -322,7 +321,7 @@ export default function Impact() {
             <p className="text-base md:text-lg text-slate-600 font-sans font-normal max-w-3xl mx-auto leading-relaxed">{t('impact.initiatives.desc')}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {filteredInitiatives.map((item, idx) => (
               <motion.div
                 key={item.id}
@@ -330,10 +329,10 @@ export default function Impact() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: idx * 0.1 }}
-                className="bg-white border border-brand-gold/30 rounded-2xl md:rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group shadow-lg hover:shadow-xl hover:border-brand-gold transition-all duration-300"
+                className="bg-white border border-brand-gold/30 rounded-2xl md:rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden group shadow-sm hover:shadow-lg hover:border-brand-gold transition-all duration-300"
               >
                 <div>
-                  <div className="aspect-[16/10] rounded-[24px] overflow-hidden mb-6 relative bg-slate-900 border border-slate-200">
+                  <div className="aspect-[16/10] rounded-xl overflow-hidden mb-6 relative bg-slate-900 border border-slate-200">
                     <img loading="lazy" decoding="async" 
                       src={item.image} 
                       alt={item.title} 
@@ -345,15 +344,15 @@ export default function Impact() {
                     </div>
                   </div>
 
-                  <h3 className="text-2xl font-serif text-slate-900 mb-3 group-hover:text-brand-gold transition-colors duration-300 font-semibold">{item.title}</h3>
-                  <p className="text-xs text-slate-600 font-sans font-normal leading-relaxed mb-6">
+                  <h3 className="text-2xl font-serif text-slate-900 mb-3 group-hover:text-brand-blue transition-colors duration-300 font-semibold">{item.title}</h3>
+                  <p className="text-base text-slate-600 leading-relaxed mb-6">
                     {item.desc}
                   </p>
                 </div>
 
                 <Link 
                   to={`/initiative/${item.id}`} 
-                  className="inline-flex items-center justify-between text-xs uppercase tracking-[0.18em] font-semibold text-slate-900 hover:text-brand-gold transition-colors pt-4 border-t border-slate-100"
+                  className="inline-flex items-center justify-between text-xs uppercase tracking-[0.18em] font-semibold text-slate-900 hover:text-brand-blue transition-colors pt-4 border-t border-slate-100"
                 >
                   <span>{t('impact.more.explore')}</span>
                   <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform text-brand-gold" />
@@ -362,11 +361,8 @@ export default function Impact() {
             ))}
           </div>
         </div>
-
-        <MongolianKhasDivider className="max-w-4xl mx-auto my-16" />
       </section>
 
-      <SectionSeam />
       {/* More ways to give */}
       <section className="py-16 md:py-24 bg-white relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">

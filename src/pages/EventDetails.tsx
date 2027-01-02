@@ -4,13 +4,18 @@ import { motion, AnimatePresence } from 'motion/react';
 import { db, doc, getDoc, OperationType, handleFirestoreError } from '../firebase';
 import { registerForEvent, isFullEvent, isPastEvent } from '../services/registrations';
 import { useAuth } from '../contexts/AuthContext';
+import { MongolianLine } from '../components/MongolianDesign';
 import { Calendar, MapPin, Clock, ArrowLeft, CheckCircle2, Loader2, AlertCircle, X, ChevronLeft, ChevronRight, Check, Facebook, Twitter, Linkedin, Link as LinkIcon } from 'lucide-react';
-import { UlziiSymbol, SoyomboSymbol, ArcherSymbol, MongolianLine } from '../components/MongolianDesign';
 import SEO from '../components/SEO';
+import { BackLink, PAGE_TOP } from '../components/PageParts';
+import { MoreEvents } from '../components/Related';
+import { cleanImageUrl } from '../components/Photo';
+import { eventCategory } from '../lib/categories';
 import { plain } from '../lib/utils';
 import { useTranslation } from 'react-i18next';
 
 import { getFallbackEvent } from '../data/fallbackContent';
+import { longDate } from '../lib/dates';
 
 export default function EventDetails() {
   const { t, i18n } = useTranslation();
@@ -93,7 +98,7 @@ export default function EventDetails() {
     : (typeof event?.galleryImages === 'string' && event.galleryImages.trim()
         ? event.galleryImages.split(/[,;\n]/).map((s: string) => s.trim().replace(/^["']|["']$/g, '')).filter((s: string) => s.length > 0 && (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('/')))
         : []);
-  const allImages = event ? [event.imageUrl, ...rawGallery].filter((url: any) => typeof url === 'string' && url.trim().length > 0) : [];
+  const allImages = event ? [event.imageUrl, ...rawGallery].map(cleanImageUrl).filter(Boolean) : [];
 
   useEffect(() => {
     if (allImages.length <= 1) return;
@@ -127,7 +132,7 @@ export default function EventDetails() {
   const dTitle = lang === 'mn' ? (event.titleMn || event.title) : lang === 'de' ? (event.titleDe || event.title) : lang === 'tr' ? (event.titleTr || event.titleEn || event.title) : (event.titleEn || event.title);
   const dDesc = lang === 'mn' ? (event.descriptionMn || event.description) : lang === 'de' ? (event.descriptionDe || event.description) : lang === 'tr' ? (event.descriptionTr || event.descriptionEn || event.description) : (event.descriptionEn || event.description);
   const dLocation = lang === 'mn' ? (event.locationMn || event.location) : lang === 'de' ? (event.locationDe || event.location) : lang === 'tr' ? (event.locationTr || event.locationEn || event.location) : (event.locationEn || event.location);
-  const dCat = lang === 'mn' ? (event.categoryMn || event.category) : lang === 'de' ? (event.categoryDe || event.category) : lang === 'tr' ? (event.categoryTr || event.categoryEn || event.category) : (event.categoryEn || event.category);
+  const dCat = eventCategory(t, lang, event);
 
   // Format title for styling (split last word)
   let titleParts = dTitle.split(' ');
@@ -166,14 +171,12 @@ export default function EventDetails() {
   };
 
   return (
-    <div className="pt-24 md:pt-32 pb-16 md:pb-20 px-6 relative overflow-hidden bg-white">
+    <div className={`${PAGE_TOP} pb-16 md:pb-20 px-6 relative bg-white`}>
       <SEO title={dTitle} description={plain(dDesc).slice(0, 160)} />
       {/* Background Graphic */}
 
       <div className="max-w-5xl mx-auto relative z-10">
-        <Link to="/events" className="inline-flex items-center gap-2 text-brand-ink/65 hover:text-brand-gold transition-colors mb-8 md:mb-10 font-bold uppercase tracking-widest text-xs group">
-          <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" /> {t('events.details.back')}
-        </Link>
+        <BackLink to="/events">{t('events.details.back')}</BackLink>
 
         <motion.article
           initial={{ opacity: 0, y: 30 }}
@@ -182,11 +185,11 @@ export default function EventDetails() {
         >
           {/* Header */}
           <header className="mb-10 md:mb-12 text-center max-w-4xl mx-auto flex flex-col items-center">
-            <div className="flex items-center justify-center gap-4 mb-6">
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-[#b82736] bg-[#b82736]/10 px-3 py-1 rounded-sm">{dCat || t('events.details.category')}</span>
-              <div className="h-px w-6 bg-brand-ink/20" />
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-3 mb-6">
+              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-[#b82736] bg-[#b82736]/10 px-3 py-1 rounded-sm">{dCat}</span>
+              <div className="hidden sm:block h-px w-6 bg-brand-ink/20" />
               <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-ink/65">
-                {new Date(event.date).toLocaleDateString(t('common.locale'), { day: 'numeric', month: 'long', year: 'numeric' })}
+                {longDate(event.date, t('common.locale'))}
               </span>
             </div>
             
@@ -310,7 +313,7 @@ export default function EventDetails() {
                     <Calendar size={18} className="text-brand-ink/65 mt-0.5" />
                     <div className="flex flex-col">
                        <span className="text-xs font-bold uppercase tracking-widest text-[#b82736]">{t('events.details.date')}</span>
-                       <span className="text-sm">{new Date(event.date).toLocaleDateString(t('common.locale'), { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                       <span className="text-sm">{longDate(event.date, t('common.locale'))}</span>
                     </div>
                  </div>
                  <div className="flex gap-4 items-start text-brand-ink/80">
@@ -368,46 +371,6 @@ export default function EventDetails() {
 
             {/* Content */}
             <div className="prose prose-lg md:prose-xl w-full max-w-none text-brand-ink/90 font-normal leading-[1.8] prose-p:mb-8 prose-strong:font-medium prose-strong:text-brand-ink overflow-hidden">
-               {/* Mobile Registration Sticky */}
-              <div className="block lg:hidden w-full mb-10 pb-10 border-b border-brand-ink/10"></div> 
-
-              {/* Mobile Share Snippet */}
-              <div className="flex lg:hidden items-center justify-between border-b border-brand-ink/10 pb-10 mb-10">
-                <span className="text-xs uppercase tracking-widest font-bold text-brand-ink/65">
-                  {t('pagesMisc.eventDetails.shareEvent')}
-                </span>
-                <div className="flex gap-2">
-                  <button
-                     onClick={() => handleShare("facebook")}
-                     className="w-8 h-8 rounded-full border border-brand-ink/10 flex items-center justify-center text-brand-ink/65 hover:bg-[#1877F2] hover:text-white transition-colors"
-                     aria-label={t('pagesMisc.common.shareFacebook')}
-                  >
-                    <Facebook size={14} />
-                  </button>
-                  <button
-                     onClick={() => handleShare("twitter")}
-                     className="w-8 h-8 rounded-full border border-brand-ink/10 flex items-center justify-center text-brand-ink/65 hover:bg-[#1DA1F2] hover:text-white transition-colors"
-                     aria-label={t('pagesMisc.common.shareTwitter')}
-                  >
-                    <Twitter size={14} />
-                  </button>
-                  <button
-                     onClick={() => handleShare("linkedin")}
-                     className="w-8 h-8 rounded-full border border-brand-ink/10 flex items-center justify-center text-brand-ink/65 hover:bg-[#0A66C2] hover:text-white transition-colors"
-                     aria-label={t('pagesMisc.common.shareLinkedIn')}
-                  >
-                    <Linkedin size={14} />
-                  </button>
-                  <button
-                     onClick={handleCopyLink}
-                     className="w-8 h-8 rounded-full border border-brand-ink/10 flex items-center justify-center text-brand-ink/65 hover:bg-brand-ink hover:text-white transition-colors"
-                     aria-label={t('pagesMisc.common.copyLink')}
-                  >
-                    {copied ? <Check size={14} /> : <LinkIcon size={14} />}
-                  </button>
-                </div>
-              </div>
-
               {/* Description rendering */}
               {(() => {
                 const paragraphs = dDesc.split(/\r?\n\s*\r?\n/).map((p: string) => p.trim()).filter(Boolean);
@@ -444,6 +407,8 @@ export default function EventDetails() {
         <div className="mt-16 md:mt-24 max-w-2xl mx-auto">
           <MongolianLine className="w-full text-brand-gold/30 h-8 md:h-12" />
         </div>
+
+      <MoreEvents id={event.id} />
       </div>
 
       {/* Free Event Registration Modal */}

@@ -1,11 +1,12 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowLeft, Mail, Linkedin } from 'lucide-react';
+import { ArrowLeft, Mail } from 'lucide-react';
 import margadPic from '../assets/media/margadpic.jpg';
 import berniPic from '../assets/media/bernipic.jpg';
 import chinggisPic from '../assets/media/chinggiskhan1.png';
 import SEO from '../components/SEO';
+import { BackLink, PAGE_TOP } from '../components/PageParts';
 import { useTranslation } from 'react-i18next';
 
 export default function MemberDetails() {
@@ -43,7 +44,7 @@ export default function MemberDetails() {
 
   if (!member) {
     return (
-      <div className="pt-32 pb-24 min-h-[60vh] flex flex-col items-center justify-center bg-white px-6">
+      <div className={`${PAGE_TOP} pb-24 min-h-[60vh] flex flex-col items-center justify-center bg-white px-6`}>
         <h1 className="text-3xl font-serif text-brand-ink mb-6">{t('pagesMisc.team.notFound')}</h1>
         <Link to="/about" className="flex items-center gap-2 text-brand-gold-deep hover:text-brand-ink transition-colors font-sans uppercase tracking-widest text-xs font-bold">
           <ArrowLeft size={16} /> {t('pagesMisc.team.back')}
@@ -53,16 +54,10 @@ export default function MemberDetails() {
   }
 
   return (
-    <div className="pt-[110px] pb-24 bg-white min-h-screen">
+    <div className={`${PAGE_TOP} bg-white min-h-screen`}>
       <SEO title={member.name} />
       <div className="max-w-6xl mx-auto px-6">
-        <Link 
-          to="/about" 
-          className="inline-flex items-center gap-2 text-brand-ink/65 hover:text-brand-gold transition-colors font-sans uppercase tracking-[0.2em] text-xs font-bold mb-12"
-        >
-          <ArrowLeft size={14} /> 
-          {t('pagesMisc.team.back')}
-        </Link>
+        <BackLink to="/about">{t('pagesMisc.team.back')}</BackLink>
 
         <div className="grid md:grid-cols-12 gap-12 lg:gap-24 items-start">
           <motion.div 
@@ -71,13 +66,13 @@ export default function MemberDetails() {
             transition={{ duration: 0.6 }}
             className="md:col-span-5"
           >
-            <div className="relative aspect-[3/4] rounded-[2rem] overflow-hidden shadow-lg bg-[#020202]">
+            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-lg bg-[#020202]">
               <img 
                 src={member.image} 
                 alt={member.name} 
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 border border-brand-gold/10 rounded-[2rem] pointer-events-none" />
+              <div className="absolute inset-0 border border-brand-gold/10 rounded-2xl pointer-events-none" />
             </div>
           </motion.div>
 
@@ -95,7 +90,7 @@ export default function MemberDetails() {
               {member.name}
             </h1>
             
-            <p className="text-lg md:text-xl text-brand-ink/80 leading-relaxed max-w-2xl font-serif italic mb-10 whitespace-pre-line">
+            <p className="text-lg md:text-xl text-brand-ink/80 leading-relaxed max-w-2xl mb-10 whitespace-pre-line">
               {member.bio}
             </p>
             
@@ -103,23 +98,33 @@ export default function MemberDetails() {
               <h3 className="text-xs uppercase tracking-[0.2em] font-sans font-bold text-brand-ink mb-4">{t('pagesMisc.team.coreFocus')}</h3>
               <div className="flex flex-wrap gap-2">
                 {member.skills.map(skill => (
-                  <span key={skill} className="px-4 py-2 border border-brand-ink/10 rounded-full text-xs font-sans text-brand-ink/60 bg-white shadow-sm">
+                  <span key={skill} className="px-4 py-2 border border-brand-ink/10 rounded-full text-sm text-brand-ink/80 bg-white">
                     {skill}
                   </span>
                 ))}
               </div>
             </div>
             
-            <div className="flex gap-4">
-              <a href="mailto:contact@mongoliancenter.org" aria-label={t('pagesMisc.team.email')} className="w-12 h-12 rounded-full border border-brand-ink/10 flex items-center justify-center text-brand-ink/60 hover:text-brand-gold hover:border-brand-gold transition-colors duration-300">
-                <Mail size={20} />
-              </a>
-              <a href="#" aria-label={t('pagesMisc.team.linkedin')} className="w-12 h-12 rounded-full border border-brand-ink/10 flex items-center justify-center text-brand-ink/60 hover:text-brand-gold hover:border-brand-gold transition-colors duration-300">
-                <Linkedin size={20} />
-              </a>
-            </div>
+            <a href="mailto:info@mongoliancenter.org" className="inline-flex min-h-12 items-center gap-3 rounded-lg bg-brand-ink px-6 font-semibold text-white hover:bg-brand-blue transition-colors">
+              <Mail size={18} aria-hidden="true" /> {t('siteUi.team.write')}
+            </a>
           </motion.div>
         </div>
+
+        <section className="mt-16 border-t border-slate-200 py-12 md:py-16">
+          <h2 className="mb-8 font-serif text-2xl md:text-3xl text-brand-ink">{t('siteUi.team.others')}</h2>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {members.filter((other) => other.id !== member.id).map((other) => (
+              <Link key={other.id} to={`/team/${other.id}`} className="group flex items-center gap-5 rounded-2xl border border-slate-200 p-4 hover:border-brand-blue/40 hover:shadow-lg transition-all duration-300">
+                <img src={other.image} alt="" loading="lazy" className="h-24 w-20 shrink-0 rounded-xl bg-slate-100 object-cover object-top" />
+                <span>
+                  <span className="block font-serif text-xl text-brand-ink group-hover:text-brand-blue transition-colors">{other.name}</span>
+                  <span className="mt-1 block text-sm font-medium text-brand-gold-deep">{other.role}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Landmark, Users, Handshake, Palette, Building2, Gift, CheckCircle2, ArrowRight } from 'lucide-react';
 import CloudHeader from '../components/CloudHeader';
-import { EyebrowMark, MeanderBand } from '../components/MongolianDesign';
+import { EyebrowMark } from '../components/MongolianDesign';
+import PartnerLogos from '../components/PartnerLogos';
+import { PAGE_TOP } from '../components/PageParts';
 
 const WHAT = [
   { key: 'culture', icon: Palette },
@@ -25,7 +27,7 @@ export default function Partners() {
   const p = (k: string) => t(`partnersPage.${k}`);
 
   return (
-    <div className="bg-white">
+    <div className={`bg-white ${PAGE_TOP}`}>
       <CloudHeader tag={p('tag')} title={p('title')} italic={p('titleItalic')} subtitle={p('intro')} />
 
       {/* What we do */}
@@ -40,10 +42,18 @@ export default function Partners() {
               <motion.div key={key} {...fade} className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
                 <Icon className="text-brand-blue mb-5" size={26} strokeWidth={1.6} />
                 <h3 className="font-serif text-2xl text-brand-ink mb-2">{p(`do.${key}.title`)}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{p(`do.${key}.text`)}</p>
+                <p className="text-base text-slate-600 leading-relaxed">{p(`do.${key}.text`)}</p>
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Who already works with us */}
+      <section className="pb-14 md:pb-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <motion.h2 {...fade} className="font-serif text-3xl md:text-4xl text-brand-ink mb-10">{t('membershipPage.partners.title')}</motion.h2>
+          <PartnerLogos />
         </div>
       </section>
 
@@ -59,7 +69,7 @@ export default function Partners() {
                 </span>
                 <div>
                   <h3 className="font-serif text-xl text-brand-ink mb-1.5">{p(`ways.${key}.title`)}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{p(`ways.${key}.text`)}</p>
+                  <p className="text-base text-slate-600 leading-relaxed">{p(`ways.${key}.text`)}</p>
                 </div>
               </motion.div>
             ))}
@@ -88,16 +98,15 @@ export default function Partners() {
           <h2 className="font-serif text-3xl md:text-5xl mb-4">{p('cta.title')}</h2>
           <p className="text-white/75 mb-8 leading-relaxed">{p('cta.text')}</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link to="/contact" className="inline-flex items-center justify-center gap-2 bg-brand-gold text-slate-950 px-8 py-3.5 rounded-lg text-xs uppercase tracking-[0.14em] font-semibold hover:bg-amber-400 transition-colors">
+            <Link to="/contact" className="inline-flex items-center justify-center gap-2 bg-brand-gold text-slate-950 min-h-12 px-8 rounded-lg font-semibold hover:bg-amber-400 transition-colors">
               {p('cta.contact')} <ArrowRight size={14} />
             </Link>
-            <Link to="/impact" className="inline-flex items-center justify-center border border-white/30 px-8 py-3.5 rounded-lg text-xs uppercase tracking-[0.14em] font-semibold hover:border-brand-gold hover:text-brand-gold transition-colors">
+            <Link to="/impact" className="inline-flex items-center justify-center border border-white/30 min-h-12 px-8 rounded-lg font-semibold hover:border-brand-gold hover:text-brand-gold transition-colors">
               {p('cta.donate')}
             </Link>
           </div>
-          <p className="mt-10 text-xs text-white/50 leading-relaxed">{p('facts')}</p>
+          <p className="mt-10 text-sm text-white/70 leading-relaxed">{p('facts')}</p>
         </div>
-        <MeanderBand className="absolute bottom-0 left-0 right-0 bg-brand-gold/40" />
       </section>
     </div>
   );

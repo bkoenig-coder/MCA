@@ -29,7 +29,7 @@ export default function AIAssistant() {
   const fabRef = useRef<HTMLDivElement>(null);
   const [boyVisible, setBoyVisible] = useState(false);
   const boyTimer = useRef<number | undefined>(undefined);
-  const boyLastShown = useRef(0);
+  const hasGreeted = useRef(false);
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -50,7 +50,7 @@ export default function AIAssistant() {
   }, []);
 
   // A friendly boy pops up above the Support button when someone moves, clicks or taps near it,
-  // or pauses after scrolling (so touch screens, which have no hover, see him too).
+  // and once per visit after scrolling (so touch screens, which have no hover, see him too).
   useEffect(() => {
     if (isOpen || isGamePlaying) {
       setBoyVisible(false);
@@ -58,7 +58,7 @@ export default function AIAssistant() {
     }
     const peek = (ms: number) => {
       setBoyVisible(true);
-      boyLastShown.current = Date.now();
+      hasGreeted.current = true;
       window.clearTimeout(boyTimer.current);
       boyTimer.current = window.setTimeout(() => setBoyVisible(false), ms);
     };
@@ -72,13 +72,13 @@ export default function AIAssistant() {
       if (e.pointerType !== 'touch' && isNear(e.clientX, e.clientY, 170)) peek(3500);
     };
     const onDown = (e: PointerEvent) => {
-      if (isNear(e.clientX, e.clientY, 240)) peek(5000);
+      if (isNear(e.clientX, e.clientY, e.pointerType === 'touch' ? 90 : 240)) peek(5000);
     };
     let scrollTimer: number | undefined;
     const onScroll = () => {
       window.clearTimeout(scrollTimer);
       scrollTimer = window.setTimeout(() => {
-        if (window.scrollY > 300 && Date.now() - boyLastShown.current > 25000) peek(4500);
+        if (window.scrollY > 300 && !hasGreeted.current) peek(3500);
       }, 450);
     };
     window.addEventListener('pointermove', onMove, { passive: true });
@@ -222,10 +222,10 @@ export default function AIAssistant() {
                   transition={{ type: 'spring', stiffness: 240, damping: 20 }}
                   className="absolute bottom-[calc(100%-16px)] right-1 z-0 flex items-end gap-1 cursor-pointer"
                 >
-                  <span className="mb-14 whitespace-nowrap rounded-2xl rounded-br-sm bg-white border border-brand-ink/10 px-3 py-1.5 text-xs font-medium text-brand-ink shadow-md">
+                  <span className="mb-9 sm:mb-14 whitespace-nowrap rounded-2xl rounded-br-sm bg-white border border-brand-ink/10 px-3 py-1.5 text-xs font-medium text-brand-ink shadow-md">
                     {t('siteUi.nav.hello')}
                   </span>
-                  <WavingBoy className="h-28 w-auto" />
+                  <WavingBoy className="h-20 sm:h-28 w-auto" />
                 </motion.button>
               )}
             </AnimatePresence>

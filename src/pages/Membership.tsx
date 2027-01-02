@@ -1,32 +1,33 @@
-import React from 'react';
 import CloudHeader from '../components/CloudHeader';
 import { motion } from 'motion/react';
-import { ArrowRight, Globe, Users, Calendar, Award, CheckCircle2, ChevronRight, Building2, GraduationCap, Briefcase, Sparkles } from 'lucide-react';
+import { ArrowRight, Newspaper, Users, Megaphone, Handshake, Check, ChevronDown, Building2, GraduationCap, Briefcase } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { BANK_TRANSFER_READY } from '../config/donations';
 import { useTranslation } from 'react-i18next';
+import SectionHeading from '../components/heritage/SectionHeading';
+import PartnerLogos from '../components/PartnerLogos';
+import { PAGE_TOP } from '../components/PageParts';
 
-import amoxLogo from '../assets/media/amoxlogo.png';
-import deutschotekLogo from '../assets/media/deutschoteklogo.jpg';
-import euactiveLogo from '../assets/media/euactivelogo.png';
-import mcaLogo from '../assets/media/mcalogo-1.png';
-import delgerLogo from '../assets/media/delgerlogo.png';
+const fade = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: '-60px' }, transition: { duration: 0.5 } };
 
+const BENEFITS = [
+  { key: 'feature1', icon: Users },
+  { key: 'feature2', icon: Newspaper },
+  { key: 'feature3', icon: Handshake },
+  { key: 'feature4', icon: Megaphone },
+] as const;
 
-import { EyebrowMark, SectionSeam } from '../components/MongolianDesign';
-const partners = [
-  { name: "Embassy of Mongolia in Vienna", logo: "/embassy logo.png", url: "https://vienna.embassy.mn/" },
-  { name: "AMOX", logo: amoxLogo, url: "https://www.facebook.com/MongolianStudentAssociationInAustria" },
-  { name: "Deutschothek", logo: deutschotekLogo, url: "https://deutschothek.com/" },
-  { name: "EU Active", logo: euactiveLogo, url: "https://www.euactive.org/" },
-  { name: "Gmax Mongolischer Kinder-und Jugendverein", logo: "/gmax logo.jpg", url: "https://www.facebook.com/gmax.gmax.9406" },
-  { name: "Delger Mongolian Placement", logo: delgerLogo, url: "https://www.delger-placement.at/" },
-  { name: "ISCA – International Sport and Culture Association", logo: "/media/isca-logo.svg", url: "https://www.isca.org/" },
-  { name: "MCA", logo: mcaLogo, url: "/contact" },
-];
+const TIERS = [
+  { key: 'student', icon: GraduationCap, to: '/membership/apply-student' },
+  { key: 'professional', icon: Briefcase, to: '/membership/apply-professional' },
+  { key: 'institutional', icon: Building2, to: '/membership/apply-institutional' },
+] as const;
+
+const toTiers = () => document.getElementById('membership-tiers')?.scrollIntoView({ behavior: 'smooth' });
 
 export default function Membership() {
   const { t } = useTranslation();
+  const m = (k: string) => t(`membershipPage.${k}`);
 
   // Each tier lists whatever benefits its translation holds, so the page can't ask for a line that doesn't exist
   const tierBenefits = (tier: 'student' | 'professional' | 'institutional'): string[] => {
@@ -34,444 +35,168 @@ export default function Membership() {
     return Array.isArray(list) ? list.map(String) : [];
   };
 
+  const price = {
+    student: { amount: m('tiers.free'), unit: m('tiers.under25') },
+    professional: { amount: '€80', unit: m('tiers.hours') },
+    institutional: { amount: m('tiers.custom'), unit: '' },
+  };
+
+  const faq = [
+    { q: t('siteUi.faq.cost'), a: t('siteUi.faq.costText') },
+    { q: t('siteUi.faq.pay'), a: BANK_TRANSFER_READY ? t('siteUi.faq.payText') : m('tiers.payLater') },
+    { q: t('siteUi.faq.after'), a: t('siteUi.faq.afterText') },
+    { q: t('siteUi.faq.google'), a: t('siteUi.faq.googleText') },
+  ];
+
   return (
-    <div className="min-h-screen bg-white pt-[78px] sm:pt-[126px] xl:pt-[152px]">
-      {/* Header */}
-      <CloudHeader
-        align="center"
-        tag={t('membershipPage.hero.tag')}
-        title={t('membershipPage.hero.titleNormal')}
-        italic={t('membershipPage.hero.titleItalic')}
-        subtitle={t('membershipPage.hero.subtitle')}
-      >
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button
-            onClick={() => document.getElementById('membership-tiers')?.scrollIntoView({ behavior: 'smooth' })}
-            className="w-full sm:w-auto px-8 py-4 bg-brand-ink text-white rounded-lg text-xs uppercase tracking-[0.18em] font-semibold hover:bg-brand-blue transition-colors flex items-center justify-center gap-3 group cursor-pointer"
-          >
-            {t('membershipPage.hero.btnIndividual')}
-            <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-          </button>
-          <button
-            onClick={() => document.getElementById('membership-tiers')?.scrollIntoView({ behavior: 'smooth' })}
-            className="w-full sm:w-auto px-8 py-4 bg-white/70 border border-brand-ink/25 text-brand-ink rounded-lg text-xs uppercase tracking-[0.18em] font-semibold hover:border-brand-blue hover:text-brand-blue transition-colors flex items-center justify-center gap-3 cursor-pointer"
-          >
-            {t('membershipPage.hero.btnInstitutional')}
-          </button>
-        </div>
+    <div className={`min-h-screen bg-white ${PAGE_TOP}`}>
+      <CloudHeader align="center" tag={m('hero.tag')} title={m('hero.titleNormal')} italic={m('hero.titleItalic')} subtitle={m('hero.subtitle')}>
+        <button
+          type="button"
+          onClick={toTiers}
+          className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-brand-ink px-8 font-semibold text-white hover:bg-brand-blue transition-colors"
+        >
+          {m('benefits.btnPlans')}
+          <ArrowRight size={16} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />
+        </button>
       </CloudHeader>
 
-      {/* Benefits Section */}
-      <section className="py-16 md:py-24 bg-white relative">
+      {/* Benefits */}
+      <section className="py-14 md:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
-            <div className="w-full lg:w-1/3 lg:sticky lg:top-32">
-              <span className="inline-block text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep mb-6 relative">
-                <span className="absolute -left-12 top-1/2 -translate-y-1/2 w-8 h-px bg-brand-gold hidden md:block" />
-                {t('membershipPage.benefits.tag')}
-              </span>
-              <h2 className="text-4xl md:text-5xl font-serif text-brand-ink mb-6">
-                {t('membershipPage.benefits.titleNormal')}<span className="italic text-brand-gold-rich">{t('membershipPage.benefits.titleItalic')}</span>{t('membershipPage.benefits.titleSuffix')}
-              </h2>
-              <p className="text-xl text-brand-ink/60 font-normal mb-8">
-                {t('membershipPage.benefits.desc')}
-              </p>
-              <button 
-                onClick={() => {
-                  document.getElementById('membership-tiers')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="inline-flex items-center gap-3 px-8 py-4 bg-brand-ink text-brand-paper rounded-lg text-xs uppercase tracking-[0.18em] font-semibold hover:bg-brand-gold transition-colors duration-300 group"
-              >
-                {t('membershipPage.benefits.btnPlans')} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-              </button>
-            </div>
-            
-            <div className="w-full lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {[
-                {
-                  icon: <Users size={24} />,
-                  title: t('membershipPage.benefits.feature1.title'),
-                  desc: t('membershipPage.benefits.feature1.desc')
-                },
-                {
-                  icon: <Globe size={24} />,
-                  title: t('membershipPage.benefits.feature2.title'),
-                  desc: t('membershipPage.benefits.feature2.desc')
-                },
-                {
-                  icon: <Building2 size={24} />,
-                  title: t('membershipPage.benefits.feature3.title'),
-                  desc: t('membershipPage.benefits.feature3.desc')
-                },
-                {
-                  icon: <Award size={24} />,
-                  title: t('membershipPage.benefits.feature4.title'),
-                  desc: t('membershipPage.benefits.feature4.desc')
-                },
-                {
-                  icon: <Sparkles size={24} />,
-                  title: t('membershipPage.benefits.feature5.title'),
-                  desc: t('membershipPage.benefits.feature5.desc')
-                }
-              ].map((feature, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.6, delay: idx * 0.1, ease: "easeOut" }}
-                  className="group bg-white p-8 rounded-2xl border border-brand-ink/5 hover:border-brand-gold/30 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] transition-all duration-500"
-                >
-                  <div className="w-14 h-14 rounded-2xl bg-brand-ink/5 text-brand-gold flex items-center justify-center mb-6 transition-colors duration-500 group-hover:bg-brand-gold group-hover:text-brand-ink">
-                    {feature.icon}
-                  </div>
-                  <h3 className="text-xl font-serif text-brand-ink mb-3">{feature.title}</h3>
-                  <p className="text-brand-ink/60 font-normal leading-relaxed text-sm">{feature.desc}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <SectionSeam />
-      {/* Application Process */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-serif text-brand-ink mb-6">
-              {t('membershipPage.process.titleNormal')}<span className="italic text-brand-gold-rich">{t('membershipPage.process.titleItalic')}</span>
-            </h2>
-            <p className="text-lg text-brand-ink/60 font-normal max-w-2xl mx-auto">
-              {t('membershipPage.process.desc')}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-            <div className="hidden md:block absolute top-[28px] left-1/6 right-1/6 h-[1px] bg-brand-ink/10" />
-            
-            {[
-              {
-                step: "01",
-                title: t('membershipPage.process.step1.title'),
-                desc: t('membershipPage.process.step1.desc')
-              },
-              {
-                step: "02",
-                title: t('membershipPage.process.step2.title'),
-                desc: t('membershipPage.process.step2.desc')
-              },
-              {
-                step: "03",
-                title: t('membershipPage.process.step3.title'),
-                desc: t('membershipPage.process.step3.desc')
-              }
-            ].map((item, idx) => (
-              <motion.div 
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="relative text-center px-4"
-              >
-                <div className="w-14 h-14 mx-auto bg-brand-gold text-brand-ink rounded-full flex items-center justify-center font-serif text-xl relative z-10 mb-6 shadow-lg shadow-brand-gold/20">
-                  {item.step}
-                </div>
-                <h3 className="text-xl font-serif text-brand-ink mb-3">{item.title}</h3>
-                <p className="text-brand-ink/60 font-normal text-sm">{item.desc}</p>
+          <SectionHeading
+            eyebrow={m('benefits.tag')}
+            title={`${m('benefits.titleNormal')}${m('benefits.titleItalic')}${m('benefits.titleSuffix')}`}
+            intro={m('benefits.desc')}
+          />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {BENEFITS.map(({ key, icon: Icon }) => (
+              <motion.div key={key} {...fade} className="rounded-2xl border border-slate-200 bg-white p-6">
+                <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">
+                  <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
+                </span>
+                <h3 className="mb-2 font-serif text-xl text-brand-ink">{m(`benefits.${key}.title`)}</h3>
+                <p className="text-slate-600 leading-relaxed">{m(`benefits.${key}.desc`)}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <SectionSeam />
-      {/* Membership Tiers */}
-      <section id="membership-tiers" className="py-16 md:py-24 bg-brand-ink relative overflow-hidden rounded-2xl md:rounded-[2.5rem] mx-4 md:mx-6 mb-24">
-        {/* Subtle background decoration */}
-        
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-24 gap-8">
-            <div className="max-w-2xl">
-              <h2 className="text-4xl md:text-5xl font-serif text-white mb-6">
-                {t('membershipPage.tiers.titleNormal')}<span className="italic text-brand-gold">{t('membershipPage.tiers.titleItalic')}</span>
-              </h2>
-              <p className="text-xl text-white/60 font-normal leading-relaxed">
-                {t('membershipPage.tiers.desc')}
-              </p>
-            </div>
-            <div className="flex items-center gap-4 text-xs uppercase tracking-[0.18em] font-semibold text-white/60">
-              <span>{t('membershipPage.tiers.annual')}</span>
-              <div className="w-12 h-6 bg-brand-gold/20 rounded-full relative shadow-inner">
-                <div className="absolute right-1 top-1 w-4 h-4 bg-brand-gold rounded-full shadow-[0_0_10px_rgba(212,175,55,0.8)]" />
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-            {/* Tier 1: Student */}
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="bg-white/[0.02] rounded-2xl border border-white/10 hover:bg-white/[0.04] hover:border-brand-gold/30 transition-all duration-500 relative flex flex-col h-full group backdrop-blur-sm overflow-hidden"
-            >
-              {/* Card Image Header */}
-              <div className="relative w-full h-56 md:h-64 overflow-hidden rounded-t-[40px]">
-                <div className="absolute inset-0 bg-brand-ink/40 group-hover:bg-brand-ink/10 transition-colors duration-500 z-10" />
-                <img loading="lazy" decoding="async" 
-                  src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop" 
-                  alt={t('membershipPage.tiers.student.name')}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
-                />
-                <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#11131c] to-transparent z-10" />
-                <div className="absolute top-6 left-6 w-12 h-12 rounded-full bg-black/40 border border-white/20 backdrop-blur-md flex items-center justify-center text-white/80 z-20 group-hover:bg-brand-gold group-hover:text-brand-ink group-hover:border-transparent transition-all duration-500">
-                  <GraduationCap size={20} />
-                </div>
-              </div>
-
-              <div className="p-8 md:p-10 flex flex-col flex-grow bg-[#11131c]">
-                <h3 className="text-2xl font-serif text-white mb-3 relative z-10">{t('membershipPage.tiers.student.name')}</h3>
-                <p className="text-white/50 font-normal text-sm mb-8 h-12 relative z-10">{t('membershipPage.tiers.student.desc')}</p>
-                <div className="mb-10 relative z-10">
-                  <span className="text-5xl font-serif text-brand-gold">{t('membershipPage.tiers.free')}</span>
-                  <span className="text-white/60 font-normal ml-1">{t('membershipPage.tiers.under25')}</span>
-                </div>
-                
-                <div className="h-[1px] w-full bg-gradient-to-r from-white/10 to-transparent mb-8" />
-                
-                <div className="space-y-4 mb-auto relative z-10 pb-10">
-                  {tierBenefits('student').map((benefit, i) => (
-                    <div key={i} className="flex gap-4 items-start">
-                      <CheckCircle2 size={18} className="text-brand-gold/70 shrink-0 mt-0.5" />
-                      <span className="text-white/70 font-normal text-sm">{benefit}</span>
-                    </div>
-                  ))}
-                </div>
-                <Link to="/membership/apply-student" className="w-full flex items-center justify-center py-5 rounded-full border border-brand-gold bg-brand-gold/5 text-brand-gold text-xs uppercase tracking-[0.2em] font-bold hover:bg-brand-gold hover:text-brand-ink transition-colors duration-300 relative z-10 mt-auto">
-                  {t('membershipPage.tiers.student.cta')}
-                </Link>
-              </div>
-            </motion.div>
-
-            {/* Tier 2: Professional (Highlighted) */}
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.1 }}
-              className="bg-brand-gold/5 rounded-2xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.6)] relative overflow-hidden flex flex-col h-full transform lg:-translate-y-4 border border-brand-gold/30 hover:border-brand-gold/60 transition-all duration-500 group backdrop-blur-xl"
-            >
-              {/* Premium Background Effects */}
-              <div className="absolute inset-0 border-[4px] border-double border-brand-gold/10 pointer-events-none rounded-2xl m-1 z-30"></div>
-              
-              <div className="absolute top-6 right-6 z-30 shadow-lg">
-                <span className="bg-gradient-to-r from-brand-gold to-amber-500 shadow-[0_0_20px_rgba(212,175,55,0.4)] text-brand-ink px-4 py-1.5 rounded-lg text-xs uppercase tracking-[0.14em] font-bold">{t('membershipPage.tiers.recommended')}</span>
-              </div>
-
-              {/* Card Image Header */}
-              <div className="relative w-full h-56 md:h-64 overflow-hidden rounded-t-[40px] z-10">
-                <div className="absolute inset-0 bg-brand-ink/30 group-hover:bg-transparent transition-colors duration-500 z-10 mix-blend-multiply" />
-                <img loading="lazy" decoding="async" 
-                  src="https://images.unsplash.com/photo-1515169067868-5387ec356754?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
-                  alt={t('membershipPage.tiers.professional.name')}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 grayscale-[30%] group-hover:grayscale-0" 
-                />
-                <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#151722] to-transparent z-10" />
-                <div className="absolute top-6 left-6 w-12 h-12 rounded-full bg-brand-gold/20 border border-brand-gold/30 backdrop-blur-md flex items-center justify-center text-brand-gold z-20 group-hover:scale-110 group-hover:bg-brand-gold group-hover:text-brand-ink transition-all duration-500 shadow-lg shadow-brand-gold/20">
-                  <Briefcase size={22} />
-                </div>
-              </div>
-              
-              <div className="p-8 md:p-10 flex flex-col flex-grow bg-gradient-to-b from-[#151722] to-[#11131c] relative z-20">
-                <h3 className="text-3xl font-serif text-white mb-3">{t('membershipPage.tiers.professional.name')}</h3>
-                <p className="text-white/60 font-normal text-sm mb-8 h-12">{t('membershipPage.tiers.professional.desc')}</p>
-                <div className="mb-10">
-                  <span className="text-6xl font-serif text-white">€80</span>
-                  <span className="text-white/60 font-normal ml-2">{t('membershipPage.tiers.hours')}</span>
-                  {!BANK_TRANSFER_READY && <p className="mt-4 text-sm text-white/70 leading-relaxed">{t('membershipPage.tiers.payLater')}</p>}
-                </div>
-                
-                <div className="h-[1px] w-full bg-gradient-to-r from-brand-gold/30 to-transparent mb-8 opacity-50" />
-                
-                <div className="space-y-4 mb-auto pb-10">
-                  {tierBenefits('professional').map((benefit, i) => (
-                    <div key={i} className="flex gap-4 items-start">
-                      <CheckCircle2 size={18} className="text-brand-gold shrink-0 mt-0.5 drop-shadow-[0_0_8px_rgba(212,175,55,0.8)]" />
-                      <span className="text-white/90 font-normal text-sm">{benefit}</span>
-                    </div>
-                  ))}
-                </div>
-                <Link to="/membership/apply-professional" className="w-full flex items-center justify-center py-5 rounded-full bg-gradient-to-r from-brand-gold to-amber-500 text-brand-ink text-xs uppercase tracking-[0.2em] font-bold hover:shadow-[0_0_40px_rgba(212,175,55,0.6)] transition-all duration-500 shadow-[0_10px_20px_rgba(212,175,55,0.2)] mt-auto hover:scale-[1.02]">
-                  {t('membershipPage.tiers.professional.cta')}
-                </Link>
-              </div>
-            </motion.div>
-
-            {/* Tier 3: Institutional */}
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="bg-white/[0.02] rounded-2xl border border-white/10 hover:bg-white/[0.04] hover:border-brand-gold/30 transition-all duration-500 relative flex flex-col h-full group backdrop-blur-sm overflow-hidden"
-            >
-              {/* Card Image Header */}
-              <div className="relative w-full h-56 md:h-64 overflow-hidden rounded-t-[40px]">
-                <div className="absolute inset-0 bg-brand-ink/40 group-hover:bg-brand-ink/10 transition-colors duration-500 z-10" />
-                <img loading="lazy" decoding="async" 
-                  src="https://images.unsplash.com/photo-1571645163064-77faa9676a46?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
-                  alt={t('membershipPage.tiers.institutional.name')}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
-                />
-                <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#11131c] to-transparent z-10" />
-                <div className="absolute top-6 left-6 w-12 h-12 rounded-full bg-black/40 border border-white/20 backdrop-blur-md flex items-center justify-center text-white/80 z-20 group-hover:bg-brand-gold group-hover:text-brand-ink group-hover:border-transparent transition-all duration-500">
-                  <Building2 size={20} />
-                </div>
-              </div>
-
-              <div className="p-8 md:p-10 flex flex-col flex-grow bg-[#11131c]">
-                <h3 className="text-2xl font-serif text-white mb-3 relative z-10">{t('membershipPage.tiers.institutional.name')}</h3>
-                <p className="text-white/50 font-normal text-sm mb-8 h-12 relative z-10">{t('membershipPage.tiers.institutional.desc')}</p>
-                <div className="mb-10 relative z-10">
-                  <span className="text-5xl font-serif text-brand-gold">{t('membershipPage.tiers.custom')}</span>
-                </div>
-                
-                <div className="h-[1px] w-full bg-gradient-to-r from-white/10 to-transparent mb-8" />
-                
-                <div className="space-y-4 mb-auto relative z-10 pb-10">
-                  {tierBenefits('institutional').map((benefit, i) => (
-                    <div key={i} className="flex gap-4 items-start">
-                      <CheckCircle2 size={18} className="text-brand-gold/70 shrink-0 mt-0.5" />
-                      <span className="text-white/70 font-normal text-sm">{benefit}</span>
-                    </div>
-                  ))}
-                </div>
-                <Link to="/membership/apply-institutional" className="w-full flex items-center justify-center py-5 rounded-full border border-white/20 text-white text-xs uppercase tracking-[0.2em] font-bold hover:bg-white hover:text-brand-ink transition-colors duration-300 relative z-10 mt-auto">
-                  {t('membershipPage.tiers.institutional.cta')}
-                </Link>
-              </div>
-            </motion.div>
+      {/* Choose a membership */}
+      <section id="membership-tiers" className="scroll-mt-24 xl:scroll-mt-36 bg-[#0A1128] py-14 md:py-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <SectionHeading dark eyebrow={m('hero.tag')} title={`${m('tiers.titleNormal')}${m('tiers.titleItalic')}`} intro={m('tiers.desc')} />
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {TIERS.map(({ key, icon: Icon, to }) => {
+              const main = key === 'professional';
+              return (
+                <motion.div
+                  key={key}
+                  {...fade}
+                  className={`flex flex-col rounded-2xl bg-white p-7 md:p-8 ${main ? 'ring-4 ring-brand-gold' : ''}`}
+                >
+                  <div className="mb-5 flex min-h-12 items-center justify-between gap-3">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">
+                      <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
+                    </span>
+                    {main && <span className="rounded-full bg-brand-gold px-3.5 py-1.5 text-sm font-semibold text-slate-950">{m('tiers.recommended')}</span>}
+                  </div>
+                  <h3 className="font-serif text-2xl text-brand-ink">{m(`tiers.${key}.name`)}</h3>
+                  <p className="mt-2 text-slate-600 leading-relaxed">{m(`tiers.${key}.desc`)}</p>
+                  <p className="mt-6 flex flex-wrap items-baseline gap-x-2">
+                    <span className="font-serif text-4xl md:text-5xl text-brand-ink">{price[key].amount}</span>
+                    {price[key].unit && <span className="text-slate-600">{price[key].unit}</span>}
+                  </p>
+                  {main && !BANK_TRANSFER_READY && (
+                    <p className="mt-4 rounded-xl bg-[#FBF6EA] border border-brand-gold/40 p-4 text-sm text-brand-ink leading-relaxed">{m('tiers.payLater')}</p>
+                  )}
+                  <ul className="my-7 space-y-3 border-t border-slate-200 pt-7">
+                    {tierBenefits(key).map((benefit) => (
+                      <li key={benefit} className="flex items-start gap-3 text-slate-700 leading-relaxed">
+                        <Check size={18} aria-hidden="true" className="mt-1 shrink-0 text-brand-gold-deep" /> {benefit}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    to={to}
+                    className={`mt-auto inline-flex min-h-12 items-center justify-center rounded-lg px-5 py-3 text-center font-semibold transition-colors ${
+                      main ? 'bg-brand-gold text-slate-950 hover:bg-amber-400' : 'bg-brand-ink text-white hover:bg-brand-blue'
+                    }`}
+                  >
+                    {m(`tiers.${key}.cta`)}
+                  </Link>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <SectionSeam />
-      {/* Trusted Partners Section */}
-      <section className="py-16 md:py-24 bg-brand-ink text-white relative border-y border-white/5">
-        
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-serif mb-6 inline-flex flex-col items-center">
-              <span className="text-brand-gold block mb-2 text-sm uppercase tracking-[0.18em] font-sans font-semibold">{t('membershipPage.partners.tag')}</span>
-              {t('membershipPage.partners.title')}
-            </h2>
-            <p className="text-lg text-white/60 font-normal max-w-2xl mx-auto">
-              {t('membershipPage.partners.desc')}
-            </p>
-          </div>
+      {/* How to apply */}
+      <section className="py-14 md:py-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <SectionHeading eyebrow={m('hero.tag')} title={`${m('process.titleNormal')}${m('process.titleItalic')}`} intro={m('process.desc')} />
+          <ol className="mt-10 grid gap-6 md:grid-cols-3">
+            {[1, 2, 3].map((n) => (
+              <motion.li key={n} {...fade} className="flex gap-5 md:block">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-gold text-lg font-semibold text-brand-ink">{n}</span>
+                <div className="md:mt-5">
+                  <h3 className="font-serif text-xl text-brand-ink">{m(`process.step${n}.title`)}</h3>
+                  <p className="mt-2 max-w-sm text-slate-600 leading-relaxed">{m(`process.step${n}.desc`)}</p>
+                </div>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-          {/* Partner & Corporate Logos Marquee */}
-          <div className="relative w-full overflow-hidden flex bg-white/5 py-12 rounded-2xl border border-white/10">
-            {/* Gradient masks for smooth fade on edges */}
-            <div className="absolute top-0 bottom-0 left-0 w-8 md:w-24 bg-gradient-to-r from-brand-ink to-transparent z-10" />
-            <div className="absolute top-0 bottom-0 right-0 w-8 md:w-24 bg-gradient-to-l from-brand-ink to-transparent z-10" />
-            
-            <motion.div 
-              className="flex items-center gap-6 md:gap-10 w-max px-8"
-              animate={{ x: ["0%", "-50%"] }}
-              transition={{
-                repeat: Infinity,
-                ease: "linear",
-                duration: 20
-              }}
-            >
-              {/* First set of logos */}
-              {partners.map((partner, idx) => (
-                <a 
-                  key={`partner-1-${idx}`} 
-                  href={partner.url}
-                  target={partner.url.startsWith('http') ? "_blank" : undefined}
-                  rel={partner.url.startsWith('http') ? "noopener noreferrer" : undefined}
-                  title={partner.name}
-                  className="flex items-center justify-center w-40 md:w-56 h-24 p-4 rounded-xl bg-white shadow-sm hover:shadow-lg transition-shadow duration-300"
-                >
-                  <img loading="lazy" decoding="async" src={partner.logo} alt={partner.name} className="max-w-full max-h-full object-contain" />
-                </a>
-              ))}
-              {/* Duplicate set for seamless loop */}
-              {partners.map((partner, idx) => (
-                <a 
-                  key={`partner-2-${idx}`} 
-                  href={partner.url}
-                  target={partner.url.startsWith('http') ? "_blank" : undefined}
-                  rel={partner.url.startsWith('http') ? "noopener noreferrer" : undefined}
-                  title={partner.name}
-                  className="flex items-center justify-center w-40 md:w-56 h-24 p-4 rounded-xl bg-white shadow-sm hover:shadow-lg transition-shadow duration-300"
-                >
-                  <img loading="lazy" decoding="async" src={partner.logo} alt={partner.name} className="max-w-full max-h-full object-contain" />
-                </a>
-              ))}
-              {/* Triple set to ensure no empty space on large screens */}
-              {partners.map((partner, idx) => (
-                <a 
-                  key={`partner-3-${idx}`} 
-                  href={partner.url}
-                  target={partner.url.startsWith('http') ? "_blank" : undefined}
-                  rel={partner.url.startsWith('http') ? "noopener noreferrer" : undefined}
-                  title={partner.name}
-                  className="flex items-center justify-center w-40 md:w-56 h-24 p-4 rounded-xl bg-white shadow-sm hover:shadow-lg transition-shadow duration-300"
-                >
-                  <img loading="lazy" decoding="async" src={partner.logo} alt={partner.name} className="max-w-full max-h-full object-contain" />
-                </a>
-              ))}
-            </motion.div>
+      {/* Questions */}
+      <section className="bg-[#F4F8FD] py-14 md:py-20">
+        <div className="max-w-3xl mx-auto px-6 lg:px-8">
+          <h2 className="font-serif text-3xl md:text-4xl text-brand-ink">{t('siteUi.faq.title')}</h2>
+          <div className="mt-8 space-y-3">
+            {faq.map((item) => (
+              <details key={item.q} className="group rounded-2xl border border-slate-200 bg-white px-6">
+                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-medium text-brand-ink [&::-webkit-details-marker]:hidden">
+                  {item.q}
+                  <ChevronDown size={20} aria-hidden="true" className="shrink-0 text-brand-blue transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="pb-6 text-slate-600 leading-relaxed">{item.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
 
-      <SectionSeam />
-      {/* Final CTA */}
-      <section className="py-20 md:py-32 px-6 bg-white relative overflow-hidden">
-        
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-5xl md:text-7xl font-serif text-brand-ink mb-8"
-          >
-            {t('membershipPage.finalCta.titleNormal')}<span className="italic text-brand-gold-rich">{t('membershipPage.finalCta.titleItalic')}</span>
-          </motion.h2>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-xl md:text-2xl text-brand-ink/60 font-normal mb-12 leading-relaxed"
-          >
-            {t('membershipPage.finalCta.desc')}
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="flex justify-center"
-          >
-            <a 
-              href="#membership-tiers"
-              className="px-10 py-5 bg-brand-ink text-brand-paper rounded-lg text-xs uppercase tracking-[0.18em] font-semibold hover:bg-brand-gold hover:text-brand-ink transition-all duration-500 shadow-xl flex items-center gap-4 group"
-            >
-              {t('membershipPage.finalCta.cta')}
-              <ChevronRight size={16} className="group-hover:translate-x-2 transition-transform" />
-            </a>
-          </motion.div>
+      {/* Partners */}
+      <section className="py-14 md:py-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <SectionHeading eyebrow={m('partners.tag')} title={m('partners.title')} intro={m('partners.desc')} />
+          <div className="mt-10">
+            <PartnerLogos />
+          </div>
         </div>
       </section>
 
+      {/* Last step */}
+      <section className="bg-[#FBF6EA] py-14 md:py-20">
+        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center">
+          <h2 className="font-serif text-3xl md:text-5xl leading-tight text-brand-ink text-balance">
+            {m('finalCta.titleNormal')}
+            {m('finalCta.titleItalic')}
+          </h2>
+          <p className="mt-4 text-lg text-slate-600 leading-relaxed">{m('finalCta.desc')}</p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <button type="button" onClick={toTiers} className="inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-ink px-8 font-semibold text-white hover:bg-brand-blue transition-colors">
+              {m('finalCta.cta')}
+            </button>
+            <Link to="/contact" className="inline-flex min-h-12 items-center justify-center rounded-lg border border-brand-ink/25 bg-white px-8 font-semibold text-brand-ink hover:border-brand-blue hover:text-brand-blue transition-colors">
+              {t('siteUi.team.write')}
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

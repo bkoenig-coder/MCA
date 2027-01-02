@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { User as UserIcon, LogOut, Save, Shield, Mail, Calendar, Award } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { longDate } from '../lib/dates';
 
 export default function Profile() {
   const { t } = useTranslation();
@@ -15,8 +16,7 @@ export default function Profile() {
   const [isSaving, setIsSaving] = useState(false);
 
   const tierName = (tier: string) => t(`pagesMisc.tiers.${tier}`, { defaultValue: tier });
-  const formatDate = (value: any) =>
-    (typeof value?.toDate === 'function' ? value.toDate() : new Date(value)).toLocaleDateString(t('common.locale'));
+  const formatDate = (value: any) => longDate(value, t('common.locale'));
 
   useEffect(() => {
     if (profile) {
@@ -74,7 +74,7 @@ export default function Profile() {
   };
 
   return (
-    <div className="pt-32 pb-20 bg-white min-h-screen">
+    <div className="pt-[110px] sm:pt-[158px] xl:pt-[192px] pb-20 bg-white min-h-screen">
       <div className="max-w-3xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

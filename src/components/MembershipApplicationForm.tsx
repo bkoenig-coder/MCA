@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import SEO from './SEO';
 import { BANK_TRANSFER_READY } from '../config/donations';
 import { useTranslation } from 'react-i18next';
+import { longDate } from '../lib/dates';
 
 interface MembershipApplicationFormProps {
   tier: 'student' | 'professional' | 'institutional';
@@ -188,7 +189,7 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
 
   if (authLoading || checkingExisting) {
     return (
-      <div className="min-h-screen bg-brand-paper pt-32 pb-24 flex items-center justify-center">
+      <div className="min-h-screen bg-brand-paper pt-[110px] sm:pt-[158px] xl:pt-[192px] pb-24 flex items-center justify-center">
         <Loader2 size={40} className="animate-spin text-brand-gold" />
       </div>
     );
@@ -196,7 +197,7 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-brand-paper pt-32 pb-24 flex items-center justify-center px-6">
+      <div className="min-h-screen bg-brand-paper pt-[110px] sm:pt-[158px] xl:pt-[192px] pb-24 flex items-center justify-center px-6">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="max-w-md w-full bg-white p-12 rounded-[40px] shadow-xl border border-brand-ink/5 flex flex-col items-center text-center">
           <div className="w-16 h-16 rounded-full bg-brand-gold/10 flex items-center justify-center text-brand-gold mb-6">
             <User size={28} />
@@ -219,7 +220,7 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
 
   if (existingApp) {
     return (
-      <div className="min-h-screen bg-brand-paper pt-32 pb-24 flex items-center justify-center px-6">
+      <div className="min-h-screen bg-brand-paper pt-[110px] sm:pt-[158px] xl:pt-[192px] pb-24 flex items-center justify-center px-6">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="max-w-2xl w-full bg-white p-10 md:p-12 rounded-[40px] shadow-xl border border-brand-ink/5">
           <div className="text-center">
             <div className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 ${
@@ -248,7 +249,7 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
               <div>
                 <span className="block text-brand-ink/65 text-xs uppercase font-bold tracking-wider">{t('membershipPage.form.submittedOn')}</span>
                 <span className="text-brand-ink">
-                  {existingApp.createdAt ? (typeof existingApp.createdAt?.toDate === 'function' ? existingApp.createdAt.toDate() : new Date(existingApp.createdAt)).toLocaleDateString(t('common.locale')) : t('pagesMisc.membership.notAvailable')}
+                  {longDate(existingApp.createdAt, t('common.locale')) || t('pagesMisc.membership.notAvailable')}
                 </span>
               </div>
               <div className="col-span-2">
@@ -273,7 +274,7 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-brand-paper pt-32 pb-24 flex items-center justify-center px-6">
+      <div className="min-h-screen bg-brand-paper pt-[110px] sm:pt-[158px] xl:pt-[192px] pb-24 flex items-center justify-center px-6">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="max-w-xl w-full bg-white p-12 rounded-[40px] shadow-xl border border-brand-ink/5 text-center">
           <div className="w-16 h-16 rounded-full bg-green-500/10 text-green-600 flex items-center justify-center mx-auto mb-6">
             <CheckCircle size={28} />
@@ -299,7 +300,7 @@ function ApplicationForm({ tier, title: titleProp }: MembershipApplicationFormPr
   }
 
   return (
-    <div className="pt-32 pb-24 bg-brand-paper min-h-screen">
+    <div className="pt-[110px] sm:pt-[158px] xl:pt-[192px] pb-24 bg-brand-paper min-h-screen">
       <div className="max-w-3xl mx-auto px-6">
         <Link to="/membership" className="inline-flex items-center gap-2 text-brand-ink/65 text-xs font-bold uppercase tracking-widest hover:text-brand-ink mb-8 transition-colors">
           <ArrowLeft size={12} /> {t('membershipPage.form.backToMemberships')}

@@ -4,6 +4,7 @@ import { db, collection, query, orderBy, limit, onSnapshot, OperationType, handl
 import { Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { longDate } from '../lib/dates';
 
 
 export default function UpcomingEventMarquee() {
@@ -53,7 +54,7 @@ export default function UpcomingEventMarquee() {
             >
               <Calendar size={16} />
               <span className="font-bold uppercase tracking-widest text-xs">
-                {t('marquee.next')}: {nextEvent.title} — {new Date(nextEvent.date).toLocaleDateString(t('common.locale'))}
+                {t('marquee.next')}: {nextEvent.title} — {longDate(nextEvent.date, t('common.locale'))}
               </span>
               <span className="text-brand-cream/50">•</span>
             </Link>

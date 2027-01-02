@@ -4,7 +4,10 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import SEO from '../components/SEO';
 import { plain } from '../lib/utils';
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, Calendar, User, Tag, Share2 } from "lucide-react";
+import { Share2 } from "lucide-react";
+import { BackLink, PAGE_TOP } from "../components/PageParts";
+import { MorePictures } from "../components/Related";
+import { galleryCategory } from "../lib/categories";
 import {
   db,
   doc,
@@ -91,14 +94,7 @@ export default function GalleryDetails() {
         : lang === "tr"
           ? item.descriptionTr || item.descriptionEn || item.description
           : item.descriptionEn || item.description;
-  const dCat =
-    lang === "mn"
-      ? item.categoryMn || item.category
-      : lang === "de"
-        ? item.categoryDe || item.category
-        : lang === "tr"
-          ? item.categoryTr || item.categoryEn || item.category
-          : item.categoryEn || item.category;
+  const dCat = galleryCategory(t, lang, item);
 
   const galleryPlates: string[] = Array.isArray(item?.galleryImages)
     ? item.galleryImages.filter((img: any) => typeof img === 'string' && img.trim().length > 0)
@@ -107,21 +103,12 @@ export default function GalleryDetails() {
         : []);
 
   return (
-    <div className="pt-24 md:pt-32 pb-16 md:pb-20 px-6 relative overflow-hidden bg-white">
+    <div className={`${PAGE_TOP} pb-16 md:pb-20 px-6 relative bg-white`}>
       <SEO title={dTitle} description={plain(dDesc).slice(0, 160)} />
       {/* Background Graphic */}
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <Link
-          to="/gallery"
-          className="inline-flex items-center gap-2 text-brand-ink/65 hover:text-brand-gold transition-colors mb-8 md:mb-10 font-bold uppercase tracking-widest text-xs group"
-        >
-          <ArrowLeft
-            size={16}
-            className="group-hover:-translate-x-1 transition-transform"
-          />
-          {t("gallery.back")}
-        </Link>
+        <BackLink to="/gallery">{t("gallery.back")}</BackLink>
 
         <motion.article
           initial={{ opacity: 0, y: 30 }}
@@ -275,6 +262,8 @@ export default function GalleryDetails() {
           </div>
         </motion.article>
       </div>
+
+      <MorePictures id={item.id} />
     </div>
   );
 }

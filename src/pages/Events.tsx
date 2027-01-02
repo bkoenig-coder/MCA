@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'motion/react';
 import CloudHeader from '../components/CloudHeader';
-import { Calendar, CalendarPlus, MapPin, Clock, ArrowRight, Loader2, Info, X, CheckCircle2 } from 'lucide-react';
+import { Calendar, CalendarPlus, MapPin, Clock, ArrowRight, Loader2, X, CheckCircle2 } from 'lucide-react';
 import { downloadEventIcs } from '../lib/calendar';
 import { useAuth } from '../contexts/AuthContext';
 import { db, collection, onSnapshot, query, orderBy, handleFirestoreError, OperationType } from '../firebase';
@@ -9,8 +9,12 @@ import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import { UlziiSymbol, MongolianLine, SoyomboSymbol, ArcherSymbol, SectionSeam } from '../components/MongolianDesign';
+import EventCard, { DateTile } from '../components/EventCard';
+import Photo from '../components/Photo';
+import { PAGE_TOP } from '../components/PageParts';
+import { eventCategory, inLanguage } from '../lib/categories';
 import { cn, plain } from '@/src/lib/utils';
+import { longDate } from '../lib/dates';
 
 export default function Events() {
   const { t, i18n } = useTranslation();
@@ -100,31 +104,30 @@ export default function Events() {
   // Category filter (the labels are the event categories in the visitor's language)
   const [category, setCategory] = useState('all');
   useEffect(() => setCategory('all'), [i18n.language]);
-  const categoryOf = (ev: any): string => loc(ev, 'category') || t('events.defaultCategory');
+  const categoryOf = (ev: any): string => eventCategory(t, i18n.language, ev);
   const categories = Array.from(new Set(events.map(categoryOf)));
   const inCategory = (ev: any) => category === 'all' || categoryOf(ev) === category;
-  const upcomingEvents = events.filter((e) => !isPastEvent(e) && inCategory(e));
-  const pastEvents = events.filter((e) => isPastEvent(e) && inCategory(e));
+  const upcomingEvents = events.filter((e) => !isPastEvent(e) && inCategory(e)).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const pastEvents = events.filter((e) => isPastEvent(e) && inCategory(e)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
   return (
-    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px]">
+    <div className={PAGE_TOP}>
       {/* Header */}
       <CloudHeader tag={t('events.tag')} title={t('events.title')} italic={t('events.titleItalic')} subtitle={t('events.subtitle')} />
 
       {/* Events List */}
-      <section className="py-16 md:py-24 bg-white relative">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <section className="py-14 md:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
           {loading ? (
             <div className="flex justify-center py-24 md:py-40">
               <Loader2 className="animate-spin text-brand-gold" size={48} />
             </div>
           ) : (
-            <div className="space-y-24 md:space-y-40">
+            <div className="space-y-16 md:space-y-20">
               {/* Upcoming Events */}
               <div>
-                <h2 className={cn('text-3xl md:text-5xl font-serif text-brand-ink', categories.length > 1 ? 'mb-6' : 'mb-12')}>{t('pagesMisc.events.upcoming')}</h2>
                 {categories.length > 1 && (
-                  <div className="flex flex-wrap gap-2 mb-12" role="group" aria-label={t('events.tag')}>
+                  <div className="flex flex-wrap gap-2 mb-10" role="group" aria-label={t('events.tag')}>
                     {['all', ...categories].map((c) => (
                       <button
                         key={c}
@@ -132,10 +135,10 @@ export default function Events() {
                         onClick={() => setCategory(c)}
                         aria-pressed={category === c}
                         className={cn(
-                          'px-4 py-2 rounded-full border text-xs uppercase tracking-[0.14em] font-semibold transition-colors',
+                          'min-h-11 px-5 rounded-full border text-sm font-semibold transition-colors',
                           category === c
                             ? 'bg-brand-ink border-brand-ink text-white'
-                            : 'border-brand-ink/20 text-brand-ink/70 hover:border-brand-gold-deep hover:text-brand-ink'
+                            : 'border-brand-ink/20 text-brand-ink/80 hover:border-brand-blue hover:text-brand-blue'
                         )}
                       >
                         {c === 'all' ? t('pagesMisc.events.allCategories') : c}
@@ -143,7 +146,8 @@ export default function Events() {
                     ))}
                   </div>
                 )}
-                <div className="space-y-8 md:space-y-12">
+                <h2 className="mb-8 text-3xl md:text-4xl font-serif text-brand-ink">{t('pagesMisc.events.upcoming')}</h2>
+                <div className="space-y-8">
                   {upcomingEvents.length === 0 ? (
                     <div className="rounded-2xl bg-[#FBF6EA] border border-brand-gold/30 p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                       <p className="text-lg text-brand-ink">{t('siteUi.events.none')}</p>
@@ -151,118 +155,72 @@ export default function Events() {
                         {t('siteUi.events.ask')} <ArrowRight size={16} aria-hidden="true" />
                       </Link>
                     </div>
-                  ) : upcomingEvents.map((event, idx) => {
-                    const lang = i18n.language;
-                    const dTitle = lang === 'mn' ? (event.titleMn || event.title) : lang === 'de' ? (event.titleDe || event.title) : lang === 'tr' ? (event.titleTr || event.titleEn || event.title) : (event.titleEn || event.title);
-                    const dDesc = lang === 'mn' ? (event.descriptionMn || event.description) : lang === 'de' ? (event.descriptionDe || event.description) : lang === 'tr' ? (event.descriptionTr || event.descriptionEn || event.description) : (event.descriptionEn || event.description);
-                    const dLocation = lang === 'mn' ? (event.locationMn || event.location) : lang === 'de' ? (event.locationDe || event.location) : lang === 'tr' ? (event.locationTr || event.locationEn || event.location) : (event.locationEn || event.location);
-                    const dCat = lang === 'mn' ? (event.categoryMn || event.category) : lang === 'de' ? (event.categoryDe || event.category) : lang === 'tr' ? (event.categoryTr || event.categoryEn || event.category) : (event.categoryEn || event.category);
-
+                  ) : upcomingEvents.map((event) => {
+                    const dTitle = plain(inLanguage(event, 'title', i18n.language));
+                    const dDesc = plain(inLanguage(event, 'description', i18n.language));
+                    const dLocation = inLanguage(event, 'location', i18n.language) || t('events.vienna');
                     return (
-                    <motion.div 
-                      key={event.id}
-                      initial={{ opacity: 0, y: 10 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: idx * 0.05 }}
-                      className="group bg-white rounded-2xl md:rounded-2xl overflow-hidden border border-brand-ink/5 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col md:flex-row"
-                    >
-                      {/* Image Section */}
-                      <div className="md:w-[40%] relative overflow-hidden aspect-[16/10] md:aspect-auto md:min-h-[350px]">
-                        {event.imageUrl ? <img loading="lazy" decoding="async"
-                          src={event.imageUrl}
-                          alt={dTitle} 
-                          className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-                          referrerPolicy="no-referrer"
-                        /> : <div aria-hidden="true" className="w-full h-full min-h-[200px] flex items-center justify-center bg-brand-ink"><UlziiSymbol className="w-16 h-16" color="#D4AF37" /></div>}
-                        <div className="absolute inset-0 bg-brand-ink/10 group-hover:bg-transparent transition-colors duration-700 pointer-events-none" />
-                      </div>
-                      
-                      {/* Content Section */}
-                      <div className="md:w-[60%] p-8 md:p-12 flex flex-col justify-center">
-                        <div className="flex items-center justify-between mb-6">
-                          <div className="flex items-center gap-3">
-                            <span className="px-4 py-1.5 bg-white rounded-lg text-xs uppercase tracking-widest font-bold text-brand-gold-deep">
-                              {dCat || t('events.defaultCategory')}
-                            </span>
-                            {event.capacity > 0 && (
-                              <span className="px-4 py-1.5 bg-brand-ink/5 rounded-lg text-xs uppercase tracking-widest font-bold text-brand-ink/60">
-                                {t('pagesMisc.events.spotsFilled', { registered: event.registeredCount || 0, capacity: event.capacity })}
-                              </span>
-                            )}
-                          </div>
-                          <span className="font-serif text-xl text-brand-ink">
-                            {event.price === 0 ? t('pagesMisc.events.free') : `€${(event.price / 100).toFixed(2)}`}
-                          </span>
-                        </div>
-                        
-                        <h3 className="text-3xl md:text-4xl font-serif text-brand-ink mb-4 group-hover:text-brand-gold transition-colors duration-500">
-                          {dTitle}
-                        </h3>
-                        
-                        <p className="text-brand-ink/60 font-normal leading-relaxed mb-8 line-clamp-2">
-                          {plain(dDesc)}
-                        </p>
-                        
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
-                          <div className="flex items-center gap-3 text-brand-ink/60">
-                            <Calendar size={16} className="text-brand-gold" />
-                            <span className="text-xs uppercase tracking-widest font-medium">
-                              {new Date(event.date).toLocaleDateString(t('common.locale'), { day: 'numeric', month: 'short', year: 'numeric' })}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-3 text-brand-ink/60">
-                            <Clock size={16} className="text-brand-gold" />
-                            <span className="text-xs uppercase tracking-widest font-medium">
-                              {event.time || t('events.tba')}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-3 text-brand-ink/60">
-                            <MapPin size={16} className="text-brand-gold" />
-                            <span className="text-xs uppercase tracking-widest font-medium truncate">
-                              {dLocation || t('events.vienna')}
-                            </span>
-                          </div>
-                        </div>
+                      <motion.article
+                        key={event.id}
+                        initial={{ opacity: 0, y: 10 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.4 }}
+                        className="group grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-[2fr_3fr]"
+                      >
+                        <Link to={`/events/${event.id}`} tabIndex={-1} aria-hidden="true" className="relative block aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-[340px]">
+                          <Photo src={event.imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                          <DateTile date={event.date} />
+                        </Link>
 
-                        <button
-                          type="button"
-                          onClick={() =>
-                            downloadEventIcs({
-                              id: event.id,
-                              title: dTitle,
-                              description: plain(dDesc),
-                              location: dLocation || t('events.vienna'),
-                              date: event.date,
-                              time: event.time,
-                            })
-                          }
-                          className="mb-8 self-start inline-flex items-center gap-2 py-1 text-xs uppercase tracking-[0.14em] font-semibold text-brand-gold-deep hover:text-brand-ink transition-colors"
-                        >
-                          <CalendarPlus size={14} /> {t('pagesMisc.events.addToCalendar')}
-                        </button>
+                        <div className="flex flex-col p-6 md:p-10">
+                          <p className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+                            <span className="text-sm font-semibold text-brand-gold-deep">{categoryOf(event)}</span>
+                            <span className="font-serif text-xl text-brand-ink">{event.price === 0 ? t('pagesMisc.events.free') : `€${(event.price / 100).toFixed(2)}`}</span>
+                          </p>
+                          <h3 className="mt-2 text-2xl md:text-4xl font-serif leading-tight text-brand-ink">
+                            <Link to={`/events/${event.id}`} className="hover:text-brand-blue transition-colors">{dTitle}</Link>
+                          </h3>
+                          <p className="mt-4 text-slate-600 leading-relaxed line-clamp-3">{dDesc}</p>
 
-                        <div className="mt-auto flex flex-col sm:flex-row gap-4">
-                          <button
-                            onClick={() => handleRegister(event)}
-                            disabled={isFullEvent(event)}
-                            className="flex-1 bg-brand-ink text-white px-8 py-4 rounded-lg text-xs uppercase tracking-[0.1em] font-medium hover:bg-brand-gold transition-all shadow-xl disabled:opacity-50 flex items-center justify-center gap-3"
-                          >
-                            {isFullEvent(event) ? (
-                              <>{t('pagesMisc.events.soldOut')} <X size={14} /></>
-                            ) : (
-                              <>{t('events.register')} <ArrowRight size={14} /></>
-                            )}
-                          </button>
-                          <Link 
-                            to={`/events/${event.id}`}
-                            className="flex-1 border border-brand-ink/20 text-brand-ink px-8 py-4 rounded-lg text-xs uppercase tracking-[0.1em] font-medium hover:border-brand-gold hover:text-brand-gold transition-all text-center flex items-center justify-center gap-3"
-                          >
-                            {t('events.viewDetails')} <Info size={14} />
-                          </Link>
+                          <ul className="mt-5 space-y-2 text-brand-ink/85">
+                            <li className="flex items-start gap-3">
+                              <Calendar size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-gold-deep" />
+                              {longDate(event.date, t('common.locale'), { weekday: true })}
+                            </li>
+                            <li className="flex items-start gap-3">
+                              <Clock size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-gold-deep" /> {event.time || t('events.tba')}
+                            </li>
+                            <li className="flex items-start gap-3">
+                              <MapPin size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-gold-deep" /> {dLocation}
+                            </li>
+                          </ul>
+                          {event.capacity > 0 && (
+                            <p className="mt-3 text-sm text-slate-600">{t('pagesMisc.events.spotsFilled', { registered: event.registeredCount || 0, capacity: event.capacity })}</p>
+                          )}
+
+                          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                            <button
+                              type="button"
+                              onClick={() => handleRegister(event)}
+                              disabled={isFullEvent(event)}
+                              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-ink px-7 font-semibold text-white hover:bg-brand-blue transition-colors disabled:opacity-50"
+                            >
+                              {isFullEvent(event) ? t('pagesMisc.events.soldOut') : <>{t('events.register')} <ArrowRight size={16} aria-hidden="true" /></>}
+                            </button>
+                            <Link to={`/events/${event.id}`} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-brand-ink/25 px-7 font-semibold text-brand-ink hover:border-brand-blue hover:text-brand-blue transition-colors">
+                              {t('events.viewDetails')}
+                            </Link>
+                            <button
+                              type="button"
+                              onClick={() => downloadEventIcs({ id: event.id, title: dTitle, description: dDesc, location: dLocation, date: event.date, time: event.time })}
+                              className="inline-flex min-h-12 items-center justify-center gap-2 px-3 font-semibold text-brand-gold-deep hover:text-brand-ink transition-colors"
+                            >
+                              <CalendarPlus size={17} aria-hidden="true" /> {t('pagesMisc.events.addToCalendar')}
+                            </button>
+                          </div>
                         </div>
-                      </div>
-                    </motion.div>
+                      </motion.article>
                     );
                   })}
                 </div>
@@ -271,89 +229,9 @@ export default function Events() {
               {/* Past Events */}
               {pastEvents.length > 0 && (
                 <div>
-                  <h2 className="text-3xl md:text-5xl font-serif text-brand-ink mb-12">{t('pagesMisc.events.past')}</h2>
-                  <div className="space-y-8 md:space-y-12">
-                    {pastEvents.map((event, idx) => {
-                      const lang = i18n.language;
-                      const dTitle = lang === 'mn' ? (event.titleMn || event.title) : lang === 'de' ? (event.titleDe || event.title) : lang === 'tr' ? (event.titleTr || event.titleEn || event.title) : (event.titleEn || event.title);
-                      const dDesc = lang === 'mn' ? (event.descriptionMn || event.description) : lang === 'de' ? (event.descriptionDe || event.description) : lang === 'tr' ? (event.descriptionTr || event.descriptionEn || event.description) : (event.descriptionEn || event.description);
-                      const dLocation = lang === 'mn' ? (event.locationMn || event.location) : lang === 'de' ? (event.locationDe || event.location) : lang === 'tr' ? (event.locationTr || event.locationEn || event.location) : (event.locationEn || event.location);
-                      const dCat = lang === 'mn' ? (event.categoryMn || event.category) : lang === 'de' ? (event.categoryDe || event.category) : lang === 'tr' ? (event.categoryTr || event.categoryEn || event.category) : (event.categoryEn || event.category);
-
-                      return (
-                      <motion.div 
-                        key={event.id}
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, delay: idx * 0.05 }}
-                        className="group bg-white rounded-2xl md:rounded-2xl overflow-hidden border border-brand-ink/5 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col md:flex-row opacity-80"
-                      >
-                        {/* Image Section */}
-                        <div className="md:w-[40%] relative overflow-hidden aspect-[16/10] md:aspect-auto md:min-h-[350px] grayscale-[30%]">
-                          {event.imageUrl ? <img loading="lazy" decoding="async"
-                            src={event.imageUrl}
-                            alt={dTitle} 
-                            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-                            referrerPolicy="no-referrer"
-                          /> : <div aria-hidden="true" className="w-full h-full min-h-[200px] flex items-center justify-center bg-brand-ink"><UlziiSymbol className="w-16 h-16" color="#D4AF37" /></div>}
-                          <div className="absolute inset-0 bg-brand-ink/10 group-hover:bg-transparent transition-colors duration-700 pointer-events-none" />
-                        </div>
-                        
-                        {/* Content Section */}
-                        <div className="md:w-[60%] p-8 md:p-12 flex flex-col justify-center">
-                          <div className="flex items-center justify-between mb-6">
-                            <div className="flex items-center gap-3">
-                              <span className="px-4 py-1.5 bg-white rounded-lg text-xs uppercase tracking-widest font-bold text-brand-gold-deep">
-                                {dCat || t('events.defaultCategory')}
-                              </span>
-                            </div>
-                            <span className="font-serif text-xs uppercase tracking-widest font-bold text-brand-ink/65">
-                              {t('pagesMisc.events.completed')}
-                            </span>
-                          </div>
-                          
-                          <h3 className="text-3xl md:text-4xl font-serif text-brand-ink mb-4 group-hover:text-brand-gold transition-colors duration-500">
-                            {dTitle}
-                          </h3>
-                          
-                          <p className="text-brand-ink/60 font-normal leading-relaxed mb-8 line-clamp-2">
-                            {plain(dDesc)}
-                          </p>
-                          
-                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
-                            <div className="flex items-center gap-3 text-brand-ink/60">
-                              <Calendar size={16} className="text-brand-gold border border-brand-gold rounded-full p-0.5" />
-                              <span className="text-xs uppercase tracking-widest font-medium">
-                                {new Date(event.date).toLocaleDateString(t('common.locale'), { day: 'numeric', month: 'short', year: 'numeric' })}
-                              </span>
-                            </div>
-                            <div className="flex items-center gap-3 text-brand-ink/60">
-                              <Clock size={16} className="text-brand-gold border border-brand-gold rounded-full p-0.5" />
-                              <span className="text-xs uppercase tracking-widest font-medium">
-                                {event.time || t('events.tba')}
-                              </span>
-                            </div>
-                            <div className="flex items-center gap-3 text-brand-ink/60">
-                              <MapPin size={16} className="text-brand-gold border border-brand-gold rounded-full p-0.5" />
-                              <span className="text-xs uppercase tracking-widest font-medium truncate">
-                                {dLocation || t('events.vienna')}
-                              </span>
-                            </div>
-                          </div>
-                          
-                          <div className="mt-auto flex flex-col sm:flex-row gap-4">
-                            <Link 
-                              to={`/events/${event.id}`}
-                              className="w-full bg-brand-sand/50 text-brand-ink px-8 py-4 rounded-lg text-xs uppercase tracking-[0.1em] font-medium hover:bg-brand-sand transition-all text-center flex items-center justify-center gap-3"
-                            >
-                              {t('pagesMisc.events.viewPast')} <ArrowRight size={14} />
-                            </Link>
-                          </div>
-                        </div>
-                      </motion.div>
-                      );
-                    })}
+                  <h2 className="mb-8 text-3xl md:text-4xl font-serif text-brand-ink">{t('pagesMisc.events.past')}</h2>
+                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {pastEvents.map((event) => <EventCard key={event.id} event={event} />)}
                   </div>
                 </div>
               )}
@@ -362,20 +240,14 @@ export default function Events() {
         </div>
       </section>
 
-      <SectionSeam />
       {/* Private Events CTA */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8 text-center">
-          <div className="w-16 h-16 md:w-20 md:h-20 border border-brand-gold/30 rounded-full flex items-center justify-center mx-auto mb-8 md:mb-12 text-brand-gold">
-            <UlziiSymbol className="w-8 h-8 md:w-10 md:h-10" />
-          </div>
-          <h2 className="text-4xl md:text-5xl font-serif text-brand-ink mb-8 md:mb-10 tracking-tight">
-            {t('events.bespoke.title')} <span className="italic text-brand-gold-rich">{t('events.bespoke.titleItalic')}</span>
+      <section className="bg-[#F4F8FD] py-14 md:py-20">
+        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-serif leading-tight text-brand-ink text-balance">
+            {t('events.bespoke.title')} {t('events.bespoke.titleItalic')}
           </h2>
-          <p className="text-lg md:text-xl text-brand-ink/60 font-normal leading-relaxed mb-10 md:mb-12 max-w-2xl mx-auto">
-            {t('events.bespoke.desc')}
-          </p>
-          <Link to="/contact" className="w-full sm:w-auto inline-block border border-brand-ink/20 text-brand-ink px-8 py-4 rounded-lg text-xs uppercase tracking-[0.1em] font-medium hover:border-brand-gold hover:text-brand-gold transition-all">
+          <p className="mt-4 text-lg text-slate-600 leading-relaxed">{t('events.bespoke.desc')}</p>
+          <Link to="/contact" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-ink px-8 font-semibold text-white hover:bg-brand-blue transition-colors">
             {t('events.bespoke.cta')}
           </Link>
         </div>

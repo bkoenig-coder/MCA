@@ -1,8 +1,9 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowLeft, Globe, Users, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Check } from 'lucide-react';
 import SEO from '../components/SEO';
+import { BackLink, LinkCards, PAGE_TOP } from '../components/PageParts';
 import { useTranslation } from 'react-i18next';
 
 export default function InitiativeDetails() {
@@ -40,7 +41,7 @@ export default function InitiativeDetails() {
 
   if (!initiative) {
     return (
-      <div className="pt-32 pb-24 min-h-[60vh] flex flex-col items-center justify-center bg-white px-6">
+      <div className={`${PAGE_TOP} pb-24 min-h-[60vh] flex flex-col items-center justify-center bg-white px-6`}>
         <h1 className="text-3xl font-serif text-brand-ink mb-6">{t('pagesMisc.initiative.notFound')}</h1>
         <Link to="/impact" className="flex items-center gap-2 text-brand-gold-deep hover:text-brand-ink transition-colors font-sans uppercase tracking-widest text-xs font-bold">
           <ArrowLeft size={16} /> {t('pagesMisc.initiative.back')}
@@ -50,16 +51,10 @@ export default function InitiativeDetails() {
   }
 
   return (
-    <div className="pt-[110px] pb-24 bg-white min-h-screen">
+    <div className={`${PAGE_TOP} bg-white min-h-screen`}>
       <SEO title={initiative.title} />
       <div className="max-w-6xl mx-auto px-6">
-        <Link 
-          to="/impact" 
-          className="inline-flex items-center gap-2 text-brand-ink/65 hover:text-brand-gold transition-colors font-sans uppercase tracking-[0.2em] text-xs font-bold mb-12"
-        >
-          <ArrowLeft size={14} /> 
-          {t('pagesMisc.initiative.back')}
-        </Link>
+        <BackLink to="/donate">{t('pagesMisc.initiative.back')}</BackLink>
 
         <div className="grid md:grid-cols-2 gap-12 lg:gap-24 items-start">
           <motion.div 
@@ -67,7 +62,7 @@ export default function InitiativeDetails() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden shadow-lg">
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg">
               <img 
                 src={initiative.image} 
                 alt={initiative.title} 
@@ -100,8 +95,8 @@ export default function InitiativeDetails() {
               <ul className="space-y-4">
                 {initiative.goals.map((goal, idx) => (
                   <li key={idx} className="flex items-start gap-4">
-                    <div className="mt-1 w-6 h-6 rounded-full bg-brand-gold/10 text-brand-gold flex items-center justify-center shrink-0">
-                      <ShieldCheck size={12} />
+                    <div className="mt-1 w-6 h-6 rounded-full bg-brand-gold/15 text-brand-gold-deep flex items-center justify-center shrink-0">
+                      <Check size={14} aria-hidden="true" />
                     </div>
                     <span className="text-brand-ink/80 text-sm md:text-base">{goal}</span>
                   </li>
@@ -110,6 +105,16 @@ export default function InitiativeDetails() {
             </div>
           </motion.div>
         </div>
+
+        <section className="mt-12 border-t border-slate-200 py-12 md:py-16">
+          <h2 className="mb-8 font-serif text-2xl md:text-3xl text-brand-ink">{t('siteUi.initiative.others')}</h2>
+          <LinkCards
+            items={[
+              ...initiatives.filter((other) => other.id !== initiative.id).map((other) => ({ to: `/initiative/${other.id}`, title: other.title, text: other.desc })),
+              { to: '/partners', title: t('partnersPage.navLabel'), text: t('siteUi.pages.partnersText') },
+            ]}
+          />
+        </section>
       </div>
     </div>
   );

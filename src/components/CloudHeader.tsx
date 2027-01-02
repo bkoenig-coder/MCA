@@ -26,7 +26,7 @@ export default function CloudHeader({
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#D8E9FA] via-[#EAF3FC] to-white">
       {/* Clouds */}
-      <CloudDrift variant="b" tone="deep" className="-right-8 top-4 w-48 md:w-[26rem] opacity-[0.55] md:opacity-95" duration={34} />
+      <CloudDrift variant="b" tone="deep" className={`-right-10 top-2 w-32 opacity-60 md:opacity-95 ${center ? 'md:-right-24 md:w-60 xl:w-[21rem]' : 'md:-right-16 md:top-4 md:w-72 xl:-right-8 xl:w-[26rem]'}`} duration={34} />
       <CloudDrift variant="a" tone="blue" className={`bottom-2 hidden md:block w-56 opacity-90 ${center ? "left-[5%]" : "right-[18%]"}`} delay={3} duration={28} />
       <CloudDrift variant="c" tone="gold" className="right-[6%] bottom-4 w-24 md:w-40" delay={1} duration={24} />
       {!center && <CloudDrift variant="c" tone="blue" className="-left-6 bottom-0 hidden lg:block w-48 opacity-50" delay={6} duration={30} />}

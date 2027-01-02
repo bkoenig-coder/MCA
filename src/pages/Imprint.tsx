@@ -1,9 +1,8 @@
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { MapPin, Mail, Phone, Globe, Info } from 'lucide-react';
-
-
-import { EyebrowMark } from '../components/MongolianDesign';
+import CloudHeader from '../components/CloudHeader';
+import { LegalNav, PAGE_TOP } from '../components/PageParts';
 import legalPages from '../locales/legalPages';
 import { registerTranslations } from '../locales/register';
 
@@ -14,26 +13,19 @@ export default function Imprint() {
   const { t } = useTranslation();
 
   return (
-    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px]">
-      <section className="relative py-16 md:py-24 px-6 bg-white overflow-hidden">
+    <div className={PAGE_TOP}>
+      <CloudHeader tag={t('legalPages.eyebrow')} title={t('legalPages.imprint.title')} italic={t('legalPages.imprint.titleAccent')}>
+        <LegalNav />
+      </CloudHeader>
+      <section className="relative py-12 md:py-16 px-6 bg-white overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="flex items-center gap-4 mb-8">
-              <EyebrowMark />
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">
-                {t('legalPages.eyebrow')}
-              </span>
-            </div>
-            <h1 className="text-5xl md:text-6xl font-serif mb-12 tracking-tight text-brand-ink">
-              {t('legalPages.imprint.title')} <span className="italic text-brand-gold-rich">{t('legalPages.imprint.titleAccent')}</span>
-            </h1>
-            
-            <div className="prose prose-lg prose-brand max-w-none text-brand-ink/70 font-normal leading-relaxed space-y-12">
-              <p className="text-xl text-brand-ink font-normal italic">
+            <div className="prose prose-lg prose-brand max-w-none text-brand-ink/80 font-normal leading-relaxed space-y-12">
+              <p className="text-xl text-brand-ink font-normal">
                 {t('legalPages.imprint.intro')}
               </p>
 
