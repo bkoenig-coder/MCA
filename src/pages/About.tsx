@@ -11,6 +11,7 @@ import margadPic from '../assets/media/margadpic.jpg';
 import berniPic from '../assets/media/bernipic.jpg';
 import chinggisPic from '../assets/media/chinggiskhan1.png';
 import delgerPic from '../assets/media/delgerpic.jpg';
+import { SitePhoto } from '../components/Photo';
 
 const reveal = {
   initial: { opacity: 0, y: 24 },
@@ -106,7 +107,7 @@ export default function About() {
         <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-x-5 gap-y-5 px-5 py-6 sm:px-6 md:gap-x-6 md:py-9 lg:grid-cols-4 lg:px-8">
           {facts.map((f) => (
             <div key={f.label} className="border-l-2 border-brand-gold pl-3.5 md:pl-5">
-              <dt className="text-[15px] text-slate-600">{f.label}</dt>
+              <dt className="long-words text-[15px] text-slate-600">{f.label}</dt>
               <dd className="mt-0.5 font-serif text-xl font-semibold leading-snug text-brand-ink md:text-2xl">{f.value}</dd>
             </div>
           ))}
@@ -125,7 +126,7 @@ export default function About() {
             </div>
           </motion.div>
           <motion.aside {...reveal} className="lg:col-span-5">
-            <img src="/media/heritage-stage.jpg" width={1500} height={946} alt={t('siteUi.home.impactAlt')} loading="lazy" decoding="async" className="-mx-5 aspect-[4/3] w-[calc(100%+2.5rem)] max-w-none bg-slate-100 object-cover sm:mx-0 sm:w-full sm:rounded-2xl" />
+            <SitePhoto src="/media/heritage-stage.jpg" width={1500} height={946} alt={t('siteUi.home.impactAlt')} className="-mx-5 aspect-[4/3] w-[calc(100%+2.5rem)] max-w-none bg-slate-100 object-cover sm:mx-0 sm:w-full sm:rounded-2xl" />
             <div className="mt-7 border-l-2 border-brand-gold pl-5 sm:mt-6 sm:rounded-2xl sm:border sm:border-brand-gold/40 sm:bg-[#FBF6EA] sm:p-8">
               <h3 className="text-[1.65rem] leading-tight text-brand-ink md:text-3xl">{t('about.vision.title')}</h3>
               <p className="mt-2 text-[17px] leading-relaxed text-slate-700 md:text-lg">{t('about.vision.desc')}</p>
@@ -179,7 +180,7 @@ export default function About() {
                 </span>
               );
               const name = 'mt-3 text-[1.35rem] leading-[1.15] text-brand-ink md:mt-4 md:text-[1.7rem]';
-              const role = 'mt-1 block text-[15px] font-semibold leading-snug text-brand-gold-deep';
+              const role = 'long-words mt-1 block text-[15px] font-semibold leading-snug text-brand-gold-deep';
               return (
                 <motion.div key={m.id} {...reveal} className="min-w-0">
                   {m.company ? (

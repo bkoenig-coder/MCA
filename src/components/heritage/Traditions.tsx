@@ -5,6 +5,7 @@ import { ArrowRight, ExternalLink, X } from 'lucide-react';
 import SectionHeading from './SectionHeading';
 import PhotoCredits, { Credit } from './PhotoCredits';
 import { PHOTOS, photoSrc } from './photos';
+import { SitePhoto } from '../Photo';
 import { PILLS } from '../PageParts';
 import { TRADITIONS, Tradition, TraditionCategory } from './traditions';
 
@@ -15,7 +16,7 @@ const FIRST_SHOWN = 7;
 function Picture({ id, className = '' }: { id: string; className?: string }) {
   return (
     <div className={`overflow-hidden bg-brand-indigo ${className}`}>
-      <img src={photoSrc(id)} alt="" loading="lazy" style={{ objectPosition: PHOTOS[id].focus ?? '50% 35%' }} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      <SitePhoto src={photoSrc(id)} alt="" style={{ objectPosition: PHOTOS[id].focus ?? '50% 35%' }} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
     </div>
   );
 }

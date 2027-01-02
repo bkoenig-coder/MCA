@@ -167,7 +167,7 @@ export default function Events() {
                         className="group grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-[2fr_3fr]"
                       >
                         <Link to={`/events/${event.id}`} tabIndex={-1} aria-hidden="true" className="relative block aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-[340px]">
-                          <Photo src={event.imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                          <Photo src={event.imageUrl} sizes="(max-width: 639px) 60vw, (max-width: 1023px) 100vw, 640px" alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                           <DateTile date={event.date} />
                         </Link>
 

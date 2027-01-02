@@ -119,13 +119,13 @@ export default function News() {
             {/* Lead story */}
             {lead && (
               <article className="border-b border-slate-900 pb-8 md:pb-16">
-                <Link to={`/news/${lead.slug || lead.id}`} className="group grid items-center gap-5 sm:gap-8 lg:grid-cols-12 lg:gap-12">
+                <Link to={`/news/${lead.slug || lead.id}`} className="group grid grid-cols-[minmax(0,1fr)] items-center gap-5 sm:gap-8 lg:grid-cols-12 lg:gap-12">
                   <span className="-mx-5 block aspect-[16/10] overflow-hidden border-slate-300 bg-slate-100 sm:mx-0 sm:border lg:col-span-7">
-                    {!lead.photoPending && <Photo eager src={lead.imageUrl} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
+                    {!lead.photoPending && <Photo eager src={lead.imageUrl} sizes="(max-width: 639px) 60vw, (max-width: 1023px) 100vw, 720px" alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
                   </span>
                   <span className="block lg:col-span-5">
                     <span className="mb-2 block text-[15px] font-semibold text-brand-gold-deep md:mb-3">{t('news.latest')}</span>
-                    <h2 className="text-[1.75rem] leading-[1.14] text-slate-900 transition-colors group-hover:text-[#0066B3] md:text-4xl md:leading-[1.15]">{plain(inLanguage(lead, 'title', lang))}</h2>
+                    <h2 className="max-sm:long-words text-[1.75rem] leading-[1.14] text-slate-900 transition-colors group-hover:text-[#0066B3] md:text-4xl md:leading-[1.15]">{plain(inLanguage(lead, 'title', lang))}</h2>
                     <span className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-slate-600 md:mt-4">
                       <span>{longDate(lead.createdAt, t('common.locale'))}</span>
                       {photoCount(lead) > 0 && <span>{t('siteUi.news.photos', { n: photoCount(lead) + 1 })}</span>}

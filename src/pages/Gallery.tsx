@@ -96,7 +96,7 @@ export default function Gallery() {
                   >
                     <Link to={`/gallery/${art.id}`}>
                       <div className="relative -mx-5 aspect-[4/3] overflow-hidden bg-brand-indigo sm:mx-0 sm:aspect-[16/10] sm:rounded-2xl">
-                        <Photo src={art.imageUrl} alt={dTitle} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        <Photo src={art.imageUrl} sizes="(max-width: 639px) 60vw, (max-width: 1023px) 50vw, 620px" alt={dTitle} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                       </div>
                       <div className="pt-3.5 md:pt-5">
                         <span className="text-[15px] font-semibold text-brand-gold-deep">{dCat}</span>

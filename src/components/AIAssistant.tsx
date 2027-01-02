@@ -200,7 +200,7 @@ export default function AIAssistant() {
             transition={{ type: 'tween', duration: 0.3, ease: 'easeOut' }}
             role="dialog"
             aria-label={t('siteUi.assistant.dialog')}
-            className="fixed inset-x-0 bottom-0 z-[90] flex h-[min(36rem,82dvh)] flex-col overflow-hidden rounded-t-2xl border border-brand-ink/10 bg-white shadow-[0_-8px_40px_rgba(6,28,63,0.28)] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:h-[560px] sm:max-h-[82vh] sm:w-[400px] sm:rounded-xl sm:shadow-[0_10px_40px_rgba(6,28,63,0.25)]"
+            className="fixed inset-x-0 bottom-0 z-[90] flex h-[min(36rem,82dvh)] flex-col overflow-hidden rounded-t-2xl border border-brand-ink/10 bg-white shadow-[0_-8px_40px_rgba(6,28,63,0.28)] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:h-[560px] sm:max-h-[calc(100dvh-12.5rem)] sm:w-[400px] sm:rounded-xl short:bottom-0 short:right-0 short:z-[101] short:h-dvh short:max-h-none short:rounded-none sm:shadow-[0_10px_40px_rgba(6,28,63,0.25)]"
           >
             {/* Header */}
             <div className="carpet-field flex items-center justify-between py-2.5 pl-5 pr-2.5 text-white">

@@ -4,6 +4,7 @@ import { MeanderBand } from '../MongolianDesign';
 import SectionHeading from './SectionHeading';
 import { Credit } from './PhotoCredits';
 import { photoSrc } from './photos';
+import { SitePhoto } from '../Photo';
 
 /** Mongolia's World Heritage places, in the order in which UNESCO added them. */
 const PLACES = [
@@ -29,7 +30,7 @@ export default function WorldHeritage() {
             {p('link')} <ExternalLink size={16} aria-hidden="true" />
           </a>
           <figure className="mt-6 sm:max-w-sm md:mt-8">
-            <img src={photoSrc('deer-stones')} alt={p('items.deer.name')} loading="lazy" className="-mx-5 aspect-square w-[calc(100%+2.5rem)] max-w-none object-cover object-[50%_35%] sm:mx-0 sm:object-center sm:aspect-[4/3] sm:w-full sm:rounded-2xl lg:aspect-[4/5]" />
+            <SitePhoto src={photoSrc('deer-stones')} alt={p('items.deer.name')} className="-mx-5 aspect-square w-[calc(100%+2.5rem)] max-w-none object-cover object-[50%_35%] sm:mx-0 sm:object-center sm:aspect-[4/3] sm:w-full sm:rounded-2xl lg:aspect-[4/5]" />
             <figcaption className="mt-3 text-sm text-white/80">
               {p('items.deer.name')}. <Credit id="deer-stones" />
             </figcaption>

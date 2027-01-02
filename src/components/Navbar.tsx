@@ -8,7 +8,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { signInWithGoogle, logOut, db, collection, query, where, orderBy, onSnapshot, handleFirestoreError, OperationType } from '../firebase';
 import { useTranslation } from 'react-i18next';
 import { MeanderBand } from './MongolianDesign';
-import mcaLogoWide from '../assets/media/mca-logo-wide.png';
+import mcaLogoWide from '../assets/media/mca-logo-wide.webp';
 import AT from 'country-flag-icons/react/3x2/AT';
 import MN from 'country-flag-icons/react/3x2/MN';
 import { LANGUAGES } from '../lib/languages';
@@ -259,7 +259,7 @@ export default function Navbar() {
       {/* Top Utility Bar (Mobile & Desktop) */}
       <div className={cn(
         "carpet-field text-white transition-all duration-500 relative z-[130] overflow-visible",
-        scrolled ? "h-0 opacity-0 pointer-events-none overflow-hidden" : "hidden sm:flex h-11 items-center"
+        scrolled ? "h-0 opacity-0 pointer-events-none overflow-hidden" : "hidden sm:flex short:hidden h-11 items-center"
       )}>
         <div className="max-w-[1600px] w-full mx-auto px-4 md:px-10 2xl:px-16 grid grid-cols-[1fr_auto_1fr] items-center h-full text-[15px] font-sans font-semibold select-none min-w-0 relative">
           <div aria-hidden="true" />

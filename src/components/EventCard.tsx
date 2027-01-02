@@ -36,13 +36,13 @@ export default function EventCard({ event, row }: { event: any; row?: boolean })
       } border-slate-200 bg-white hover:border-brand-blue/40 sm:hover:shadow-lg transition-all duration-300`}
     >
       <span className={`relative block overflow-hidden sm:aspect-[4/3] ${row ? 'max-sm:order-2 max-sm:aspect-square max-sm:rounded-lg' : 'aspect-[3/2]'}`}>
-        <Photo src={event.imageUrl} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        <Photo src={event.imageUrl} sizes={`(max-width: 639px) ${row ? '100px' : '60vw'}, (max-width: 1023px) 50vw, 400px`} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         <DateTile date={event.date} className={row ? 'max-sm:hidden' : ''} />
       </span>
       <span className={`flex min-w-0 flex-1 flex-col ${row ? 'sm:p-6' : 'p-5 sm:p-6'}`}>
         {row && <span className="text-[15px] text-slate-600 sm:hidden">{longDate(event.date, t('common.locale'))}</span>}
         <span className={`text-[15px] font-semibold text-brand-gold-deep ${row ? 'max-sm:hidden' : ''}`}>{eventCategory(t, lang, event)}</span>
-        <span className={`line-clamp-3 font-serif font-semibold text-brand-ink group-hover:text-brand-blue transition-colors sm:mt-1.5 sm:line-clamp-none sm:text-[1.45rem] sm:leading-[1.18] md:text-[1.7rem] ${row ? 'mt-1 text-[1.25rem] leading-[1.2]' : 'mt-1.5 text-[1.45rem] leading-[1.18]'}`}>{title}</span>
+        <span className={`long-words line-clamp-3 font-serif font-semibold text-brand-ink group-hover:text-brand-blue transition-colors sm:mt-1.5 sm:line-clamp-none sm:text-[1.45rem] sm:leading-[1.18] md:text-[1.7rem] ${row ? 'mt-1 text-[1.25rem] leading-[1.2]' : 'mt-1.5 text-[1.45rem] leading-[1.18]'}`}>{title}</span>
         <span className={`space-y-1 text-slate-700 sm:mt-4 sm:block sm:space-y-1.5 ${row ? 'hidden' : 'mt-3'}`}>
           <span className="flex items-start gap-2.5">
             <MapPin size={17} aria-hidden="true" className="mt-1 shrink-0 text-brand-gold-deep" /> {inLanguage(event, 'location', lang) || t('events.vienna')}

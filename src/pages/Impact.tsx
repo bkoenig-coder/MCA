@@ -9,6 +9,7 @@ import { MeanderBand } from '../components/MongolianDesign';
 import { BUTTON_BLUE, BUTTON_GOLD, BUTTON_OUTLINE, LinkCards, PAGE_TOP } from '../components/PageParts';
 import SectionHeading from '../components/heritage/SectionHeading';
 import { PROJECT_PHOTOS } from '../data/projects';
+import { SitePhoto } from '../components/Photo';
 
 export default function Impact() {
   const { t } = useTranslation();
@@ -232,10 +233,10 @@ export default function Impact() {
             {projects.map(({ id, title, desc, src, focus }) => (
               <Link key={id} to={`/initiative/${id}`} className="group grid grid-cols-[6rem_minmax(0,1fr)] items-start gap-4 min-[370px]:grid-cols-[7.5rem_minmax(0,1fr)] md:block">
                 <span className="block aspect-[4/5] overflow-hidden rounded-xl bg-brand-indigo md:aspect-[4/3]">
-                  <img src={src} alt="" loading="lazy" decoding="async" style={{ objectPosition: focus }} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <SitePhoto src={src} alt="" style={{ objectPosition: focus }} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </span>
                 <span className="block min-w-0">
-                  <h3 className="text-[1.4rem] leading-tight text-brand-ink transition-colors group-hover:text-brand-blue min-[370px]:text-[1.55rem] md:mt-5 md:text-3xl">{title}</h3>
+                  <h3 className="long-words text-[1.4rem] leading-tight text-brand-ink transition-colors group-hover:text-brand-blue min-[370px]:text-[1.55rem] md:mt-5 md:text-3xl">{title}</h3>
                   <p className="mt-1 text-base leading-normal text-slate-700 max-md:line-clamp-5 md:mt-2 md:text-[17px] md:leading-relaxed">{desc}</p>
                   <span className="mt-3 inline-flex items-center gap-2 text-[17px] font-semibold text-brand-blue max-md:hidden">
                     {t('impact.more.explore')} <ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />

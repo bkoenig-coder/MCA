@@ -126,7 +126,7 @@ export default function GalleryDetails() {
         <motion.article initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}>
           <header className="mb-5 md:mb-10 lg:text-center">
             <p className="text-[15px] font-semibold text-brand-gold-deep">{[dCat || t('pagesMisc.gallery.category'), item.year].filter(Boolean).join(' · ')}</p>
-            <h1 className="mt-1.5 text-[2.1rem] leading-[1.1] text-brand-ink md:text-5xl lg:mt-3 lg:text-6xl">{dTitle}</h1>
+            <h1 className="max-sm:long-words mt-1.5 text-[2.1rem] leading-[1.1] text-brand-ink md:text-5xl lg:mt-3 lg:text-6xl">{dTitle}</h1>
             <p className="mt-2 text-base text-slate-600 md:mt-4 md:text-lg">{dArtist || t('pagesMisc.gallery.anonymous')}</p>
           </header>
 

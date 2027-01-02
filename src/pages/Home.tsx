@@ -15,7 +15,7 @@ import SectionHeading from '../components/heritage/SectionHeading';
 import HeroVideo from '../components/HeroVideo';
 import HeroScroll, { useHeroScrollSize } from '../components/HeroScroll';
 import EventCard from '../components/EventCard';
-import Photo from '../components/Photo';
+import Photo, { SitePhoto } from '../components/Photo';
 import TourBox, { FullTourLink } from '../components/TourBox';
 import deutschotekLogo from '../assets/media/deutschoteklogo.jpg';
 import euActiveLogo from '../assets/media/euactivelogo.png';
@@ -144,7 +144,7 @@ export default function Home() {
           </div>
         )}
 
-        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-82px)] max-w-7xl flex-col justify-end px-5 pb-[6.5rem] pt-[clamp(11.5rem,31svh,17rem)] sm:px-6 md:grid md:min-h-0 md:items-center md:gap-12 md:pb-48 md:pt-16 lg:min-h-[calc(100svh-184px)] lg:grid-cols-[minmax(0,1fr)_300px] lg:px-8 lg:pb-40 xl:grid-cols-[minmax(0,1fr)_350px] xl:gap-16">
+        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-82px)] max-w-7xl flex-col justify-end px-5 pb-[6.5rem] pt-[clamp(11.5rem,31svh,17rem)] sm:px-6 md:grid md:min-h-0 md:items-center md:gap-12 md:pb-48 md:pt-16 max-lg:short:pt-7 lg:min-h-[calc(100svh-184px)] lg:grid-cols-[minmax(0,1fr)_300px] lg:px-8 lg:pb-40 xl:grid-cols-[minmax(0,1fr)_350px] xl:gap-16">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
             <h1 className="text-[clamp(2.2rem,10.9vw,3rem)] max-sm:[&:lang(de)]:text-[clamp(1.8rem,9.5vw,3rem)] font-semibold leading-[1.02] text-white [text-shadow:0_2px_18px_rgba(4,20,48,0.55)] sm:text-6xl xl:text-7xl">
               <span className="block text-balance">{t('hero.title')}</span> <span className="block text-balance text-brand-gold">{t('hero.titleItalic')}</span>
@@ -194,24 +194,24 @@ export default function Home() {
               <SectionHeading title={t('news.featuredNews')} />
               <MoreLink to="/news">{t('news.allNews')}</MoreLink>
             </div>
-            <div className="grid gap-7 sm:gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-14">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-7 sm:gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-14">
               <Link to={storyPath(lead)} className="group block">
                 <span className="-mx-5 block aspect-[16/10] overflow-hidden bg-brand-indigo sm:mx-0 sm:rounded-xl">
-                  {!lead.photoPending && <Photo src={lead.imageUrl} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />}
+                  {!lead.photoPending && <Photo src={lead.imageUrl} sizes="(max-width: 639px) 60vw, (max-width: 1023px) 100vw, 680px" alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />}
                 </span>
                 <span className="mt-5 block text-base text-slate-600">{longDate(lead.createdAt, t('common.locale'))}</span>
-                <h3 className="mt-1.5 line-clamp-5 text-[1.75rem] leading-[1.14] text-brand-ink transition-colors group-hover:text-brand-blue md:line-clamp-none md:text-[2.5rem] md:leading-[1.12]">{plain(inLanguage(lead, 'title', lang))}</h3>
+                <h3 className="max-sm:long-words mt-1.5 line-clamp-5 text-[1.75rem] leading-[1.14] text-brand-ink transition-colors group-hover:text-brand-blue md:line-clamp-none md:text-[2.5rem] md:leading-[1.12]">{plain(inLanguage(lead, 'title', lang))}</h3>
                 {!repeats && <p className="mt-3 line-clamp-3 text-[17px] leading-relaxed text-slate-700 md:text-lg">{plain(inLanguage(lead, 'content', lang))}</p>}
               </Link>
               <div className="divide-y divide-brand-ink/15 border-t border-brand-ink/15 lg:border-t-0">
                 {moreNews.map((post) => (
                   <Link key={post.id} to={storyPath(post)} className="group grid grid-cols-[minmax(0,1fr)_6.25rem] items-start gap-4 py-4 sm:grid-cols-[180px_minmax(0,1fr)] sm:gap-5 sm:py-6 lg:first:pt-0">
                     <span className="order-2 block aspect-square overflow-hidden rounded-lg bg-brand-indigo sm:order-none sm:aspect-[4/3]">
-                      {!post.photoPending && <Photo src={post.imageUrl} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />}
+                      {!post.photoPending && <Photo src={post.imageUrl} sizes="(max-width: 639px) 100px, 180px" alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />}
                     </span>
                     <span className="block min-w-0">
                       <span className="block text-[15px] text-slate-600">{longDate(post.createdAt, t('common.locale'))}</span>
-                      <h3 className="mt-1 line-clamp-3 text-[1.25rem] leading-[1.2] text-brand-ink transition-colors group-hover:text-brand-blue sm:line-clamp-5 sm:text-2xl sm:leading-[1.16]">{plain(inLanguage(post, 'title', lang))}</h3>
+                      <h3 className="long-words mt-1 line-clamp-3 text-[1.25rem] leading-[1.2] text-brand-ink transition-colors group-hover:text-brand-blue sm:line-clamp-5 sm:text-2xl sm:leading-[1.16]">{plain(inLanguage(post, 'title', lang))}</h3>
                     </span>
                   </Link>
                 ))}
@@ -248,7 +248,7 @@ export default function Home() {
           <div className="mt-7 grid grid-cols-2 gap-2.5 md:mt-12 md:grid-cols-6 md:gap-4">
             {TRADITIONS.map(({ key, src, focus, span }) => (
               <Link key={key} to="/heritage#traditions" className={`group relative h-48 overflow-hidden rounded-xl bg-brand-navy md:h-72 lg:h-80 ${span}`}>
-                <img src={src} alt="" loading="lazy" style={{ objectPosition: focus }} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <SitePhoto src={src} alt="" style={{ objectPosition: focus }} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#04142F]/90 to-transparent px-4 pb-3 pt-16 font-serif text-2xl font-semibold leading-tight md:px-6 md:pb-5 md:text-3xl">{t(`siteUi.home.heritage.${key}`)}</span>
               </Link>
             ))}
@@ -292,7 +292,7 @@ export default function Home() {
             <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
               {gallery.map((item, i) => (
                 <Link key={item.id} to={`/gallery/${item.id}`} className={`group relative overflow-hidden rounded-xl bg-brand-indigo ${GALLERY_SPANS[gallery.length]?.[i] || SMALL}`}>
-                  <Photo src={item.imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Photo src={item.imageUrl} sizes="(max-width: 639px) 50vw, (max-width: 1023px) 100vw, 640px" alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   <span className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#04142F]/90 to-transparent px-4 pb-3 pt-16 font-serif font-semibold leading-tight text-white ${i === 0 ? 'text-2xl md:px-6 md:pb-5 md:text-3xl' : 'text-xl'}`}>{plain(inLanguage(item, 'title', lang))}</span>
                 </Link>
               ))}
@@ -309,7 +309,7 @@ export default function Home() {
             {WORK.map(({ key, src, focus, to }) => (
               <Link key={key} to={to} className="group grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-4 md:block">
                 <span className="block aspect-square overflow-hidden rounded-xl bg-brand-indigo md:aspect-[4/3]">
-                  <img src={src} alt="" loading="lazy" style={{ objectPosition: focus }} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                  <SitePhoto src={src} alt="" style={{ objectPosition: focus }} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 </span>
                 <span className="block min-w-0">
                   <h3 className="text-[1.55rem] leading-tight text-brand-ink transition-colors group-hover:text-brand-blue md:mt-5 md:text-3xl">{t(`siteUi.home.do.${key}`)}</h3>
@@ -325,7 +325,7 @@ export default function Home() {
       <section className="overflow-hidden bg-[#FBF6EA] py-12 md:py-24">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:px-8">
           <div className="relative">
-            <img src="/media/heritage-stage.jpg" alt={t('siteUi.home.impactAlt')} loading="lazy" className="-mx-5 aspect-[3/2] w-[calc(100%+2.5rem)] max-w-none object-cover sm:mx-0 sm:w-full sm:rounded-xl" />
+            <SitePhoto src="/media/heritage-stage.jpg" alt={t('siteUi.home.impactAlt')} className="-mx-5 aspect-[3/2] w-[calc(100%+2.5rem)] max-w-none object-cover sm:mx-0 sm:w-full sm:rounded-xl" />
             <Cloud shape="bank" pace={21} flip className="-bottom-7 -right-14 w-44 md:-bottom-14 md:-right-16 md:w-80" />
           </div>
           <div>
@@ -363,18 +363,18 @@ export default function Home() {
           <div className="hidden md:block"><WovenFrame u={0.72} inset={0} /></div>
           <div className="relative px-[2.9rem] py-14 md:px-24 md:py-28 lg:px-32">
             <SectionHeading dark title={`${t('collab.titleNormal')}${t('collab.titleItalic')}`} intro={t('collab.desc')} className="mx-auto md:text-center" />
-            <div className="mt-7 grid md:mt-16 md:grid-cols-3 md:gap-12">
+            <div className="mt-7 grid md:mt-10 lg:mt-16 lg:grid-cols-3 lg:gap-12">
               {[
                 { key: 'institutions', to: '/contact' },
                 { key: 'businesses', to: '/membership' },
                 { key: 'individuals', to: '/membership' },
               ].map(({ key, to }) => (
-                <Link key={key} to={to} className="group block border-t border-white/20 py-4 md:border-0 md:py-0">
-                  <h3 className="flex items-center justify-between gap-3 text-[1.6rem] leading-tight text-brand-gold md:block md:text-3xl">
-                    {t(`collab.${key}.title`)} <ArrowRight size={20} aria-hidden="true" className="shrink-0 md:hidden" />
+                <Link key={key} to={to} className="group block border-t border-white/20 py-4 lg:border-0 lg:py-0">
+                  <h3 className="flex items-center justify-between gap-3 text-[1.6rem] leading-tight text-brand-gold md:text-3xl lg:block">
+                    {t(`collab.${key}.title`)} <ArrowRight size={20} aria-hidden="true" className="shrink-0 lg:hidden" />
                   </h3>
-                  <p className="mt-1 text-base leading-relaxed text-white/90 md:mt-2 md:text-[17px]">{t(`collab.${key}.text`)}</p>
-                  <span className="mt-4 hidden items-center gap-2 text-[17px] font-semibold text-white underline decoration-brand-gold decoration-2 underline-offset-[6px] group-hover:text-brand-gold md:inline-flex">{t('collab.learnMore')}</span>
+                  <p className="mt-1 text-base leading-relaxed text-white/90 md:text-[17px] lg:mt-2">{t(`collab.${key}.text`)}</p>
+                  <span className="mt-4 hidden items-center gap-2 text-[17px] font-semibold text-white underline decoration-brand-gold decoration-2 underline-offset-[6px] group-hover:text-brand-gold lg:inline-flex">{t('collab.learnMore')}</span>
                 </Link>
               ))}
             </div>

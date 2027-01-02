@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 /** Space for the fixed menu. Every page below the home page starts with it, so nothing hides behind the menu. */
-export const PAGE_TOP = 'pt-[82px] sm:pt-[132px] xl:pt-[160px]';
+export const PAGE_TOP = 'pt-[82px] sm:pt-[132px] short:pt-[88px] xl:pt-[160px]';
 
 /** The site's buttons: gold for the main step, deep blue on white and cream, an outline on photos and dark ground. */
 const BUTTON = 'inline-flex min-h-[3.25rem] items-center justify-center gap-2.5 rounded-lg px-7 py-2 text-center text-[17px] font-semibold transition-colors';
@@ -102,7 +102,7 @@ export function LinkCards({ items }: { items: { to: string; title: string; text:
           to={item.to}
           className="group grid grid-cols-[minmax(0,1fr)_auto] content-start items-center gap-x-5 py-4 sm:gap-x-3 sm:rounded-2xl sm:border sm:border-slate-200 sm:bg-white sm:p-6 sm:transition-all sm:duration-300 sm:hover:border-brand-blue/40 sm:hover:shadow-lg"
         >
-          <span className="font-serif text-2xl font-semibold leading-tight text-brand-ink group-hover:text-brand-blue transition-colors">{item.title}</span>
+          <span className="long-words min-w-0 font-serif text-2xl font-semibold leading-tight text-brand-ink group-hover:text-brand-blue transition-colors">{item.title}</span>
           <ArrowRight size={20} aria-hidden="true" className="max-sm:row-span-2 shrink-0 text-brand-blue group-hover:translate-x-1 transition-transform" />
           <span className="mt-1 text-base text-slate-700 leading-relaxed sm:col-span-2 sm:mt-2">{item.text}</span>
         </Link>

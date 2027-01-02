@@ -87,9 +87,9 @@ export default function CareerDetails() {
         ) : !job || !isOpen ? (
           <p className="py-16 text-lg text-brand-ink">{t('careers.closed')}</p>
         ) : (
-          <div className="grid lg:grid-cols-[1fr_26rem] items-start gap-9 lg:gap-16">
+          <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_26rem] items-start gap-9 lg:gap-16">
             <motion.article initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-              <h1 className="mb-3 text-[2.1rem] leading-[1.1] text-brand-ink md:text-5xl">{job.title}</h1>
+              <h1 className="max-sm:long-words mb-3 text-[2.1rem] leading-[1.1] text-brand-ink md:text-5xl">{job.title}</h1>
               <JobMeta job={job} />
               {job.deadline && (
                 <p className="mt-3 text-base text-slate-500">

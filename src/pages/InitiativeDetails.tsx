@@ -4,6 +4,7 @@ import { ArrowLeft, Check } from 'lucide-react';
 import SEO from '../components/SEO';
 import { BackLink, LinkCards, PAGE_TOP } from '../components/PageParts';
 import { PROJECT_PHOTOS } from '../data/projects';
+import { SitePhoto } from '../components/Photo';
 import { useTranslation } from 'react-i18next';
 
 export default function InitiativeDetails() {
@@ -39,15 +40,14 @@ export default function InitiativeDetails() {
         <BackLink to="/donate">{t('pagesMisc.initiative.back')}</BackLink>
 
         <div className="grid items-start gap-7 md:grid-cols-2 md:gap-12 lg:gap-20">
-          <motion.img
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
-            src={initiative.photo.src}
-            alt=""
-            style={{ objectPosition: initiative.photo.focus }}
-            className="-mx-5 aspect-[4/3] w-[calc(100%+2.5rem)] max-w-none object-cover sm:mx-0 sm:w-full sm:rounded-2xl"
-          />
+            className="-mx-5 aspect-[4/3] overflow-hidden bg-brand-indigo sm:mx-0 sm:rounded-2xl"
+          >
+            <SitePhoto src={initiative.photo.src} alt="" loading="eager" style={{ objectPosition: initiative.photo.focus }} className="h-full w-full object-cover" />
+          </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}>
             <h1 className="text-[2.4rem] leading-[1.06] text-brand-ink md:text-5xl lg:text-6xl">{initiative.title}</h1>

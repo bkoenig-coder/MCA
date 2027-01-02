@@ -220,7 +220,7 @@ export default function NewsDetails() {
               <UlziiSymbol className="w-4 h-4 text-brand-gold" />
             </div>
 
-            <h1 className="text-[2rem] leading-[1.12] text-slate-900 sm:my-4 sm:text-4xl md:text-5xl md:leading-[1.08] lg:text-6xl">
+            <h1 className="max-sm:long-words text-[2rem] leading-[1.12] text-slate-900 sm:my-4 sm:text-4xl md:text-5xl md:leading-[1.08] lg:text-6xl">
               {dTitle}
             </h1>
 

@@ -34,6 +34,14 @@ export default function DioramaCanvas({ full = false, overPicture = false }: { f
   const below = usePhone() && !full;
   const box = useRef<HTMLDivElement>(null);
 
+  // the page of its own is often opened from the site menu: let the menu roll up before the heavy drawing starts
+  const [started, setStarted] = useState(!full);
+  useEffect(() => {
+    if (started) return;
+    const timer = setTimeout(() => setStarted(true), 600);
+    return () => clearTimeout(timer);
+  }, [started]);
+
   // rest while the scene is scrolled away: saves battery and keeps the page smooth
   useEffect(() => {
     if (!box.current || typeof IntersectionObserver === 'undefined') return;
@@ -42,7 +50,7 @@ export default function DioramaCanvas({ full = false, overPicture = false }: { f
     return () => io.disconnect();
   }, []);
 
-  if (!supported) return <div className={full ? 'h-full pt-[82px] sm:pt-[132px] xl:pt-[160px]' : 'h-full'}><TourAsText /></div>;
+  if (!supported) return <div className={full ? 'h-full pt-[82px] sm:pt-[132px] short:pt-[88px] xl:pt-[160px]' : 'h-full'}><TourAsText /></div>;
 
   const loading = (
     <p className="absolute left-3 bottom-3 sm:left-5 sm:bottom-5 inline-flex items-center gap-2.5 min-h-11 px-4 sm:min-h-12 sm:px-5 rounded-full bg-slate-950/70 text-white text-sm" role="status">
@@ -66,9 +74,9 @@ export default function DioramaCanvas({ full = false, overPicture = false }: { f
 
   return (
     // the page of its own starts right below the site menu
-    <div ref={box} className={`absolute inset-x-0 bottom-0 ${overPicture ? '' : 'bg-[#2a2350]'} ${full ? 'top-[78px] sm:top-[126px] xl:top-[152px]' : 'top-0'}`}>
+    <div ref={box} className={`absolute inset-x-0 bottom-0 ${overPicture ? '' : 'bg-[#2a2350]'} ${full ? 'top-[78px] sm:top-[126px] short:top-[82px] xl:top-[152px]' : 'top-0'}`}>
       <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`}>
-        <DioramaStage mood={mood} focus={focus} onFocus={setFocus} onReady={() => setReady(true)} embedded={!full} paused={ready && !seen} />
+        {started && <DioramaStage mood={mood} focus={focus} onFocus={setFocus} onReady={() => setReady(true)} embedded={!full} paused={ready && !seen} />}
       </div>
       {ready ? (
         <>

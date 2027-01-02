@@ -1,3 +1,4 @@
+import { SitePhoto } from './Photo';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Play } from 'lucide-react';
@@ -13,12 +14,11 @@ export default function GameBanner() {
         className="group grid md:grid-cols-5 overflow-hidden rounded-2xl bg-brand-ink border border-brand-gold/30 sm:shadow-[0_30px_70px_-30px_rgba(10,17,40,0.65)] sm:hover:shadow-[0_40px_80px_-30px_rgba(212,175,55,0.45)] transition-shadow"
       >
         <div className="md:col-span-3 md:order-2 bg-black">
-          <img
+          <SitePhoto
             src="/media/steppe-rider-scene.jpg"
             alt={t('heritagePage.game.previewAlt')}
             width={1600}
             height={679}
-            loading="lazy"
             className="block w-full h-full object-cover"
           />
         </div>

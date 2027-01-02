@@ -186,7 +186,7 @@ export default function EventDetails() {
               <span className="text-brand-gold-deep">{dCat}</span>
               <span className="text-slate-600 max-lg:hidden">{longDate(event.date, t('common.locale'))}</span>
             </p>
-            <h1 className="mt-2 text-[2.1rem] leading-[1.1] text-brand-ink md:text-5xl lg:mt-4 lg:text-6xl">{plain(dTitle)}</h1>
+            <h1 className="max-sm:long-words mt-2 text-[2.1rem] leading-[1.1] text-brand-ink md:text-5xl lg:mt-4 lg:text-6xl">{plain(dTitle)}</h1>
           </header>
 
           {allImages.length > 0 && (

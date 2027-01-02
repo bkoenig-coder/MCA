@@ -22,15 +22,15 @@ export default function ScriptSection() {
           <p className="mb-4 text-base text-slate-600">{t('heritagePage.words.title')}</p>
           <div className="grid grid-cols-3 gap-2 sm:gap-5">
             {WORDS.map(({ script, key }) => (
-              <figure key={key} className="rounded-2xl border border-[#E6D9B5] bg-[#FBF6EA] px-2 pb-4 pt-5 sm:p-7 flex flex-col items-center text-center">
+              <figure key={key} className="rounded-2xl border border-[#E6D9B5] bg-[#FBF6EA] px-1 pb-4 pt-5 sm:p-7 lg:px-4 xl:px-7 flex flex-col items-center text-center">
                 <div className="h-52 sm:h-60 flex justify-center">
                   <span lang="mn-Mong" className="font-mongolian text-4xl sm:text-5xl leading-none text-brand-indigo whitespace-nowrap" style={{ writingMode: 'vertical-lr' }}>
                     {script}
                   </span>
                 </div>
                 <figcaption className="mt-5 pt-4 border-t border-[#E6D9B5] w-full">
-                  <span lang="mn" className="block font-serif text-lg sm:text-2xl text-brand-ink leading-tight">{s(`${key}Mn`)}</span>
-                  <span className="block mt-1.5 text-sm text-slate-600 leading-snug">{s(`${key}Text`)}</span>
+                  <span lang="mn" className="block font-serif text-base min-[350px]:text-lg sm:text-2xl text-brand-ink leading-tight">{s(`${key}Mn`)}</span>
+                  <span className="long-words [hyphenate-limit-chars:9_4_4] block mt-1.5 text-[13px] text-slate-600 leading-snug sm:text-sm">{s(`${key}Text`)}</span>
                 </figcaption>
               </figure>
             ))}

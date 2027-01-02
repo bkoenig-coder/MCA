@@ -15,11 +15,11 @@ export default function PostCard({ post }: { post: any }) {
     <article className="flex h-full flex-col">
       <Link to={`/news/${post.slug || post.id}`} className="group h-full max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_6.25rem] max-sm:gap-4 max-sm:py-4 sm:flex sm:flex-col">
         <span className="block overflow-hidden border border-slate-300 bg-slate-100 max-sm:order-2 max-sm:aspect-square sm:mb-4 sm:aspect-[16/10]">
-          {!post.photoPending && <Photo src={post.imageUrl} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />}
+          {!post.photoPending && <Photo src={post.imageUrl} sizes="(max-width: 639px) 100px, (max-width: 1023px) 50vw, 400px" alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />}
         </span>
         <span className="block min-w-0 sm:contents">
           <span className="block text-[15px] text-slate-600 sm:mb-2 sm:text-sm sm:font-medium">{longDate(post.createdAt, t('common.locale'))}</span>
-          <h3 className="mt-1 line-clamp-3 font-serif text-[1.25rem] leading-[1.2] text-slate-900 transition-colors group-hover:text-[#0066B3] sm:mt-0 sm:text-xl sm:leading-snug md:text-2xl">{title}</h3>
+          <h3 className="long-words mt-1 line-clamp-3 font-serif text-[1.25rem] leading-[1.2] text-slate-900 transition-colors group-hover:text-[#0066B3] sm:mt-0 sm:text-xl sm:leading-snug md:text-2xl">{title}</h3>
         </span>
         <p className="mt-3 flex-1 font-serif text-base leading-relaxed text-slate-700 line-clamp-3 max-sm:hidden">{plain(inLanguage(post, 'content', lang))}</p>
         <span className="mt-4 inline-flex items-center gap-2 max-sm:hidden font-semibold text-slate-900 group-hover:text-brand-blue transition-colors">

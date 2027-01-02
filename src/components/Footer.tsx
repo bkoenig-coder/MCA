@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MeanderBand } from './MongolianDesign';
 import { CloudRow } from './Clouds';
-import mcaLogoWide from '../assets/media/mca-logo-wide.png';
+import mcaLogoWide from '../assets/media/mca-logo-wide.webp';
 import { OPEN_SETTINGS_EVENT } from '../lib/consent';
 
 const SOCIAL = [

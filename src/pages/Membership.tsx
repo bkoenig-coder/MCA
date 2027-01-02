@@ -95,7 +95,7 @@ export default function Membership() {
                 <motion.div
                   key={key}
                   {...fade}
-                  className={`flex min-w-0 flex-col rounded-2xl bg-white p-5 [overflow-wrap:anywhere] max-[359px]:hyphens-auto md:p-8 ${main ? 'ring-4 ring-brand-gold' : ''}`}
+                  className={`flex min-w-0 flex-col rounded-2xl bg-white long-words p-5 md:p-8 ${main ? 'ring-4 ring-brand-gold' : ''}`}
                 >
                   <div className="mb-3 flex min-h-10 items-center justify-between gap-3 md:mb-4">
                     <Icon size={32} strokeWidth={1.5} aria-hidden="true" className="text-brand-gold-deep" />
@@ -104,7 +104,7 @@ export default function Membership() {
                   <h3 className="text-[1.75rem] leading-tight text-brand-ink md:text-3xl">{m(`tiers.${key}.name`)}</h3>
                   <p className="mt-2 leading-relaxed text-slate-700">{m(`tiers.${key}.desc`)}</p>
                   <p className="mt-4 flex flex-wrap items-baseline gap-x-2 md:mt-6">
-                    <span className="font-serif text-[2.6rem] font-semibold leading-none text-brand-ink md:text-5xl">{price[key].amount}</span>
+                    <span className="font-serif text-[2.6rem] font-semibold leading-none text-brand-ink md:text-5xl lg:text-4xl xl:text-5xl">{price[key].amount}</span>
                     {price[key].unit && <span className="text-slate-700">{price[key].unit}</span>}
                   </p>
                   {main && !BANK_TRANSFER_READY && (
@@ -141,7 +141,7 @@ export default function Membership() {
               <motion.li key={n} {...fade} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 border-t border-brand-ink/15 py-4 md:grid-cols-[3.5rem_minmax(0,1fr)] md:py-7">
                 <span aria-hidden="true" className="font-serif text-[2.75rem] font-semibold leading-[0.85] text-brand-gold-deep md:text-6xl md:leading-[0.8]">{n}</span>
                 <div>
-                  <h3 className="text-2xl leading-tight text-brand-ink">{m(`process.step${n}.title`)}</h3>
+                  <h3 className="long-words text-2xl leading-tight text-brand-ink">{m(`process.step${n}.title`)}</h3>
                   <p className="mt-1 max-w-sm text-base leading-relaxed text-slate-700 md:mt-2 md:text-[17px]">{m(`process.step${n}.desc`)}</p>
                 </div>
               </motion.li>

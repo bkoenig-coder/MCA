@@ -64,7 +64,7 @@ export function MorePictures({ id }: { id: string }) {
       {items.map((art) => (
         <Link key={art.id} to={`/gallery/${art.id}`} className="group max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_6.25rem] max-sm:items-center max-sm:gap-4 max-sm:py-4">
           <span className="block overflow-hidden rounded-lg max-sm:order-2 max-sm:aspect-square sm:aspect-[16/10] sm:rounded-2xl">
-            <Photo src={art.imageUrl} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <Photo src={art.imageUrl} sizes="(max-width: 639px) 100px, (max-width: 1023px) 50vw, 400px" alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
           </span>
           <span className="block min-w-0">
             <span className="block text-[15px] font-semibold text-brand-gold-deep sm:mt-4">{galleryCategory(t, i18n.language, art)}</span>
