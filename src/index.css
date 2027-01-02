@@ -1,61 +1,96 @@
 @import "tailwindcss";
 
-/*
- * The look of the site comes from things the association already has: the blue of its logo, the wool colours of the
- * opening carpet (dark blue, madder red, saffron) and one sturdy typeface for all four languages.
- */
 @theme {
-  --font-sans: "Twemoji Country Flags", "Golos Text Variable", Arial, sans-serif;
-  --font-serif: "Twemoji Country Flags", "Source Serif 4 Variable", Georgia, serif; /* news pages only */
-  --font-carpet: "Cormorant Garamond", Georgia, serif; /* opening carpet only */
+  --font-serif: "Twemoji Country Flags", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Twemoji Country Flags", "Plus Jakarta Sans Variable", "Inter Variable", sans-serif;
   --font-mongolian: "Noto Sans Mongolian", "Mongolian Baiti", "Noto Serif", sans-serif;
-
-  --color-brand-blue: #0066B3;       /* logo blue: links, buttons */
-  --color-brand-indigo: #0A2A5C;     /* carpet blue: dark areas */
-  --color-brand-navy: #0A2A5C;
-  --color-brand-ink: #17202B;        /* text */
-  --color-brand-mist: #EFF3F7;       /* the one light background besides white */
-  --color-brand-red: #A3202D;        /* madder red */
-  --color-brand-gold: #E3AE3A;       /* saffron: on dark areas only, about 7:1 there */
-  --color-brand-gold-deep: #7A5A0C;  /* saffron for small text on white */
-  --color-brand-gold-rich: #7A5A0C;
-  --color-brand-bronze: #7A5A0C;
-  --color-brand-cream: #FFFFFF;
-  --color-brand-sand: #EFF3F7;
-  --color-brand-paper: #FFFFFF;
-
-  /* Plain corners and no floating cards */
-  --radius-xs: 2px;
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 3px;
-  --radius-xl: 3px;
-  --radius-2xl: 3px;
-  --radius-3xl: 3px;
-  --radius-4xl: 3px;
-  --shadow-xs: 0 0 #0000;
-  --shadow-sm: 0 0 #0000;
-  --shadow-md: 0 1px 3px rgb(23 32 43 / 0.14);
-  --shadow-lg: 0 2px 8px rgb(23 32 43 / 0.16);
-  --shadow-xl: 0 4px 16px rgb(23 32 43 / 0.18);
-  --shadow-2xl: 0 6px 24px rgb(23 32 43 / 0.22);
+  
+  --color-brand-indigo: #0A1128;
+  --color-brand-navy: #0B132B;
+  --color-brand-gold: #D4AF37;
+  /* Gold for small text on white and cream (about 5.5:1). Plain brand gold is only about 2.1:1 there. */
+  --color-brand-gold-deep: #7F5F10;
+  /* Gold for large headings on white and cream (about 3.7:1). On dark backgrounds use plain brand gold. */
+  --color-brand-gold-rich: #A67C14;
+  --color-brand-blue: #0066B3;
+  --color-brand-bronze: #C5A059;
+  --color-brand-cream: #FAF8F5;
+  --color-brand-sand: #F4F0E8;
+  --color-brand-ink: #0F172A;
+  --color-brand-paper: #FDFBF7;
 }
 
 @layer base {
   body {
-    @apply font-sans bg-white text-brand-ink antialiased selection:bg-brand-blue selection:text-white;
+    @apply font-sans bg-white text-slate-800 antialiased selection:bg-brand-gold/30 selection:text-brand-ink;
   }
-
+  
   h1, h2, h3, h4, h5, h6 {
-    @apply font-sans font-bold;
-    letter-spacing: -0.012em;
-    line-height: 1.2;
-    text-wrap: balance;
+    @apply font-serif font-medium tracking-tight;
   }
 }
 
 .perspective-1000 {
   perspective: 1000px;
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-xl border border-amber-900/10 shadow-sm transition-all duration-300;
+}
+
+.executive-card {
+  @apply bg-white border border-slate-200/80 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_30px_rgba(0,0,0,0.08)] hover:border-amber-500/40 transition-all duration-300 rounded-xl;
+}
+
+.executive-card-dark {
+  @apply bg-slate-900/90 backdrop-blur-md border border-amber-500/20 shadow-xl hover:border-amber-500/50 transition-all duration-300 rounded-xl;
+}
+
+.gold-metallic-gradient {
+  background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #0A1128 0%, #D4AF37 50%, #0A1128 100%);
+}
+
+.gold-subtle-glow {
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+}
+
+.text-gold {
+  @apply text-brand-gold;
+}
+
+.border-gold {
+  @apply border-brand-gold/30;
+}
+
+.mongolian-pattern-border {
+  background-image: repeating-linear-gradient(45deg, #D4AF37 0, #D4AF37 2px, transparent 0, transparent 8px);
+}
+
+@keyframes ember-float {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(var(--x-move), var(--y-move));
+    opacity: 0;
+  }
+}
+
+.animate-ember {
+  animation: ember-float linear infinite;
+  animation-duration: var(--duration);
+  animation-delay: var(--delay);
 }
 
 .hide-scrollbar {
@@ -69,13 +104,14 @@
 /* Custom visual scrollbar */
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #8A97A6 transparent;
+  scrollbar-color: #D4AF37 rgba(10, 17, 40, 0.05); /* brand-gold and faint ink */
 }
 .custom-scrollbar::-webkit-scrollbar {
   height: 6px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
+  background: rgba(10, 17, 40, 0.05);
+  border-radius: 10px;
   margin: 0 1.5rem;
 }
 @media (min-width: 768px) {
@@ -84,10 +120,11 @@
   }
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #8A97A6;
+  background-color: #D4AF37;
+  border-radius: 10px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: #5F6C7B;
+  background-color: #bb8e51;
 }
 
 /* ---- UX polish ---- */
@@ -109,6 +146,15 @@ a[class*="rounded"] {
   transition-property: transform, background-color, border-color, color, box-shadow, opacity;
   transition-duration: 200ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+button:not(:disabled):active,
+a[class*="rounded"]:active {
+  transform: scale(0.98);
+}
+
+/* Cards lift slightly on hover */
+.executive-card:hover {
+  transform: translateY(-2px);
 }
 
 /* Respect users who prefer less motion */
@@ -138,45 +184,12 @@ a[class*="rounded"] {
 }
 
 /*
- * The border: white hooked meander on the logo's blue between white pin lines and red edges (the ornament of the state
- * emblem's ring, without its cross shape). The tile is 16px wide and 18px tall and carries its own colours.
+ * Section divider: a fine hooked meander in gold on navy between two hairlines (the ornament of the state emblem's
+ * ring, without its cross shape). The tile is 16px wide and 14px tall and carries its own colours, so it works on
+ * white, cream, navy and over photos.
  */
 .khee-band {
-  background-color: #0066B3;
-  background-image:
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 3px),
-    url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'16'%20height%3D'18'%20viewBox%3D'0%200%2016%2018'%3E%3Crect%20width%3D'16'%20height%3D'2'%20fill%3D'%23DA2032'%2F%3E%3Crect%20y%3D'2'%20width%3D'16'%20height%3D'1'%20fill%3D'%23FFFFFF'%2F%3E%3Crect%20y%3D'3'%20width%3D'16'%20height%3D'12'%20fill%3D'%230066B3'%2F%3E%3Cg%20transform%3D'translate(0%203)'%3E%3Cpath%20d%3D'M0%2010V2H8V8H4V5M16%202V10H8V4H12V7'%20fill%3D'none'%20stroke%3D'%23FFFFFF'%20stroke-width%3D'2'%2F%3E%3Ccircle%20cx%3D'6'%20cy%3D'5'%20r%3D'.9'%20fill%3D'%23DA2032'%2F%3E%3Ccircle%20cx%3D'10'%20cy%3D'8'%20r%3D'.9'%20fill%3D'%23DA2032'%2F%3E%3C%2Fg%3E%3Crect%20y%3D'15'%20width%3D'16'%20height%3D'1'%20fill%3D'%23FFFFFF'%2F%3E%3Crect%20y%3D'16'%20width%3D'16'%20height%3D'2'%20fill%3D'%23DA2032'%2F%3E%3C%2Fsvg%3E");
-  background-repeat: repeat, repeat, repeat-x;
-  background-size: auto, auto, 16px 18px;
-  background-position: 0 0, 0 0, left center;
-  box-shadow: 0 1px 3px rgba(10, 17, 40, 0.22);
-}
-
-/* Clouds (Clouds.tsx): they drift slowly and stand still for people who prefer less motion. */
-@keyframes cloud-drift {
-  50% { transform: translate3d(22px, -6px, 0); }
-}
-@keyframes cloud-cross {
-  to { transform: translate3d(-33.3333%, 0, 0); }
-}
-.cloud-drift {
-  animation: cloud-drift 26s ease-in-out infinite;
-}
-.cloud-drift--slow {
-  animation-duration: 34s;
-}
-.cloud-drift--late {
-  animation-delay: -9s;
-}
-.cloud-sky {
-  animation: cloud-cross 110s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .cloud-drift,
-  .cloud-sky {
-    animation: none;
-  }
+  background: #0A1128 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='14' viewBox='0 0 16 14'%3E%3Cg fill='none' stroke='%23C9A13B'%3E%3Cpath d='M0 .5H16M0 13.5H16' stroke-opacity='.75'/%3E%3Cpath d='M0 11V3H8V9H4V6M16 3V11H8V5H12V8' stroke-width='1.25'/%3E%3C/g%3E%3C/svg%3E") left center / 16px 14px repeat-x;
 }
 
 /*
@@ -199,4 +212,38 @@ a[class*="rounded"] {
 }
 .carpet-half--bottom {
   animation: carpet-open-down 1.5s cubic-bezier(0.85, 0, 0.15, 1) 1s both;
+}
+
+/* Gold sheen that sweeps across primary buttons on hover */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-shimmer:hover::after {
+  transform: translateX(120%);
+}
+
+/* Soft light that slowly passes over the flags in the top bar */
+.flag-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-130%);
+  animation: flag-sheen 7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes flag-sheen {
+  0%, 70% { transform: translateX(-130%); }
+  100% { transform: translateX(130%); }
 }

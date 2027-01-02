@@ -2,15 +2,15 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { collection, db, getDocs, getPostPhotos, getPostTexts, orderBy, query } from '../firebase';
-import { inLanguage } from '../lib/categories';
-import EventRow from './EventRow';
+import { galleryCategory, inLanguage } from '../lib/categories';
+import EventCard from './EventCard';
 import Photo from './Photo';
 import PostCard from './PostCard';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-14 border-t border-slate-300 pt-10">
-      <h2 className="mb-6 text-2xl">{title}</h2>
+    <section className="max-w-7xl mx-auto mt-16 md:mt-20 border-t border-slate-200 pt-12 md:pt-14">
+      <h2 className="mb-8 font-serif text-2xl md:text-3xl text-brand-ink">{title}</h2>
       <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">{children}</div>
     </section>
   );
@@ -41,12 +41,7 @@ const all = async (table: string, field: string) =>
 export function MoreEvents({ id }: { id: string }) {
   const { t } = useTranslation();
   const events = useFollowing(async () => following(await all('events', 'date'), id), id);
-  return events.length > 0 ? (
-    <section className="mt-16">
-      <h2 className="mb-5 text-2xl">{t('siteUi.events.more')}</h2>
-      <ul className="border-t border-slate-300">{events.map((e) => <EventRow key={e.id} event={e} />)}</ul>
-    </section>
-  ) : null;
+  return events.length > 0 ? <Section title={t('siteUi.events.more')}>{events.map((e) => <EventCard key={e.id} event={e} />)}</Section> : null;
 }
 
 export function MoreNews({ id }: { id: string }) {
@@ -67,10 +62,11 @@ export function MorePictures({ id }: { id: string }) {
     <Section title={t('siteUi.gallery.more')}>
       {items.map((art) => (
         <Link key={art.id} to={`/gallery/${art.id}`} className="group block">
-          <span className="block aspect-[3/2] overflow-hidden">
-            <Photo src={art.imageUrl} alt="" className="h-full w-full object-cover" />
+          <span className="block aspect-[16/10] overflow-hidden rounded-2xl">
+            <Photo src={art.imageUrl} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
           </span>
-          <span className="mt-3 block text-lg font-semibold text-brand-ink group-hover:text-brand-blue group-hover:underline underline-offset-4">{inLanguage(art, 'title', i18n.language)}</span>
+          <span className="mt-4 block text-sm font-semibold text-brand-gold-deep">{galleryCategory(t, i18n.language, art)}</span>
+          <span className="mt-1 block font-serif text-xl text-brand-ink group-hover:text-brand-blue transition-colors">{inLanguage(art, 'title', i18n.language)}</span>
         </Link>
       ))}
     </Section>

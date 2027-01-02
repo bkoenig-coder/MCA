@@ -1278,7 +1278,7 @@ export default function LetsPlayGame() {
       {/* HUD */}
       <div className="absolute top-4 left-4 right-4 md:top-6 md:left-6 md:right-6 flex justify-between items-start pointer-events-none gap-3">
         <div className="flex flex-col gap-2 items-start">
-          <div className="bg-brand-ink/80 backdrop-blur text-brand-gold px-5 py-2.5 rounded-full text-xl border border-brand-gold/30">
+          <div className="bg-brand-ink/80 backdrop-blur text-brand-gold px-5 py-2.5 rounded-full font-serif text-xl border border-brand-gold/30">
             {r('score')}: {hud.score}
           </div>
           {state === 'PLAYING' && (
@@ -1315,7 +1315,7 @@ export default function LetsPlayGame() {
 
       {state === 'START' && (
         <div className="absolute inset-0 bg-gradient-to-b from-brand-ink/70 via-brand-ink/45 to-brand-ink/75 flex flex-col items-center justify-center z-10 text-center pointer-events-none px-4">
-          <h2 className="text-5xl md:text-6xl text-brand-gold mb-3 italic drop-shadow-lg">{r('title')}</h2>
+          <h2 className="text-5xl md:text-6xl font-serif text-brand-gold mb-3 italic drop-shadow-lg">{r('title')}</h2>
           {challengeScore !== null && (
             <div className="bg-brand-gold/20 border border-brand-gold/50 text-brand-gold px-6 py-2.5 rounded-2xl mb-4 animate-pulse text-sm font-semibold max-w-sm shadow-[0_0_15px_rgba(212,175,55,0.2)]">
               🏆 {r('challenge', { score: challengeScore })}
@@ -1360,8 +1360,8 @@ export default function LetsPlayGame() {
       {state === 'GAMEOVER' && (
         <div className="absolute inset-0 bg-[#3a1415]/90 backdrop-blur-md flex flex-col md:flex-row items-center justify-center z-10 gap-8 pointer-events-none p-6 overflow-y-auto w-full">
           <div className="text-center w-full max-w-sm shrink-0">
-            <h2 className="text-5xl text-white mb-2">{r('gameOver')}</h2>
-            <p className="text-2xl text-brand-gold mb-2">{r('finalScore')}: {finalScore}</p>
+            <h2 className="text-5xl font-serif text-white mb-2">{r('gameOver')}</h2>
+            <p className="text-2xl text-brand-gold mb-2 font-serif">{r('finalScore')}: {finalScore}</p>
             {newBest && <p className="text-amber-300 text-sm font-semibold mb-4">★ {r('newBest')}</p>}
             {!newBest && <div className="mb-4" />}
 
@@ -1381,7 +1381,7 @@ export default function LetsPlayGame() {
                 </button>
               </form>
             ) : (
-              <div className="mb-6 text-brand-gold/80 italic">
+              <div className="mb-6 text-brand-gold/80 italic font-serif">
                 {finalScore > 0 && challengeScore !== null
                   ? finalScore >= challengeScore
                     ? `🏆 ${r('beat', { score: challengeScore })}`
@@ -1408,7 +1408,7 @@ export default function LetsPlayGame() {
           </div>
 
           <div className={`bg-brand-ink/90 border border-brand-gold/30 rounded-3xl p-6 w-full max-w-sm pointer-events-auto relative overflow-hidden ${hasSubmittedScore || finalScore === 0 ? 'block' : 'hidden md:block'}`}>
-            <h3 className="text-xl text-brand-gold mb-6 text-center flex items-center justify-center gap-2 relative z-10">
+            <h3 className="text-xl font-serif text-brand-gold mb-6 text-center flex items-center justify-center gap-2 relative z-10">
               <span className="w-8 h-px bg-brand-gold/30" />
               {r('hall')}
               <span className="w-8 h-px bg-brand-gold/30" />
@@ -1420,7 +1420,7 @@ export default function LetsPlayGame() {
                 leaderboard.map((entry, i) => (
                   <div key={i} className="flex justify-between items-center group bg-black/20 rounded-xl p-3 border border-white/5">
                     <div className="flex items-center gap-4">
-                      <span className={`${i === 0 ? 'text-2xl text-brand-gold' : i === 1 ? 'text-xl text-gray-300' : i === 2 ? 'text-lg text-amber-600' : 'text-base text-white/50'} w-6 text-center`}>{i + 1}</span>
+                      <span className={`font-serif ${i === 0 ? 'text-2xl text-brand-gold' : i === 1 ? 'text-xl text-gray-300' : i === 2 ? 'text-lg text-amber-600' : 'text-base text-white/50'} w-6 text-center`}>{i + 1}</span>
                       <span className="text-white font-medium group-hover:text-brand-gold transition-colors">{entry.name}</span>
                     </div>
                     <span className="font-mono text-brand-gold/80 bg-brand-gold/10 px-3 py-1 rounded-full text-sm">{entry.score}</span>

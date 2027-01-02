@@ -1,16 +1,27 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { Loader2 } from 'lucide-react';
+import { ArrowRight, HandHelping, IdCard, Loader2, Mail, Music } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
-import { LinkList, PAGE_TOP, TEXT_LINK } from '../components/PageParts';
+import { LinkCards, PAGE_TOP } from '../components/PageParts';
 import { isMissingTable, listOpenJobs, type Job } from '../services/careers';
 import { longDate } from '../lib/dates';
 
 export const formatDeadline = (date: string | null, locale: string) => longDate(date, locale);
 
 export function JobMeta({ job }: { job: Job }) {
-  return <p className="text-slate-700">{[job.department, job.location, job.employmentType].filter(Boolean).join(', ')}</p>;
+  const parts = [job.department, job.location, job.employmentType].filter(Boolean);
+  return (
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs uppercase tracking-[0.12em] font-semibold text-slate-500">
+      {parts.map((p, i) => (
+        <span key={i} className="flex items-center gap-3">
+          {i > 0 && <span aria-hidden="true" className="w-1 h-1 rotate-45 bg-brand-gold" />}
+          {p}
+        </span>
+      ))}
+    </p>
+  );
 }
 
 export default function Careers() {
@@ -38,47 +49,86 @@ export default function Careers() {
   const locale = t('common.locale', { defaultValue: 'en-GB' });
 
   return (
-    <div className={`${PAGE_TOP} bg-white`}>
-      <PageHeader photo="orkhon" title={t('nav.careers')} subtitle={t('siteUi.plain.careers')} />
+    <div className={`${PAGE_TOP} bg-white min-h-screen text-slate-900 font-sans`}>
+      <PageHeader photo="orkhon" tag={t('careers.tag')} title={t('careers.title')} subtitle={t('careers.intro')} />
 
-      <section className="mx-auto max-w-7xl px-6 py-12 md:py-16 lg:px-8">
-        <h2 className="text-2xl md:text-3xl">{t('careers.openRoles')}</h2>
-        {loading ? (
-          <Loader2 className="my-10 animate-spin text-brand-blue" size={32} />
-        ) : failed ? (
-          <p className="mt-5 text-lg text-slate-800">{t('careers.loadError')}</p>
-        ) : jobs.length === 0 ? (
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-800">{t('careers.noRoles')} {t('careers.noRolesHint')}</p>
-        ) : (
-          <ul className="mt-6 border-t border-slate-300">
-            {jobs.map((job) => (
-              <li key={job.id} className="border-b border-slate-300">
-                <Link to={`/careers/${job.id}`} className="group grid gap-x-12 gap-y-2 py-6 md:grid-cols-[1fr_auto]">
-                  <div>
-                    <h3 className="text-xl text-brand-blue underline decoration-1 underline-offset-4 group-hover:decoration-2">{job.title}</h3>
-                    <div className="mt-1.5"><JobMeta job={job} /></div>
-                    {job.description && <p className="mt-2 max-w-3xl leading-relaxed text-slate-700 line-clamp-2">{job.description}</p>}
-                  </div>
-                  {job.deadline && <p className="text-slate-700">{t('careers.deadline')}: <span className="font-semibold text-brand-ink">{formatDeadline(job.deadline, locale)}</span></p>}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
+      {/* Open positions */}
+      <section className="py-14 md:py-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <h2 className="text-2xl md:text-3xl font-serif text-brand-ink mb-8">{t('careers.openRoles')}</h2>
 
-        <h2 className="mt-14 mb-6 text-2xl md:text-3xl">{t('siteUi.careers.waysTitle')}</h2>
-        <LinkList
-          items={[
-            { to: '/contact', title: t('siteUi.careers.volunteer'), text: t('siteUi.careers.volunteerText') },
-            { to: '/contact', title: t('siteUi.careers.show'), text: t('siteUi.careers.showText') },
-            { to: '/membership', title: t('siteUi.careers.member'), text: t('siteUi.pages.membershipText') },
-          ]}
-        />
+          {loading ? (
+            <div className="flex justify-center py-16">
+              <Loader2 className="animate-spin text-brand-gold" size={32} />
+            </div>
+          ) : failed ? (
+            <p className="text-slate-600 py-6 border-t border-slate-200">{t('careers.loadError')}</p>
+          ) : jobs.length === 0 ? (
+            <div className="rounded-2xl border border-brand-gold/30 bg-[#FBF6EA] p-7 md:p-8">
+              <p className="text-lg text-brand-ink">{t('careers.noRoles')}</p>
+              <p className="mt-2 text-slate-600">{t('careers.noRolesHint')}</p>
+            </div>
+          ) : (
+            <ul className="border-b border-slate-200">
+              {jobs.map((job, i) => (
+                <motion.li
+                  key={job.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.05 }}
+                  className="border-t border-slate-200"
+                >
+                  <Link to={`/careers/${job.id}`} className="group grid md:grid-cols-[1fr_auto] gap-4 md:gap-10 items-center py-7 px-2 -mx-2 rounded-lg hover:bg-slate-50 transition-colors">
+                    <div>
+                      <h3 className="text-2xl font-serif text-brand-ink group-hover:text-brand-blue transition-colors">{job.title}</h3>
+                      <div className="mt-2">
+                        <JobMeta job={job} />
+                      </div>
+                      {job.description && (
+                        <p className="mt-3 text-sm md:text-base text-slate-600 leading-relaxed line-clamp-2 max-w-3xl">{job.description}</p>
+                      )}
+                    </div>
+                    <div className="flex md:flex-col items-center md:items-end justify-between gap-3 text-sm">
+                      {job.deadline && (
+                        <span className="text-slate-500">
+                          {t('careers.deadline')}: <span className="text-brand-ink font-medium">{formatDeadline(job.deadline, locale)}</span>
+                        </span>
+                      )}
+                      <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-semibold text-brand-ink group-hover:text-brand-blue transition-colors">
+                        {t('careers.viewRole')} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                      </span>
+                    </div>
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
+          )}
 
-        <h2 className="mt-14 text-2xl md:text-3xl">{t('careers.openAppTitle')}</h2>
-        <p className="mt-3 text-lg leading-relaxed text-slate-800">
-          {t('careers.openAppText')} <Link to="/contact" className={TEXT_LINK}>{t('siteUi.team.write')}</Link>
-        </p>
+          {/* Other ways to take part */}
+          <h2 className="mt-16 mb-8 text-2xl md:text-3xl font-serif text-brand-ink">{t('siteUi.careers.waysTitle')}</h2>
+          <LinkCards
+            items={[
+              { to: '/contact', icon: <HandHelping size={20} />, title: t('siteUi.careers.volunteer'), text: t('siteUi.careers.volunteerText') },
+              { to: '/contact', icon: <Music size={20} />, title: t('siteUi.careers.show'), text: t('siteUi.careers.showText') },
+              { to: '/membership', icon: <IdCard size={20} />, title: t('siteUi.careers.member'), text: t('siteUi.pages.membershipText') },
+            ]}
+          />
+
+          {/* Open application */}
+          <div className="mt-14 rounded-2xl bg-[#F4F8FD] p-7 md:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <h3 className="text-2xl font-serif text-brand-ink mb-2">{t('careers.openAppTitle')}</h3>
+              <p className="text-slate-600 leading-relaxed">{t('careers.openAppText')}</p>
+            </div>
+            <Link
+              to="/contact"
+              className="group shrink-0 inline-flex items-center gap-3 min-h-12 bg-brand-ink text-white px-6 rounded-lg font-semibold hover:bg-brand-blue transition-colors duration-300"
+            >
+              <Mail size={14} /> {t('careers.openAppCta')}
+            </Link>
+          </div>
+        </div>
       </section>
     </div>
   );

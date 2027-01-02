@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'motion/react';
 import PageHeader from '../components/PageHeader';
-import { Loader2, X, CheckCircle2 } from 'lucide-react';
+import { Calendar, CalendarPlus, MapPin, Clock, ArrowRight, Loader2, X, CheckCircle2 } from 'lucide-react';
 import { downloadEventIcs } from '../lib/calendar';
 import { useAuth } from '../contexts/AuthContext';
 import { db, collection, onSnapshot, query, orderBy, handleFirestoreError, OperationType } from '../firebase';
@@ -9,9 +9,9 @@ import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import EventRow from '../components/EventRow';
+import EventCard, { DateTile } from '../components/EventCard';
 import Photo from '../components/Photo';
-import { BUTTON, PAGE_TOP, TEXT_LINK } from '../components/PageParts';
+import { PAGE_TOP } from '../components/PageParts';
 import { eventCategory, inLanguage } from '../lib/categories';
 import { cn, plain } from '@/src/lib/utils';
 import { longDate } from '../lib/dates';
@@ -113,21 +113,21 @@ export default function Events() {
   return (
     <div className={PAGE_TOP}>
       {/* Header */}
-      <PageHeader title={t('nav.events')} subtitle={t('siteUi.plain.events')} />
+      <PageHeader photo="herders" tag={t('events.tag')} title={t('events.title')} italic={t('events.titleItalic')} subtitle={t('events.subtitle')} />
 
       {/* Events List */}
-      <section className="py-10 md:py-14">
+      <section className="py-14 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           {loading ? (
             <div className="flex justify-center py-24 md:py-40">
               <Loader2 className="animate-spin text-brand-gold" size={48} />
             </div>
           ) : (
-            <div className="space-y-14 md:space-y-20">
+            <div className="space-y-16 md:space-y-20">
               {/* Upcoming Events */}
               <div>
                 {categories.length > 1 && (
-                  <div className="flex flex-wrap gap-2 mb-10" role="group" aria-label={t('events.category')}>
+                  <div className="flex flex-wrap gap-2 mb-10" role="group" aria-label={t('events.tag')}>
                     {['all', ...categories].map((c) => (
                       <button
                         key={c}
@@ -135,10 +135,10 @@ export default function Events() {
                         onClick={() => setCategory(c)}
                         aria-pressed={category === c}
                         className={cn(
-                          'min-h-11 px-5 rounded border text-sm font-semibold transition-colors',
+                          'min-h-11 px-5 rounded-full border text-sm font-semibold transition-colors',
                           category === c
-                            ? 'bg-brand-blue border-brand-blue text-white'
-                            : 'border-slate-400 text-brand-ink hover:border-brand-blue hover:text-brand-blue'
+                            ? 'bg-brand-ink border-brand-ink text-white'
+                            : 'border-brand-ink/20 text-brand-ink/80 hover:border-brand-blue hover:text-brand-blue'
                         )}
                       >
                         {c === 'all' ? t('pagesMisc.events.allCategories') : c}
@@ -146,48 +146,81 @@ export default function Events() {
                     ))}
                   </div>
                 )}
-                <h2 className="mb-6 text-2xl md:text-3xl">{t('pagesMisc.events.upcoming')}</h2>
-                <div className="space-y-12">
+                <h2 className="mb-8 text-3xl md:text-4xl font-serif text-brand-ink">{t('pagesMisc.events.upcoming')}</h2>
+                <div className="space-y-8">
                   {upcomingEvents.length === 0 ? (
-                    <p className="max-w-3xl text-lg leading-relaxed text-slate-800">
-                      {t('siteUi.events.none')} <Link to="/contact" className={TEXT_LINK}>{t('siteUi.events.ask')}</Link>
-                    </p>
+                    <div className="rounded-2xl bg-[#FBF6EA] border border-brand-gold/30 p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                      <p className="text-lg text-brand-ink">{t('siteUi.events.none')}</p>
+                      <Link to="/contact" className="inline-flex items-center justify-center gap-2 min-h-12 px-6 rounded-lg bg-brand-indigo text-white font-semibold hover:bg-brand-blue transition-colors shrink-0">
+                        {t('siteUi.events.ask')} <ArrowRight size={16} aria-hidden="true" />
+                      </Link>
+                    </div>
                   ) : upcomingEvents.map((event) => {
                     const dTitle = plain(inLanguage(event, 'title', i18n.language));
                     const dDesc = plain(inLanguage(event, 'description', i18n.language));
                     const dLocation = inLanguage(event, 'location', i18n.language) || t('events.vienna');
                     return (
-                      <article key={event.id} className="grid gap-x-10 gap-y-5 border-t-2 border-brand-ink pt-6 md:grid-cols-12">
-                        <Link to={`/events/${event.id}`} tabIndex={-1} aria-hidden="true" className="block aspect-[3/2] overflow-hidden self-start md:col-span-5">
-                          <Photo src={event.imageUrl} alt="" className="h-full w-full object-cover" />
+                      <motion.article
+                        key={event.id}
+                        initial={{ opacity: 0, y: 10 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.4 }}
+                        className="group grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm md:grid-cols-[2fr_3fr]"
+                      >
+                        <Link to={`/events/${event.id}`} tabIndex={-1} aria-hidden="true" className="relative block aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-[340px]">
+                          <Photo src={event.imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                          <DateTile date={event.date} />
                         </Link>
-                        <div className="md:col-span-7">
-                          <p className="text-lg font-semibold text-brand-blue">
-                            {[longDate(event.date, t('common.locale'), { weekday: true }), event.time].filter(Boolean).join(', ')}
+
+                        <div className="flex flex-col p-6 md:p-10">
+                          <p className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+                            <span className="text-sm font-semibold text-brand-gold-deep">{categoryOf(event)}</span>
+                            <span className="font-serif text-xl text-brand-ink">{event.price === 0 ? t('pagesMisc.events.free') : `€${(event.price / 100).toFixed(2)}`}</span>
                           </p>
-                          <h3 className="mt-1.5 text-2xl md:text-3xl">
-                            <Link to={`/events/${event.id}`} className="hover:text-brand-blue">{dTitle}</Link>
+                          <h3 className="mt-2 text-2xl md:text-4xl font-serif leading-tight text-brand-ink">
+                            <Link to={`/events/${event.id}`} className="hover:text-brand-blue transition-colors">{dTitle}</Link>
                           </h3>
-                          <p className="mt-2 text-lg text-slate-800">
-                            {dLocation}. {event.price === 0 ? t('pagesMisc.events.free') : `€${(event.price / 100).toFixed(2)}`}
-                            {event.capacity > 0 && `. ${t('pagesMisc.events.spotsFilled', { registered: event.registeredCount || 0, capacity: event.capacity })}`}
-                          </p>
-                          <p className="mt-3 leading-relaxed text-slate-700 line-clamp-3">{dDesc}</p>
-                          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-                            <button type="button" onClick={() => handleRegister(event)} disabled={isFullEvent(event)} className={`${BUTTON} disabled:opacity-60`}>
-                              {isFullEvent(event) ? t('pagesMisc.events.soldOut') : t('events.register')}
+                          <p className="mt-4 text-slate-600 leading-relaxed line-clamp-3">{dDesc}</p>
+
+                          <ul className="mt-5 space-y-2 text-brand-ink/85">
+                            <li className="flex items-start gap-3">
+                              <Calendar size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-gold-deep" />
+                              {longDate(event.date, t('common.locale'), { weekday: true })}
+                            </li>
+                            <li className="flex items-start gap-3">
+                              <Clock size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-gold-deep" /> {event.time || t('events.tba')}
+                            </li>
+                            <li className="flex items-start gap-3">
+                              <MapPin size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand-gold-deep" /> {dLocation}
+                            </li>
+                          </ul>
+                          {event.capacity > 0 && (
+                            <p className="mt-3 text-sm text-slate-600">{t('pagesMisc.events.spotsFilled', { registered: event.registeredCount || 0, capacity: event.capacity })}</p>
+                          )}
+
+                          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                            <button
+                              type="button"
+                              onClick={() => handleRegister(event)}
+                              disabled={isFullEvent(event)}
+                              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand-ink px-7 font-semibold text-white hover:bg-brand-blue transition-colors disabled:opacity-50"
+                            >
+                              {isFullEvent(event) ? t('pagesMisc.events.soldOut') : <>{t('events.register')} <ArrowRight size={16} aria-hidden="true" /></>}
                             </button>
-                            <Link to={`/events/${event.id}`} className={`inline-flex min-h-11 items-center ${TEXT_LINK}`}>{t('events.viewDetails')}</Link>
+                            <Link to={`/events/${event.id}`} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-brand-ink/25 px-7 font-semibold text-brand-ink hover:border-brand-blue hover:text-brand-blue transition-colors">
+                              {t('events.viewDetails')}
+                            </Link>
                             <button
                               type="button"
                               onClick={() => downloadEventIcs({ id: event.id, title: dTitle, description: dDesc, location: dLocation, date: event.date, time: event.time })}
-                              className={`min-h-11 ${TEXT_LINK}`}
+                              className="inline-flex min-h-12 items-center justify-center gap-2 px-3 font-semibold text-brand-gold-deep hover:text-brand-ink transition-colors"
                             >
-                              {t('pagesMisc.events.addToCalendar')}
+                              <CalendarPlus size={17} aria-hidden="true" /> {t('pagesMisc.events.addToCalendar')}
                             </button>
                           </div>
                         </div>
-                      </article>
+                      </motion.article>
                     );
                   })}
                 </div>
@@ -196,10 +229,10 @@ export default function Events() {
               {/* Past Events */}
               {pastEvents.length > 0 && (
                 <div>
-                  <h2 className="mb-6 text-2xl md:text-3xl">{t('pagesMisc.events.past')}</h2>
-                  <ul className="border-t border-slate-300">
-                    {pastEvents.map((event) => <EventRow key={event.id} event={event} />)}
-                  </ul>
+                  <h2 className="mb-8 text-3xl md:text-4xl font-serif text-brand-ink">{t('pagesMisc.events.past')}</h2>
+                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {pastEvents.map((event) => <EventCard key={event.id} event={event} />)}
+                  </div>
                 </div>
               )}
             </div>
@@ -207,12 +240,16 @@ export default function Events() {
         </div>
       </section>
 
-      <section className="bg-brand-mist py-12 md:py-16">
-        <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-3 px-6 lg:grid-cols-12 lg:px-8">
-          <h2 className="text-2xl lg:col-span-5">{t('events.bespoke.title')} {t('events.bespoke.titleItalic')}</h2>
-          <p className="text-lg leading-relaxed text-slate-800 lg:col-span-7">
-            {t('events.bespoke.desc')} <Link to="/contact" className={TEXT_LINK}>{t('events.bespoke.cta')}</Link>
-          </p>
+      {/* Private Events CTA */}
+      <section className="bg-[#F4F8FD] py-14 md:py-20">
+        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-serif leading-tight text-brand-ink text-balance">
+            {t('events.bespoke.title')} {t('events.bespoke.titleItalic')}
+          </h2>
+          <p className="mt-4 text-lg text-slate-600 leading-relaxed">{t('events.bespoke.desc')}</p>
+          <Link to="/contact" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-ink px-8 font-semibold text-white hover:bg-brand-blue transition-colors">
+            {t('events.bespoke.cta')}
+          </Link>
         </div>
       </section>
 
@@ -225,13 +262,13 @@ export default function Events() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={closeRegistration}
-              className="absolute inset-0 bg-brand-ink/80"
+              className="absolute inset-0 bg-brand-ink/80 backdrop-blur-sm"
             />
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-white rounded-2xl p-8 md:p-12 w-full max-w-lg relative z-10"
+              className="bg-white rounded-2xl p-8 md:p-12 w-full max-w-lg relative z-10 shadow-lg"
             >
               <button 
                 onClick={closeRegistration}
@@ -251,60 +288,60 @@ export default function Events() {
                   >
                     <CheckCircle2 size={48} />
                   </motion.div>
-                  <h3 className="text-2xl text-brand-ink mb-4">{t('pagesMisc.eventReg.complete')}</h3>
+                  <h3 className="text-3xl font-serif text-brand-ink mb-4">{t('pagesMisc.eventReg.complete')}</h3>
                   <p className="text-brand-ink/60">{t('pagesMisc.eventReg.lookForward', { title: loc(selectedEvent, 'title') })}</p>
                 </div>
               ) : (
                 <>
                   <div className="mb-8">
-                    <span className="inline-block px-3 py-1 bg-brand-gold/10 text-slate-600 rounded-lg text-sm font-semibold mb-4">
+                    <span className="inline-block px-3 py-1 bg-brand-gold/10 text-brand-gold-deep rounded-lg text-xs uppercase tracking-widest font-bold mb-4">
                       {selectedEvent.price === 0 ? t('pagesMisc.eventReg.tagFree') : t('pagesMisc.eventReg.tag')}
                     </span>
-                    <h3 className="text-2xl text-brand-ink mb-2">{loc(selectedEvent, 'title')}</h3>
+                    <h3 className="text-3xl font-serif text-brand-ink mb-2">{loc(selectedEvent, 'title')}</h3>
                     <p className="text-brand-ink/60 text-sm">{t('pagesMisc.eventReg.intro')}</p>
                   </div>
 
                   <form onSubmit={submitRegistration} className="space-y-5">
                     <div>
-                      <label htmlFor="reg-name" className="text-sm font-semibold text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.fullName')}</label>
+                      <label htmlFor="reg-name" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.fullName')}</label>
                       <input 
                         required
                         type="text"
                         id="reg-name"
                         value={registrationForm.name}
                         onChange={e => setRegistrationForm({...registrationForm, name: e.target.value})}
-                        className="w-full bg-white border border-slate-300 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-all"
                       />
                     </div>
                     <div>
-                      <label htmlFor="reg-email" className="text-sm font-semibold text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.email')}</label>
+                      <label htmlFor="reg-email" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.email')}</label>
                       <input 
                         required
                         type="email"
                         id="reg-email"
                         value={registrationForm.email}
                         onChange={e => setRegistrationForm({...registrationForm, email: e.target.value})}
-                        className="w-full bg-white border border-slate-300 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-all"
                       />
                     </div>
                     <div>
-                      <label htmlFor="reg-phone" className="text-sm font-semibold text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.phone')}</label>
+                      <label htmlFor="reg-phone" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.phone')}</label>
                       <input 
                         type="tel"
                         id="reg-phone"
                         value={registrationForm.phone}
                         onChange={e => setRegistrationForm({...registrationForm, phone: e.target.value})}
-                        className="w-full bg-white border border-slate-300 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-all"
                       />
                     </div>
                     <div>
-                      <label htmlFor="reg-notes" className="text-sm font-semibold text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.notes')}</label>
+                      <label htmlFor="reg-notes" className="text-xs font-bold uppercase tracking-widest text-brand-ink/60 mb-2 block">{t('pagesMisc.eventReg.notes')}</label>
                       <textarea 
                         id="reg-notes"
                         value={registrationForm.notes}
                         onChange={e => setRegistrationForm({...registrationForm, notes: e.target.value})}
                         rows={3}
-                        className="w-full bg-white border border-slate-300 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 resize-none"
+                        className="w-full bg-white border border-slate-300 rounded-xl px-5 py-3.5 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition-all resize-none"
                       />
                     </div>
                     
@@ -313,7 +350,7 @@ export default function Events() {
                     <button 
                       type="submit"
                       disabled={isRegistering}
-                      className="w-full bg-brand-ink text-white px-8 py-4 rounded-lg text-sm font-medium hover:bg-brand-gold disabled:opacity-50 flex items-center justify-center gap-3 mt-4"
+                      className="w-full bg-brand-ink text-white px-8 py-4 rounded-lg text-xs uppercase tracking-[0.1em] font-medium hover:bg-brand-gold transition-all disabled:opacity-50 shadow-xl flex items-center justify-center gap-3 mt-4"
                     >
                       {isRegistering ? <Loader2 className="animate-spin" size={18} /> : t('pagesMisc.eventReg.submit')}
                     </button>

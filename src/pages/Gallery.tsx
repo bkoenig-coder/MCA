@@ -1,10 +1,11 @@
+import { motion, AnimatePresence } from 'motion/react';
 import PageHeader from '../components/PageHeader';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import Photo from '../components/Photo';
-import { PAGE_TOP, TEXT_LINK } from '../components/PageParts';
-import { inLanguage } from '../lib/categories';
+import { PAGE_TOP } from '../components/PageParts';
+import { galleryCategory, inLanguage } from '../lib/categories';
 import { cn } from '@/src/lib/utils';
 import { db, collection, onSnapshot, query, orderBy, handleFirestoreError, OperationType } from '../firebase';
 
@@ -47,8 +48,8 @@ export default function Gallery() {
   return (
     <div className={PAGE_TOP}>
       {/* Header */}
-      <PageHeader title={t('nav.gallery')} subtitle={t('siteUi.plain.gallery')}>
-        {categories.length > 2 && <div className="flex flex-wrap gap-3" role="group" aria-label={t('events.category')}>
+      <PageHeader photo="script" tag={t('gallery.tag')} title={t('gallery.title')} italic={t('gallery.titleItalic')} subtitle={t('gallery.subtitle')}>
+        {categories.length > 2 && <div className="flex flex-wrap gap-3" role="group" aria-label={t('gallery.tag')}>
           {categories.map((cat) => (
             <button
               key={cat.id}
@@ -56,10 +57,10 @@ export default function Gallery() {
               aria-pressed={filter === cat.id}
               onClick={() => setFilter(cat.id)}
               className={cn(
-                'min-h-11 px-5 rounded text-sm font-semibold transition-colors border',
+                'min-h-11 px-5 rounded-full text-sm font-semibold transition-colors border',
                 filter === cat.id
-                  ? 'bg-brand-blue border-brand-blue text-white'
-                  : 'border-slate-400 text-brand-ink hover:border-brand-blue hover:text-brand-blue'
+                  ? 'bg-brand-gold text-brand-ink border-brand-gold'
+                  : 'bg-brand-indigo/60 text-white border-white/45 hover:border-white hover:bg-brand-indigo'
               )}
             >
               {cat.label}
@@ -69,45 +70,62 @@ export default function Gallery() {
       </PageHeader>
 
       {/* Gallery Grid */}
-      <section className="py-10 md:py-14">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <section className="py-14 md:py-20 bg-white relative">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           {loading ? (
             <div className="flex justify-center py-20">
-              <div className="h-10 w-10 animate-spin rounded-full border-4 border-brand-blue border-t-transparent" />
+              <div className="w-12 h-12 border-4 border-brand-gold border-t-transparent rounded-full animate-spin" />
             </div>
           ) : filteredArt.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12 md:gap-y-16">
-              {filteredArt.map((art) => {
-                const lang = i18n.language;
-                const title = inLanguage(art, 'title', lang);
-                const artist = inLanguage(art, 'artist', lang).trim();
-                return (
-                  <figure key={art.id}>
-                    <Link to={`/gallery/${art.id}`} className="group block">
-                      <span className="block aspect-[3/2] overflow-hidden">
-                        <Photo src={art.imageUrl} alt={title} className="h-full w-full object-cover" />
-                      </span>
-                      <figcaption className="mt-3">
-                        <span className="text-lg font-semibold text-brand-ink group-hover:text-brand-blue group-hover:underline underline-offset-4 md:text-xl">{title}</span>
-                        <span className="mt-0.5 block text-slate-700">{[artist && `${t('gallery.by')} ${artist}`, art.year].filter(Boolean).join(', ')}</span>
-                      </figcaption>
+              <AnimatePresence mode="popLayout">
+                {filteredArt.map((art) => {
+                  const lang = i18n.language;
+                  const dTitle = inLanguage(art, 'title', lang);
+                  const dArtist = inLanguage(art, 'artist', lang);
+                  const dCat = galleryCategory(t, lang, art);
+                  return (
+                  <motion.div
+                    key={art.id}
+                    layout
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="group relative"
+                  >
+                    <Link to={`/gallery/${art.id}`}>
+                      <div className="aspect-[16/10] rounded-2xl overflow-hidden relative">
+                        <Photo src={art.imageUrl} alt={dTitle} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                      </div>
+                      <div className="pt-5 px-1">
+                        <span className="text-sm font-medium text-brand-gold-deep">{dCat}</span>
+                        <h3 className="mt-1 text-2xl md:text-3xl font-serif text-brand-ink group-hover:text-brand-blue transition-colors">{dTitle}</h3>
+                        <p className="mt-1.5 text-sm text-slate-600">{[dArtist && `${t('gallery.by')} ${dArtist}`, art.year].filter(Boolean).join(' • ')}</p>
+                      </div>
                     </Link>
-                  </figure>
+                  </motion.div>
                 );
-              })}
+                })}
+              </AnimatePresence>
             </div>
           ) : (
-            <p className="text-lg text-slate-800">{t('siteUi.gallery.empty')}</p>
+            <div className="text-center py-20 bg-white rounded-2xl border border-brand-ink/5">
+              <p className="text-brand-ink/65 italic">{t('siteUi.gallery.empty')}</p>
+            </div>
           )}
         </div>
       </section>
 
-      <section className="bg-brand-mist py-12 md:py-16">
-        <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-3 px-6 lg:grid-cols-12 lg:px-8">
-          <h2 className="text-2xl lg:col-span-5">{t('gallery.submission.title')} {t('gallery.submission.titleItalic')}</h2>
-          <p className="text-lg leading-relaxed text-slate-800 lg:col-span-7">
-            {t('gallery.submission.desc')} <Link to="/contact" className={TEXT_LINK}>{t('gallery.submission.cta')}</Link>
-          </p>
+      {/* Artist Submission CTA */}
+      <section className="bg-[#FBF6EA] py-14 md:py-20">
+        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-serif leading-tight text-brand-ink text-balance">
+            {t('gallery.submission.title')} {t('gallery.submission.titleItalic')}
+          </h2>
+          <p className="mt-4 text-lg text-slate-600 leading-relaxed">{t('gallery.submission.desc')}</p>
+          <Link to="/contact" className="mt-8 inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-ink px-8 font-semibold text-white hover:bg-brand-blue transition-colors">
+            {t('gallery.submission.cta')}
+          </Link>
         </div>
       </section>
     </div>

@@ -1,16 +1,18 @@
+import PageHeader from '../components/PageHeader';
 import { useState, useEffect } from 'react';
 import { db, collection, getPostTexts, onSnapshot, query, orderBy, handleFirestoreError, OperationType } from '../firebase';
 import { Link } from 'react-router-dom';
-import { Loader2, Search } from 'lucide-react';
+import { ArrowRight, ChevronDown, Loader2, Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { plain } from '../lib/utils';
 import { inLanguage } from '../lib/categories';
-import { BUTTON_PLAIN, PAGE_TOP } from '../components/PageParts';
+import { UlziiSymbol } from '../components/MongolianDesign';
+import { PAGE_TOP } from '../components/PageParts';
 import Photo from '../components/Photo';
 import PostCard from '../components/PostCard';
 import { longDate } from '../lib/dates';
 import NewsletterForm from '../components/NewsletterForm';
-import { CloudGroup } from '../components/Clouds';
+import { getNoiseTile } from '../lib/noise';
 
 const PAGE_SIZE = 9;
 
@@ -66,27 +68,40 @@ export default function News() {
 
   return (
     <div className={`${PAGE_TOP} bg-white min-h-screen`}>
-      <section className="mx-auto max-w-7xl px-6 py-8 md:py-10 lg:px-8">
-        <header className="mb-8 border-t-4 border-b border-brand-ink md:mb-10">
-          <div className="flex items-baseline justify-between gap-4 border-b border-brand-ink py-2 text-slate-700">
+      {/* Header */}
+      <PageHeader photo="shiveet" tag={t('news.tag')} title={t('news.title')} italic={t('news.titleItalic')} subtitle={t('news.subtitle')} />
+
+      {/* Newspaper front page: a paper sheet on the page */}
+      <section className="relative mx-auto w-[calc(100%-2rem)] max-w-7xl my-6 md:my-10 px-5 md:px-12 py-8 md:py-12 bg-[#FAF7EF] border border-slate-300 shadow-[0_10px_40px_rgba(15,23,42,0.08)]">
+        {/* Paper grain: a small repeating speckle tile (a full-size noise filter is slow on old phones) */}
+        <div aria-hidden="true" className="absolute inset-0 pointer-events-none opacity-90" style={{ backgroundImage: getNoiseTile() ?? undefined, backgroundSize: '64px 64px' }} />
+
+        {/* Masthead */}
+        <header className="relative mb-8 md:mb-10">
+          <div aria-hidden="true" className="border-t-[4px] border-slate-900" />
+          <div className="flex items-center justify-between gap-4 py-2.5 text-sm font-sans font-medium text-slate-600">
             <span>{t('events.vienna')}</span>
             <span>{longDate(new Date(), t('common.locale'), { weekday: true })}</span>
           </div>
-          <div className="items-center justify-between gap-10 py-5 sm:flex">
-            <div>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl">The MCA Gazette</h1>
-              <p className="mt-2 font-serif text-lg text-slate-700">{t('news.tagline')}</p>
-            </div>
-            <CloudGroup className="relative mt-5 h-24 w-60 shrink-0 sm:mt-0 lg:h-32 lg:w-80" />
+          <div aria-hidden="true" className="border-t border-slate-900" />
+
+          <div className="text-center py-4 md:py-5">
+            <p className="font-serif font-semibold text-3xl sm:text-4xl lg:text-5xl tracking-tight uppercase text-slate-900 leading-none">
+              The MCA Gazette
+            </p>
+            <p className="mt-2 font-serif italic text-sm text-slate-600">{t('news.tagline')}</p>
           </div>
+
+          <div aria-hidden="true" className="border-t border-slate-900" />
+          <div aria-hidden="true" className="border-t-[4px] border-slate-900 mt-1" />
         </header>
 
         {loading ? (
           <div className="flex justify-center py-32">
-            <Loader2 className="animate-spin text-brand-blue" size={44} />
+            <Loader2 className="animate-spin text-brand-gold" size={44} />
           </div>
         ) : posts.length > 0 ? (
-          <div className="relative space-y-10 md:space-y-14">
+          <div className="relative space-y-12 md:space-y-16">
             <div className="relative max-w-md">
               <Search size={18} aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
               <input
@@ -101,18 +116,22 @@ export default function News() {
 
             {/* Lead story */}
             {lead && (
-              <article className="border-b border-slate-900 pb-10 md:pb-14">
-                <Link to={`/news/${lead.slug || lead.id}`} className="group grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
-                  <span className="block aspect-[16/10] overflow-hidden bg-brand-mist lg:col-span-7">
-                    {!lead.photoPending && <Photo eager src={lead.imageUrl} alt="" className="h-full w-full object-cover" />}
+              <article className="border-b border-slate-900 pb-12 md:pb-16">
+                <Link to={`/news/${lead.slug || lead.id}`} className="group grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+                  <span className="block aspect-[16/10] overflow-hidden border border-slate-300 bg-slate-100 lg:col-span-7">
+                    {!lead.photoPending && <Photo eager src={lead.imageUrl} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
                   </span>
                   <span className="block lg:col-span-5">
-                    <h2 className="text-3xl md:text-4xl font-serif font-bold leading-[1.15] text-slate-900 group-hover:text-brand-blue transition-colors">{plain(inLanguage(lead, 'title', lang))}</h2>
+                    <span className="mb-3 block text-sm font-semibold text-brand-gold-deep">{t('news.latest')}</span>
+                    <h2 className="text-3xl md:text-4xl font-serif font-bold leading-[1.15] text-slate-900 group-hover:text-[#0066B3] transition-colors">{plain(inLanguage(lead, 'title', lang))}</h2>
                     <span className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-slate-600">
                       <span>{longDate(lead.createdAt, t('common.locale'))}</span>
                       {photoCount(lead) > 0 && <span>{t('siteUi.news.photos', { n: photoCount(lead) + 1 })}</span>}
                     </span>
                     <span className="mt-5 font-serif text-base md:text-lg leading-relaxed text-slate-700 line-clamp-5">{plain(inLanguage(lead, 'content', lang))}</span>
+                    <span className="mt-5 inline-flex items-center gap-2 font-semibold text-slate-900 group-hover:text-brand-blue transition-colors">
+                      {t('news.readMore')} <ArrowRight size={16} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />
+                    </span>
                   </span>
                 </Link>
               </article>
@@ -131,13 +150,13 @@ export default function News() {
                   {visible.map((post) => <PostCard key={post.id} post={post} />)}
                 </div>
                 {rest.length > visible.length && (
-                  <div className="mt-12">
+                  <div className="mt-12 text-center">
                     <button
                       type="button"
                       onClick={() => setShown((n) => n + PAGE_SIZE)}
-                      className={BUTTON_PLAIN}
+                      className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-slate-900 bg-white px-8 font-semibold text-slate-900 hover:bg-slate-900 hover:text-white transition-colors"
                     >
-                      {t('siteUi.news.showMore')}
+                      {t('siteUi.news.showMore')} <ChevronDown size={18} aria-hidden="true" />
                     </button>
                   </div>
                 )}
@@ -145,17 +164,23 @@ export default function News() {
             )}
           </div>
         ) : (
-          <p className="py-10 font-serif text-xl text-slate-800">{t('news.noNews')}</p>
+          <div className="relative text-center py-20 max-w-xl mx-auto">
+            <UlziiSymbol className="w-14 h-14 text-brand-gold/40 mx-auto mb-6" />
+            <p className="text-slate-700 font-serif text-xl italic">{t('news.noNews')}</p>
+          </div>
         )}
       </section>
 
-      <section className="bg-brand-mist py-12 md:py-16">
-        <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-5 px-6 lg:grid-cols-12 lg:px-8">
-          <div className="lg:col-span-5">
-            <h2 className="text-2xl">{t('siteUi.plain.newsletter')}</h2>
-            <p className="mt-2 leading-relaxed text-slate-800">{t('news.newsletter.desc')}</p>
-          </div>
-          <div className="lg:col-span-7"><NewsletterForm /></div>
+      {/* Broadsheet Newsletter Suite */}
+      <section className="py-16 md:py-24 px-6 bg-[#0A1128] text-white relative overflow-hidden">
+        <div className="max-w-4xl mx-auto relative z-10 text-center">
+          <h2 className="text-3xl md:text-5xl font-serif mb-4 tracking-tight">
+            {t('news.newsletter.title')} <span className="italic text-brand-gold font-light">{t('news.newsletter.titleItalic')}</span>
+          </h2>
+          <p className="text-sm md:text-base text-slate-300 font-sans font-normal leading-relaxed mb-8 max-w-2xl mx-auto">
+            {t('news.newsletter.desc')}
+          </p>
+          <NewsletterForm variant="dark" />
         </div>
       </section>
     </div>

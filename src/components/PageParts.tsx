@@ -1,21 +1,19 @@
 import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-/** Space for the fixed menu. Every page starts with it, so nothing hides behind the menu. */
-export const PAGE_TOP = 'pt-[82px] sm:pt-[126px]';
-
-/** The two buttons of the site. */
-export const BUTTON = 'inline-flex min-h-12 items-center justify-center gap-2 rounded bg-brand-blue px-6 py-2.5 text-center font-semibold text-white hover:bg-brand-indigo transition-colors';
-export const BUTTON_PLAIN = 'inline-flex min-h-12 items-center justify-center gap-2 rounded border border-brand-blue bg-white px-6 py-2.5 text-center font-semibold text-brand-blue hover:bg-brand-mist transition-colors';
-/** A link in running text or under a section. */
-export const TEXT_LINK = 'font-semibold text-brand-blue underline decoration-1 underline-offset-4 hover:decoration-2';
+/** Space for the fixed menu. Every page below the home page starts with it, so nothing hides behind the menu. */
+export const PAGE_TOP = 'pt-[78px] sm:pt-[126px] xl:pt-[152px]';
 
 /** "Back to ..." at the top of a detail page. */
 export function BackLink({ to, children }: { to: string; children: ReactNode }) {
   return (
-    <Link to={to} className={`mt-6 mb-6 inline-flex min-h-11 items-center md:mt-10 md:mb-8 ${TEXT_LINK}`}>
-      {children}
+    <Link
+      to={to}
+      className="group inline-flex min-h-11 items-center gap-2 mt-6 md:mt-10 mb-6 md:mb-8 text-sm font-semibold text-brand-ink/75 hover:text-brand-blue transition-colors"
+    >
+      <ArrowLeft size={16} aria-hidden="true" className="group-hover:-translate-x-1 transition-transform" /> {children}
     </Link>
   );
 }
@@ -32,7 +30,7 @@ export function LegalNav() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   return (
-    <nav aria-label={t('siteUi.pages.legalNav')} className="flex flex-wrap gap-x-6">
+    <nav aria-label={t('siteUi.pages.legalNav')} className="flex flex-wrap gap-2">
       {LEGAL_PAGES.map((page) => {
         const current = pathname === page.to;
         return (
@@ -40,7 +38,9 @@ export function LegalNav() {
             key={page.to}
             to={page.to}
             aria-current={current ? 'page' : undefined}
-            className={`inline-flex min-h-11 items-center font-semibold ${current ? 'text-brand-ink' : 'text-brand-blue underline decoration-1 underline-offset-4 hover:decoration-2'}`}
+            className={`inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-semibold transition-colors ${
+              current ? 'border-brand-gold bg-brand-gold text-brand-ink' : 'border-white/45 bg-brand-indigo/60 text-white hover:border-white hover:bg-brand-indigo'
+            }`}
           >
             {t(page.key)}
           </Link>
@@ -50,32 +50,24 @@ export function LegalNav() {
   );
 }
 
-/** A ruled list of links with one line of explanation each. */
-export function LinkList({ items }: { items: { to: string; title: string; text?: string }[] }) {
+/** A row of plain link cards, for example "Other ways to get involved". */
+export function LinkCards({ items }: { items: { to: string; title: string; text: string; icon?: ReactNode }[] }) {
   return (
-    <ul className="border-t border-slate-300">
+    <div className={`grid gap-5 ${items.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'}`}>
       {items.map((item) => (
-        <li key={item.to + item.title} className="border-b border-slate-300">
-          <Link to={item.to} className="group grid gap-x-8 gap-y-1 py-5 md:grid-cols-12">
-            <span className="text-lg font-semibold text-brand-blue underline decoration-1 underline-offset-4 group-hover:decoration-2 md:col-span-4">{item.title}</span>
-            {item.text && <span className="leading-relaxed text-slate-700 md:col-span-8">{item.text}</span>}
-          </Link>
-        </li>
+        <Link
+          key={item.to + item.title}
+          to={item.to}
+          className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 hover:border-brand-blue/40 hover:shadow-lg transition-all duration-300"
+        >
+          {item.icon && <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">{item.icon}</span>}
+          <span className="flex items-center justify-between gap-3 font-serif text-xl text-brand-ink group-hover:text-brand-blue transition-colors">
+            {item.title}
+            <ArrowRight size={16} aria-hidden="true" className="shrink-0 group-hover:translate-x-1 transition-transform" />
+          </span>
+          <span className="mt-2 text-sm md:text-base text-slate-600 leading-relaxed">{item.text}</span>
+        </Link>
       ))}
-    </ul>
-  );
-}
-
-/** Ruled list of short explanations: a term on the left, its text on the right. */
-export function TextList({ items }: { items: { title: string; text: string }[] }) {
-  return (
-    <dl className="border-t border-slate-300">
-      {items.map((item) => (
-        <div key={item.title} className="grid gap-x-8 gap-y-1 border-b border-slate-300 py-5 md:grid-cols-12">
-          <dt className="text-lg font-semibold text-brand-ink md:col-span-4">{item.title}</dt>
-          <dd className="leading-relaxed text-slate-700 md:col-span-8">{item.text}</dd>
-        </div>
-      ))}
-    </dl>
+    </div>
   );
 }

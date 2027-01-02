@@ -12,6 +12,7 @@ import CarpetIntro from './components/CarpetIntro';
 import { useAfterIntro } from './lib/intro';
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import SEO from './components/SEO';
+import { UlziiSymbol } from './components/MongolianDesign';
 import { motion, MotionConfig } from 'motion/react';
 
 // The chat helper is not needed to open the site: it loads after the opening carpet has finished
@@ -54,22 +55,31 @@ const Careers = lazy(() => import('./pages/Careers'));
 const CareerDetails = lazy(() => import('./pages/CareerDetails'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
-/** Shown for a moment while a page is still on its way. */
+// Luxury brand fallback loading screen with traditional Mongolian Ulzii motif
 const PageLoader = () => (
-  <div className="flex min-h-[70vh] items-center justify-center bg-white" role="status">
-    <div className="h-10 w-10 animate-spin rounded-full border-4 border-brand-blue border-t-transparent" />
+  <div className="flex min-h-[60vh] w-full items-center justify-center bg-brand-paper">
+    <div className="flex flex-col items-center gap-4">
+      <div className="relative flex items-center justify-center">
+        <div className="absolute -inset-4 rounded-full bg-brand-gold/15 animate-ping" />
+        <div className="absolute -inset-2 rounded-full bg-brand-gold/20 animate-pulse" />
+        <UlziiSymbol className="w-12 h-12 text-brand-gold relative z-10 animate-pulse" color="#D4AF37" />
+      </div>
+      <span className="text-xs font-sans font-semibold tracking-[0.25em] uppercase text-brand-gold-deep animate-pulse">
+        Mongolian Center Austria
+      </span>
+    </div>
   </div>
 );
 
-// A short fade when the page changes
+// Soft fade/rise whenever the route changes (no exit animation, so lazy pages never wait on it)
 function PageTransition({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
   return (
     <motion.div
       key={pathname}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.2 }}
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

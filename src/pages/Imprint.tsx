@@ -1,4 +1,6 @@
+import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
+import { MapPin, Mail, Phone, Globe, Info } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
 import { LegalNav, PAGE_TOP } from '../components/PageParts';
 import legalPages from '../locales/legalPages';
@@ -12,20 +14,25 @@ export default function Imprint() {
 
   return (
     <div className={PAGE_TOP}>
-      <PageHeader title={t('siteUi.about.govImprint')}>
+      <PageHeader photo="altai" tag={t('legalPages.eyebrow')} title={t('legalPages.imprint.title')} italic={t('legalPages.imprint.titleAccent')}>
         <LegalNav />
       </PageHeader>
-      <section className="py-12 md:py-16">
-        <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div>
-            <div className="max-w-3xl space-y-10 text-lg leading-relaxed text-slate-800">
-              <p className="text-lg text-brand-ink">
+      <section className="relative py-12 md:py-16 px-6 bg-white overflow-hidden">
+        <div className="max-w-4xl mx-auto relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="prose prose-lg prose-brand max-w-none text-brand-ink/80 font-normal leading-relaxed space-y-12">
+              <p className="text-xl text-brand-ink font-normal">
                 {t('legalPages.imprint.intro')}
               </p>
 
               <div className="grid md:grid-cols-2 gap-12">
                 <section>
-                  <h2 className="text-xl mb-3">
+                  <h2 className="text-2xl font-serif text-brand-ink mb-6 flex items-center gap-3">
+                    <Info className="text-brand-gold" size={24} />
                     {t('legalPages.imprint.operatorTitle')}
                   </h2>
                   <div className="space-y-2">
@@ -36,7 +43,8 @@ export default function Imprint() {
                 </section>
 
                 <section>
-                  <h2 className="text-xl mb-3">
+                  <h2 className="text-2xl font-serif text-brand-ink mb-6 flex items-center gap-3">
+                    <MapPin className="text-brand-gold" size={24} />
                     {t('legalPages.imprint.addressTitle')}
                   </h2>
                   <div className="space-y-2">
@@ -45,7 +53,8 @@ export default function Imprint() {
                 </section>
 
                 <section>
-                  <h2 className="text-xl mb-3">
+                  <h2 className="text-2xl font-serif text-brand-ink mb-6 flex items-center gap-3">
+                    <Mail className="text-brand-gold" size={24} />
                     {t('legalPages.imprint.contactTitle')}
                   </h2>
                   <div className="space-y-2">
@@ -56,7 +65,8 @@ export default function Imprint() {
                 </section>
 
                 <section>
-                  <h2 className="text-xl mb-3">
+                  <h2 className="text-2xl font-serif text-brand-ink mb-6 flex items-center gap-3">
+                    <Globe className="text-brand-gold" size={24} />
                     {t('legalPages.imprint.authorityTitle')}
                   </h2>
                   <div className="space-y-2">
@@ -67,21 +77,21 @@ export default function Imprint() {
               </div>
 
               <section>
-                <h2 className="text-xl md:text-2xl mb-3">{t('legalPages.imprint.liabilityContentTitle')}</h2>
+                <h2 className="text-3xl font-serif text-brand-ink mb-6">{t('legalPages.imprint.liabilityContentTitle')}</h2>
                 <p>
                   {t('legalPages.imprint.liabilityContent')}
                 </p>
               </section>
 
               <section>
-                <h2 className="text-xl md:text-2xl mb-3">{t('legalPages.imprint.liabilityLinksTitle')}</h2>
+                <h2 className="text-3xl font-serif text-brand-ink mb-6">{t('legalPages.imprint.liabilityLinksTitle')}</h2>
                 <p>
                   {t('legalPages.imprint.liabilityLinks')}
                 </p>
               </section>
 
               <section>
-                <h2 className="text-xl md:text-2xl mb-3">{t('legalPages.imprint.copyrightTitle')}</h2>
+                <h2 className="text-3xl font-serif text-brand-ink mb-6">{t('legalPages.imprint.copyrightTitle')}</h2>
                 <p>
                   {t('legalPages.imprint.copyright')}
                 </p>
@@ -93,7 +103,7 @@ export default function Imprint() {
                 <p>{t('legalPages.imprint.purpose')}</p>
               </section>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
     </div>

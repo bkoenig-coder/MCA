@@ -1,9 +1,11 @@
+import { motion } from "motion/react";
 import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import SEO from '../components/SEO';
 import { plain } from '../lib/utils';
 import { useTranslation } from "react-i18next";
-import { BackLink, BUTTON_PLAIN, PAGE_TOP, TEXT_LINK } from "../components/PageParts";
+import { Share2 } from "lucide-react";
+import { BackLink, PAGE_TOP } from "../components/PageParts";
 import { MorePictures } from "../components/Related";
 import { galleryCategory } from "../lib/categories";
 import {
@@ -13,6 +15,7 @@ import {
   handleFirestoreError,
   OperationType,
 } from "../firebase";
+import { SoyomboSymbol } from "../components/MongolianDesign";
 
 import { getFallbackGalleryItem } from "../data/fallbackContent";
 
@@ -99,44 +102,168 @@ export default function GalleryDetails() {
         ? item.galleryImages.split(/[,;\n]/).map((s: string) => s.trim().replace(/^["']|["']$/g, '')).filter((s: string) => s.length > 0 && (s.startsWith('http://') || s.startsWith('https://') || s.startsWith('/')))
         : []);
 
-  const share = () => {
-    const shareUrl = 'https://mongoliancenter.org' + window.location.pathname;
-    (navigator.share
-      ? navigator.share({ title: dTitle, text: t('pagesMisc.gallery.shareText', { title: dTitle, artist: dArtist || t('pagesMisc.gallery.anonymous') }), url: shareUrl })
-      : Promise.reject(new Error('share unsupported'))
-    ).catch(() => {
-      navigator.clipboard.writeText(shareUrl);
-      alert(t('pagesMisc.gallery.copied'));
-    });
-  };
-
   return (
-    <div className={`${PAGE_TOP} bg-white`}>
+    <div className={`${PAGE_TOP} pb-16 md:pb-20 px-6 relative bg-white`}>
       <SEO title={dTitle} description={plain(dDesc).slice(0, 160)} />
-      <div className="mx-auto max-w-7xl px-6 pb-16 md:pb-20 lg:px-8">
-        <BackLink to="/gallery">{t('gallery.back')}</BackLink>
+      {/* Background Graphic */}
 
-        <article className="grid gap-x-14 gap-y-8 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-8">
-            {[item.imageUrl, ...galleryPlates].filter(Boolean).map((src: string) => (
-              <img key={src} src={src} alt={dTitle} referrerPolicy="no-referrer" className="max-h-[46rem] w-full bg-brand-mist object-contain" />
-            ))}
-          </div>
-          <div className="lg:col-span-4">
-            <h1 className="text-3xl md:text-4xl">{dTitle}</h1>
-            <p className="mt-3 text-lg text-slate-700">{[dArtist || t('pagesMisc.gallery.anonymous'), item.year, dCat].filter(Boolean).join(', ')}</p>
-            <div className="mt-6 space-y-4 text-lg leading-relaxed text-slate-800">
-              {(dDesc || t('pagesMisc.gallery.noDesc')).split(/\r?\n\s*\r?\n/).map((text: string) => text.trim()).filter(Boolean).map((text: string, n: number) => (
-                <p key={n} className="whitespace-pre-line">{text}</p>
-              ))}
+      <div className="max-w-7xl mx-auto relative z-10">
+        <BackLink to="/gallery">{t("gallery.back")}</BackLink>
+
+        <motion.article
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-col items-center"
+        >
+          {/* Header */}
+          <header className="mb-10 md:mb-12 text-center max-w-4xl mx-auto flex flex-col items-center">
+            <div className="flex items-center justify-center gap-4 mb-6">
+              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-[#b82736] bg-[#b82736]/10 px-3 py-1 rounded-sm">
+                {dCat || t("pagesMisc.gallery.category")}
+              </span>
+              <div className="h-px w-6 bg-brand-ink/20" />
+              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-ink/65">
+                {item.year || ""}
+              </span>
             </div>
-            <Link to="/contact" className={`mt-8 ${BUTTON_PLAIN}`}>{t('pagesMisc.gallery.inquire')}</Link>
-            <p className="mt-3"><button type="button" onClick={share} className={`min-h-11 ${TEXT_LINK}`}>{t('pagesMisc.gallery.shareLabel')}</button></p>
-          </div>
-        </article>
 
-        <MorePictures id={item.id} />
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.1] mb-8 text-brand-ink px-4 tracking-tight drop-shadow-sm">
+              {dTitle}
+            </h1>
+
+            <div className="flex items-center gap-4 mt-2">
+              <div className="flex flex-col text-center">
+                <span className="text-sm font-bold text-brand-ink leading-tight">
+                  {dArtist || t("pagesMisc.gallery.anonymous")}
+                </span>
+                <span className="text-xs text-brand-ink/65 uppercase tracking-widest font-bold">
+                  {t("pagesMisc.gallery.featured")}
+                </span>
+              </div>
+            </div>
+          </header>
+
+          {/* Featured Image */}
+          <div className="-mx-6 w-[calc(100%+3rem)] md:mx-0 md:w-full relative md:rounded-[4px] overflow-hidden shadow-lg mb-12 md:mb-20 bg-brand-ink/5 border-y md:border border-brand-ink/10 flex justify-center items-center py-10 md:py-20 lg:h-[70vh]">
+            {/* Blurred background */}
+            <div className="absolute inset-0 overflow-hidden select-none pointer-events-none">
+              <img
+                src={item.imageUrl}
+                alt=""
+                className="w-full h-full object-cover filter blur-2xl opacity-30 scale-110"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            {/* Foreground image */}
+            <img
+              src={item.imageUrl}
+              alt={dTitle}
+              className="w-full h-full object-contain mix-blend-multiply drop-shadow-xl relative z-10"
+              referrerPolicy="no-referrer"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_8fr_1fr] gap-12 lg:gap-8 max-w-[1100px] mx-auto w-full px-4 md:px-0">
+            {/* Left Sidebar (Meta/Social) */}
+            <aside className="hidden lg:flex flex-col gap-4 sticky top-32 h-fit items-center text-brand-ink/65 pt-2">
+              <span
+                className="text-xs uppercase tracking-widest font-bold text-brand-ink/65 mb-2 rotate-180"
+                style={{ writingMode: "vertical-rl" }}
+              >
+                {t("pagesMisc.gallery.shareArtwork")}
+              </span>
+              <div className="w-px h-12 bg-brand-ink/10 mx-auto mb-2" />
+              <button
+                onClick={() => {
+                  const shareUrl =
+                    "https://mongoliancenter.org" + window.location.pathname;
+                  (navigator.share
+                    ? navigator.share({
+                        title: dTitle,
+                        text: t("pagesMisc.gallery.shareText", { title: dTitle, artist: dArtist || t("pagesMisc.gallery.anonymous") }),
+                        url: shareUrl,
+                      })
+                    : Promise.reject(new Error("share unsupported"))
+                  ).catch(() => {
+                    navigator.clipboard.writeText(shareUrl);
+                    alert(t("pagesMisc.gallery.copied"));
+                  });
+                }}
+                className="w-10 h-10 rounded-full border border-brand-ink/10 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors"
+                aria-label={t("pagesMisc.gallery.shareLabel")}
+              >
+                <Share2 size={16} />
+              </button>
+            </aside>
+
+            {/* Content */}
+            <div className="prose prose-lg md:prose-xl w-full max-w-2xl mx-auto text-brand-ink/90 font-normal leading-[1.8] prose-p:mb-8 prose-strong:font-medium prose-strong:text-brand-ink">
+              {/* Context Action */}
+              <div className="flex justify-center mb-16">
+                <Link
+                  to="/contact"
+                  className="flex items-center gap-3 px-8 py-4 bg-brand-ink text-white rounded-sm text-xs uppercase tracking-widest font-bold hover:bg-brand-gold transition-all shadow-xl shadow-brand-ink/20"
+                >
+                  {t("pagesMisc.gallery.inquire")}
+                </Link>
+              </div>
+
+              {/* Description styling */}
+              {dDesc ? (
+                (() => {
+                  const paragraphs = dDesc.split(/\r?\n\s*\r?\n/).map((p: string) => p.trim()).filter(Boolean);
+                  return paragraphs.map((text: string, pIdx: number) => {
+                    return (
+                      <p
+                        key={pIdx}
+                        className="mb-8 font-sans text-lg md:text-xl leading-[1.8] text-brand-ink/90 whitespace-pre-line"
+                      >
+                        {text}
+                      </p>
+                    );
+                  });
+                })()
+              ) : (
+                <p className="text-center italic text-brand-ink/65 mt-12 mb-12">
+                  {t("pagesMisc.gallery.noDesc")}
+                </p>
+              )}
+
+              {/* Artwork Extra Perspective Views / Gallery Plates */}
+              {galleryPlates.length > 0 && (
+                <div className="mt-16 pt-10 border-t border-brand-ink/10">
+                  <div className="flex items-center justify-between mb-8">
+                    <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-ink font-sans">
+                      {t("pagesMisc.gallery.moreImages", { count: galleryPlates.length })}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    {galleryPlates.map((imgUrl: string, gIdx: number) => (
+                      <div key={gIdx} className="border border-brand-ink/10 p-2 bg-white rounded-lg shadow-sm group hover:border-brand-gold transition-colors">
+                        <div className="aspect-[4/3] overflow-hidden bg-slate-900 rounded">
+                          <img loading="lazy" decoding="async" 
+                            src={imgUrl} 
+                            alt={t("pagesMisc.gallery.plateAlt", { title: dTitle, n: gIdx + 1 })} 
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                          />
+                        </div>
+                        <p className="font-serif italic text-xs text-slate-600 pt-2 text-center border-t border-slate-100 mt-2">
+                          {t("pagesMisc.gallery.detail", { n: gIdx + 1 })}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <aside className="hidden lg:block"></aside>
+          </div>
+        </motion.article>
       </div>
+
+      <MorePictures id={item.id} />
     </div>
   );
 }

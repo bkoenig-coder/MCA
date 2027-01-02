@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
-import { ExternalLink, X } from 'lucide-react';
+import { ArrowRight, ExternalLink, X } from 'lucide-react';
 import SectionHeading from './SectionHeading';
-import { BUTTON } from '../PageParts';
 import PhotoCredits, { Credit } from './PhotoCredits';
 import { PHOTOS, photoSrc } from './photos';
 import { TRADITIONS, Tradition, TraditionCategory } from './traditions';
@@ -15,7 +14,7 @@ const FIRST_SHOWN = 7;
 function Picture({ id, className = '' }: { id: string; className?: string }) {
   return (
     <div className={`overflow-hidden bg-brand-indigo ${className}`}>
-      <img src={photoSrc(id)} alt="" loading="lazy" style={{ objectPosition: PHOTOS[id].focus ?? '50% 35%' }} className="w-full h-full object-cover" />
+      <img src={photoSrc(id)} alt="" loading="lazy" style={{ objectPosition: PHOTOS[id].focus ?? '50% 35%' }} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
     </div>
   );
 }
@@ -23,10 +22,11 @@ function Picture({ id, className = '' }: { id: string; className?: string }) {
 function Meta({ tradition }: { tradition: Tradition }) {
   const { t } = useTranslation();
   return (
-    <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-600">
+    <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
       <span>{t('heritagePage.trad.year', { year: tradition.year })}</span>
       {tradition.urgent && (
-        <span className="font-semibold text-brand-red">
+        <span className="inline-flex items-center gap-1.5 font-medium text-[#A32018]">
+          <i aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#C8102E]" />
           {t('heritagePage.trad.urgent')}
         </span>
       )}
@@ -41,15 +41,21 @@ function Card({ tradition, wide, onOpen }: { tradition: Tradition; wide: boolean
       type="button"
       onClick={onOpen}
       aria-haspopup="dialog"
-      className={`group flex flex-col text-left ${wide ? 'sm:col-span-2 lg:col-span-3 lg:flex-row lg:items-center lg:gap-10' : ''}`}
+      className={`group text-left bg-white rounded-2xl border border-slate-200 overflow-hidden transition-shadow duration-300 hover:shadow-[0_24px_50px_-24px_rgba(10,17,40,0.45)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-blue flex flex-col ${
+        wide ? 'sm:col-span-2 lg:col-span-3 lg:flex-row' : ''
+      }`}
     >
-      <Picture id={tradition.id} className={wide ? 'aspect-[3/2] w-full sm:aspect-[2/1] lg:aspect-[16/9] lg:w-7/12' : 'aspect-[3/2] w-full'} />
-      <span className={`flex flex-1 flex-col pt-4 ${wide ? 'lg:pt-0' : ''}`}>
-        <span role="heading" aria-level={3} className={`leading-tight font-semibold text-brand-ink group-hover:text-brand-blue group-hover:underline underline-offset-4 ${wide ? 'text-2xl md:text-3xl' : 'text-xl'}`}>
+      <Picture id={tradition.id} className={wide ? 'aspect-[16/10] sm:aspect-[2/1] lg:aspect-auto lg:w-3/5 lg:h-[380px]' : 'aspect-[16/10] w-full'} />
+      <span className={`flex flex-col flex-1 ${wide ? 'p-6 md:p-10 lg:justify-center' : 'p-6'}`}>
+        <span className="text-sm font-medium text-brand-gold-deep mb-1.5">{t(`heritagePage.trad.cat.${tradition.category}`)}</span>
+        <span role="heading" aria-level={3} className={`font-serif font-medium text-brand-ink leading-tight group-hover:text-brand-blue transition-colors ${wide ? 'text-4xl md:text-5xl' : 'text-2xl'}`}>
           {t(`heritagePage.trad.items.${tradition.id}.name`)}
         </span>
-        <span className={`mt-2 leading-relaxed text-slate-700 ${wide ? 'text-lg' : ''}`}>{t(`heritagePage.trad.items.${tradition.id}.text`)}</span>
-        <span className="mt-2"><Meta tradition={tradition} /></span>
+        <span className={`mt-3 text-slate-600 leading-relaxed ${wide ? 'text-base md:text-lg' : 'text-[15px]'}`}>{t(`heritagePage.trad.items.${tradition.id}.text`)}</span>
+        <span className={`flex items-center justify-between gap-4 pt-5 ${wide ? '' : 'mt-auto'}`}>
+          <Meta tradition={tradition} />
+          <ArrowRight size={18} aria-hidden="true" className="shrink-0 text-brand-blue transition-transform duration-300 group-hover:translate-x-1" />
+        </span>
       </span>
     </button>
   );
@@ -94,7 +100,7 @@ function Details({ tradition, onClose }: { tradition: Tradition; onClose: () => 
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
       onClick={onClose}
-      className="fixed inset-0 z-[200] bg-brand-ink/70 flex items-end sm:items-center justify-center sm:p-6"
+      className="fixed inset-0 z-[200] bg-brand-ink/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-6"
     >
       <motion.div
         ref={panelRef}
@@ -106,28 +112,28 @@ function Details({ tradition, onClose }: { tradition: Tradition; onClose: () => 
         exit={{ y: 30 }}
         transition={{ duration: 0.2, ease: 'easeOut' }}
         onClick={(e) => e.stopPropagation()}
-        className="relative bg-white w-full max-w-2xl max-h-[92dvh] sm:rounded overflow-hidden flex flex-col"
+        className="relative bg-white w-full max-w-2xl max-h-[92dvh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col"
       >
-        <button ref={closeRef} type="button" onClick={onClose} aria-label={t('heritagePage.modal.close')} className="absolute top-4 right-4 z-10 w-11 h-11 rounded bg-white text-brand-ink flex items-center justify-center hover:bg-brand-sand transition-colors">
+        <button ref={closeRef} type="button" onClick={onClose} aria-label={t('heritagePage.modal.close')} className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-white text-brand-ink shadow-lg flex items-center justify-center hover:bg-brand-sand transition-colors">
           <X size={22} />
         </button>
         <div className="overflow-y-auto">
           <div className="relative">
             <Picture id={tradition.id} className="h-56 sm:h-80 w-full" />
-            <span className="absolute bottom-2 right-2 max-w-[calc(100%-1rem)] text-xs text-white bg-black/70 px-2.5 py-1">
+            <span className="absolute bottom-2 right-2 max-w-[calc(100%-1rem)] text-xs text-white bg-black/65 px-2.5 py-1 rounded">
               <Credit id={tradition.id} />
             </span>
           </div>
           <div className="p-6 sm:p-9">
-            <p className="text-sm font-medium text-slate-600 mb-1.5">{t(`heritagePage.trad.cat.${tradition.category}`)}</p>
-            <h3 className="text-2xl sm:text-3xl text-brand-ink">{name}</h3>
+            <p className="text-sm font-medium text-brand-gold-deep mb-1.5">{t(`heritagePage.trad.cat.${tradition.category}`)}</p>
+            <h3 className="text-3xl sm:text-4xl font-serif text-brand-ink leading-tight">{name}</h3>
             <p className="mt-4 text-lg text-slate-700 leading-relaxed">{text('text')}</p>
             <p className="mt-4 text-base text-slate-600 leading-relaxed">{text('more')}</p>
             {tradition.facts && (
               <ul className="mt-5 space-y-2.5">
                 {['f1', 'f2'].map((field) => (
                   <li key={field} className="flex gap-3 text-base text-slate-600 leading-relaxed">
-                    <i aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-blue" />
+                    <i aria-hidden="true" className="mt-2.5 w-1.5 h-1.5 rotate-45 bg-brand-gold shrink-0" />
                     {text(field)}
                   </li>
                 ))}
@@ -159,9 +165,9 @@ export default function Traditions() {
   const firstIsWide = shown.length % 3 === 1;
 
   return (
-    <section id="traditions" className="scroll-mt-32 bg-brand-mist py-14 md:py-20">
+    <section id="traditions" className="scroll-mt-36 bg-brand-paper py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <SectionHeading title={t('heritagePage.trad.title')} intro={t('heritagePage.trad.intro')} />
+        <SectionHeading eyebrow={t('heritagePage.trad.eyebrow')} title={t('heritagePage.trad.title')} intro={t('heritagePage.trad.intro')} />
 
         <div role="group" aria-label={t('heritagePage.trad.filter')} className="flex flex-wrap gap-2 mt-8 mb-8">
           {CATEGORIES.map((c) => (
@@ -170,8 +176,8 @@ export default function Traditions() {
               type="button"
               aria-pressed={category === c}
               onClick={() => setCategory(c)}
-              className={`min-h-11 px-4 rounded font-semibold border transition-colors ${
-                category === c ? 'bg-brand-blue border-brand-blue text-white' : 'bg-white border-slate-400 text-brand-ink hover:border-brand-blue hover:text-brand-blue'
+              className={`min-h-11 px-4 rounded-full text-sm font-medium border transition-colors ${
+                category === c ? 'bg-brand-indigo border-brand-indigo text-white' : 'bg-white border-slate-300 text-slate-700 hover:border-brand-indigo'
               }`}
             >
               {t(`heritagePage.trad.cat.${c}`)}
@@ -179,15 +185,15 @@ export default function Traditions() {
           ))}
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {shown.map((x, i) => (
             <Card key={x.id} tradition={x} wide={firstIsWide && i === 0} onOpen={() => setSelected(x)} />
           ))}
         </div>
 
         {shown.length < matching.length && (
-          <div className="mt-10">
-            <button type="button" onClick={() => setShowAll(true)} className={BUTTON}>
+          <div className="mt-10 text-center">
+            <button type="button" onClick={() => setShowAll(true)} className="min-h-12 px-8 rounded-lg bg-brand-indigo text-white text-base font-semibold hover:bg-brand-blue transition-colors">
               {t('heritagePage.trad.showAll', { count: matching.length })}
             </button>
           </div>

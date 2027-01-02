@@ -170,7 +170,7 @@ export default function AdminCareers() {
   if (missing) {
     return (
       <div className="bg-white border border-amber-200 rounded-2xl p-8 max-w-3xl">
-        <h3 className="text-xl font-semibold text-slate-900 mb-3">Careers needs a one-time database setup</h3>
+        <h3 className="text-xl font-serif font-semibold text-slate-900 mb-3">Careers needs a one-time database setup</h3>
         <p className="text-slate-600 leading-relaxed">
           The tables for roles and applications do not exist yet. In your Supabase project open <b>SQL Editor</b>, create a new query,
           paste the contents of <code className="px-1.5 py-0.5 bg-slate-100 rounded text-sm">supabase-careers.sql</code> (in the project root) and press <b>Run</b>.
@@ -215,7 +215,7 @@ export default function AdminCareers() {
         <>
           {form && (
             <form onSubmit={onSave} className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 space-y-5">
-              <h3 className="text-xl font-semibold text-slate-900">{form.id ? 'Edit role' : 'New role'}</h3>
+              <h3 className="text-xl font-serif font-semibold text-slate-900">{form.id ? 'Edit role' : 'New role'}</h3>
               <div className="grid md:grid-cols-2 gap-5">
                 <div className="md:col-span-2">
                   <label className={lbl}>Title *</label>
@@ -279,7 +279,7 @@ export default function AdminCareers() {
                 <div key={job.id} className="p-5 md:p-6 flex flex-wrap items-center justify-between gap-4">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-3">
-                      <h4 className="text-lg font-semibold text-slate-900">{job.title}</h4>
+                      <h4 className="text-lg font-serif font-semibold text-slate-900">{job.title}</h4>
                       <span className={`px-2.5 py-0.5 rounded-full border text-xs font-semibold capitalize ${JOB_BADGE[job.status]}`}>{job.status}</span>
                     </div>
                     <p className="mt-1 text-sm text-slate-500">
@@ -330,7 +330,7 @@ export default function AdminCareers() {
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-3">
-                        <h4 className="text-lg font-semibold text-slate-900">{a.name}</h4>
+                        <h4 className="text-lg font-serif font-semibold text-slate-900">{a.name}</h4>
                         <span className={`px-2.5 py-0.5 rounded-full border text-xs font-semibold capitalize ${APP_BADGE[a.status]}`}>{a.status}</span>
                       </div>
                       <p className="mt-1 text-sm text-slate-500">

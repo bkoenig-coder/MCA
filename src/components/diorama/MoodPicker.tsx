@@ -8,7 +8,7 @@ const ICONS = { dawn: Sunrise, day: Sun, sunset: Sunset, night: Moon };
 export function MoodPicker({ mood, onChange, className = '' }: { mood: Mood; onChange: (m: Mood) => void; className?: string }) {
   const { t } = useTranslation();
   return (
-    <div className={`flex items-center gap-1 p-1 rounded-full bg-black/65 backdrop-blur-md border border-white/20 shadow-lg ${className}`} role="radiogroup" aria-label={t('siteUi.diorama.timeOfDay')}>
+    <div className={`flex items-center gap-1 p-1 rounded-full bg-black/40 backdrop-blur-md border border-white/20 shadow-lg ${className}`} role="radiogroup" aria-label={t('siteUi.diorama.timeOfDay')}>
       {MOOD_LIST.map((m) => {
         const Icon = ICONS[m];
         const active = m === mood;
