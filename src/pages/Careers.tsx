@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, HandHelping, IdCard, Loader2, Mail, Music } from 'lucide-react';
-import CloudHeader from '../components/CloudHeader';
+import PageHeader from '../components/PageHeader';
 import { LinkCards, PAGE_TOP } from '../components/PageParts';
 import { isMissingTable, listOpenJobs, type Job } from '../services/careers';
 import { longDate } from '../lib/dates';
@@ -50,7 +50,7 @@ export default function Careers() {
 
   return (
     <div className={`${PAGE_TOP} bg-white min-h-screen text-slate-900 font-sans`}>
-      <CloudHeader tag={t('careers.tag')} title={t('careers.title')} subtitle={t('careers.intro')} />
+      <PageHeader photo="orkhon" tag={t('careers.tag')} title={t('careers.title')} subtitle={t('careers.intro')} />
 
       {/* Open positions */}
       <section className="py-14 md:py-20">

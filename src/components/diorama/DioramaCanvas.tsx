@@ -14,7 +14,7 @@ import type { StopId } from './world';
  */
 export default function DioramaCanvas({ full = false, overPicture = false }: { full?: boolean; overPicture?: boolean }) {
   const { t } = useTranslation();
-  const [mood, setMood] = useState<Mood>('sunset');
+  const [mood, setMood] = useState<Mood>('day');
   const [focus, setFocus] = useState<StopId | null>(null);
   const [ready, setReady] = useState(false);
   const [supported] = useState(can3d);

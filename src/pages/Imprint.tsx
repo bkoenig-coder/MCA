@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { MapPin, Mail, Phone, Globe, Info } from 'lucide-react';
-import CloudHeader from '../components/CloudHeader';
+import PageHeader from '../components/PageHeader';
 import { LegalNav, PAGE_TOP } from '../components/PageParts';
 import legalPages from '../locales/legalPages';
 import { registerTranslations } from '../locales/register';
@@ -14,9 +14,9 @@ export default function Imprint() {
 
   return (
     <div className={PAGE_TOP}>
-      <CloudHeader tag={t('legalPages.eyebrow')} title={t('legalPages.imprint.title')} italic={t('legalPages.imprint.titleAccent')}>
+      <PageHeader photo="altai" tag={t('legalPages.eyebrow')} title={t('legalPages.imprint.title')} italic={t('legalPages.imprint.titleAccent')}>
         <LegalNav />
-      </CloudHeader>
+      </PageHeader>
       <section className="relative py-12 md:py-16 px-6 bg-white overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10">
           <motion.div

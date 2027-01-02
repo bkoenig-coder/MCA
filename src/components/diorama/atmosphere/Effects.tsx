@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
-import { Bloom, EffectComposer, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing';
+import { Bloom, EffectComposer, HueSaturation, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing';
 import { ToneMappingMode } from 'postprocessing';
 import { MOODS, Mood } from './moods';
 
@@ -21,8 +21,9 @@ export function Effects({ mood }: { mood: Mood }) {
   return (
     <EffectComposer multisampling={0} enableNormalPass={false}>
       <Bloom ref={bloomRef} intensity={MOODS[mood].bloom} luminanceThreshold={0.82} luminanceSmoothing={0.25} mipmapBlur radius={0.7} />
-      <Vignette offset={0.3} darkness={0.42} />
+      <Vignette offset={0.3} darkness={0.36} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+      <HueSaturation hue={0} saturation={-0.1} />
       <SMAA />
     </EffectComposer>
   );

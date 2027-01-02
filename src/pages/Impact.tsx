@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import CloudHeader from '../components/CloudHeader';
+import PageHeader from '../components/PageHeader';
 import { useSearchParams, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Users, HandHeart, Handshake, Landmark, Heart, Globe, ShieldCheck, TrendingUp, ArrowRight, Loader2, CheckCircle2, AlertCircle, Sparkles, Clock } from 'lucide-react';
@@ -155,7 +155,7 @@ export default function Impact() {
       </AnimatePresence>
 
       {/* Header */}
-      <CloudHeader tag={t('impact.tag')} title={t('impact.title')} italic={t('impact.titleItalic')} subtitle={t('impact.subtitle')} />
+      <PageHeader photo="herders" tag={t('impact.tag')} title={t('impact.title')} italic={t('impact.titleItalic')} subtitle={t('impact.subtitle')} />
 
       {/* Donation */}
       <section className="py-16 md:py-24 bg-white relative overflow-hidden">

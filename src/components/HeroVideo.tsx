@@ -28,15 +28,16 @@ export default function HeroVideo() {
 
   return (
     <>
-      <img
-        src="/media/hero-poster.webp"
-        srcSet="/media/hero-poster-640.webp 640w, /media/hero-poster.webp 1280w"
-        sizes="100vw"
-        alt=""
-        // @ts-ignore: fetchPriority is valid on img
-        fetchPriority="high"
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-80 md:opacity-100"
-      />
+      <picture>
+        <source media="(min-width: 768px)" srcSet="/media/hero-steppe.webp" />
+        <img
+          src="/media/hero-steppe-phone.webp"
+          alt=""
+          // @ts-ignore: fetchPriority is valid on img
+          fetchPriority="high"
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+        />
+      </picture>
       {play && (
         <video
           autoPlay
@@ -45,10 +46,10 @@ export default function HeroVideo() {
           playsInline
           preload="metadata"
           onCanPlay={() => setReady(true)}
-          className={`absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-1000 ${ready ? 'opacity-80 md:opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-1000 ${ready ? 'opacity-100' : 'opacity-0'}`}
         >
-          <source src="/media/hero-640.mp4" media="(max-width: 767px)" type="video/mp4" />
-          <source src="/media/hero-1280.mp4" type="video/mp4" />
+          <source src="/media/hero-steppe-720.mp4" media="(max-width: 767px)" type="video/mp4" />
+          <source src="/media/hero-steppe-1280.mp4" type="video/mp4" />
         </video>
       )}
     </>

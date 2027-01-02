@@ -36,4 +36,4 @@ export const PHOTOS: Record<string, PhotoCredit> = {
 };
 
 export const photoSrc = (id: string) => `/media/heritage/traditions/${id}.jpg`;
-export const photoPage = (id: string) => `https://commons.wikimedia.org/wiki/File:${PHOTOS[id].file}`;
+export const photoPage = (photo: PhotoCredit) => `https://commons.wikimedia.org/wiki/File:${photo.file}`;

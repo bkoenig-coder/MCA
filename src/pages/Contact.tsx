@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import CloudHeader from '../components/CloudHeader';
+import PageHeader from '../components/PageHeader';
 import { useState, FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Send, Loader2, CheckCircle2, AlertCircle, ArrowUpRight } from 'lucide-react';
@@ -70,7 +70,7 @@ export default function Contact() {
   return (
     <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white text-slate-900 font-sans">
       {/* Header */}
-      <CloudHeader tag={t('contactPage.tag')} title={t('contactPage.title')} italic={t('contactPage.titleItalic')} subtitle={t('contactPage.intro')} />
+      <PageHeader photo="khoton" tag={t('contactPage.tag')} title={t('contactPage.title')} italic={t('contactPage.titleItalic')} subtitle={t('contactPage.intro')} />
 
       <section className="py-14 md:py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">

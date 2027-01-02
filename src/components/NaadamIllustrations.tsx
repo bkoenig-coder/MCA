@@ -3,7 +3,7 @@ import React from 'react';
 /**
  * Flat illustrations of the Three Manly Games of Naadam (Eriin gurvan naadam):
  * wrestling (bokh), archery (sur kharvaa) and horse racing (morin uraldaan).
- * Each is drawn in a 160x160 round medallion with a gold rim, in the same style as the waving boy.
+ * Each is drawn in a 160x160 round medallion with a gold rim.
  */
 
 const skin = '#E8B58C';

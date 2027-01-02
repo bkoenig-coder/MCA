@@ -2,7 +2,7 @@ import { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Loader } from 'lucide-react';
-import CloudHeader from '../components/CloudHeader';
+import PageHeader from '../components/PageHeader';
 import HallOfHeroes from '../components/game/HallOfHeroes';
 
 const LetsPlayGame = lazy(() => import('../components/game/LetsPlayGame'));
@@ -12,7 +12,7 @@ export default function Game() {
   const { t } = useTranslation();
   return (
     <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white min-h-screen">
-      <CloudHeader tag={t('heritagePage.game.badge')} title={t('heritagePage.game.title')} italic={t('heritagePage.game.titleNative')} subtitle={t('heritagePage.game.blurb')} />
+      <PageHeader photo="orkhon" tag={t('heritagePage.game.badge')} title={t('heritagePage.game.title')} italic={t('heritagePage.game.titleNative')} subtitle={t('heritagePage.game.blurb')} />
 
       <section className="px-4 sm:px-6 lg:px-8 py-10 md:py-14 max-w-6xl mx-auto">
         <Suspense

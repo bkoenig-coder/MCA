@@ -39,7 +39,7 @@ export function LegalNav() {
             to={page.to}
             aria-current={current ? 'page' : undefined}
             className={`inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-semibold transition-colors ${
-              current ? 'border-brand-ink bg-brand-ink text-white' : 'border-brand-ink/20 bg-white/70 text-brand-ink/80 hover:border-brand-blue hover:text-brand-blue'
+              current ? 'border-brand-gold bg-brand-gold text-brand-ink' : 'border-white/45 bg-brand-indigo/60 text-white hover:border-white hover:bg-brand-indigo'
             }`}
           >
             {t(page.key)}

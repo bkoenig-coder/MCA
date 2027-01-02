@@ -10,8 +10,6 @@ const rows: Row[] = [
   ['jump.places', 'World Heritage', 'Welterbe', 'Дэлхийн өв', 'Dünya Mirası'],
   ['jump.settlement', 'Steppe in 3D', 'Steppe in 3D', 'Тал нутаг 3D', '3D bozkır'],
 
-  ['photo.label', 'Photo', 'Foto', 'Гэрэл зураг', 'Fotoğraf'],
-  ['photo.publicDomain', 'public domain', 'gemeinfrei', 'нийтийн өмч', 'kamu malı'],
   ['photo.credits', 'Photo credits', 'Bildnachweise', 'Гэрэл зургийн эх сурвалж', 'Fotoğraf kaynakları'],
   ['photo.source', 'All photos are from Wikimedia Commons. We have cropped them.', 'Alle Fotos stammen von Wikimedia Commons. Wir haben sie zugeschnitten.', 'Бүх зургийг Викимедиа сангаас авч, хэмжээг нь тааруулан тайрсан.', 'Tüm fotoğraflar Wikimedia Commons’tan alınmış ve kırpılmıştır.'],
 

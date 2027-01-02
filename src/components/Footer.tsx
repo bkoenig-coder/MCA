@@ -2,7 +2,7 @@ import { Globe, Mail, MapPin, Phone, Instagram, Facebook, Linkedin, ArrowRight }
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, Variants } from 'motion/react';
-import { UlziiSymbol, MeanderBand, CloudDrift, CloudSky } from './MongolianDesign';
+import { UlziiSymbol, MeanderBand } from './MongolianDesign';
 import mcaLogoWide from '../assets/media/mca-logo-wide.png';
 import { OPEN_SETTINGS_EVENT } from '../lib/consent';
 
@@ -38,28 +38,8 @@ export default function Footer() {
   return (
     <footer className="bg-brand-paper border-t border-brand-ink/5 pt-12 md:pt-16 pb-6 px-6 relative overflow-hidden">
       <MeanderBand className="absolute top-0 left-0 right-0 bg-brand-gold/40" />
-      <CloudDrift variant="b" className="bottom-44 left-[2%] w-32 md:w-56 opacity-[0.22]" duration={30} />
-      <CloudDrift variant="c" tone="gold" className="bottom-24 right-[5%] w-28 md:w-48 opacity-[0.2]" delay={5} duration={26} />
-
-      
-      <CloudSky className="-mx-6 mb-6 h-28 opacity-90" />
 
       <div className="max-w-7xl mx-auto relative z-10 flex flex-col">
-        {/* Giant Monogram / Title - Moved to top */}
-        <motion.div 
-          initial={{ opacity: 0, y: 40, scale: 0.95 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full flex flex-col items-center mb-8 md:mb-12"
-        >
-          <div className="w-full overflow-hidden flex justify-center text-center select-none pointer-events-none">
-             <div aria-hidden="true" className={`${t('siteUi.footer.monogram1').length > 9 ? 'text-[10.5vw]' : 'text-[14vw]'} sm:text-[8.5vw] md:text-[7.5vw] lg:text-[7vw] xl:text-[90px] leading-none font-sans font-black tracking-tighter text-brand-ink/5 uppercase`}>
-                {t('siteUi.footer.monogram1')}<br className="md:hidden" /> <span className="hidden md:inline"> </span>{t('siteUi.footer.monogram2')}
-             </div>
-          </div>
-        </motion.div>
-
         <motion.div 
           variants={containerVariants}
           initial="hidden"

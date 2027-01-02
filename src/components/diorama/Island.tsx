@@ -2,6 +2,10 @@ import { ReactNode, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { fbm, mulberry32, smoothstep } from './noise';
 import { useTick } from './models/sculpt';
+import { groundDetail } from './atmosphere/groundDetail';
+
+const turf = groundDetail(0.9, 0.5);
+const stone = groundDetail(1.6, 0.6);
 
 const windUniform = { value: 0 };
 
@@ -57,11 +61,11 @@ export function Island({
     const pos: number[] = [];
     const col: number[] = [];
     const idx: number[] = [];
-    const grassA = new THREE.Color('#6f9a3e');
-    const grassB = new THREE.Color('#98b653');
-    const dry = new THREE.Color('#c2b163');
+    const grassA = new THREE.Color('#66753f');
+    const grassB = new THREE.Color('#87915a');
+    const dry = new THREE.Color('#b0a06e');
     const earth = new THREE.Color('#6b5237');
-    const trodden = new THREE.Color('#b08d5b');
+    const trodden = new THREE.Color('#a68d69');
     const tmp = new THREE.Color();
     pos.push(0, 0.02, 0);
     col.push(grassA.r, grassA.g, grassA.b);
@@ -107,9 +111,9 @@ export function Island({
     const pos: number[] = [];
     const col: number[] = [];
     const idx: number[] = [];
-    const rockHi = new THREE.Color('#8a7358');
-    const rockLo = new THREE.Color('#3f342b');
-    const rockTip = new THREE.Color('#2a2420');
+    const rockHi = new THREE.Color('#96866f');
+    const rockLo = new THREE.Color('#6a5d4e');
+    const rockTip = new THREE.Color('#4d443a');
     const tmp = new THREE.Color();
     for (let k = 0; k <= rings; k++) {
       const t = k / rings;
@@ -149,7 +153,7 @@ export function Island({
   const rockRef = useRef<THREE.InstancedMesh>(null);
   const coarse = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
   const grassCount = Math.round(grass * (coarse ? 0.45 : 1) * (radius / 10));
-  const flowerCount = Math.round(grassCount * 0.07);
+  const flowerCount = Math.round(grassCount * 0.035);
   const rockCount = Math.round(radius * 1.6);
 
   useLayoutEffect(() => {
@@ -183,7 +187,7 @@ export function Island({
         s.set(0.8 + rnd() * 0.8, h / 0.3, 0.8 + rnd() * 0.8);
         m.compose(p, q, s);
         grassRef.current.setMatrixAt(i, m);
-        c.set('#7fa544').lerp(new THREE.Color('#c4cd6a'), rnd()).multiplyScalar(0.8 + rnd() * 0.35);
+        c.set('#727f47').lerp(new THREE.Color('#b3ab74'), rnd()).multiplyScalar(0.8 + rnd() * 0.35);
         grassRef.current.setColorAt(i, c);
       }
       grassRef.current.instanceMatrix.needsUpdate = true;
@@ -191,14 +195,14 @@ export function Island({
     }
 
     if (flowerRef.current) {
-      const palette = ['#f4e04d', '#ffffff', '#b58cff', '#ff9ab8', '#ffb347'];
+      const palette = ['#e6d58a', '#f4f1e8', '#a79bc4', '#f4f1e8'];
       for (let i = 0; i < flowerCount; i++) {
         const r = Math.sqrt(rnd()) * radius * 0.9;
         const a = rnd() * Math.PI * 2;
         p.copy(place(r, a));
         p.y = heightAt(p.x, p.z) + 0.2;
         q.identity();
-        const sc = ground && ground(p.x, p.z) > 0.2 ? 0.001 : 0.05 + rnd() * 0.05;
+        const sc = ground && ground(p.x, p.z) > 0.2 ? 0.001 : 0.035 + rnd() * 0.035;
         s.set(sc, sc, sc);
         m.compose(p, q, s);
         flowerRef.current.setMatrixAt(i, m);
@@ -236,10 +240,10 @@ export function Island({
   return (
     <group>
       <mesh geometry={topGeo} receiveShadow castShadow>
-        <meshStandardMaterial vertexColors roughness={0.95} metalness={0} />
+        <meshStandardMaterial vertexColors roughness={0.95} metalness={0} {...turf} />
       </mesh>
       <mesh geometry={cliffGeo} receiveShadow castShadow>
-        <meshStandardMaterial vertexColors roughness={1} metalness={0} flatShading />
+        <meshStandardMaterial vertexColors roughness={1} metalness={0} flatShading {...stone} />
       </mesh>
 
       <instancedMesh ref={grassRef} args={[undefined, grassMat, grassCount]} frustumCulled={false} receiveShadow>
