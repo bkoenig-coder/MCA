@@ -1,4 +1,4 @@
-import CloudHeader from '../components/CloudHeader';
+import PageHeader from '../components/PageHeader';
 import { motion } from 'motion/react';
 import { ArrowRight, Newspaper, Users, Megaphone, Handshake, Check, ChevronDown, Building2, GraduationCap, Briefcase } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -50,16 +50,16 @@ export default function Membership() {
 
   return (
     <div className={`min-h-screen bg-white ${PAGE_TOP}`}>
-      <CloudHeader align="center" tag={m('hero.tag')} title={m('hero.titleNormal')} italic={m('hero.titleItalic')} subtitle={m('hero.subtitle')}>
+      <PageHeader photo="orkhon" align="center" tag={m('hero.tag')} title={m('hero.titleNormal')} italic={m('hero.titleItalic')} subtitle={m('hero.subtitle')}>
         <button
           type="button"
           onClick={toTiers}
-          className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-brand-ink px-8 font-semibold text-white hover:bg-brand-blue transition-colors"
+          className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-brand-gold px-8 font-semibold text-brand-ink hover:bg-white transition-colors"
         >
           {m('benefits.btnPlans')}
           <ArrowRight size={16} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />
         </button>
-      </CloudHeader>
+      </PageHeader>
 
       {/* Benefits */}
       <section className="py-14 md:py-20">

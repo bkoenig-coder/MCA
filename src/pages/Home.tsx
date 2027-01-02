@@ -2,10 +2,10 @@ import { motion, AnimatePresence } from 'motion/react';
 import HeroVideo from '../components/HeroVideo';
 import React, { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { cn, plain } from '../lib/utils';
-import { ArrowRight, Heart, Users, Handshake, ChevronLeft, ChevronRight, Award, Landmark, Briefcase } from 'lucide-react';
+import { ArrowRight, Heart, Users, Handshake, ChevronLeft, ChevronRight, Award, Landmark, Briefcase, Maximize2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { UlziiSymbol, MongolianLine, SoyomboSymbol, ArcherSymbol, MongolianFormalFrame, MongolianKhasDivider, MeanderBand, EyebrowMark, CloudDrift, CloudSky } from '../components/MongolianDesign';
+import { UlziiSymbol, MongolianLine, SoyomboSymbol, ArcherSymbol, MongolianFormalFrame, MongolianKhasDivider, MeanderBand, EyebrowMark } from '../components/MongolianDesign';
 import { db, collection, onSnapshot, query, orderBy, limit, where, handleFirestoreError, OperationType } from '../firebase';
 import deutschotekLogo from '../assets/media/deutschoteklogo.jpg';
 import euActiveLogo from '../assets/media/euactivelogo.png';
@@ -13,12 +13,15 @@ import amoxLogo from '../assets/media/amoxlogo.png';
 import delgerLogo from '../assets/media/delgerlogo.png';
 import mcaLogoWideLight from '../assets/media/mca-logo-wide-light.png';
 
-import BridgeMap, { BRIDGE_DISTANCE_KM } from '../components/BridgeMap';
+import LazyMount from '../components/LazyMount';
+import KeepGoing from '../components/KeepGoing';
 
 import HeroScroll, { useHeroScrollSize } from '../components/HeroScroll';
-import GameBanner from '../components/GameBanner';
 import SectionHeading from '../components/heritage/SectionHeading';
 import EventCard from '../components/EventCard';
+
+// The 3D code is large, so it is not part of the first download
+const DioramaCanvas = lazy(() => import('../components/diorama/DioramaCanvas'));
 
 export default function Home() {
   const { t, i18n } = useTranslation();
@@ -160,9 +163,9 @@ export default function Home() {
       <section className="relative min-h-[85vh] md:h-[calc(100vh-7rem)] md:min-h-[600px] flex items-center overflow-hidden bg-[#050B14] group">
         <div className="absolute inset-0 z-0">
           {/* Subtle gradient overlay to ensure text readability */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#050B14]/95 via-[#050B14]/50 to-transparent z-10 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#050B14]/80 via-[#050B14]/70 to-[#050B14]/80 md:bg-gradient-to-r md:from-[#050B14]/90 md:via-[#050B14]/75 md:via-55% md:to-[#050B14]/20 z-10 pointer-events-none" />
           
-          {/* Background video: poster first, then a light 30-second loop */}
+          {/* Background video: poster first, then a light 16-second loop */}
           <HeroVideo />
         </div>
 
@@ -238,39 +241,29 @@ export default function Home() {
             )}
           </div>
         </div>
-        <MeanderBand className="absolute bottom-0 left-0 right-0 z-20" />
       </section>
 
-      {/* Bridge: Ulaanbaatar to Vienna */}
-      <section className="pt-6 pb-16 md:pb-24 bg-white relative overflow-hidden">
-        <CloudSky className="h-28 mb-8 md:mb-12 opacity-90" />
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-5"
-            >
-              <div className="flex items-center gap-4 mb-3">
-                <EyebrowMark />
-                <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('siteUi.home.bridge.tag')}</span>
-              </div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif leading-tight text-brand-ink mb-5">
-                {t('siteUi.home.bridge.titleNormal')}<span className="italic text-brand-gold-rich">{t('siteUi.home.bridge.titleItalic')}</span>
-              </h2>
-              <p className="text-base md:text-lg text-brand-ink/80 leading-relaxed mb-8">
-                {t('siteUi.home.bridge.desc')}
-              </p>
-              <div className="flex items-baseline gap-3 border-t border-slate-200 pt-6">
-                <span className="text-4xl font-serif text-brand-blue whitespace-nowrap">{'≈ ' + BRIDGE_DISTANCE_KM.toLocaleString('en')}</span>
-                <span className="text-sm text-slate-600">{t('siteUi.home.bridge.km')}</span>
-              </div>
-            </motion.div>
-            <div className="lg:col-span-7">
-              <BridgeMap viennaLabel={t('footer.vienna')} ulaanbaatarLabel={t('footer.ulaanbaatar')} />
-            </div>
+      {/* The 3D tour: a still picture first, the heavy 3D part loads once the visitor scrolls to it */}
+      <section id="tour" className="py-12 md:py-24 bg-white relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-5 mb-7 md:mb-10">
+          <SectionHeading eyebrow={t('siteUi.home.tour3d.tag')} title={t('siteUi.home.tour3d.title')} intro={t('siteUi.home.tour3d.desc')} />
+          <Link to="/diorama" className="inline-flex items-center gap-2 min-h-11 shrink-0 self-start md:self-auto font-semibold text-brand-blue hover:text-brand-indigo transition-colors">
+            <Maximize2 size={17} aria-hidden="true" /> {t('siteUi.home.tour3d.full')}
+          </Link>
+        </div>
+        <div className="max-w-[88rem] mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
+          <div className="relative h-[560px] lg:h-[640px] overflow-hidden rounded-2xl md:rounded-3xl bg-[#b4b99a] shadow-xl">
+            <picture>
+              <source media="(min-width: 640px)" srcSet="/media/tour-poster-wide.webp" />
+              <img src="/media/tour-poster-phone.webp" alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+            </picture>
+            <LazyMount className="absolute inset-0" rootMargin="0px">
+              <KeepGoing>
+                <Suspense fallback={null}>
+                  <DioramaCanvas overPicture />
+                </Suspense>
+              </KeepGoing>
+            </LazyMount>
           </div>
         </div>
       </section>
@@ -278,7 +271,6 @@ export default function Home() {
       {news.length > 0 && (<>
       {/* Featured News Carousel */}
       <section className="py-12 md:py-24 bg-[#FBF6EA] relative overflow-hidden">
-        <CloudDrift variant="b" className="top-8 right-[4%] w-36 md:w-60 opacity-[0.2]" delay={2} duration={30} />
         <div className="max-w-7xl mx-auto px-6 lg:px-8 mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 relative z-10">
           <div>
             <div className="flex items-center gap-4 mb-3">
@@ -557,7 +549,6 @@ export default function Home() {
 
       {/* Pillars Section - Redesigned for Prestige & Impact */}
       <section className="py-12 md:py-24 bg-white relative overflow-hidden">
-        <CloudDrift variant="a" className="bottom-10 left-[3%] w-36 md:w-64 opacity-[0.2]" duration={26} />
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
@@ -713,8 +704,6 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
-      {/* Steppe Runner game banner, above the partners */}
-      <GameBanner />
       {/* Partners Marquee Section - Corporate Refactor */}
       <section className="py-10 md:py-12 bg-white relative overflow-hidden border-y border-gray-200">
         <div className="text-center mb-6 relative z-20">
@@ -778,8 +767,7 @@ export default function Home() {
 
 {/* Partnership invitation */}
       <section className="relative overflow-hidden bg-[#0A1128] text-white py-14 md:py-28">
-        {/* Gold frame and meander borders */}
-        <MeanderBand className="absolute top-0 inset-x-0" />
+        {/* Gold frame */}
         <div aria-hidden="true" className="absolute inset-x-4 md:inset-x-10 top-8 bottom-8 border border-brand-gold/25 pointer-events-none" />
 
         <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">

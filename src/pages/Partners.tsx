@@ -2,7 +2,7 @@ import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Landmark, Users, Handshake, Palette, Building2, Gift, CheckCircle2, ArrowRight } from 'lucide-react';
-import CloudHeader from '../components/CloudHeader';
+import PageHeader from '../components/PageHeader';
 import { EyebrowMark } from '../components/MongolianDesign';
 import PartnerLogos from '../components/PartnerLogos';
 import { PAGE_TOP } from '../components/PageParts';
@@ -28,7 +28,7 @@ export default function Partners() {
 
   return (
     <div className={`bg-white ${PAGE_TOP}`}>
-      <CloudHeader tag={p('tag')} title={p('title')} italic={p('titleItalic')} subtitle={p('intro')} />
+      <PageHeader photo="shiveet" tag={p('tag')} title={p('title')} italic={p('titleItalic')} subtitle={p('intro')} />
 
       {/* What we do */}
       <section className="py-14 md:py-20">

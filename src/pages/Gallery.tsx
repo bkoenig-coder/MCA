@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'motion/react';
-import CloudHeader from '../components/CloudHeader';
+import PageHeader from '../components/PageHeader';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -48,7 +48,7 @@ export default function Gallery() {
   return (
     <div className={PAGE_TOP}>
       {/* Header */}
-      <CloudHeader tag={t('gallery.tag')} title={t('gallery.title')} italic={t('gallery.titleItalic')} subtitle={t('gallery.subtitle')}>
+      <PageHeader photo="script" tag={t('gallery.tag')} title={t('gallery.title')} italic={t('gallery.titleItalic')} subtitle={t('gallery.subtitle')}>
         {categories.length > 2 && <div className="flex flex-wrap gap-3" role="group" aria-label={t('gallery.tag')}>
           {categories.map((cat) => (
             <button
@@ -59,15 +59,15 @@ export default function Gallery() {
               className={cn(
                 'min-h-11 px-5 rounded-full text-sm font-semibold transition-colors border',
                 filter === cat.id
-                  ? 'bg-brand-ink text-white border-brand-ink'
-                  : 'bg-white/70 text-brand-ink/80 border-brand-ink/20 hover:border-brand-blue hover:text-brand-blue'
+                  ? 'bg-brand-gold text-brand-ink border-brand-gold'
+                  : 'bg-brand-indigo/60 text-white border-white/45 hover:border-white hover:bg-brand-indigo'
               )}
             >
               {cat.label}
             </button>
           ))}
         </div>}
-      </CloudHeader>
+      </PageHeader>
 
       {/* Gallery Grid */}
       <section className="py-14 md:py-20 bg-white relative">

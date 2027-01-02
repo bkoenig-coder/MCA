@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'motion/react';
 import { X, MessageSquare, Send } from 'lucide-react';
 import { cn } from '@/src/lib/utils';
 import { useTranslation } from 'react-i18next';
-import WavingBoy from './WavingBoy';
 
 type Topic = 'events' | 'about' | 'howto';
 const TOPICS: Topic[] = ['events', 'about', 'howto'];
@@ -26,10 +25,6 @@ export default function AIAssistant() {
   const [isMobile, setIsMobile] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const fabRef = useRef<HTMLDivElement>(null);
-  const [boyVisible, setBoyVisible] = useState(false);
-  const boyTimer = useRef<number | undefined>(undefined);
-  const hasGreeted = useRef(false);
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -48,50 +43,6 @@ export default function AIAssistant() {
       window.removeEventListener('game-ended', handleGameEnd);
     };
   }, []);
-
-  // A friendly boy pops up above the Support button when someone moves, clicks or taps near it,
-  // and once per visit after scrolling (so touch screens, which have no hover, see him too).
-  useEffect(() => {
-    if (isOpen || isGamePlaying) {
-      setBoyVisible(false);
-      return;
-    }
-    const peek = (ms: number) => {
-      setBoyVisible(true);
-      hasGreeted.current = true;
-      window.clearTimeout(boyTimer.current);
-      boyTimer.current = window.setTimeout(() => setBoyVisible(false), ms);
-    };
-    const isNear = (x: number, y: number, radius: number) => {
-      const el = fabRef.current;
-      if (!el) return false;
-      const b = el.getBoundingClientRect();
-      return Math.hypot(x - (b.left + b.width / 2), y - (b.top + b.height / 2)) < radius;
-    };
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'touch' && isNear(e.clientX, e.clientY, 170)) peek(3500);
-    };
-    const onDown = (e: PointerEvent) => {
-      if (isNear(e.clientX, e.clientY, e.pointerType === 'touch' ? 90 : 240)) peek(5000);
-    };
-    let scrollTimer: number | undefined;
-    const onScroll = () => {
-      window.clearTimeout(scrollTimer);
-      scrollTimer = window.setTimeout(() => {
-        if (window.scrollY > 300 && !hasGreeted.current) peek(3500);
-      }, 450);
-    };
-    window.addEventListener('pointermove', onMove, { passive: true });
-    window.addEventListener('pointerdown', onDown, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerdown', onDown);
-      window.removeEventListener('scroll', onScroll);
-      window.clearTimeout(scrollTimer);
-      window.clearTimeout(boyTimer.current);
-    };
-  }, [isOpen, isGamePlaying]);
 
   // Canned model messages are stored by kind and translated when shown, so they follow the language switch.
   const menuText = () => TOPICS.map(k => '[ ' + t('siteUi.assistant.menu.' + k) + ' ]').join('\n');
@@ -205,34 +156,8 @@ export default function AIAssistant() {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 20, opacity: 0 }}
-            ref={fabRef}
             className="fixed bottom-6 right-6 z-50 flex items-center justify-center"
           >
-            {/* The boy rises from behind the button */}
-            <AnimatePresence>
-              {boyVisible && (
-                <motion.button
-                  key="hello-boy"
-                  type="button"
-                  onClick={() => setIsOpen(true)}
-                  aria-label={t('siteUi.assistant.sayHello')}
-                  initial={{ y: 70, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={{ y: 70, opacity: 0 }}
-                  transition={{ type: 'spring', stiffness: 240, damping: 20 }}
-                  className="absolute bottom-[calc(100%-16px)] right-1 z-0 flex items-end gap-1 cursor-pointer"
-                >
-                  <span className="mb-9 sm:mb-14 whitespace-nowrap rounded-2xl rounded-br-sm bg-white border border-brand-ink/10 px-3 py-1.5 text-xs font-medium text-brand-ink shadow-md">
-                    {t('siteUi.nav.hello')}
-                  </span>
-                  <WavingBoy className="h-20 sm:h-28 w-auto" />
-                </motion.button>
-              )}
-            </AnimatePresence>
-            {/* Pulse effect rings */}
-            <div className="absolute inset-0 rounded-full animate-ping opacity-20 bg-brand-ink/50" />
-            <div className="absolute -inset-2 rounded-full animate-pulse opacity-10 bg-brand-gold/30" />
-            
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}

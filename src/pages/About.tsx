@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import CloudHeader from '../components/CloudHeader';
+import PageHeader from '../components/PageHeader';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -111,7 +111,7 @@ export default function About() {
   return (
     <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white min-h-screen text-slate-900 font-sans selection:bg-brand-gold/30 selection:text-slate-900">
       {/* Header */}
-      <CloudHeader tag={t('about.tag')} title={t('about.bridging')} italic={t('about.cultures')} subtitle={t('siteUi.about.heroLead')} />
+      <PageHeader photo="falcon" tag={t('about.tag')} title={t('about.bridging')} italic={t('about.cultures')} subtitle={t('siteUi.about.heroLead')} />
 
       {/* Facts */}
       <section className="bg-white border-b border-slate-200">

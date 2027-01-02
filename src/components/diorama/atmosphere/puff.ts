@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mulberry32 } from '../noise';
+import { fbm, smoothstep } from '../noise';
 
 let puff: THREE.CanvasTexture | null = null;
 const clouds: THREE.CanvasTexture[] = [];
@@ -28,7 +28,7 @@ export function makePuffTexture() {
   return (puff = finish(c));
 }
 
-/** A billowy cloud with a bright top and a shaded belly. There are three different ones. */
+/** A thin, torn cloud, as seen from above. There are three different ones. */
 export function makeCloudTexture(variant: number) {
   const v = variant % 3;
   if (clouds[v]) return clouds[v];
@@ -38,13 +38,22 @@ export function makeCloudTexture(variant: number) {
   c.width = W;
   c.height = H;
   const g = c.getContext('2d')!;
-  const rnd = mulberry32(91 + v * 13);
-  const lumps = Array.from({ length: 34 }, () => {
-    const k = rnd() * 2 - 1;
-    const arch = Math.sqrt(1 - k * k);
-    return { x: W / 2 + k * W * 0.34, y: H * 0.68 - arch * rnd() * H * 0.36, r: (0.1 + rnd() * 0.1) * W * (0.55 + arch * 0.5) };
-  }).sort((a, b) => a.y - b.y);
-  lumps.forEach(({ x, y, r }) => blob(g, x, Math.min(y + r * 0.3, H - r), r, '206,206,222', 0.42));
-  lumps.forEach(({ x, y, r }) => blob(g, x, Math.max(r * 0.8, y - r * 0.14), r * 0.8, '255,255,255', 0.5));
+  const img = g.createImageData(W, H);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const dx = (x / W) * 2 - 1;
+      const dy = (y / H) * 2 - 1;
+      const edge = 1 - smoothstep(0.15, 0.98, Math.hypot(dx, dy));
+      const wisp = fbm(x * 0.022 + v * 40, y * 0.05 + v * 17, 31 + v, 6);
+      const fine = fbm(x * 0.09 + v * 9, y * 0.13, 57 + v, 4);
+      const a = smoothstep(0.34, 0.86, edge * 0.55 + wisp * 0.62 + (fine - 0.5) * 0.22) * edge;
+      const light = 205 + 50 * smoothstep(0.7, -0.5, dy + (fine - 0.5) * 0.7);
+      const i = (y * W + x) * 4;
+      img.data[i] = img.data[i + 1] = light;
+      img.data[i + 2] = Math.min(255, light + 5);
+      img.data[i + 3] = Math.min(1, a * 1.25) * 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
   return (clouds[v] = finish(c));
 }

@@ -7,6 +7,7 @@ import { CameraRig } from './CameraRig';
 import { Signs, SignTracker } from './Signs';
 import { Atmosphere } from './atmosphere/Atmosphere';
 import { CloudSea } from './atmosphere/CloudSea';
+import { Steppe } from './atmosphere/Steppe';
 import { Effects } from './atmosphere/Effects';
 import { MoodContext } from './atmosphere/MoodContext';
 import { Mood } from './atmosphere/moods';
@@ -22,8 +23,8 @@ function FirstFrames({ onReady }: { onReady?: () => void }) {
 }
 
 /**
- * The 3D steppe world: sky and light, the floating islands, a sea of cloud, film-style effects and the
- * camera. Used by the full-screen page and, with `embedded`, inside the Heritage page.
+ * The 3D steppe world: sky and light, the floating islands, the steppe and clouds below, film-style effects
+ * and the camera. Used by the full-screen page and, with `embedded`, inside the Heritage page.
  */
 export default function DioramaStage({
   mood,
@@ -65,6 +66,7 @@ export default function DioramaStage({
         <Suspense fallback={null}>
           <Atmosphere mood={mood} shadowSize={coarse || embedded ? 1024 : 2048} />
           <DioramaScene onFocus={onFocus} mood={mood} />
+          <Steppe />
           <CloudSea mood={mood} />
           <Effects mood={mood} />
           <FirstFrames onReady={onReady} />

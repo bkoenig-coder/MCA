@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'motion/react';
-import CloudHeader from '../components/CloudHeader';
+import PageHeader from '../components/PageHeader';
 import { Calendar, CalendarPlus, MapPin, Clock, ArrowRight, Loader2, X, CheckCircle2 } from 'lucide-react';
 import { downloadEventIcs } from '../lib/calendar';
 import { useAuth } from '../contexts/AuthContext';
@@ -113,7 +113,7 @@ export default function Events() {
   return (
     <div className={PAGE_TOP}>
       {/* Header */}
-      <CloudHeader tag={t('events.tag')} title={t('events.title')} italic={t('events.titleItalic')} subtitle={t('events.subtitle')} />
+      <PageHeader photo="herders" tag={t('events.tag')} title={t('events.title')} italic={t('events.titleItalic')} subtitle={t('events.subtitle')} />
 
       {/* Events List */}
       <section className="py-14 md:py-20 bg-white">

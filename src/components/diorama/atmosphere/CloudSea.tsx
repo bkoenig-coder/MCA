@@ -5,8 +5,8 @@ import { mulberry32 } from '../noise';
 import { MOODS, Mood } from './moods';
 import { makeCloudTexture } from './puff';
 
-/** A sea of cloud below and around the floating islands. */
-export function CloudSea({ mood, count = 120 }: { mood: Mood; count?: number }) {
+/** Thin clouds drifting between the islands and the steppe below. */
+export function CloudSea({ mood, count = 46 }: { mood: Mood; count?: number }) {
   const group = useRef<THREE.Group>(null);
   const tex = useMemo(() => [0, 1, 2].map(makeCloudTexture), []);
   const coarse = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
@@ -17,15 +17,15 @@ export function CloudSea({ mood, count = 120 }: { mood: Mood; count?: number }) 
     return Array.from({ length: n }, () => {
       const a = rnd() * Math.PI * 2;
       const r = 10 + rnd() * 125;
-      const s = 20 + rnd() * 34;
+      const s = 26 + rnd() * 46;
       // near the islands the clouds stay well below the grass, so they never cut through it
       const near = Math.max(0, 1 - Math.max(0, r - 34) / 26);
       return {
         x: Math.cos(a) * r,
         z: Math.sin(a) * r,
-        y: -17 + rnd() * 12 - near * (s * 0.28 + 1),
+        y: -26 + rnd() * 14 - near * (s * 0.28 + 1),
         s,
-        o: 0.72 + rnd() * 0.28,
+        o: 0.3 + rnd() * 0.4,
         shade: rnd() < 0.45,
         sp: 0.02 + rnd() * 0.04,
         ph: rnd() * 6.28,
@@ -42,7 +42,7 @@ export function CloudSea({ mood, count = 120 }: { mood: Mood; count?: number }) 
     const k = 1 - Math.exp(-delta * 2);
     color.lerp(target.set(MOODS[mood].cloud), k);
     shade.lerp(target.set(MOODS[mood].cloudShade), k);
-    gain.current += ((mood === 'day' ? 1.45 : 1) - gain.current) * k;
+    gain.current += ((mood === 'day' ? 1.2 : 1) - gain.current) * k;
     const g = group.current;
     if (!g) return;
     g.children.forEach((child, i) => {
@@ -58,7 +58,7 @@ export function CloudSea({ mood, count = 120 }: { mood: Mood; count?: number }) 
   return (
     <group ref={group}>
       {puffs.map((p, i) => (
-        <sprite key={i} position={[p.x, p.shade ? p.y - 4 : p.y, p.z]} scale={[p.s, p.s * 0.55, 1]}>
+        <sprite key={i} position={[p.x, p.shade ? p.y - 4 : p.y, p.z]} scale={[p.s, p.s * 0.42, 1]}>
           <spriteMaterial map={tex[i % 3]} transparent opacity={p.o} depthWrite={false} fog={false} color={p.shade ? MOODS[mood].cloudShade : MOODS[mood].cloud} />
         </sprite>
       ))}

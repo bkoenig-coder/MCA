@@ -2,8 +2,9 @@ import { useEffect, useState, Suspense, lazy } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Compass, Loader, Maximize2 } from 'lucide-react';
-import CloudHeader from '../components/CloudHeader';
+import PageHeader from '../components/PageHeader';
 import LazyMount from '../components/LazyMount';
+import KeepGoing from '../components/KeepGoing';
 import GameBanner from '../components/GameBanner';
 import Traditions from '../components/heritage/Traditions';
 import ScriptSection from '../components/heritage/ScriptSection';
@@ -34,15 +35,15 @@ export default function Heritage() {
 
   return (
     <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white min-h-screen text-slate-900 font-sans selection:bg-brand-gold/30 selection:text-slate-900">
-      <CloudHeader tag={t('heritagePage.heroBadge')} title={t('heritagePage.heroTitle1')} italic={t('heritagePage.heroTitle2')} subtitle={t('heritagePage.heroIntro')}>
+      <PageHeader photo="ovoo" tag={t('heritagePage.heroBadge')} title={t('heritagePage.heroTitle1')} italic={t('heritagePage.heroTitle2')} subtitle={t('heritagePage.heroIntro')}>
         <nav aria-label={t('heritagePage.jump.label')} className="flex flex-wrap gap-2 mt-6">
           {JUMPS.map((id) => (
-            <a key={id} href={`#${id}`} className="inline-flex items-center min-h-11 px-4 rounded-full bg-white/90 border border-slate-300 text-sm font-medium text-brand-ink hover:border-brand-blue hover:text-brand-blue transition-colors">
+            <a key={id} href={`#${id}`} className="inline-flex items-center min-h-11 px-4 rounded-full bg-brand-indigo/60 border border-white/45 text-sm font-medium text-white hover:border-white hover:bg-brand-indigo transition-colors">
               {t(`heritagePage.jump.${id}`)}
             </a>
           ))}
         </nav>
-      </CloudHeader>
+      </PageHeader>
 
       <Traditions />
       <ScriptSection />
@@ -85,6 +86,7 @@ export default function Heritage() {
                 <p className="text-xs font-mono tracking-widest text-slate-700 uppercase">{t('heritagePage.diorama.loading')}</p>
               </div>
             }>
+              <KeepGoing instead={<img src="/media/tour-poster-wide.webp" alt="" className="absolute inset-0 w-full h-full object-cover" />}>
               <Suspense fallback={
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#E8EEF5] z-20">
                 <Loader className="w-8 h-8 text-[#D4AF37] animate-spin mb-3" />
@@ -93,6 +95,7 @@ export default function Heritage() {
               }>
                 <DioramaCanvas />
               </Suspense>
+              </KeepGoing>
             </LazyMount>
           </div>
         </div>

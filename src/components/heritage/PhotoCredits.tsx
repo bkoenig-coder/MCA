@@ -1,20 +1,22 @@
 import { useTranslation } from 'react-i18next';
-import { PHOTOS, photoPage } from './photos';
+import { PHOTOS, photoPage, type PhotoCredit } from './photos';
 
 /** "Photo: name, licence", linked to the original and to the licence as the licences ask. */
-export function Credit({ id }: { id: string }) {
+export function CreditLine({ photo }: { photo: PhotoCredit }) {
   const { t } = useTranslation();
-  const { by, licence, licenceUrl } = PHOTOS[id];
+  const { by, licence, licenceUrl } = photo;
   const link = 'underline underline-offset-2 hover:no-underline';
   return (
     <>
-      {t('heritagePage.photo.label')}:{' '}
-      <a href={photoPage(id)} target="_blank" rel="noopener noreferrer" className={link}>{by}</a>
+      {t('siteUi.photo.label')}:{' '}
+      <a href={photoPage(photo)} target="_blank" rel="noopener noreferrer" className={link}>{by}</a>
       {', '}
-      {licenceUrl ? <a href={licenceUrl} target="_blank" rel="noopener noreferrer" className={link}>{licence}</a> : t('heritagePage.photo.publicDomain')}
+      {licenceUrl ? <a href={licenceUrl} target="_blank" rel="noopener noreferrer" className={link}>{licence}</a> : t('siteUi.photo.publicDomain')}
     </>
   );
 }
+
+export const Credit = ({ id }: { id: string }) => <CreditLine photo={PHOTOS[id]} />;
 
 /** All photo credits of the page in one list. */
 export default function PhotoCredits() {
