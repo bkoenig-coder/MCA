@@ -23,6 +23,7 @@ export default function AIAssistant() {
   const [isTyping, setIsTyping] = useState(false);
   const [isGamePlaying, setIsGamePlaying] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [atTop, setAtTop] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -42,6 +43,14 @@ export default function AIAssistant() {
       window.removeEventListener('game-started', handleGameStart);
       window.removeEventListener('game-ended', handleGameEnd);
     };
+  }, []);
+
+  // On phones the button waits until the visitor scrolls, so it never covers the buttons of the first screen
+  useEffect(() => {
+    const onScroll = () => setAtTop(window.scrollY < 320);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   // Canned model messages are stored by kind and translated when shown, so they follow the language switch.
@@ -151,12 +160,12 @@ export default function AIAssistant() {
     <div className="font-sans">
       {/* Floating Action Button */}
       <AnimatePresence>
-        {!isOpen && (
+        {!isOpen && !(isMobile && atTop) && (
           <motion.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 20, opacity: 0 }}
-            className="fixed bottom-6 right-6 z-50 flex items-center justify-center"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center justify-center"
           >
             <motion.button
               whileHover={{ scale: 1.05 }}
@@ -164,7 +173,7 @@ export default function AIAssistant() {
               onClick={() => setIsOpen(true)}
               aria-label={t('siteUi.assistant.open')}
               style={{ borderRadius: '24px' }}
-              className="relative z-10 flex items-center gap-2 px-5 py-3 bg-brand-ink text-white shadow-[0_10px_20px_rgba(0,0,0,0.15)] transition-all duration-300 border border-brand-ink/20 hover:bg-white hover:text-brand-ink hover:border-brand-ink"
+              className="relative z-10 flex h-12 min-w-12 items-center justify-center gap-2 sm:px-5 bg-brand-ink text-white shadow-[0_10px_20px_rgba(0,0,0,0.15)] transition-all duration-300 border border-brand-ink/20 hover:bg-white hover:text-brand-ink hover:border-brand-ink"
             >
               <MessageSquare className="w-4 h-4 text-brand-gold" />
               <span className="hidden sm:inline font-semibold text-[15px]">{t('siteUi.assistant.support')}</span>

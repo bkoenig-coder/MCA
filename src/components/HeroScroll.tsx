@@ -24,7 +24,7 @@ export function useHeroScrollSize(): ScrollSize {
 /**
  * The panel on the home page hero, over the video: a gilded parchment with "Mongol Töv" in the traditional vertical
  * script. It replaces the older script plaque, and comes in three sizes:
- *  - 'mini': phones, beside the text
+ *  - 'mini': phones, hanging from the woven border above the text
  *  - 'compact': tablets, beside the text
  *  - 'desktop': its own column on large screens
  * The picture is cropped in from the photo's edges and exists in three widths (see public/media/hero-scroll-*.jpg).
@@ -35,13 +35,13 @@ export default function HeroScroll({ size = 'desktop' }: { size?: ScrollSize }) 
   const { t } = useTranslation();
 
   const width = {
-    mini: 'w-[96px]',
+    mini: 'w-max',
     compact: 'w-[150px]',
     desktop: 'w-full max-w-[300px] xl:max-w-[360px]',
   }[size];
   // Tell the browser how wide the picture will be, so it fetches the smallest copy that stays sharp
-  const sizes = { mini: '96px', compact: '150px', desktop: '(min-width: 1280px) 360px, 300px' }[size];
-  // On phones the panel is a long, narrow scroll (it runs down the side of the text), so it uses the lengthened picture
+  const sizes = { mini: '110px', compact: '150px', desktop: '(min-width: 1280px) 360px, 300px' }[size];
+  // On phones the panel is a long, narrow scroll, so it uses the lengthened picture
   const tall = size === 'mini';
   const picture = tall
     ? {
@@ -59,7 +59,7 @@ export default function HeroScroll({ size = 'desktop' }: { size?: ScrollSize }) 
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: tall ? -40 : 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       className={cn('relative pointer-events-none select-none', width)}
@@ -77,7 +77,7 @@ export default function HeroScroll({ size = 'desktop' }: { size?: ScrollSize }) 
         height={picture.height}
         alt={t('siteUi.org.name')}
         decoding="async"
-        className="relative block w-full h-auto rounded-[3px] shadow-[0_28px_60px_-18px_rgba(0,0,0,0.8),0_0_0_1px_rgba(212,175,55,0.3)]"
+        className={cn('relative block rounded-[3px] shadow-[0_28px_60px_-18px_rgba(0,0,0,0.8),0_0_0_1px_rgba(212,175,55,0.3)]', tall ? 'h-[clamp(10.5rem,28svh,15rem)] w-auto' : 'h-auto w-full')}
       />
     </motion.div>
   );

@@ -361,12 +361,12 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* Centered full logo (already contains the organization name) */}
-          <Link to="/" aria-label={t('siteUi.nav.homeAria')} className="group flex-shrink-0 z-10 absolute left-1/2 -translate-x-1/2 xl:static xl:left-auto xl:translate-x-0 pointer-events-auto">
+          {/* The full logo (already contains the organization name): on the left on phones and tablets, in the middle on computers */}
+          <Link to="/" aria-label={t('siteUi.nav.homeAria')} className="group flex-shrink-0 z-10">
             <img
               src={mcaLogoWide}
               alt={t('siteUi.org.name')}
-              className={cn("w-auto object-contain select-none transition-all duration-500 group-hover:scale-105", scrolled ? "h-9 sm:h-10 xl:h-12" : "h-11 sm:h-12 xl:h-[72px]")}
+              className={cn("w-auto object-contain select-none transition-all duration-500 group-hover:scale-105", scrolled ? "h-[2.9rem] sm:h-12" : "h-[2.9rem] sm:h-[3.4rem] xl:h-[72px]")}
             />
           </Link>
 

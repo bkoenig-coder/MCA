@@ -3,14 +3,26 @@ import { Loader } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import DioramaStage from './DioramaStage';
 import { MoodPicker } from './MoodPicker';
-import { can3d, TourAsText, TourGuide } from './TourGuide';
+import { can3d, TourAsText, TourGuide, TourPanel } from './TourGuide';
 import { Mood } from './atmosphere/moods';
 import type { StopId } from './world';
+
+/** Is the screen as narrow as a phone? */
+function usePhone() {
+  const [phone, setPhone] = useState(() => window.matchMedia('(max-width: 639px)').matches);
+  useEffect(() => {
+    const q = window.matchMedia('(max-width: 639px)');
+    const onChange = () => setPhone(q.matches);
+    q.addEventListener('change', onChange);
+    return () => q.removeEventListener('change', onChange);
+  }, []);
+  return phone;
+}
 
 /**
  * The complete 3D tour: scene, time of day and texts. `full` is the page of its own; without it, the tour
  * sits inside another page (Home, Heritage); `overPicture` means that a still picture of the scene lies behind it
- * until the 3D is ready. Kept in its own file so the heavy 3D code loads only when needed.
+ * until the 3D is ready. Inside a page on a phone, the texts stand below the scene. Kept in its own file so the heavy 3D code loads only when needed.
  */
 export default function DioramaCanvas({ full = false, overPicture = false }: { full?: boolean; overPicture?: boolean }) {
   const { t } = useTranslation();
@@ -19,6 +31,7 @@ export default function DioramaCanvas({ full = false, overPicture = false }: { f
   const [ready, setReady] = useState(false);
   const [supported] = useState(can3d);
   const [seen, setSeen] = useState(true);
+  const below = usePhone() && !full;
   const box = useRef<HTMLDivElement>(null);
 
   // rest while the scene is scrolled away: saves battery and keeps the page smooth
@@ -30,6 +43,26 @@ export default function DioramaCanvas({ full = false, overPicture = false }: { f
   }, []);
 
   if (!supported) return <div className={full ? 'h-full pt-[82px] sm:pt-[132px] xl:pt-[160px]' : 'h-full'}><TourAsText /></div>;
+
+  const loading = (
+    <p className="absolute left-3 bottom-3 sm:left-5 sm:bottom-5 inline-flex items-center gap-2.5 min-h-11 px-4 sm:min-h-12 sm:px-5 rounded-full bg-slate-950/70 text-white text-sm" role="status">
+      <Loader size={17} className="text-brand-gold animate-spin" aria-hidden="true" /> {t('diorama.loading')}
+    </p>
+  );
+
+  if (below) {
+    return (
+      <div className="relative">
+        <div ref={box} className="relative h-[26rem]">
+          <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'}`}>
+            <DioramaStage mood={mood} focus={focus} onFocus={setFocus} onReady={() => setReady(true)} embedded clear paused={ready && !seen} />
+          </div>
+          {ready ? <MoodPicker mood={mood} onChange={setMood} className="absolute z-10 bottom-3 left-3" /> : loading}
+        </div>
+        <TourPanel focus={focus} onFocus={setFocus} />
+      </div>
+    );
+  }
 
   return (
     // the page of its own starts right below the site menu
@@ -43,9 +76,7 @@ export default function DioramaCanvas({ full = false, overPicture = false }: { f
           <MoodPicker mood={mood} onChange={setMood} className={`absolute z-10 top-3 right-3 sm:top-4 sm:right-4 ${full ? 'lg:right-6' : ''}`} />
         </>
       ) : overPicture ? (
-        <p className="absolute left-3 bottom-3 sm:left-5 sm:bottom-5 inline-flex items-center gap-2.5 min-h-12 px-5 rounded-full bg-slate-950/70 text-white text-sm" role="status">
-          <Loader size={17} className="text-brand-gold animate-spin" aria-hidden="true" /> {t('diorama.loading')}
-        </p>
+        loading
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 text-white" role="status">
           <Loader className="w-10 h-10 text-brand-gold animate-spin" aria-hidden="true" />

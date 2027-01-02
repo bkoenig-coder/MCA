@@ -13,7 +13,7 @@ const SOCIAL = [
 ];
 
 const LINK = 'inline-block py-1.5 text-[17px] text-slate-800 underline-offset-4 transition-colors hover:text-brand-blue hover:underline';
-const HEADING = 'mb-3 font-serif text-2xl font-semibold text-brand-ink';
+const HEADING = 'mb-1.5 md:mb-3 font-serif text-2xl font-semibold text-brand-ink';
 
 export default function Footer() {
   const { t } = useTranslation();
@@ -39,14 +39,14 @@ export default function Footer() {
     <footer className="relative">
       <CloudRow className="bg-white" />
       <MeanderBand className="relative z-10" />
-      <div className="bg-[#FBF6EA] px-6 pb-8 pt-14 md:pt-20 lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1.5fr)_minmax(0,1.1fr)_minmax(0,1.15fr)] lg:gap-10">
+      <div className="bg-[#FBF6EA] px-5 pb-24 pt-10 sm:px-6 sm:pb-8 md:pt-20 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-9 md:grid-cols-2 md:gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1.5fr)_minmax(0,1.1fr)_minmax(0,1.15fr)] lg:gap-10">
           <div>
             <Link to="/" aria-label={t('nav.home')} className="inline-block">
-              <img loading="lazy" decoding="async" src={mcaLogoWide} alt={t('siteUi.org.name')} className="h-20 w-auto object-contain" />
+              <img loading="lazy" decoding="async" src={mcaLogoWide} alt={t('siteUi.org.name')} className="h-16 w-auto object-contain md:h-20" />
             </Link>
-            <p className="mt-6 max-w-sm text-base leading-relaxed text-slate-700">{t('footer.desc')}</p>
-            <div className="mt-6 flex gap-3">
+            <p className="mt-4 max-w-sm text-base leading-relaxed text-slate-700 md:mt-6">{t('footer.desc')}</p>
+            <div className="mt-5 flex gap-3 md:mt-6">
               {SOCIAL.map(({ icon: Icon, label, url }) => (
                 <a key={label} href={url} aria-label={label} target="_blank" rel="noopener noreferrer" className="flex h-12 w-12 items-center justify-center rounded-lg bg-brand-indigo text-white transition-colors hover:bg-brand-blue">
                   <Icon size={20} />
@@ -55,7 +55,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div>
+          <div className="max-md:order-3">
             <h4 className={HEADING}>{t('footer.navTitle')}</h4>
             <ul className="grid grid-cols-2 gap-x-6">
               {pages.map(({ to, label }) => (
@@ -64,9 +64,9 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="max-md:order-4">
             <h4 className={HEADING}>{t('footer.legalTitle')}</h4>
-            <ul>
+            <ul className="grid grid-cols-2 gap-x-6 md:block">
               {legal.map(({ to, label }) => (
                 <li key={to}><Link to={to} className={LINK}>{label}</Link></li>
               ))}
@@ -78,7 +78,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="max-md:order-2">
             <h4 className={HEADING}>{t('nav.contact')}</h4>
             <address className="text-[17px] not-italic leading-relaxed text-slate-800">
               Schöpfleuthergasse 25<br />1210 {t('contact.info.vienna')}
@@ -88,7 +88,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mx-auto mt-14 flex max-w-7xl flex-col gap-6 border-t border-brand-ink/20 pt-6 text-[15px] leading-relaxed text-slate-700 md:flex-row md:items-center md:justify-between">
+        <div className="mx-auto mt-9 md:mt-14 flex max-w-7xl flex-col gap-6 border-t border-brand-ink/20 pt-6 text-[15px] leading-relaxed text-slate-700 md:flex-row md:items-center md:justify-between">
           <div className="max-w-3xl">
             <p className="font-semibold text-brand-ink">{t('footer.copyright', { year: new Date().getFullYear() })}</p>
             <p className="mt-1">{t('siteUi.footer.legalNote')}</p>

@@ -12,6 +12,20 @@ export const BUTTON_GOLD = `btn-shimmer ${BUTTON} bg-brand-gold text-brand-ink h
 export const BUTTON_BLUE = `${BUTTON} bg-brand-indigo text-white hover:bg-brand-blue`;
 export const BUTTON_OUTLINE = `${BUTTON} border-2 border-white/80 text-white hover:bg-white hover:text-brand-ink`;
 
+/**
+ * Cards beside each other. On phones they stand in one row to swipe through (the next card always peeks in from the edge),
+ * on larger screens in a grid: add the columns with `className`, e.g. "sm:grid-cols-2 lg:grid-cols-3".
+ */
+export function SwipeRow({ children, className = '' }: { children: ReactNode[]; className?: string }) {
+  return (
+    <ul className={`hide-scrollbar -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 sm:mx-0 sm:grid sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:gap-8 ${className}`}>
+      {children.map((child, i) => (
+        <li key={i} className="w-[80vw] max-w-[21rem] shrink-0 snap-start sm:w-auto sm:max-w-none">{child}</li>
+      ))}
+    </ul>
+  );
+}
+
 /** "All news", "Learn more": a plain link with an arrow. */
 export function MoreLink({ to, children, className = '' }: { to: string; children: ReactNode; className?: string }) {
   return (
