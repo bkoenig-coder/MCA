@@ -95,7 +95,7 @@ export default function RichTextArea({
         onKeyDown={onKeyDown}
         rows={rows}
         placeholder={placeholder}
-        className="block w-full p-4 text-[15px] font-serif text-slate-900 leading-relaxed resize-y outline-none"
+        className="block w-full p-4 text-[15px] text-slate-900 leading-relaxed resize-y outline-none"
       />
       <p className="px-4 py-2 text-[11px] text-slate-500 bg-slate-50 border-t border-slate-100">
         Leave an empty line between paragraphs. Select text and use the buttons above, or press Ctrl+B for bold and Ctrl+I for italic.

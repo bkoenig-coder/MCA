@@ -222,18 +222,10 @@ export const MongolianKhasDivider = ({ className = "my-12" }: { className?: stri
 );
 
 
-/**
- * Section divider: a fine hooked meander in gold on navy. It carries its own colours, so it sits on white, cream and
- * navy alike (any `bg-*` class passed in is ignored). Pass tone="ghost" for the faint one-colour lozenge chain instead,
- * drawn with a CSS mask so its colour follows the `bg-*` classes (used for the watermark in the top bar).
- */
-export const MeanderBand = ({ className = "", tone }: { className?: string; tone?: 'ghost' }) => {
-  if (tone === 'ghost') {
-    return <div aria-hidden="true" className={`meander-band h-3 w-full ${className.includes("bg-") ? "" : "bg-brand-gold/60"} ${className}`} />;
-  }
-  const rest = className.split(/\s+/).filter((c) => c && !c.startsWith('bg-')).join(' ');
-  return <div aria-hidden="true" className={`khee-band h-[14px] w-full ${rest}`} />;
-};
+/** The blue, white and red border between parts of a page. */
+export const MeanderBand = ({ className = "" }: { className?: string }) => (
+  <div aria-hidden="true" className={`khee-band h-[18px] w-full ${className}`} />
+);
 
 /** Small diamond + line used in front of section eyebrows; the line draws in on scroll. */
 export const EyebrowMark = ({ className = "" }: { className?: string }) => (

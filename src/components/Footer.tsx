@@ -1,181 +1,89 @@
-import { Globe, Mail, MapPin, Phone, Instagram, Facebook, Linkedin, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion, Variants } from 'motion/react';
-import { UlziiSymbol, MeanderBand } from './MongolianDesign';
-import mcaLogoWide from '../assets/media/mca-logo-wide.png';
+import { MeanderBand } from './MongolianDesign';
+import mcaLogoLight from '../assets/media/mca-logo-wide-light.png';
 import { OPEN_SETTINGS_EVENT } from '../lib/consent';
+import { SOCIAL_LINKS } from '../data/social';
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.1,
-    }
-  }
-};
+const SITE_LINKS = [
+  ['/about', 'nav.about'],
+  ['/events', 'nav.events'],
+  ['/membership', 'nav.membership'],
+  ['/news', 'nav.news'],
+  ['/gallery', 'nav.gallery'],
+  ['/heritage', 'nav.heritage'],
+  ['/impact', 'nav.impact'],
+  ['/careers', 'nav.careers'],
+  ['/partners', 'partnersPage.navLabel'],
+  ['/game', 'heritagePage.game.title'],
+] as const;
 
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] }
-  }
-};
+const LEGAL_LINKS = [
+  ['/imprint', 'footer.imprint'],
+  ['/privacy', 'footer.privacy'],
+  ['/terms', 'footer.terms'],
+  ['/governance', 'footer.governance'],
+] as const;
+
+const link = 'inline-flex min-h-9 items-center text-left text-white/90 hover:text-white hover:underline underline-offset-4';
 
 export default function Footer() {
   const { t } = useTranslation();
-
-  const socialLinks = [
-    { icon: Instagram, label: 'Instagram', url: 'https://www.instagram.com/mncenteraustria/' },
-    { icon: Facebook, label: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61568045031863' },
-    { icon: Linkedin, label: 'LinkedIn', url: 'https://www.linkedin.com/company/mongolian-center-in-austria/' }
-  ];
-
   return (
-    <footer className="bg-brand-paper border-t border-brand-ink/5 pt-12 md:pt-16 pb-6 px-6 relative overflow-hidden">
-      <MeanderBand className="absolute top-0 left-0 right-0 bg-brand-gold/40" />
-
-      <div className="max-w-7xl mx-auto relative z-10 flex flex-col">
-        <motion.div 
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-10%" }}
-          className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8 mb-16 md:mb-20"
-        >
-          {/* Brand Column */}
-          <motion.div variants={itemVariants} className="md:col-span-12 lg:col-span-4 flex flex-col">
-            <Link to="/" aria-label={t('nav.home')} className="mb-8 group inline-block w-max">
-              <img loading="lazy" decoding="async" src={mcaLogoWide} alt={t('siteUi.org.name')} className="h-16 md:h-20 w-auto object-contain transition-transform duration-500 group-hover:scale-105" />
+    <footer className="bg-brand-indigo text-white">
+      <MeanderBand />
+      <div className="mx-auto max-w-7xl px-6 pt-12 pb-8 lg:px-8 lg:pt-16">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-12">
+          <div className="col-span-2 lg:col-span-4">
+            <Link to="/" aria-label={t('nav.home')} className="inline-block">
+              <img loading="lazy" decoding="async" src={mcaLogoLight} alt={t('siteUi.org.name')} className="h-16 w-auto object-contain" />
             </Link>
-            <p className="text-sm md:text-base text-brand-ink/70 font-light leading-relaxed max-w-sm mb-10">
-              {t('footer.desc')}
-            </p>
-            <div className="flex gap-4">
-              {socialLinks.map(({ icon: Icon, label, url }, idx) => (
-                <a
-                  key={idx}
-                  href={url}
-                  aria-label={label}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-11 h-11 rounded-full border border-brand-ink/10 flex items-center justify-center text-brand-ink/65 hover:border-brand-gold hover:text-brand-gold hover:bg-white transition-all duration-300 shadow-sm"
-                >
-                  <Icon size={18} />
-                </a>
+            <address className="mt-6 leading-relaxed text-white/90 not-italic">
+              Schöpfleuthergasse 25
+              <br />
+              1210 {t('contact.info.vienna')}
+              <br />
+              <a href="mailto:info@mongoliancenter.org" className={link}>info@mongoliancenter.org</a>
+              <br />
+              <a href="tel:+4367761160389" className={link}>+43 677 611 603 89</a>
+            </address>
+          </div>
+
+          <nav aria-label={t('footer.navTitle')} className="col-span-2 sm:col-span-1 lg:col-span-4">
+            <ul className="grid grid-cols-2 gap-x-6">
+              {SITE_LINKS.map(([to, key]) => (
+                <li key={to}><Link to={to} className={link}>{t(key)}</Link></li>
               ))}
-            </div>
-          </motion.div>
+            </ul>
+          </nav>
 
-          {/* Spacer */}
-          <div className="hidden lg:block lg:col-span-1"></div>
+          <ul className="lg:col-span-2">
+            {LEGAL_LINKS.map(([to, key]) => (
+              <li key={to}><Link to={to} className={link}>{t(key)}</Link></li>
+            ))}
+            <li>
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT))}
+                aria-label={`${t('cookies.title')} – ${t('cookies.settings')}`}
+                className={link}
+              >
+                {t('cookies.title')}
+              </button>
+            </li>
+          </ul>
 
-          {/* Links Group */}
-          <div className="col-span-1 md:col-span-12 lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1fr_1fr_1.5fr] gap-x-4 gap-y-10 sm:gap-3 md:gap-8 overflow-hidden">
-            {/* Links: Navigate */}
-            <motion.div variants={itemVariants} className="flex flex-col">
-              <h4 className="text-xs sm:text-xs uppercase tracking-[0.18em] md:tracking-[0.3em] font-bold text-brand-gold-deep mb-5 md:mb-8 break-words">{t('footer.navTitle')}</h4>
-              <ul className="text-xs md:text-sm text-brand-ink/60 font-light flex flex-col">
-                <li><Link to="/about" className="hover:text-brand-gold hover:translate-x-1 transition-all duration-300 inline-block py-2">{t('nav.about')}</Link></li>
-                <li><Link to="/events" className="hover:text-brand-gold hover:translate-x-1 transition-all duration-300 inline-block py-2">{t('nav.events')}</Link></li>
-                <li><Link to="/gallery" className="hover:text-brand-gold hover:translate-x-1 transition-all duration-300 inline-block py-2">{t('nav.gallery')}</Link></li>
-                <li><Link to="/impact" className="hover:text-brand-gold hover:translate-x-1 transition-all duration-300 inline-block py-2">{t('nav.impact')}</Link></li>
-                <li><Link to="/partners" className="hover:text-brand-gold hover:translate-x-1 transition-all duration-300 inline-block py-2">{t('partnersPage.navLabel')}</Link></li>
-                <li><Link to="/game" className="hover:text-brand-gold hover:translate-x-1 transition-all duration-300 inline-block py-2">{t('heritagePage.game.title')}</Link></li>
-                <li><Link to="/news" className="hover:text-brand-gold hover:translate-x-1 transition-all duration-300 inline-block py-2">{t('nav.news')}</Link></li>
-                <li><Link to="/careers" className="hover:text-brand-gold hover:translate-x-1 transition-all duration-300 inline-block py-2">{t('nav.careers')}</Link></li>
-              </ul>
-            </motion.div>
+          <ul className="lg:col-span-2">
+            {SOCIAL_LINKS.map(({ label, url }) => (
+              <li key={label}><a href={url} target="_blank" rel="noopener noreferrer" className={link}>{label}</a></li>
+            ))}
+          </ul>
+        </div>
 
-            {/* Links: Legal */}
-            <motion.div variants={itemVariants} className="flex flex-col">
-              <h4 className="text-xs sm:text-xs uppercase tracking-[0.18em] md:tracking-[0.3em] font-bold text-brand-gold-deep mb-5 md:mb-8 break-words">{t('footer.legalTitle')}</h4>
-              <ul className="text-xs md:text-sm text-brand-ink/60 font-light flex flex-col">
-                <li><Link to="/privacy" className="hover:text-brand-gold hover:translate-x-1 transition-all duration-300 inline-block py-2 text-balance">{t('footer.privacy')}</Link></li>
-                <li><Link to="/terms" className="hover:text-brand-gold hover:translate-x-1 transition-all duration-300 inline-block py-2 text-balance">{t('footer.terms')}</Link></li>
-                <li><Link to="/imprint" className="hover:text-brand-gold hover:translate-x-1 transition-all duration-300 inline-block py-2">{t('footer.imprint')}</Link></li>
-                <li><Link to="/governance" className="hover:text-brand-gold hover:translate-x-1 transition-all duration-300 inline-block py-2 text-balance">{t('footer.governance')}</Link></li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => window.dispatchEvent(new Event(OPEN_SETTINGS_EVENT))}
-                    aria-label={`${t('cookies.title')} – ${t('cookies.settings')}`}
-                    className="hover:text-brand-gold hover:translate-x-1 transition-all duration-300 inline-block py-2 text-left"
-                  >
-                    {t('cookies.title')}
-                  </button>
-                </li>
-              </ul>
-            </motion.div>
-
-            {/* Links: Contact */}
-            <motion.div variants={itemVariants} className="flex flex-col col-span-2 sm:col-span-1">
-              <h4 className="text-xs sm:text-xs uppercase tracking-[0.18em] md:tracking-[0.3em] font-bold text-brand-gold-deep mb-5 md:mb-8 break-words">{t('nav.contact')}</h4>
-              <ul className="space-y-5 text-sm sm:text-xs md:text-sm text-brand-ink/60 font-light flex flex-col">
-                <li className="flex items-start gap-2 sm:gap-4">
-                  <MapPin className="text-brand-gold mt-0.5 shrink-0 w-[18px] h-[18px]" />
-                  <address className="not-italic leading-tight sm:leading-relaxed break-words">
-                    Schöpfleuthergasse 25<br />1210 {t('contact.info.vienna')}
-                  </address>
-                </li>
-                <li className="flex items-center gap-2 sm:gap-4 break-all">
-                  <Phone className="text-brand-gold shrink-0 w-[18px] h-[18px]" />
-                  <a href="tel:+4367761160389" className="hover:text-brand-gold transition-colors">+4367761160389</a>
-                </li>
-                <li className="flex items-start gap-2 sm:gap-4">
-                  <Mail className="text-brand-gold shrink-0 w-[18px] h-[18px]" />
-                  <a href="mailto:info@mongoliancenter.org" className="hover:text-brand-gold transition-colors min-w-0 break-words">info@<wbr />mongoliancenter.org</a>
-                </li>
-              </ul>
-            </motion.div>
-          </div>
-        </motion.div>
-        
-        {/* Footer Bottom Setup */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full border-t border-brand-ink/10 pt-8 mt-auto flex flex-col md:flex-row justify-between items-center gap-6"
-        >
-          <div className="text-xs uppercase font-bold tracking-[0.25em] text-brand-ink/65 flex items-center gap-3">
-             {t('footer.copyright', { year: new Date().getFullYear() })}
-             <Link to="/diorama" className="inline-block w-1.5 h-1.5 rounded-full bg-brand-gold/30 hover:bg-brand-gold transition-colors" title={t('siteUi.footer.discoverSteppe')} />
-          </div>
-          
-          <p className="text-xs text-brand-ink/60 text-center md:text-left max-w-xl leading-relaxed">
-            {t('siteUi.footer.legalNote')}
-          </p>
-
-          <div className="flex gap-8 md:gap-12 text-xs uppercase font-bold tracking-[0.25em] text-brand-ink/65">
-            <span className="flex items-center gap-2 italic">
-              <div className="w-1.5 h-1.5 bg-brand-gold rounded-full" />
-              {t('footer.vienna')}
-            </span>
-            <span className="flex items-center gap-2 italic">
-              <div className="w-1.5 h-1.5 bg-brand-gold rounded-full" />
-              {t('footer.ulaanbaatar')}
-            </span>
-          </div>
-        </motion.div>
-        
-        {/* Back to Top */}
-        <motion.button
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="mx-auto mt-8 w-12 h-12 border border-brand-ink/10 rounded-full flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300 z-50 text-brand-ink group cursor-pointer"
-          title={t('siteUi.footer.backToTop')}
-          aria-label={t('siteUi.footer.backToTop')}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <ArrowRight size={16} className="-rotate-90 group-hover:-translate-y-1 transition-transform" />
-        </motion.button>
-
+        <div className="mt-12 flex flex-col gap-x-10 gap-y-2 border-t border-white/25 pt-6 text-sm leading-relaxed text-white/80 md:flex-row md:justify-between">
+          <p>{t('footer.copyright', { year: new Date().getFullYear() })}</p>
+          <p>{t('siteUi.footer.legalNote')}</p>
+        </div>
       </div>
     </footer>
   );

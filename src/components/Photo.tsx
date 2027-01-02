@@ -17,8 +17,8 @@ export default function Photo({ src, alt, className = '', eager = false }: { src
 
   if (!url || failed) {
     return (
-      <div role="img" aria-label={alt} className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#EAF3FC] to-[#FBF6EA]">
-        <UlziiSymbol className="w-14 h-14 opacity-70" color="#B8902F" />
+      <div role="img" aria-label={alt} className="w-full h-full flex items-center justify-center bg-brand-mist">
+        <UlziiSymbol className="h-12 w-12" color="#8FA3B8" />
       </div>
     );
   }
