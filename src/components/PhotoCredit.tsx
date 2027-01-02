@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { PHOTOS, photoPage, type PhotoId } from '../data/photos';
 
-/** "Photo: name, licence", linked to the original and to the licence, and a note that it was made black and white, as the licences ask. */
+/** "Photo: name, licence", linked to the original and to the licence, and a note that it was edited (cropped, light and contrast), as the licences ask. */
 export function PhotoCredit({ id }: { id: PhotoId }) {
   const { t } = useTranslation();
   const photo = PHOTOS[id];

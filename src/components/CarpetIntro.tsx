@@ -3,9 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { NineWhiteBannersSymbol, GerSymbol } from './MongolianDesign';
 import { setIntroPlaying } from '../lib/intro';
 import { getNoiseTile } from '../lib/noise';
-import { WovenFrame, dataUri } from './WovenFrame';
+import { CRIMSON, IVORY, NAVY, SAFFRON, WovenFrame, dataUri } from './WovenFrame';
 
-// ---- Mongolian carpet: a woven black field framed by stripes and a band of lozenges ----
+// ---- Mongolian carpet: a woven indigo field framed by wool stripes and a band of lozenges ----
 //
 // Built to be light on small phones: no SVG filters, no blend modes, every texture is a tiny repeating tile
 // drawn once, and the opening is a plain CSS animation (see .carpet-half in index.css) that the browser can run
@@ -16,10 +16,10 @@ const OPENING_MS = 2700;
 // Field weave in ONE tile: small lozenges in a light thread, and a dark shadow thread just beside them.
 const FIELD_TILE = dataUri(
   `<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">` +
-    `<g fill="none" stroke="#fff" stroke-opacity=".17" stroke-width="2"><path d="M28 4L52 28L28 52L4 28Z"/><path d="M28 14L42 28L28 42L14 28Z"/></g>` +
-    `<circle cx="28" cy="28" r="2.5" fill="#fff" fill-opacity=".17"/>` +
-    `<g transform="translate(2 2)" fill="none" stroke="#000" stroke-opacity=".7" stroke-width="2"><path d="M28 4L52 28L28 52L4 28Z"/><path d="M28 14L42 28L28 42L14 28Z"/></g>` +
-    `<circle cx="30" cy="30" r="2.5" fill="#000" fill-opacity=".7"/>` +
+    `<g fill="none" stroke="#8FB6E6" stroke-opacity=".2" stroke-width="2"><path d="M28 4L52 28L28 52L4 28Z"/><path d="M28 14L42 28L28 42L14 28Z"/></g>` +
+    `<circle cx="28" cy="28" r="2.5" fill="#8FB6E6" fill-opacity=".2"/>` +
+    `<g transform="translate(2 2)" fill="none" stroke="#021430" stroke-opacity=".4" stroke-width="2"><path d="M28 4L52 28L28 52L4 28Z"/><path d="M28 14L42 28L28 42L14 28Z"/></g>` +
+    `<circle cx="30" cy="30" r="2.5" fill="#021430" fill-opacity=".4"/>` +
     `</svg>`
 );
 
@@ -29,9 +29,9 @@ const THREAD_TILE = dataUri(
 );
 
 // The cut edge of the carpet where it opens: a striped selvedge and wool tassels
-const FRINGE_THREADS = 'repeating-linear-gradient(90deg, #fff 0px, #fff 3px, #000 3px, #000 6px)';
-const SELVEDGE_DOWN = 'linear-gradient(to bottom, #000 0%, #000 42%, #fff 42%, #fff 76%, #000 76%)';
-const SELVEDGE_UP = 'linear-gradient(to top, #000 0%, #000 42%, #fff 42%, #fff 76%, #000 76%)';
+const FRINGE_THREADS = `repeating-linear-gradient(90deg, ${IVORY} 0px, ${IVORY} 2px, transparent 2px, transparent 6px, ${CRIMSON} 6px, ${CRIMSON} 8px, transparent 8px, transparent 12px)`;
+const SELVEDGE_DOWN = `linear-gradient(to bottom, ${CRIMSON} 0%, ${CRIMSON} 50%, ${IVORY} 50%, ${IVORY} 78%, ${SAFFRON} 78%, ${SAFFRON} 100%)`;
+const SELVEDGE_UP = `linear-gradient(to top, ${CRIMSON} 0%, ${CRIMSON} 50%, ${IVORY} 50%, ${IVORY} 78%, ${SAFFRON} 78%, ${SAFFRON} 100%)`;
 
 /**
  * Whether to play the opening at all. It plays once per visit, and not for visitors who asked for less motion,
@@ -61,7 +61,7 @@ export default function CarpetIntro() {
   });
 
   useEffect(() => {
-    // The page may have been painted black while loading (see index.html); the carpet covers it from here on
+    // The page may have been painted blue while loading (see index.html); the carpet covers it from here on
     document.documentElement.classList.remove('intro-pending');
     if (!isVisible) return;
     try {
@@ -85,10 +85,10 @@ export default function CarpetIntro() {
   const frameInset = phone ? 8 : 14; // distance of the border from the screen edge
   const stripeScale = phone ? 0.62 : 1.15; // phones get a slimmer border
 
-  // Black wool carpet: lozenge-woven field framed by stripes and a lozenge band
+  // Deep blue wool carpet: lozenge-woven field framed by wool stripes and a lozenge band
   const noise = getNoiseTile();
   const field = {
-    backgroundImage: [noise, FIELD_TILE, 'radial-gradient(ellipse at center, #2c2c2c 0%, #141414 60%, #000 100%)'].filter(Boolean).join(', '),
+    backgroundImage: [noise, FIELD_TILE, `radial-gradient(ellipse at center, #11407F 0%, ${NAVY} 60%, #061936 100%)`].filter(Boolean).join(', '),
     backgroundSize: [noise && '64px 64px', '56px 56px', 'auto'].filter(Boolean).join(', '),
   };
   const carpetBg = (
@@ -96,7 +96,7 @@ export default function CarpetIntro() {
       {/* Field: weave, speckle and glow in a single layer */}
       <div className="absolute inset-0" style={field} />
 
-      {/* Border: stripes round a band of woven lozenges */}
+      {/* Border: wool stripes round a band of woven lozenges */}
       <WovenFrame u={stripeScale} inset={frameInset} />
 
       {/* Fine warp and weft threads over everything, so the stripes read as woven wool */}
@@ -107,7 +107,7 @@ export default function CarpetIntro() {
   return (
     <div aria-hidden="true" className="fixed inset-0 z-[99999] pointer-events-none flex flex-col">
       {/* Top half */}
-      <div className="carpet-half carpet-half--top w-full h-1/2 bg-black shadow-[0_12px_24px_rgba(0,0,0,0.55)] overflow-hidden relative z-10">
+      <div className="carpet-half carpet-half--top w-full h-1/2 bg-[#041f44] shadow-[0_12px_24px_rgba(0,0,0,0.55)] overflow-hidden relative z-10">
         {/* The duplicated absolute contents structure handles the top half */}
         <div className="absolute top-0 left-0 w-full h-[200%]">
           {carpetBg}
@@ -115,7 +115,7 @@ export default function CarpetIntro() {
           <div className="absolute left-0 right-0 bottom-1/2 flex flex-col items-center px-4 pb-[clamp(2.5rem,9vh,5.5rem)] md:pb-[clamp(3.25rem,6vh,4.5rem)]">
             <div className="relative select-none h-[min(26vh,18rem)] md:h-[min(calc(44vh_-_110px),25rem)] aspect-[400/330]">
               <NineWhiteBannersSymbol className="absolute inset-0 h-full w-full text-white" />
-              <GerSymbol className="absolute -bottom-[3%] left-1/2 h-[52%] w-[58%] -translate-x-1/2" />
+              <GerSymbol className="absolute -bottom-[3%] left-1/2 h-[52%] w-[58%] -translate-x-1/2" strokeColor="#0A2A5C" fillColor="#fdfbf7" />
             </div>
           </div>
         </div>
@@ -135,7 +135,7 @@ export default function CarpetIntro() {
       </div>
 
       {/* Bottom half */}
-      <div className="carpet-half carpet-half--bottom w-full h-1/2 bg-black shadow-[0_-12px_24px_rgba(0,0,0,0.55)] overflow-hidden relative z-10">
+      <div className="carpet-half carpet-half--bottom w-full h-1/2 bg-[#041f44] shadow-[0_-12px_24px_rgba(0,0,0,0.55)] overflow-hidden relative z-10">
         {/* Dark inner shadow to simulate gap opening */}
         <div className="absolute top-0 left-0 w-full h-[60px] bg-gradient-to-b from-black/80 to-transparent z-20 pointer-events-none" />
 
@@ -146,7 +146,7 @@ export default function CarpetIntro() {
             {/* Not a heading: the page has its own h1, and this whole layer is hidden from screen readers */}
             <div className="flex flex-col items-center text-center font-head font-semibold uppercase leading-[1.2] tracking-[0.06em] text-white">
               <span className="text-[min(13.5vw,8.5vh)] md:text-[min(8vw,9vh)]">{t('siteUi.footer.monogram1')}</span>
-              <span className="text-[min(13.5vw,8.5vh)] md:text-[min(8vw,9vh)]">{t('siteUi.footer.monogram2')}</span>
+              <span className="text-[min(13.5vw,8.5vh)] md:text-[min(8vw,9vh)] text-[#E0A92E]">{t('siteUi.footer.monogram2')}</span>
             </div>
           </div>
         </div>

@@ -61,7 +61,7 @@ function PagePhoto({ entry }: { entry: Entry }) {
       {stack.map((photo) => (
         <img
           key={photo}
-          src={`/media/photos/${photo}-medium.webp`}
+          src={`/media/photos/${photo}-medium.webp?v=2`}
           alt=""
           width={PHOTOS[photo].size[0]}
           height={PHOTOS[photo].size[1]}
@@ -141,7 +141,7 @@ export default function SiteMenu({
                               )}
                             >
                               {entry.photo && (
-                                <img src={`/media/photos/${entry.photo}-small.webp`} alt="" width={480} height={320} loading="lazy" decoding="async" style={{ objectPosition: PHOTOS[entry.photo].focus }} className="h-11 w-[4.1rem] shrink-0 object-cover lg:hidden" />
+                                <img src={`/media/photos/${entry.photo}-small.webp?v=2`} alt="" width={480} height={320} loading="lazy" decoding="async" style={{ objectPosition: PHOTOS[entry.photo].focus }} className="h-11 w-[4.1rem] shrink-0 object-cover lg:hidden" />
                               )}
                               {t(entry.name)}
                             </Link>

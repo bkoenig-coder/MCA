@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * The website is black and white: large photos, large titles and one thin line of pattern.
+ * The website stands on black and white, the colour comes from the large photos: large titles and one thin line of pattern.
  * Every part stands on one of two grounds, `on-white` or `on-black`. The ground sets two colours, `fg` (ink) and
  * `bg` (paper), so the same button or title works on both: text-fg, bg-fg, border-fg/25 and so on.
  */
@@ -110,16 +110,6 @@
   html {
     scroll-behavior: smooth;
   }
-}
-
-/* For colour photos of events and people: black and white, with a little more contrast. News and gallery keep their colours. */
-.bw {
-  filter: grayscale(1) contrast(1.12);
-}
-
-/* The same for the moving picture of the game. */
-.game-view canvas {
-  filter: grayscale(1) contrast(1.25) brightness(0.86);
 }
 
 /*

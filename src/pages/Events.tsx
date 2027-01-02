@@ -141,7 +141,7 @@ export default function Events() {
                   return (
                     <article key={event.id} className="on-black grid lg:grid-cols-2">
                       <Link to={`/events/${event.id}`} tabIndex={-1} aria-hidden="true" className="group relative block h-[19rem] overflow-hidden sm:h-[30rem] lg:h-auto lg:min-h-[40rem]">
-                        <Photo bw src={event.imageUrl} sizes="(max-width: 639px) 70vw, (max-width: 1023px) 100vw, 50vw" alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                        <Photo src={event.imageUrl} sizes="(max-width: 639px) 70vw, (max-width: 1023px) 100vw, 50vw" alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                         <DateTile date={event.date} />
                       </Link>
 

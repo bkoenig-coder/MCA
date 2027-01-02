@@ -25,7 +25,6 @@ export default function EventCard({ event }: { event: any }) {
   const lang = i18n.language;
   return (
     <PictureCard
-      bw
       to={`/events/${event.id}`}
       src={event.imageUrl}
       corner={<DateTile date={event.date} />}

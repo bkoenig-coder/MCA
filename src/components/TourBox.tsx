@@ -23,8 +23,8 @@ export default function TourBox({ id, title, text }: { id?: string; title: strin
     <section id={id} className="on-black relative scroll-mt-16 overflow-hidden lg:h-[50rem]">
       <div className="relative h-[29.4rem] sm:h-[38rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[82%]">
         <picture>
-          <source media="(min-width: 640px)" srcSet="/media/photos/tour-wide.webp" />
-          <img src="/media/photos/tour-tall.webp" alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          <source media="(min-width: 640px)" srcSet="/media/photos/tour-wide.webp?v=2" />
+          <img src="/media/photos/tour-tall.webp?v=2" alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         </picture>
         <LazyMount className="absolute inset-0" rootMargin="0px">
           <KeepGoing>

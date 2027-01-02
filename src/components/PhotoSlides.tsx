@@ -11,7 +11,7 @@ import { cn } from '../lib/utils';
  * the whole screen. Swiping, the arrows and the arrow keys change it. With `auto` the pictures also change by themselves
  * every five seconds, until someone chooses one.
  */
-export default function PhotoSlides({ photos, title, caption, auto = false, bw = false }: { photos: string[]; title: string; caption?: string; auto?: boolean; bw?: boolean }) {
+export default function PhotoSlides({ photos, title, caption, auto = false }: { photos: string[]; title: string; caption?: string; auto?: boolean }) {
   const { t } = useTranslation();
   const [at, setAt] = useState(0);
   const [moving, setMoving] = useState(auto);
@@ -63,7 +63,7 @@ export default function PhotoSlides({ photos, title, caption, auto = false, bw =
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={0.2}
         onDragEnd={(_, { offset }) => Math.abs(offset.x) > 40 && step(offset.x < 0 ? 1 : -1)}
-        className={cn(bw && 'bw', 'select-none', className)}
+        className={cn('select-none', className)}
       />
     </AnimatePresence>
   );
@@ -71,7 +71,7 @@ export default function PhotoSlides({ photos, title, caption, auto = false, bw =
   const square = 'flex h-12 w-12 shrink-0 items-center justify-center transition-colors hover:bg-fg hover:text-bg';
   const controls = many && (
     <div className="flex items-center gap-1 pt-2.5">
-      <Thumbs bw={bw} photos={photos} at={at} choose={choose} label={(n) => label('common.goToSlide', { n })} />
+      <Thumbs photos={photos} at={at} choose={choose} label={(n) => label('common.goToSlide', { n })} />
       <span className="ml-2 shrink-0 whitespace-nowrap tabular-nums">{at + 1} / {photos.length}</span>
       <button type="button" onClick={() => step(-1)} aria-label={label('common.prevImage')} className={square}><ChevronLeft size={27} /></button>
       <button type="button" onClick={() => step(1)} aria-label={label('common.nextImage')} className={square}><ChevronRight size={27} /></button>
@@ -113,7 +113,7 @@ export default function PhotoSlides({ photos, title, caption, auto = false, bw =
 }
 
 /** All pictures small in a row. The row follows the open picture. */
-function Thumbs({ bw, photos, at, choose, label }: { bw: boolean; photos: string[]; at: number; choose: (n: number) => void; label: (n: number) => string }) {
+function Thumbs({ photos, at, choose, label }: { photos: string[]; at: number; choose: (n: number) => void; label: (n: number) => string }) {
   const row = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const current = row.current?.children[at] as HTMLElement | undefined;
@@ -123,7 +123,7 @@ function Thumbs({ bw, photos, at, choose, label }: { bw: boolean; photos: string
     <div ref={row} className="hide-scrollbar relative flex min-w-0 flex-1 gap-2 overflow-x-auto">
       {photos.map((photo, n) => (
         <button key={photo} type="button" onClick={() => choose(n)} aria-label={label(n + 1)} aria-current={n === at} className={cn('h-14 w-[4.6rem] shrink-0 border-[3px] transition-opacity', n === at ? 'border-fg' : 'border-transparent opacity-55 hover:opacity-100')}>
-          <img src={photo} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" className={cn(bw && 'bw', 'h-full w-full object-cover')} />
+          <img src={photo} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
         </button>
       ))}
     </div>

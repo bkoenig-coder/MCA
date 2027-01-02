@@ -6,11 +6,9 @@ import Photo from './Photo';
 export const CARDS = 'grid max-sm:divide-y-2 max-sm:divide-fg max-sm:border-y-2 max-sm:border-fg sm:grid-cols-2 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-3 lg:gap-x-8';
 
 /** A picture with its title, for news, events and albums. The whole card is a link; on phones it is a row with a small picture. */
-export default function PictureCard({ to, src, bw, waiting, corner, above, title, children }: {
+export default function PictureCard({ to, src, waiting, corner, above, title, children }: {
   to: string;
   src: unknown;
-  /** Shows the picture in black and white */
-  bw?: boolean;
   /** True while the address of the picture is still loading */
   waiting?: boolean;
   /** Shown in the corner of the picture, on computers only */
@@ -25,7 +23,7 @@ export default function PictureCard({ to, src, bw, waiting, corner, above, title
     <article className="min-w-0">
       <Link to={to} className="group max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_7.5rem] max-sm:gap-4 max-sm:py-5 sm:block">
         <span className="relative block overflow-hidden bg-black max-sm:order-2 max-sm:aspect-square sm:aspect-[4/3]">
-          {!waiting && <Photo bw={bw} src={src} sizes="(max-width: 639px) 120px, (max-width: 1023px) 50vw, 460px" alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />}
+          {!waiting && <Photo src={src} sizes="(max-width: 639px) 120px, (max-width: 1023px) 50vw, 460px" alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />}
           {corner && <span className="max-sm:hidden">{corner}</span>}
         </span>
         <span className="block min-w-0 sm:mt-4">

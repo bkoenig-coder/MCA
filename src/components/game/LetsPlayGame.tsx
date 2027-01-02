@@ -154,8 +154,6 @@ const mat = (color: string, extra: Partial<THREE.MeshStandardMaterialParameters>
   <meshStandardMaterial color={color} roughness={0.85} {...extra} />
 );
 
-/** Things to collect shine white, so they stand out in the black-and-white picture. */
-const PICKUP = { roughness: 0.4, emissive: '#ffffff', emissiveIntensity: 0.55 };
 // ---------------------------------------------------------------------------
 // Riders (cosmetic choice; they all play the same)
 // ---------------------------------------------------------------------------
@@ -184,7 +182,7 @@ const LOOKS: Record<CharacterId, Look> = {
 function Avatar({ id }: { id: CharacterId }) {
   const l = LOOKS[id];
   return (
-    <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" className="bw">
+    <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">
       <circle cx="24" cy="24" r="23" fill="#16295a" />
       <path d="M8 46 Q10 32 24 32 Q38 32 40 46 Z" fill={l.deel} />
       <rect x="14" y="38" width="20" height="3" fill={l.sash} />
@@ -658,11 +656,11 @@ function Item({ o, shadows, G }: { o: Obj; shadows: boolean; G: React.MutableRef
         <Spin>
           <mesh rotation={[0, 0, Math.PI / 2]}>
             <torusGeometry args={[0.32, 0.05, 8, 18, Math.PI]} />
-            {mat('#ffffff', PICKUP)}
+            {mat('#d4af37', { metalness: 0.7, roughness: 0.3, emissive: '#7a5a00', emissiveIntensity: 0.4 })}
           </mesh>
           <mesh position={[0, 0, 0]}>
             <cylinderGeometry args={[0.012, 0.012, 0.64, 4]} />
-            {mat('#000000')}
+            {mat('#fff7d6')}
           </mesh>
         </Spin>
       )}
@@ -670,15 +668,15 @@ function Item({ o, shadows, G }: { o: Obj; shadows: boolean; G: React.MutableRef
         <Spin>
           <mesh position={[0, -0.18, 0]}>
             <boxGeometry args={[0.3, 0.32, 0.09]} />
-            {mat('#ffffff', PICKUP)}
+            {mat('#d4af37', { metalness: 0.7, roughness: 0.3, emissive: '#7a5a00', emissiveIntensity: 0.4 })}
           </mesh>
           <mesh position={[0, 0.16, 0]}>
             <cylinderGeometry args={[0.035, 0.035, 0.5, 6]} />
-            {mat('#ffffff', PICKUP)}
+            {mat('#d4af37', { metalness: 0.7, emissive: '#7a5a00', emissiveIntensity: 0.4 })}
           </mesh>
           <mesh position={[0, 0.47, 0.03]}>
             <boxGeometry args={[0.1, 0.13, 0.16]} />
-            {mat('#ffffff', PICKUP)}
+            {mat('#d4af37', { metalness: 0.7, emissive: '#7a5a00', emissiveIntensity: 0.4 })}
           </mesh>
         </Spin>
       )}
@@ -687,14 +685,14 @@ function Item({ o, shadows, G }: { o: Obj; shadows: boolean; G: React.MutableRef
           <group rotation={[Math.PI / 2, 0, 0]}>
             <mesh>
               <cylinderGeometry args={[0.4, 0.4, 0.1, 20]} />
-              {mat('#ffffff', PICKUP)}
+              {mat('#2b6cc4', { metalness: 0.6, roughness: 0.3, emissive: '#10357a', emissiveIntensity: 0.6 })}
             </mesh>
             <mesh position={[0, 0.06, 0]}>
               <cylinderGeometry args={[0.15, 0.15, 0.1, 16]} />
-              {mat('#000000')}
+              {mat('#d4af37', { metalness: 0.9, roughness: 0.2 })}
             </mesh>
           </group>
-          <pointLight color="#ffffff" distance={4} intensity={1.6} />
+          <pointLight color="#5aa0ff" distance={4} intensity={1.6} />
         </Spin>
       )}
       {o.type === 'GER' && (
