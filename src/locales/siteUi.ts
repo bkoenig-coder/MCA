@@ -23,6 +23,8 @@ const rows: Row[] = [
   ['nav.homeAria', 'Mongolian Center in Austria – Home', 'Mongolisches Zentrum in Österreich – Startseite', 'Австри дахь Монголын Төв – Нүүр', 'Avusturya Moğol Merkezi – Ana Sayfa'],
   ['photo.label', 'Photo', 'Foto', 'Гэрэл зураг', 'Fotoğraf'],
   ['photo.publicDomain', 'public domain', 'gemeinfrei', 'нийтийн өмч', 'kamu malı'],
+  ['partnerRow.pause', 'Pause the moving logos', 'Laufende Logos anhalten', 'Логоны хөдөлгөөнийг зогсоох', 'Kayan logoları durdur'],
+  ['partnerRow.play', 'Let the logos move', 'Logos weiterlaufen lassen', 'Логоны хөдөлгөөнийг үргэлжлүүлэх', 'Logoları hareket ettir'],
   ['photo.changed', 'edited', 'bearbeitet', 'засварласан', 'düzenlendi'],
   ['nav.openMenu', 'Open menu', 'Menü öffnen', 'Цэс нээх', 'Menüyü aç'],
   ['nav.closeMenu', 'Close menu', 'Menü schließen', 'Цэсийг хаах', 'Menüyü kapat'],

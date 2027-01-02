@@ -67,7 +67,7 @@ export default function Partners() {
       {/* Who already works with us */}
       <Part className="pt-0 md:pt-0">
         <SectionHeading title={t('membershipPage.partners.title')} className="mb-9 md:mb-16" />
-        <PartnerLogos names />
+        <PartnerLogos />
       </Part>
 
       {/* Call to action */}

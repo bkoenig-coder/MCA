@@ -24,7 +24,7 @@ export default function AIAssistant() {
   const [isTyping, setIsTyping] = useState(false);
   const [isGamePlaying, setIsGamePlaying] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [atTop, setAtTop] = useState(true);
+  const [away, setAway] = useState(true);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -46,10 +46,26 @@ export default function AIAssistant() {
     };
   }, []);
 
-  // On phones the button waits until the visitor scrolls, so it never covers the buttons of the first screen
+  // On phones the button must not cover what is being read: it waits on the first screen, leaves while the visitor
+  // scrolls down, comes back when they scroll up or reach the end, and keeps off parts marked with data-no-help.
   useEffect(() => {
-    // (on pages too short to scroll it is there from the start)
-    const onScroll = () => setAtTop(window.scrollY < 320 && document.documentElement.scrollHeight - window.innerHeight > 480);
+    let before = window.scrollY;
+    let down = false;
+    const onScroll = () => {
+      const y = window.scrollY;
+      const rest = document.documentElement.scrollHeight - window.innerHeight - y;
+      if (Math.abs(y - before) > 6) {
+        down = y > before;
+        before = y;
+      }
+      const edge = window.innerHeight - 80;
+      const keepOff = [...document.querySelectorAll('[data-no-help]')].some((part) => {
+        const { top, bottom } = part.getBoundingClientRect();
+        return top < edge && bottom > edge;
+      });
+      // (on pages too short to scroll it is there from the start)
+      setAway(keepOff || (y < 320 && y + rest > 480) || (down && rest > 40));
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     const size = new ResizeObserver(onScroll);
@@ -169,7 +185,7 @@ export default function AIAssistant() {
     <div>
       {/* The button at the edge of the screen */}
       <AnimatePresence>
-        {!isOpen && !(isMobile && atTop) && (
+        {!isOpen && !(isMobile && away) && (
           <motion.button
             type="button"
             initial={{ y: 20, opacity: 0 }}

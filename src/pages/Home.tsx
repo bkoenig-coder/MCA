@@ -88,10 +88,11 @@ export default function Home() {
 
   return (
     <div className="on-white">
-      <section data-photo-top className="on-black relative flex min-h-[44rem] flex-col justify-end overflow-hidden sm:min-h-[60rem] short:min-h-[26rem] lg:min-h-[max(42rem,calc(min(100svh,65vw)-30px))]">
+      {/* Together with the line of pattern it fills the screen exactly, so the next part does not show cut in half */}
+      <section data-photo-top className="on-black relative flex min-h-[calc(100svh-21px)] flex-col justify-end overflow-hidden sm:min-h-[max(44rem,calc(100svh-30px))] short:min-h-[26rem] lg:min-h-[max(42rem,calc(min(100svh,65vw)-30px))]">
         <picture>
           <source media="(min-width: 1024px), (min-width: 640px) and (max-height: 540px)" srcSet="/media/photos/home-wide-medium.webp?v=2 1440w, /media/photos/home-wide-large.webp?v=2 2400w" sizes="100vw" width={2400} height={1567} />
-          <img src="/media/photos/home-tall-large.webp?v=2" srcSet="/media/photos/home-tall-medium.webp?v=2 640w, /media/photos/home-tall-large.webp?v=2 960w, /media/photos/home-tall-xlarge.webp?v=2 1600w" sizes="100vw" width={960} height={1290} alt="" fetchPriority="high" className="absolute inset-x-0 top-0 h-[32.5rem] w-full object-cover object-top sm:h-[50rem] sm:object-[50%_25%] short:h-full short:object-right lg:h-full lg:object-right" />
+          <img src="/media/photos/home-tall-large.webp?v=2" srcSet="/media/photos/home-tall-medium.webp?v=2 640w, /media/photos/home-tall-large.webp?v=2 960w, /media/photos/home-tall-xlarge.webp?v=2 1600w" sizes="100vw" width={960} height={1290} alt="" fetchPriority="high" className="absolute inset-x-0 top-0 h-[74%] w-full object-cover object-top sm:h-[83%] sm:object-[50%_25%] short:h-full short:object-right lg:h-full lg:object-right" />
         </picture>
         <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(#0008,#0000_14%,#0000_36%,#000b_53%,#000_68%)] sm:bg-[linear-gradient(#0008,#0000_12%,#0000_40%,#000a_58%,#000_80%)] short:bg-[linear-gradient(#0007,#0000_20%,#0000_45%,#000b)] lg:bg-[linear-gradient(#0007,#0000_18%,#0000_70%,#000)]" />
         <div className={cn(WRAP, 'relative pb-6 pt-28 sm:pb-12 lg:pb-14')}>
@@ -240,7 +241,7 @@ export default function Home() {
       {/* Partners, and an invitation to become one */}
       <Part>
         <h2 className="title-3 md:text-[3.4rem]">{t('siteUi.home.partnersTitle')}</h2>
-        <PartnerLogos names className="mt-7 md:mt-11" />
+        <PartnerLogos className="mt-7 md:mt-11" />
 
         <div className="mt-16 grid gap-x-16 gap-y-8 md:mt-28 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div>

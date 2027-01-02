@@ -120,7 +120,7 @@ export default function Membership() {
       {/* Partners */}
       <Part>
         <SectionHeading title={m('partners.title')} intro={m('partners.desc')} className="mb-9 md:mb-16" />
-        <PartnerLogos names />
+        <PartnerLogos />
       </Part>
 
       {/* Last step */}
