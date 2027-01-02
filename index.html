@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- First visit: paint the carpet's blue at once, so slow phones do not show a white screen while the site loads.
+    <!-- First visit: paint the carpet's black at once, so slow phones do not show a white screen while the site loads.
          CarpetIntro takes the class off again. The conditions match the ones in CarpetIntro.tsx. -->
     <script>
       try {
@@ -16,7 +16,7 @@
         }
       } catch (e) {}
     </script>
-    <style>html.intro-pending, html.intro-pending body { background: #0A2A5C; }</style>
+    <style>html.intro-pending, html.intro-pending body { background: #000; }</style>
 
     <!-- Google Analytics is loaded from src/lib/consent.ts, only after the visitor accepts analytics cookies -->
 
