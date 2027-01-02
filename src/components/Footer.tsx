@@ -36,7 +36,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-brand-paper border-t border-brand-ink/5 pt-12 md:pt-16 pb-6 px-6 mt-12 relative overflow-hidden">
+    <footer className="bg-brand-paper border-t border-brand-ink/5 pt-12 md:pt-16 pb-6 px-6 relative overflow-hidden">
       <MeanderBand className="absolute top-0 left-0 right-0 bg-brand-gold/40" />
       <CloudDrift variant="b" className="bottom-44 left-[2%] w-32 md:w-56 opacity-[0.22]" duration={30} />
       <CloudDrift variant="c" tone="gold" className="bottom-24 right-[5%] w-28 md:w-48 opacity-[0.2]" delay={5} duration={26} />

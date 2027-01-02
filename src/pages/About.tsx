@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Send, ArrowRight, ArrowUpRight, Mail, MapPin, Scale, FileText, ShieldCheck } from 'lucide-react';
-import { EyebrowMark, SectionSeam } from '../components/MongolianDesign';
+import { EyebrowMark } from '../components/MongolianDesign';
 import margadPic from '../assets/media/margadpic.jpg';
 import berniPic from '../assets/media/bernipic.jpg';
 import chinggisPic from '../assets/media/chinggiskhan1.png';
@@ -116,10 +116,10 @@ export default function About() {
       {/* Facts */}
       <section className="bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <dl className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-slate-200 border-x border-slate-200">
+          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6 py-7 md:py-9">
             {facts.map((f) => (
-              <div key={f.label} className="px-5 md:px-8 py-6">
-                <dt className="text-xs uppercase tracking-[0.14em] font-semibold text-brand-gold-deep mb-1.5">{f.label}</dt>
+              <div key={f.label} className="border-l-2 border-brand-gold pl-4 md:pl-5">
+                <dt className="text-sm font-semibold text-brand-gold-deep mb-1">{f.label}</dt>
                 <dd className="text-base md:text-lg font-serif text-brand-ink leading-snug">{f.value}</dd>
               </div>
             ))}
@@ -127,9 +127,8 @@ export default function About() {
         </div>
       </section>
 
-      <SectionSeam />
       {/* Who we are */}
-      <section className="py-16 md:py-24 bg-white relative overflow-hidden">
+      <section className="py-14 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-12 lg:gap-16">
           <motion.div {...reveal} className="lg:col-span-7">
             <SectionHeader tag={t('siteUi.about.who')} title={t('about.hubTitle')} />
@@ -141,21 +140,22 @@ export default function About() {
           </motion.div>
 
           <motion.aside {...reveal} className="lg:col-span-5">
-            <div className="border border-slate-200 rounded-xl p-8 md:p-10 bg-white">
-              <p className="text-xs uppercase tracking-[0.14em] font-semibold text-brand-gold-deep mb-3">{t('siteUi.about.visionLabel')}</p>
-              <h3 className="text-2xl md:text-3xl font-serif text-brand-ink leading-snug mb-4">{t('about.vision.title')}</h3>
-              <p className="text-base text-brand-ink/80 leading-relaxed">{t('about.vision.desc')}</p>
+            <figure className="overflow-hidden rounded-2xl bg-slate-100">
+              <img src="/media/heritage-stage.jpg" width={1500} height={946} alt={t('siteUi.home.impactAlt')} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+            </figure>
+            <div className="mt-6 rounded-2xl border border-brand-gold/30 bg-[#FBF6EA] p-7 md:p-8">
+              <h3 className="text-2xl md:text-3xl font-serif text-brand-ink leading-snug mb-3">{t('about.vision.title')}</h3>
+              <p className="text-base md:text-lg text-brand-ink/80 leading-relaxed">{t('about.vision.desc')}</p>
             </div>
           </motion.aside>
         </div>
       </section>
 
-      <SectionSeam />
       {/* Principles */}
-      <section className="py-16 md:py-24 bg-white relative overflow-hidden">
+      <section className="py-14 md:py-20 bg-[#F4F8FD]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <SectionHeader tag={t('about.values.tag')} title={t('siteUi.about.principlesTitle')} />
-          <div className="grid md:grid-cols-3 border-t border-slate-200">
+          <div className="grid md:grid-cols-3 border-t border-slate-300">
             {principles.map((p, i) => (
               <motion.div
                 key={p.n}
@@ -165,16 +165,15 @@ export default function About() {
               >
                 <span className="font-serif text-3xl text-brand-gold-rich">{p.n}</span>
                 <h3 className="mt-4 mb-3 text-2xl font-serif text-brand-ink">{p.title}</h3>
-                <p className="text-sm md:text-base text-slate-600 leading-relaxed">{p.desc}</p>
+                <p className="text-base text-slate-600 leading-relaxed">{p.desc}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <SectionSeam />
       {/* What we offer */}
-      <section className="py-16 md:py-24 bg-white relative overflow-hidden">
+      <section className="py-14 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <SectionHeader tag={t('about.benefitsSection.tag')} title={t('about.benefitsSection.title')} intro={t('about.benefitsSection.desc')} />
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-0">
@@ -189,7 +188,7 @@ export default function About() {
                   <span className="w-1.5 h-1.5 rotate-45 bg-brand-gold shrink-0" />
                   <h3 className="text-xl font-serif text-brand-ink">{o.title}</h3>
                 </div>
-                <p className="text-sm md:text-base text-slate-600 leading-relaxed">{o.desc}</p>
+                <p className="text-base text-slate-600 leading-relaxed">{o.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -202,9 +201,8 @@ export default function About() {
         </div>
       </section>
 
-      <SectionSeam />
       {/* Leadership */}
-      <section className="py-16 md:py-24 bg-white relative overflow-hidden">
+      <section className="py-14 md:py-20 bg-[#F4F8FD]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <SectionHeader tag={t('about.team.tag')} title={t('about.team.title')} intro={t('about.team.quote').replace(/^"|"$/g, '')} />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 xl:gap-8">
@@ -258,9 +256,8 @@ export default function About() {
         </div>
       </section>
 
-      <SectionSeam />
       {/* Governance and contact */}
-      <section className="py-16 md:py-24 bg-white relative overflow-hidden">
+      <section className="py-14 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <SectionHeader tag={t('siteUi.about.govTag')} title={t('siteUi.about.govTitle')} />
           <div className="grid lg:grid-cols-12 gap-8">
@@ -269,7 +266,7 @@ export default function About() {
                 <Link
                   key={g.to}
                   to={g.to}
-                  className="group border border-slate-200 rounded-xl p-6 hover:border-brand-blue/40 hover:shadow-lg transition-all duration-300"
+                  className="group border border-slate-200 bg-white rounded-xl p-6 hover:border-brand-blue/40 hover:shadow-lg transition-all duration-300"
                 >
                   <g.icon className="w-6 h-6 text-brand-blue mb-5" />
                   <h3 className="text-xl font-serif text-brand-ink mb-2">{g.title}</h3>
@@ -301,9 +298,8 @@ export default function About() {
         </div>
       </section>
 
-      <SectionSeam />
       {/* Join */}
-      <section className="py-16 md:py-24 bg-white relative overflow-hidden">
+      <section className="py-14 md:py-20 bg-[#FBF6EA]">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
           <SectionHeader
             center

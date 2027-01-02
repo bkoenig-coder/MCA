@@ -1,9 +1,8 @@
 import { motion } from 'motion/react';
 import { useTranslation } from 'react-i18next';
 import { Shield, Lock, Eye, FileText } from 'lucide-react';
-
-
-import { EyebrowMark } from '../components/MongolianDesign';
+import CloudHeader from '../components/CloudHeader';
+import { LegalNav, PAGE_TOP } from '../components/PageParts';
 import legalPages from '../locales/legalPages';
 import { registerTranslations } from '../locales/register';
 
@@ -14,39 +13,32 @@ export default function PrivacyPolicy() {
   const { t } = useTranslation();
 
   return (
-    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px]">
-      <section className="relative py-16 md:py-24 px-6 bg-white overflow-hidden">
+    <div className={PAGE_TOP}>
+      <CloudHeader tag={t('legalPages.eyebrow')} title={t('legalPages.privacy.title')} italic={t('legalPages.privacy.titleAccent')}>
+        <LegalNav />
+      </CloudHeader>
+      <section className="relative py-12 md:py-16 px-6 bg-white overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="flex items-center gap-4 mb-8">
-              <EyebrowMark />
-              <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">
-                {t('legalPages.eyebrow')}
-              </span>
-            </div>
-            <h1 className="text-5xl md:text-6xl font-serif mb-12 tracking-tight text-brand-ink">
-              {t('legalPages.privacy.title')} <span className="italic text-brand-gold-rich">{t('legalPages.privacy.titleAccent')}</span>
-            </h1>
-            
-            <div className="prose prose-lg prose-brand max-w-none text-brand-ink/70 font-normal leading-relaxed space-y-8">
-              <p className="text-xl text-brand-ink font-normal italic">
+            <div className="prose prose-lg prose-brand max-w-none text-brand-ink/80 font-normal leading-relaxed space-y-8">
+              <p className="text-xl text-brand-ink font-normal">
                 {t('legalPages.privacy.intro')}
               </p>
 
-              <div className="grid md:grid-cols-2 gap-8 my-16">
-                <div className="p-8 bg-white rounded-2xl border border-brand-ink/5 shadow-sm">
+              <div className="grid md:grid-cols-2 gap-6 my-12">
+                <div className="p-8 bg-white rounded-2xl border border-slate-200">
                   <Shield className="text-brand-gold mb-4" size={32} />
                   <h3 className="text-xl font-serif text-brand-ink mb-2">{t('legalPages.privacy.securityTitle')}</h3>
-                  <p className="text-sm">{t('legalPages.privacy.securityText')}</p>
+                  <p className="text-base">{t('legalPages.privacy.securityText')}</p>
                 </div>
-                <div className="p-8 bg-white rounded-2xl border border-brand-ink/5 shadow-sm">
+                <div className="p-8 bg-white rounded-2xl border border-slate-200">
                   <Eye className="text-brand-gold mb-4" size={32} />
                   <h3 className="text-xl font-serif text-brand-ink mb-2">{t('legalPages.privacy.transparencyTitle')}</h3>
-                  <p className="text-sm">{t('legalPages.privacy.transparencyText')}</p>
+                  <p className="text-base">{t('legalPages.privacy.transparencyText')}</p>
                 </div>
               </div>
 

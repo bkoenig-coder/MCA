@@ -110,7 +110,25 @@ export default function Contact() {
               </div>
             </div>
 
-            <p className="mt-6 text-xs text-slate-500">{t('siteUi.impact.zvrLabel')} 1673049268 · {t('siteUi.impact.zvrRegister')}</p>
+            <p className="mt-6 text-sm text-slate-600">{t('siteUi.impact.zvrLabel')} 1673049268 · {t('siteUi.impact.zvrRegister')}</p>
+
+            <div className="mt-8 rounded-2xl bg-[#F4F8FD] p-6">
+              <p className="font-serif text-xl text-brand-ink">{t('siteUi.pages.contactQuick')}</p>
+              <ul className="mt-3 divide-y divide-slate-200">
+                {[
+                  { to: '/membership', title: t('nav.membership'), text: t('siteUi.pages.membershipText') },
+                  { to: '/events', title: t('nav.events'), text: t('siteUi.pages.eventsText') },
+                  { to: '/partners', title: t('partnersPage.navLabel'), text: t('siteUi.pages.partnersText') },
+                ].map((link) => (
+                  <li key={link.to}>
+                    <Link to={link.to} className="group block py-3.5">
+                      <span className="font-semibold text-brand-ink group-hover:text-brand-blue transition-colors">{link.title}</span>
+                      <span className="block text-sm text-slate-600">{link.text}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </motion.aside>
 
           {/* Form */}

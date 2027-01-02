@@ -1,42 +1,41 @@
-import { motion } from 'motion/react';
 import CloudHeader from '../components/CloudHeader';
 import { useState, useEffect } from 'react';
-import { db, collection, onSnapshot, query, orderBy, handleFirestoreError, OperationType } from '../firebase';
+import { db, collection, getPostTexts, onSnapshot, query, orderBy, handleFirestoreError, OperationType } from '../firebase';
 import { Link } from 'react-router-dom';
-import { Calendar, User, ArrowRight, Loader2 } from 'lucide-react';
+import { ArrowRight, ChevronDown, Loader2, Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { plain } from '../lib/utils';
-import { UlziiSymbol, SoyomboSymbol, MongolianLine, ArcherSymbol, MongolianFormalFrame, MongolianKhasDivider } from '../components/MongolianDesign';
+import { inLanguage } from '../lib/categories';
+import { UlziiSymbol } from '../components/MongolianDesign';
+import { PAGE_TOP } from '../components/PageParts';
+import Photo from '../components/Photo';
+import PostCard from '../components/PostCard';
+import { longDate } from '../lib/dates';
 import NewsletterForm from '../components/NewsletterForm';
 import { getNoiseTile } from '../lib/noise';
 
-
-function formatNewsDate(val: any, locale: string = 'en', options?: Intl.DateTimeFormatOptions): string {
-  if (!val) return 'Recent';
-  try {
-    let d: Date;
-    if (typeof val?.toDate === 'function') {
-      d = val.toDate();
-    } else if (val instanceof Date) {
-      d = val;
-    } else {
-      d = new Date(val);
-    }
-    if (isNaN(d.getTime())) return 'Recent';
-    return d.toLocaleDateString(locale, options || { month: 'short', day: 'numeric', year: 'numeric' });
-  } catch {
-    return 'Recent';
-  }
-}
+const PAGE_SIZE = 9;
 
 export default function News() {
   const { t, i18n } = useTranslation();
   const [posts, setPosts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const [search, setSearch] = useState('');
+  const [shown, setShown] = useState(PAGE_SIZE);
+
   useEffect(() => {
+    // The texts arrive first, so people can start reading while the pictures are still loading
+    let complete = false;
+    getPostTexts().then((texts) => {
+      if (complete || texts.length === 0) return;
+      setPosts(texts);
+      setLoading(false);
+    }).catch(() => { /* the full list below reports problems */ });
+
     const q = query(collection(db, 'posts'), orderBy('createdAt', 'desc'));
     const unsubscribe = onSnapshot(q, (snapshot) => {
+      complete = true;
       if (!snapshot.empty) {
         setPosts(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
       } else {
@@ -44,15 +43,31 @@ export default function News() {
       }
       setLoading(false);
     }, (error) => {
+      complete = true;
       handleFirestoreError(error, OperationType.GET, 'posts');
       setPosts([]);
       setLoading(false);
     });
-    return () => unsubscribe();
+    return () => {
+      complete = true;
+      unsubscribe();
+    };
   }, []);
 
+  const lang = i18n.language;
+  const word = search.trim().toLocaleLowerCase(lang);
+  const found = word
+    ? posts.filter((p) => `${inLanguage(p, 'title', lang)} ${inLanguage(p, 'content', lang)}`.toLocaleLowerCase(lang).includes(word))
+    : posts;
+  // While someone is searching, every hit is an equal card; otherwise the newest story leads the page
+  const lead = word ? null : found[0];
+  const rest = word ? found : found.slice(1);
+  const visible = rest.slice(0, shown);
+  const photoCount = (p: any): number =>
+    (Array.isArray(p?.galleryImages) ? p.galleryImages : String(p?.galleryImages || '').split(/[,;\n]/)).filter((x: unknown) => String(x).trim()).length;
+
   return (
-    <div className="pt-[78px] sm:pt-[126px] xl:pt-[152px] bg-white min-h-screen">
+    <div className={`${PAGE_TOP} bg-white min-h-screen`}>
       {/* Header */}
       <CloudHeader tag={t('news.tag')} title={t('news.title')} italic={t('news.titleItalic')} subtitle={t('news.subtitle')} />
 
@@ -64,9 +79,9 @@ export default function News() {
         {/* Masthead */}
         <header className="relative mb-8 md:mb-10">
           <div aria-hidden="true" className="border-t-[4px] border-slate-900" />
-          <div className="flex items-center justify-between gap-4 py-2.5 text-xs uppercase tracking-[0.16em] font-sans font-semibold text-slate-600">
-            <span>Vienna</span>
-            <span>{new Date().toLocaleDateString(t('common.locale'), { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</span>
+          <div className="flex items-center justify-between gap-4 py-2.5 text-sm font-sans font-medium text-slate-600">
+            <span>{t('events.vienna')}</span>
+            <span>{longDate(new Date(), t('common.locale'), { weekday: true })}</span>
           </div>
           <div aria-hidden="true" className="border-t border-slate-900" />
 
@@ -86,79 +101,65 @@ export default function News() {
             <Loader2 className="animate-spin text-brand-gold" size={44} />
           </div>
         ) : posts.length > 0 ? (
-          <div className="relative space-y-16 md:space-y-20">
-            {/* Lead story */}
-            {(() => {
-              const p = posts[0];
-              const lang = i18n.language;
-              const dTitle = plain(lang === 'mn' ? (p.titleMn || p.title) : lang === 'de' ? (p.titleDe || p.title) : lang === 'tr' ? (p.titleTr || p.titleEn || p.title) : (p.titleEn || p.title));
-              const dContent = lang === 'mn' ? (p.contentMn || p.content) : lang === 'de' ? (p.contentDe || p.content) : lang === 'tr' ? (p.contentTr || p.contentEn || p.content) : (p.contentEn || p.content);
-              const linkUrl = `/news/${p.slug || p.id}`;
-              const count = Array.isArray(p.galleryImages)
-                ? p.galleryImages.length
-                : typeof p.galleryImages === 'string' && p.galleryImages.trim()
-                  ? p.galleryImages.split(/[,;\n]/).filter((s: string) => s.trim().length > 0).length
-                  : 0;
-              return (
-                <article className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-14 md:pb-16 border-b border-slate-900">
-                  <Link to={linkUrl} className="lg:col-span-7 block group">
-                    <div className="aspect-[16/10] overflow-hidden bg-slate-100 border border-slate-300">
-                      <img src={p.imageUrl} alt={dTitle} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" referrerPolicy="no-referrer" />
-                    </div>
-                  </Link>
+          <div className="relative space-y-12 md:space-y-16">
+            <div className="relative max-w-md">
+              <Search size={18} aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" />
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => { setSearch(e.target.value); setShown(PAGE_SIZE); }}
+                aria-label={t('siteUi.news.search')}
+                placeholder={t('siteUi.news.search')}
+                className="min-h-12 w-full rounded-lg border border-slate-400 bg-white pl-11 pr-4 text-base text-brand-ink placeholder:text-slate-500 focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/25"
+              />
+            </div>
 
-                  <div className="lg:col-span-5">
-                    <p className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep mb-4">{t('news.latest')}</p>
-                    <Link to={linkUrl}>
-                      <h2 className="text-3xl md:text-4xl font-serif font-bold text-slate-900 leading-[1.15] hover:text-[#0066B3] transition-colors">{dTitle}</h2>
-                    </Link>
-                    <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs uppercase tracking-[0.12em] font-semibold text-slate-600">
-                      <span className="flex items-center gap-1.5">
-                        <Calendar size={12} className="text-brand-gold" />
-                        {formatNewsDate(p.createdAt, t('common.locale'), { month: 'long', day: 'numeric', year: 'numeric' })}
-                      </span>
-                      {count > 0 && <span>+{count} {count === 1 ? 'photo' : 'photos'}</span>}
-                    </p>
-                    <p className="mt-5 font-serif text-base md:text-lg text-slate-700 leading-relaxed line-clamp-5">{plain(dContent)}</p>
-                    <Link to={linkUrl} className="mt-4 py-2 inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-slate-900 hover:text-brand-blue transition-colors group">
-                      {t('news.readMore')} <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </div>
-                </article>
-              );
-            })()}
+            {/* Lead story */}
+            {lead && (
+              <article className="border-b border-slate-900 pb-12 md:pb-16">
+                <Link to={`/news/${lead.slug || lead.id}`} className="group grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+                  <span className="block aspect-[16/10] overflow-hidden border border-slate-300 bg-slate-100 lg:col-span-7">
+                    {!lead.photoPending && <Photo eager src={lead.imageUrl} alt="" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />}
+                  </span>
+                  <span className="block lg:col-span-5">
+                    <span className="mb-3 block text-sm font-semibold text-brand-gold-deep">{t('news.latest')}</span>
+                    <h2 className="text-3xl md:text-4xl font-serif font-bold leading-[1.15] text-slate-900 group-hover:text-[#0066B3] transition-colors">{plain(inLanguage(lead, 'title', lang))}</h2>
+                    <span className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-slate-600">
+                      <span>{longDate(lead.createdAt, t('common.locale'))}</span>
+                      {photoCount(lead) > 0 && <span>{t('siteUi.news.photos', { n: photoCount(lead) + 1 })}</span>}
+                    </span>
+                    <span className="mt-5 font-serif text-base md:text-lg leading-relaxed text-slate-700 line-clamp-5">{plain(inLanguage(lead, 'content', lang))}</span>
+                    <span className="mt-5 inline-flex items-center gap-2 font-semibold text-slate-900 group-hover:text-brand-blue transition-colors">
+                      {t('news.readMore')} <ArrowRight size={16} aria-hidden="true" className="group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </span>
+                </Link>
+              </article>
+            )}
 
             {/* More stories */}
-            {posts.length > 1 && (
+            {word && found.length === 0 ? (
+              <div role="status" className="py-10">
+                <p className="font-serif text-xl text-slate-800">{t('siteUi.news.nothing', { q: search.trim() })}</p>
+                <button type="button" onClick={() => setSearch('')} className="mt-4 min-h-11 font-semibold text-brand-blue underline underline-offset-4">{t('siteUi.news.clear')}</button>
+              </div>
+            ) : rest.length > 0 && (
               <div>
-                <h3 className="font-serif text-2xl md:text-3xl text-slate-900 mb-8 pb-3 border-b border-slate-300">{t('news.moreNews')}</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-                  {posts.slice(1).map((post) => {
-                    const lang = i18n.language;
-                    const dTitle = plain(lang === 'mn' ? (post.titleMn || post.title) : lang === 'de' ? (post.titleDe || post.title) : lang === 'tr' ? (post.titleTr || post.titleEn || post.title) : (post.titleEn || post.title));
-                    const dContent = lang === 'mn' ? (post.contentMn || post.content) : lang === 'de' ? (post.contentDe || post.content) : lang === 'tr' ? (post.contentTr || post.contentEn || post.content) : (post.contentEn || post.content);
-                    const linkUrl = `/news/${post.slug || post.id}`;
-                    return (
-                      <article key={post.id} className="flex flex-col group">
-                        <Link to={linkUrl} className="block mb-4">
-                          <div className="aspect-[16/10] overflow-hidden bg-slate-100 border border-slate-300">
-                            <img loading="lazy" decoding="async" src={post.imageUrl} alt={dTitle} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" referrerPolicy="no-referrer" />
-                          </div>
-                        </Link>
-                        <p className="text-xs uppercase tracking-[0.14em] font-semibold text-slate-600 mb-2">
-                          {formatNewsDate(post.createdAt, t('common.locale'), { month: 'long', day: 'numeric', year: 'numeric' })}
-                        </p>
-                        <Link to={linkUrl}>
-                          <h3 className="font-serif text-xl md:text-2xl font-bold text-slate-900 leading-snug group-hover:text-[#0066B3] transition-colors line-clamp-3">{dTitle}</h3>
-                        </Link>
-                        <p className="mt-3 font-serif text-sm md:text-base text-slate-700 leading-relaxed line-clamp-3 flex-1">{plain(dContent)}</p>
-                        <Link to={linkUrl} className="mt-2 py-2 inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-slate-900 hover:text-brand-blue transition-colors">
-                          {t('news.readMore')} <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                        </Link>
-                      </article>
-                    );
-                  })}
+                {!word && <h2 className="mb-8 border-b border-slate-300 pb-3 font-serif text-2xl md:text-3xl text-slate-900">{t('news.moreNews')}</h2>}
+                <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                  {visible.map((post) => <PostCard key={post.id} post={post} />)}
                 </div>
+                {rest.length > visible.length && (
+                  <div className="mt-12 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setShown((n) => n + PAGE_SIZE)}
+                      className="inline-flex min-h-12 items-center gap-2 rounded-lg border border-slate-900 bg-white px-8 font-semibold text-slate-900 hover:bg-slate-900 hover:text-white transition-colors"
+                    >
+                      {t('siteUi.news.showMore')} <ChevronDown size={18} aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -171,7 +172,7 @@ export default function News() {
       </section>
 
       {/* Broadsheet Newsletter Suite */}
-      <section className="py-16 md:py-24 px-6 bg-[#0A1128] text-white relative overflow-hidden border-t-4 border-slate-900">
+      <section className="py-16 md:py-24 px-6 bg-[#0A1128] text-white relative overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10 text-center">
           <h2 className="text-3xl md:text-5xl font-serif mb-4 tracking-tight">
             {t('news.newsletter.title')} <span className="italic text-brand-gold font-light">{t('news.newsletter.titleItalic')}</span>

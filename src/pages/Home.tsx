@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import HeroVideo from '../components/HeroVideo';
 import React, { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { cn, plain } from '../lib/utils';
-import { ArrowRight, Calendar, Palette, Heart, Users, Shield, Sword, Clock, MapPin, Loader2, Info, Star, Handshake, Lightbulb, ArrowRightLeft, TrendingUp, Instagram, ChevronLeft, ChevronRight, Award, CheckCircle2, Landmark, Briefcase } from 'lucide-react';
+import { ArrowRight, Heart, Users, Handshake, ChevronLeft, ChevronRight, Award, Landmark, Briefcase } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { UlziiSymbol, MongolianLine, SoyomboSymbol, ArcherSymbol, MongolianFormalFrame, MongolianKhasDivider, MeanderBand, EyebrowMark, CloudDrift, CloudSky } from '../components/MongolianDesign';
@@ -19,6 +19,7 @@ import BridgeMap, { BRIDGE_DISTANCE_KM } from '../components/BridgeMap';
 import HeroScroll, { useHeroScrollSize } from '../components/HeroScroll';
 import GameBanner from '../components/GameBanner';
 import SectionHeading from '../components/heritage/SectionHeading';
+import EventCard from '../components/EventCard';
 
 export default function Home() {
   const { t, i18n } = useTranslation();
@@ -93,7 +94,6 @@ export default function Home() {
 
   const newsScrollRef = useRef<HTMLDivElement>(null);
   const galleryScrollRef = useRef<HTMLDivElement>(null);
-  const eventsScrollRef = useRef<HTMLDivElement>(null);
 
   const scrollLeft = (ref: React.RefObject<HTMLDivElement>) => {
     if (ref.current) {
@@ -382,70 +382,8 @@ export default function Home() {
                 {/* Spinner removed */}
               </div>
             ) : (
-              <div className="relative">
-                <div 
-                  ref={eventsScrollRef}
-                  className="flex gap-6 overflow-x-auto pb-8 hide-scrollbar mt-6 md:mt-10"
-                  style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-                >
-                  {events.map((event, index) => {
-                    const lang = i18n.language;
-                    const dTitle = lang === 'mn' ? (event.titleMn || event.title) : lang === 'de' ? (event.titleDe || event.title) : lang === 'tr' ? (event.titleTr || event.titleEn || event.title) : (event.titleEn || event.title);
-                    const dDesc = lang === 'mn' ? (event.descriptionMn || event.description) : lang === 'de' ? (event.descriptionDe || event.description) : lang === 'tr' ? (event.descriptionTr || event.descriptionEn || event.description) : (event.descriptionEn || event.description);
-                    const dLocation = lang === 'mn' ? (event.locationMn || event.location) : lang === 'de' ? (event.locationDe || event.location) : lang === 'tr' ? (event.locationTr || event.locationEn || event.location) : (event.locationEn || event.location);
-                    const dCat = lang === 'mn' ? (event.categoryMn || event.category) : lang === 'de' ? (event.categoryDe || event.category) : lang === 'tr' ? (event.categoryTr || event.categoryEn || event.category) : (event.categoryEn || event.category);
-
-                    return (
-                    <motion.div 
-                      key={event.id} 
-                      className="w-[85vw] md:w-auto min-w-0 md:basis-[calc((100%-3rem)/3)] md:grow shrink-0 flex"
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: "-50px" }}
-                      transition={{ duration: 0.4, delay: index * 0.05, ease: "easeOut" }}
-                    >
-                        <Link to={`/events/${event.id}`} className="group flex flex-col h-full w-full bg-white rounded-xl overflow-hidden border border-slate-200 hover:border-brand-blue/40 hover:shadow-lg transition-all duration-300">
-                          <div className="relative aspect-[16/10] overflow-hidden bg-brand-ink">
-                            {event.imageUrl && (
-                              <img src={event.imageUrl} alt={dTitle} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" referrerPolicy="no-referrer" />
-                            )}
-                            <div className="absolute top-4 left-4 bg-white text-brand-ink rounded-lg shadow-sm px-3 py-2 flex flex-col items-center min-w-[52px] leading-none">
-                              <span className="text-xs uppercase tracking-wider font-semibold text-brand-gold-deep">
-                                {new Date(event.date).toLocaleDateString(t('common.locale'), { month: 'short' })}
-                              </span>
-                              <span className="text-xl font-serif font-semibold mt-1">{new Date(event.date).getDate()}</span>
-                            </div>
-                          </div>
-                          <div className="flex flex-col flex-1 p-6">
-                            <span className="text-xs uppercase tracking-[0.14em] font-semibold text-brand-gold-deep mb-3">{dCat || t('events.defaultCategory')}</span>
-                            <h3 className="text-xl font-serif text-brand-ink mb-3 line-clamp-2 leading-snug">{dTitle}</h3>
-                            <p className="text-sm text-slate-600 leading-relaxed line-clamp-2 mb-5">{plain(dDesc)}</p>
-                            <div className="flex flex-col gap-1.5 text-[13px] text-slate-500 mb-6">
-                              <div className="flex items-center gap-2"><Clock size={14} className="shrink-0 text-brand-blue" /> {event.time || t('events.tba')}</div>
-                              <div className="flex items-center gap-2 min-w-0"><MapPin size={14} className="shrink-0 text-brand-blue" /> <span className="truncate">{dLocation || t('events.vienna')}</span></div>
-                            </div>
-                            <div className="mt-auto flex items-center justify-between pt-4 border-t border-slate-100">
-                              <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-semibold text-brand-ink group-hover:text-brand-blue transition-colors">
-                                {t('events.viewDetails')} <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
-                              </span>
-                              <span className="font-serif text-lg text-brand-ink">
-                                {event.price === 0 ? t('membershipPage.tiers.free') : `€${(event.price / 100).toFixed(2)}`}
-                              </span>
-                            </div>
-                          </div>
-                        </Link>
-                    </motion.div>
-                    );
-                  })}
-                </div>
-                <div className="flex justify-center gap-4 mt-4">
-                  <button type="button" aria-label={t('pagesMisc.common.previous')} onClick={() => scrollLeft(eventsScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-                  <button type="button" aria-label={t('pagesMisc.common.next')} onClick={() => scrollRight(eventsScrollRef)} className="w-12 h-12 rounded-full border border-brand-ink/20 flex items-center justify-center hover:bg-brand-ink hover:text-white transition-colors duration-300">
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
-                </div>
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {events.slice(0, 3).map((event) => <EventCard key={event.id} event={event} />)}
               </div>
             )}
           </div>
@@ -845,7 +783,6 @@ export default function Home() {
       <section className="relative overflow-hidden bg-[#0A1128] text-white py-14 md:py-28">
         {/* Gold frame and meander borders */}
         <MeanderBand className="absolute top-0 inset-x-0" />
-        <MeanderBand className="absolute bottom-0 inset-x-0" />
         <div aria-hidden="true" className="absolute inset-x-4 md:inset-x-10 top-8 bottom-8 border border-brand-gold/25 pointer-events-none" />
 
         <div className="max-w-6xl mx-auto px-6 lg:px-8 relative z-10">

@@ -1,50 +1,37 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Compass } from 'lucide-react';
-import { motion } from 'motion/react';
+import { ArrowLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import CloudHeader from '../components/CloudHeader';
+import { LinkCards, PAGE_TOP } from '../components/PageParts';
 
 export default function NotFound() {
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-[80vh] flex flex-col items-center justify-center px-6 relative overflow-hidden bg-white">
-      
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="relative z-10 text-center max-w-2xl mx-auto"
-      >
-        <div className="flex justify-center mb-8">
-          <div className="w-24 h-24 bg-white/50 backdrop-blur-md rounded-full shadow-lg flex items-center justify-center border border-brand-ink/10 relative">
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-x-0 inset-y-0 flex items-center justify-center text-brand-gold/30"
-            >
-              <Compass size={80} strokeWidth={1} />
-            </motion.div>
-            <span className="text-4xl font-serif text-brand-ink relative z-10">404</span>
-          </div>
-        </div>
-
-        <h1 className="text-4xl md:text-6xl font-serif text-brand-ink mb-6 tracking-tight">
-          {t('pagesMisc.notFound.titleStart')} <span className="italic text-brand-gold-rich">{t('pagesMisc.notFound.titleItalic')}</span>
-        </h1>
-        
-        <p className="text-lg text-brand-ink/60 mb-10 leading-relaxed font-normal">
-          {t('pagesMisc.notFound.desc')}
-        </p>
-
-        <Link 
+    <div className={`bg-white ${PAGE_TOP}`}>
+      <CloudHeader align="center" tag="404" title={t('pagesMisc.notFound.titleStart')} italic={t('pagesMisc.notFound.titleItalic')} subtitle={t('pagesMisc.notFound.desc')}>
+        <Link
           to="/"
-          className="inline-flex items-center gap-3 bg-brand-ink text-white px-8 py-4 rounded-lg font-bold uppercase tracking-widest text-xs hover:bg-brand-gold transition-colors duration-300 group"
+          className="group inline-flex min-h-12 items-center gap-3 rounded-lg bg-brand-ink px-8 font-semibold text-white hover:bg-brand-blue transition-colors"
         >
-          <ArrowLeft size={14} className="group-hover:-translate-x-1 transition-transform" />
-          {t('pagesMisc.notFound.home')}
+          <ArrowLeft size={16} aria-hidden="true" className="group-hover:-translate-x-1 transition-transform" />
+          {t('siteUi.pages.home')}
         </Link>
-      </motion.div>
+      </CloudHeader>
+
+      <section className="py-14 md:py-20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <h2 className="mb-8 font-serif text-2xl md:text-3xl text-brand-ink">{t('siteUi.pages.maybe')}</h2>
+          <LinkCards
+            items={[
+              { to: '/events', title: t('nav.events'), text: t('siteUi.pages.eventsText') },
+              { to: '/news', title: t('nav.news'), text: t('siteUi.pages.newsText') },
+              { to: '/heritage', title: t('nav.heritage'), text: t('siteUi.pages.heritageText') },
+              { to: '/contact', title: t('nav.contact'), text: t('siteUi.pages.contactText') },
+            ]}
+          />
+        </div>
+      </section>
     </div>
   );
 }

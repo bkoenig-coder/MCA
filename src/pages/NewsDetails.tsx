@@ -38,27 +38,13 @@ import {
 import SEO from '../components/SEO';
 import { plain } from '../lib/utils';
 import { useTranslation } from "react-i18next";
+import { BackLink, PAGE_TOP } from "../components/PageParts";
+import { MoreNews } from "../components/Related";
+import { cleanImageUrl } from "../components/Photo";
+import { longDate } from "../lib/dates";
 import mcaLogo from "../assets/media/mcalogo-1.png";
 
 import { getFallbackPost } from "../data/fallbackContent";
-
-function formatNewsDate(val: any, locale: string = 'en', options?: Intl.DateTimeFormatOptions, fallback: string = ''): string {
-  if (!val) return fallback;
-  try {
-    let d: Date;
-    if (typeof val?.toDate === 'function') {
-      d = val.toDate();
-    } else if (val instanceof Date) {
-      d = val;
-    } else {
-      d = new Date(val);
-    }
-    if (isNaN(d.getTime())) return fallback;
-    return d.toLocaleDateString(locale, options || { month: 'long', day: 'numeric', year: 'numeric' });
-  } catch {
-    return fallback;
-  }
-}
 
 export default function NewsDetails() {
   const { t, i18n } = useTranslation();
@@ -119,7 +105,7 @@ export default function NewsDetails() {
   const allPhotos: string[] = [
     post?.imageUrl,
     ...rawGallery
-  ].filter((img: any): img is string => typeof img === 'string' && img.trim().length > 0);
+  ].map(cleanImageUrl).filter(Boolean);
 
   const uniquePhotos: string[] = Array.from(new Set(allPhotos));
 
@@ -220,20 +206,10 @@ export default function NewsDetails() {
   };
 
   return (
-    <div className="pt-24 md:pt-32 pb-20 px-6 relative overflow-hidden bg-white min-h-screen">
+    <div className={`${PAGE_TOP} pb-16 md:pb-20 px-6 relative bg-white min-h-screen`}>
       <SEO title={dTitle} description={plain(dContent).slice(0, 160)} type="article" />
       <div className="max-w-4xl mx-auto relative z-10">
-        {/* Return Button */}
-        <Link
-          to="/news"
-          className="inline-flex items-center gap-2 text-slate-600 hover:text-brand-gold transition-colors mb-8 font-serif uppercase tracking-[0.2em] text-xs font-bold group"
-        >
-          <ArrowLeft
-            size={16}
-            className="group-hover:-translate-x-1 transition-transform text-brand-gold"
-          />{" "}
-          {t("news.details.back")}
-        </Link>
+        <BackLink to="/news">{t("news.details.back")}</BackLink>
 
         {/* Newspaper Article Container */}
         <motion.article
@@ -242,7 +218,7 @@ export default function NewsDetails() {
           className="bg-white border border-slate-300 p-6 md:p-12 shadow-xl"
         >
           {/* Gazette Top Banner */}
-          <div className="text-center border-b-2 border-slate-900 pb-4 mb-8">
+          <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-2 mb-2">
               <UlziiSymbol className="w-4 h-4 text-brand-gold" />
               <span className="text-xs uppercase tracking-[0.18em] font-semibold text-slate-500">
@@ -256,15 +232,11 @@ export default function NewsDetails() {
             </h1>
 
             {/* Newspaper Dateline Strip */}
-            <div className="border-t-2 border-b-2 border-slate-900 my-4 py-2 flex flex-wrap items-center justify-between text-xs md:text-xs uppercase tracking-[0.2em] font-sans font-semibold text-slate-800 gap-2">
+            <div className="border-t-2 border-b-2 border-slate-900 my-4 py-2.5 flex flex-wrap items-center justify-center sm:justify-between gap-x-5 gap-y-1 text-xs md:text-xs uppercase tracking-[0.2em] font-sans font-semibold text-slate-800 gap-2">
               <div>{t("pagesMisc.newsDetails.byline")}</div>
               <div>{t("pagesMisc.newsDetails.place")}</div>
               <div>
-                {formatNewsDate(post.createdAt, t("common.locale"), {
-                  month: "long",
-                  day: "numeric",
-                  year: "numeric",
-                }, t("pagesMisc.newsDetails.recent"))}
+                {longDate(post.createdAt, t("common.locale")) || t("pagesMisc.newsDetails.recent")}
               </div>
               <div>{t("pagesMisc.newsDetails.label")}</div>
             </div>
@@ -324,7 +296,7 @@ export default function NewsDetails() {
                   aria-label={t("pagesMisc.newsDetails.viewFull")}
                 >
                   <Maximize2 size={12} className="text-brand-gold" />
-                  <span>{t("pagesMisc.newsDetails.viewFull")}</span>
+                  <span className="hidden sm:inline">{t("pagesMisc.newsDetails.viewFull")}</span>
                 </button>
 
                 {/* Top Right Plate Counter Badge */}
@@ -565,6 +537,8 @@ export default function NewsDetails() {
           </div>
         </motion.article>
       </div>
+
+      <MoreNews id={post.id} />
 
       {/* Full Picture Lightbox Modal (Fixed overlay outside transformed containers) */}
       <AnimatePresence>

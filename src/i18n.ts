@@ -56,15 +56,15 @@ const resources = {
         title: 'Strategic Pillars',
         community: {
           title: 'Community Engagement',
-          desc: 'Fostering a premier network where Mongolian professionals, students, and local Austrian partners connect and collaborate.'
+          desc: 'We bring Mongolians in Austria and Austrian friends of Mongolia together.'
         },
         arts: {
           title: 'Cultural Diplomacy',
-          desc: 'Elevating both traditional and contemporary Mongolian artistry through high-profile, cross-cultural exhibitions in Europe.'
+          desc: 'We show Mongolian music, calligraphy and crafts at events and workshops.'
         },
         impact: {
           title: 'Sustainable Impact',
-          desc: 'Driving meaningful social change and civic solidarity through targeted philanthropic initiatives in Austria and Mongolia.'
+          desc: 'We want to support good causes in Austria and Mongolia, step by step.'
         }
       },
       careers: {
@@ -146,27 +146,27 @@ const resources = {
         tag: 'Official Membership',
         titleNormal: 'Become a ',
         titleItalic: 'Member',
-        desc: 'Join a growing platform connecting Austria and Mongolia. Gain access to a premium network, exclusive cultural events, and high-level bilateral opportunities.',
+        desc: 'Meet people, come to our events and support Mongolian culture in Austria. Students and young people under 25 join for free.',
         btnApply: 'Become a Member',
         btnExplore: 'Explore Benefits',
         slides: {
           professional: {
             title: 'Professional Community',
-            benefit1: 'International network access',
+            benefit1: 'For working people and artists',
             benefit2: 'Exclusive event invitations',
             benefit3: 'Priority forum registration',
             benefit4: 'Cultural & professional exchange'
           },
           student: {
             title: 'Student Membership',
-            benefit1: 'Access to junior network',
+            benefit1: 'Free under 25',
             benefit2: 'Mentorship opportunities',
             benefit3: 'Discounted event tickets',
             benefit4: 'Career development support'
           },
           institutional: {
             title: 'Institutional Partner',
-            benefit1: 'Brand visibility',
+            benefit1: 'For companies and organisations',
             benefit2: 'Bespoke B2B introductions',
             benefit3: 'Co-hosting opportunities',
             benefit4: 'Strategic advisory access'
@@ -179,29 +179,29 @@ const resources = {
         mission: 'Vision',
         bridging: 'Our',
         cultures: 'Story',
-        founded: 'Established in Vienna, the Mongolian Center in Austria emerged from a strategic vision to cultivate a premier platform for bilateral cultural exchange, diplomatic relations, and socioeconomic solidarity.',
-        heritage: 'Our Strategy',
-        hubTitle: 'A Center for Bilateral Excellence',
-        hubDesc1: 'Operating from the heart of Europe, our non-governmental organization connects Mongolian heritage with European innovation. We support networking, cultural showcases and joint projects.',
-        hubDesc2: 'Our portfolio spans executive networking symposiums, contemporary cultural diplomacy events, and academic workshops designed to foster long-term partnerships between Austria and Mongolia.',
-        hubDesc3: 'We view culture as the ultimate foundation for mutual trust. By integrating Mongolian traditions with European contexts, we engineer alliances that yield both cultural enrichment and strategic growth.',
+        founded: 'We founded the Mongolian Center in Vienna in 2026 so that people from Austria and Mongolia have a place to meet, learn from each other and work together.',
+        heritage: 'Why we exist',
+        hubTitle: 'A place where Austria and Mongolia meet',
+        hubDesc1: 'We are a non-profit association in Vienna. We share Mongolian culture, bring people together and support projects between Austria and Mongolia.',
+        hubDesc2: 'Our programme in 2026 included a networking day, a sports festival, and workshops on the morin khuur and Mongolian calligraphy.',
+        hubDesc3: 'We believe that people who know each other’s culture find it easier to trust each other. That is why culture comes first in everything we do.',
         vision: {
-          title: 'Our Strategic Vision',
-          desc: 'To stand as the definitive bridge connecting Austrian and Mongolian interests—advancing a future built on mutual respect, cultural diversity, and unbreakable strategic partnerships.'
+          title: 'What we want to achieve',
+          desc: 'We want to be a reliable bridge between Austria and Mongolia, built on respect, openness and lasting friendships.'
         },
         values: {
           tag: 'Core Principles',
           title: 'Our Values',
-          desc: 'Integrity, cultural diplomacy, corporate responsibility, and artistic excellence dictate every strategic initiative we manage.'
+          desc: 'Honesty, respect for every culture, responsibility and care for good artistic work guide everything we do.'
         },
         impact: {
-          title: 'Our Impact',
-          desc: 'Through our donation initiatives, we support meaningful causes both locally in Vienna and across the vast landscapes of Mongolia.'
+          title: 'Where we want to help',
+          desc: 'With donations we want to support good causes, both here in Vienna and in Mongolia.'
         },
         team: {
           tag: 'The Leadership',
           title: 'Our Team',
-          quote: '"Dedicated professionals committed to the preservation and promotion of Mongolian heritage in Europe."',
+          quote: 'These are the people behind the Mongolian Center.',
           roles: {
             director: 'Co-founder',
             manager: 'Co-founder',
@@ -210,33 +210,33 @@ const resources = {
           }
         },
         benefitsSection: {
-          tag: 'Missions & Benefits',
-          title: 'Why join our network?',
-          desc: 'Following the framework of global chambers, the Mongolian Center offers unparalleled opportunities to connect, learn, and grow. Our mission is to foster strong bilateral relations between Austria and Mongolia while delivering tangible benefits to our community.',
+          tag: 'What we offer',
+          title: 'What you can expect from us',
+          desc: 'Whether you are from Mongolia, from Austria or simply curious, this is what we want to offer you.',
           items: {
             networking: {
-              title: 'Networking & Connections',
-              desc: 'Build lasting relationships with Mongolian professionals, cultural ambassadors, and Austrian partners in a high-level networking environment.'
+              title: 'Meeting people',
+              desc: 'Get to know Mongolians in Austria, Austrian friends of Mongolia and our partner organisations.'
             },
             events: {
-              title: 'Exclusive Events',
-              desc: 'Gain priority access to our cultural festivals, closed-door workshops, and VIP gatherings before they are released to the public.'
+              title: 'Events',
+              desc: 'Festivals, workshops and evenings around Mongolian music, crafts and traditions.'
             },
             visibility: {
-              title: 'Visibility & Promotion',
-              desc: 'Showcase your heritage-aligned projects or business initiatives through our digital platforms and community events.'
+              title: 'A stage for your project',
+              desc: 'Show your art, your project or your business on our website and at our events.'
             },
             insights: {
-              title: 'Cultural Insights',
-              desc: 'Receive deep, expert-level insights into Mongolian history, modern developments, and economic relations.'
+              title: 'Knowledge about Mongolia',
+              desc: 'Learn more about Mongolian history, traditions and life today.'
             },
             advocacy: {
-              title: 'Advocacy & Voice',
-              desc: 'Add your voice to our collective effort to support the Mongolian diaspora and promote fair, culturally respectful policies.'
+              title: 'A common voice',
+              desc: 'Together we speak up for the Mongolian community in Austria.'
             },
             mentorship: {
-              title: 'Mentorship',
-              desc: 'Connect with established professionals for guidance, career development, and integration support in Central Europe.'
+              title: 'Help with starting out in Austria',
+              desc: 'In our news you will find simple guides to registration, housing, transport and student life.'
             }
           }
         },
@@ -270,10 +270,10 @@ const resources = {
         vienna: 'Vienna',
         defaultCategory: 'Event',
         bespoke: {
-          title: 'Bespoke',
-          titleItalic: 'Cultural Experiences',
-          desc: 'We offer private cultural consulting and bespoke event planning for organizations and individuals seeking a deeper connection with Mongolian heritage.',
-          cta: 'Inquire Privately'
+          title: 'An event',
+          titleItalic: 'of your own',
+          desc: 'Would you like Mongolian music, calligraphy or crafts at your own event? Tell us what you have in mind and we will see what is possible.',
+          cta: 'Write to us'
         },
         details: {
           notFound: 'Event not found',
@@ -310,7 +310,7 @@ const resources = {
         newsletter: {
           title: 'Stay',
           titleItalic: 'Informed',
-          desc: 'Subscribe to our quarterly journal for exclusive insights into the cultural and economic landscape of Austria and Mongolia.',
+          desc: 'Get news about our events and Mongolian culture by email.',
           placeholder: 'Email Address',
           cta: 'Subscribe',
           success: 'Thank you! You are subscribed to our newsletter.',
@@ -341,10 +341,10 @@ const resources = {
         viewArtwork: 'View Artwork',
         by: 'by',
         submission: {
-          title: 'Showcase Your',
-          titleItalic: 'Vision',
-          desc: 'We are always looking for talented artists to feature in our physical and digital exhibitions. Share your work with our international community.',
-          cta: 'Submit Portfolio'
+          title: 'Show your',
+          titleItalic: 'work here',
+          desc: 'Do you paint, take photos or work with traditional crafts? Send us your work, we would like to get to know it.',
+          cta: 'Write to us'
         },
         artworks: {
           spirit: { title: 'Spirit of the Steppe', artist: 'Bat-Erdene B.' },
@@ -359,18 +359,18 @@ const resources = {
         tag: 'Your Support',
         title: 'Make a',
         titleItalic: 'Donation',
-        subtitle: 'At our core, we are driven by impact. Through our donation initiatives, we foster a spirit of solidarity, cultural exchange, and social responsibility.',
+        subtitle: 'Help us keep Mongolian language, music and traditions alive in Austria.',
         totalImpact: 'Total Impact in 2026',
         initiatives: {
-          tag: 'Core',
-          title: 'Initiatives',
-          desc: 'Our work is focused on three strategic pillars that drive sustainable growth and cultural understanding.',
+          tag: 'What we work on',
+          title: 'Three areas close to our hearts',
+          desc: 'This is what we want to move forward.',
           preservation: 'Cultural Preservation',
-          preservationDesc: 'Supporting traditional Mongolian arts, music, and language programs across Europe.',
+          preservationDesc: 'We want to keep Mongolian art, music and language alive in Europe.',
           bridge: 'Economic Bridge',
-          bridgeDesc: 'Facilitating trade and investment opportunities between Austrian and Mongolian enterprises.',
+          bridgeDesc: 'We want to bring Austrian and Mongolian companies into contact with each other.',
           exchange: 'Educational Exchange',
-          exchangeDesc: 'Creating pathways for academic collaboration and student exchange programs.'
+          exchangeDesc: 'We want students and universities in both countries to work together more.'
         },
         donate: 'Donate Now',
         goal: 'Goal',
@@ -447,62 +447,57 @@ const resources = {
           tag: 'Membership',
           titleNormal: 'Become a ',
           titleItalic: 'Member',
-          subtitle: 'Join a growing platform connecting Austria and Mongolia through culture, education, business, and international cooperation.',
+          subtitle: 'Become part of a community that connects Austria and Mongolia through culture, education and friendship.',
           btnIndividual: 'Individual Membership',
           btnInstitutional: 'Institutional Membership'
         },
         benefits: {
-          tag: 'Value Proposition',
+          tag: 'Your benefits',
           titleNormal: 'Become a member and ',
           titleItalic: 'benefit',
           titleSuffix: ' from our offerings',
-          desc: 'Unlock exclusive opportunities and become part of a premier bilateral network connecting Austria and Mongolia.',
+          desc: 'As a member you support our work and become part of the Mongolian-Austrian community.',
           btnPlans: 'View Plans',
           feature1: {
-            title: 'Networking opportunities & events',
-            desc: 'Connect with professionals, diplomats, and business leaders through our exclusive forums, cultural evenings, and networking receptions.'
+            title: 'Meetings and events',
+            desc: 'Meet people at our cultural evenings, workshops and festivals.'
           },
           feature2: {
-            title: 'Access to inclusive information',
-            desc: 'Stay informed with detailed insights into bilateral relations, cultural developments, and economic opportunities.'
+            title: 'News and information',
+            desc: 'Stay informed about our events, Mongolian culture and life in Austria.'
           },
           feature3: {
-            title: 'Access to embassy & decision makers',
-            desc: 'Direct channels to the Mongolian Embassy in Vienna and high-level political decision makers in both nations.'
+            title: 'New contacts',
+            desc: 'Tell us who you are looking for. Where we can, we introduce you to people and organisations we know.'
           },
           feature4: {
-            title: 'Advocacy & Lobbying',
-            desc: 'A collective voice representing the interests of the Mongolian-Austrian community in business and cultural spheres.'
+            title: 'A common voice',
+            desc: 'Together we speak up for the Mongolian community in Austria.'
           },
-          feature5: {
-            title: 'And many more...',
-            desc: 'From mentorship programs to priority access for collaborative initiatives and community projects.'
-          }
         },
         process: {
           titleNormal: 'How to ',
           titleItalic: 'Apply',
-          desc: 'Joining the Mongolian Center is a straightforward process designed to ensure our community remains vibrant and engaged.',
+          desc: 'It takes three simple steps.',
           step1: {
             title: 'Submit Application',
-            desc: 'Complete our online membership application form with your details and professional background.'
+            desc: 'Choose a membership, sign in with your Google account and fill in the short form.'
           },
           step2: {
             title: 'Board Review',
-            desc: 'Our board reviews applications monthly to ensure alignment with our values and goals.'
+            desc: 'Our board looks at every application personally.'
           },
           step3: {
             title: 'Welcome aboard!',
-            desc: 'Upon approval, you\'ll receive your membership welcome package and access to the network.'
+            desc: 'Once you are accepted, your profile shows your membership as active.'
           }
         },
         tiers: {
-          titleNormal: 'Membership ',
-          titleItalic: 'Tiers',
-          desc: 'Choose the level of engagement that best aligns with your goals and organizational structure.',
-          annual: 'Annual',
+          titleNormal: 'Choose your ',
+          titleItalic: 'membership',
+          desc: 'Students and young people under 25 join for free.',
           free: 'Free',
-          custom: 'Custom',
+          custom: 'On request',
           hours: '/ year',
           payLater: 'You can apply now, but please don’t pay yet. We will write to you once the association’s own bank account is open.',
           under25: '/ under 25',
@@ -544,9 +539,9 @@ const resources = {
           }
         },
         partners: {
-          tag: 'Trusted By',
-          title: 'Our Corporate & Institutional Partners',
-          desc: 'Join a distinguished network of organizations committed to fostering bilateral relationships, cultural exchange, and sustainable growth.'
+          tag: 'Our partners',
+          title: 'Organisations we work with',
+          desc: 'Choose a logo to visit the partner’s website.'
         },
         directory: {
           titleNormal: 'Explore Our ',
@@ -557,7 +552,7 @@ const resources = {
         finalCta: {
           titleNormal: 'Join the Austria–Mongolia ',
           titleItalic: 'Network',
-          desc: 'Become part of a platform for cultural exchange, professional collaboration, and international connection.',
+          desc: 'Do you have a question before you apply? Write to us, we are happy to help.',
           cta: 'Apply for Membership'
         },
         form: {
@@ -814,15 +809,15 @@ const resources = {
         title: 'Unsere strategischen Säulen',
         community: {
           title: 'Netzwerk & Gemeinschaft',
-          desc: 'Aufbau eines erstklassigen Netzwerks, in dem mongolische Fachkräfte, Studierende und österreichische Partner zusammenkommen und zusammenarbeiten.'
+          desc: 'Wir bringen Mongolinnen und Mongolen in Österreich mit österreichischen Freunden der Mongolei zusammen.'
         },
         arts: {
           title: 'Kulturdiplomatie',
-          desc: 'Förderung traditioneller und zeitgenössischer mongolischer Kunst durch hochkarätige, interkulturelle Ausstellungen in Europa.'
+          desc: 'Wir zeigen mongolische Musik, Kalligrafie und Handwerk bei Veranstaltungen und Workshops.'
         },
         impact: {
           title: 'Nachhaltige Wirkung',
-          desc: 'Förderung von sozialem Wandel und zivilgesellschaftlicher Solidarität durch gezielte gemeinnützige Initiativen in Österreich und der Mongolei.'
+          desc: 'Wir möchten Schritt für Schritt gute Zwecke in Österreich und der Mongolei unterstützen.'
         }
       },
       careers: {
@@ -904,27 +899,27 @@ const resources = {
         tag: 'Offizielle Mitgliedschaft',
         titleNormal: 'Mitglied ',
         titleItalic: 'werden',
-        desc: 'Treten Sie einer wachsenden Plattform bei, die Österreich und die Mongolei verbindet. Erhalten Sie Zugang zu einem erstklassigen Netzwerk, exklusiven kulturellen Veranstaltungen und hochrangigen bilateralen Möglichkeiten.',
+        desc: 'Lernen Sie Menschen kennen, kommen Sie zu unseren Veranstaltungen und unterstützen Sie mongolische Kultur in Österreich. Für Studierende und junge Menschen unter 25 ist die Mitgliedschaft kostenlos.',
         btnApply: 'Mitglied werden',
         btnExplore: 'Vorteile entdecken',
         slides: {
           professional: {
             title: 'Professionelles Netzwerk',
-            benefit1: 'Internationaler Netzwerkzugang',
+            benefit1: 'Für Berufstätige und Kunstschaffende',
             benefit2: 'Exklusive Einladungen zu Veranstaltungen',
             benefit3: 'Bevorzugte Anmeldung zu Foren',
             benefit4: 'Kultureller & beruflicher Austausch'
           },
           student: {
             title: 'Mitgliedschaft für Studierende',
-            benefit1: 'Zugang zum Junior-Netzwerk',
+            benefit1: 'Kostenlos unter 25',
             benefit2: 'Mentoring-Möglichkeiten',
             benefit3: 'Ermäßigte Veranstaltungstickets',
             benefit4: 'Unterstützung bei der Karriereentwicklung'
           },
           institutional: {
             title: 'Institutioneller Partner',
-            benefit1: 'Sichtbarkeit Ihrer Marke',
+            benefit1: 'Für Firmen und Organisationen',
             benefit2: 'Maßgeschneiderte B2B-Kontakte',
             benefit3: 'Möglichkeiten zum Co-Hosting',
             benefit4: 'Strategische Beratung'
@@ -937,29 +932,29 @@ const resources = {
         mission: 'Vision',
         bridging: 'Unsere',
         cultures: 'Geschichte',
-        founded: 'Gegründet in Wien, entstand das Mongolische Zentrum in Österreich aus der strategischen Vision, eine erstklassige Plattform für bilateralen Kulturaustausch, diplomatische Beziehungen und sozioökonomische Solidarität zu schaffen.',
-        heritage: 'Unsere Strategie',
-        hubTitle: 'Ein Zentrum für bilaterale Exzellenz',
-        hubDesc1: 'Als Organisation im Herzen Europas verbinden wir mongolisches Erbe mit europäischer Innovation. Wir fördern Networking, kulturelle Präsentationen und gemeinsame Vorhaben.',
-        hubDesc2: 'Unser Portfolio umfasst Networking-Symposien für Führungskräfte, zeitgenössische Veranstaltungen der Kulturdiplomatie und akademische Workshops, die langfristige Partnerschaften zwischen Österreich und der Mongolei fördern.',
-        hubDesc3: 'Wir betrachten Kultur als das ultimative Fundament für gegenseitiges Vertrauen. Durch die Verbindung mongolischer Traditionen mit europäischen Kontexten schaffen wir Allianzen, die kulturelle Bereicherung und strategisches Wachstum fördern.',
+        founded: 'Wir haben das Mongolische Zentrum 2026 in Wien gegründet, damit Menschen aus Österreich und der Mongolei einen Ort haben, an dem sie sich treffen, voneinander lernen und zusammenarbeiten können.',
+        heritage: 'Warum es uns gibt',
+        hubTitle: 'Ein Ort, an dem sich Österreich und die Mongolei begegnen',
+        hubDesc1: 'Wir sind ein gemeinnütziger Verein in Wien. Wir machen die mongolische Kultur erlebbar, bringen Menschen zusammen und unterstützen Projekte zwischen Österreich und der Mongolei.',
+        hubDesc2: 'Auf unserem Programm standen 2026 unter anderem ein Networking-Tag, ein Sportfest sowie Workshops zu Morin Khuur und mongolischer Kalligrafie.',
+        hubDesc3: 'Wir glauben: Wer die Kultur des anderen kennt, fasst leichter Vertrauen. Deshalb steht die Kultur bei uns an erster Stelle.',
         vision: {
-          title: 'Unsere strategische Vision',
-          desc: 'Die maßgebliche Brücke zwischen österreichischen und mongolischen Interessen zu sein – und eine Zukunft zu fördern, die auf gegenseitigem Respekt, kultureller Vielfalt und unzerbrechlichen strategischen Partnerschaften aufbaut.'
+          title: 'Was wir erreichen wollen',
+          desc: 'Wir möchten eine verlässliche Brücke zwischen Österreich und der Mongolei sein, getragen von Respekt, Offenheit und dauerhaften Freundschaften.'
         },
         values: {
           tag: 'Kernprinzipien',
           title: 'Unsere Werte',
-          desc: 'Integrität, Kulturdiplomatie, unternehmerische Verantwortung und künstlerische Exzellenz bestimmen jede unserer strategischen Initiativen.'
+          desc: 'Ehrlichkeit, Respekt vor jeder Kultur, Verantwortung und Freude an guter künstlerischer Arbeit leiten alles, was wir tun.'
         },
         impact: {
-          title: 'Unsere Wirkung',
-          desc: 'Durch unsere Spendeninitiativen unterstützen wir sinnvolle Anliegen sowohl lokal in Wien als auch in den weiten Landschaften der Mongolei.'
+          title: 'Wo wir helfen möchten',
+          desc: 'Mit Spenden möchten wir sinnvolle Anliegen unterstützen, hier in Wien ebenso wie in der Mongolei.'
         },
         team: {
           tag: 'Die Leitung',
           title: 'Unser Team',
-          quote: '"Engagierte Fachleute, die sich für die Bewahrung und Förderung des mongolischen Erbes in Europa einsetzen."',
+          quote: 'Diese Menschen stehen hinter dem Mongolischen Zentrum.',
           roles: {
             director: 'Gründungsmitglied',
             manager: 'Gründungsmitglied',
@@ -968,33 +963,33 @@ const resources = {
           }
         },
         benefitsSection: {
-          tag: 'Ziele & Vorteile',
-          title: 'Warum unserem Netzwerk beitreten?',
-          desc: 'Nach dem Vorbild globaler Kammern bietet das Mongolische Zentrum unvergleichliche Möglichkeiten, sich zu vernetzen, zu lernen und zu wachsen. Unsere Mission ist es, starke bilaterale Beziehungen zwischen Österreich und der Mongolei zu fördern und gleichzeitig unserer Gemeinschaft spürbare Vorteile zu bieten.',
+          tag: 'Unser Angebot',
+          title: 'Was Sie von uns erwarten können',
+          desc: 'Ob Sie aus der Mongolei oder aus Österreich kommen oder einfach neugierig sind: Das möchten wir Ihnen bieten.',
           items: {
             networking: {
-              title: 'Netzwerk & Verbindungen',
-              desc: 'Bauen Sie dauerhafte Beziehungen zu mongolischen Fachleuten, Kulturbotschaftern und österreichischen Partnern in einem hochkarätigen Netzwerkumfeld auf.'
+              title: 'Menschen kennenlernen',
+              desc: 'Lernen Sie Mongolinnen und Mongolen in Österreich, österreichische Freunde der Mongolei und unsere Partnerorganisationen kennen.'
             },
             events: {
-              title: 'Exklusive Veranstaltungen',
-              desc: 'Erhalten Sie bevorzugten Zugang zu unseren Kulturfestivals, geschlossenen Workshops und VIP-Treffen, noch bevor diese für die breite Öffentlichkeit freigegeben werden.'
+              title: 'Veranstaltungen',
+              desc: 'Feste, Workshops und Abende rund um mongolische Musik, Handwerk und Traditionen.'
             },
             visibility: {
-              title: 'Sichtbarkeit & Werbung',
-              desc: 'Präsentieren Sie Ihre kulturell ausgerichteten Projekte oder Geschäftsinitiativen über unsere digitalen Plattformen und Gemeinschaftsveranstaltungen.'
+              title: 'Eine Bühne für Ihr Projekt',
+              desc: 'Zeigen Sie Ihre Kunst, Ihr Projekt oder Ihr Unternehmen auf unserer Website und bei unseren Veranstaltungen.'
             },
             insights: {
-              title: 'Kulturelle Einblicke',
-              desc: 'Erhalten Sie fundierte Einblicke auf Expertenniveau in die mongolische Geschichte, moderne Entwicklungen und Wirtschaftsbeziehungen.'
+              title: 'Wissen über die Mongolei',
+              desc: 'Erfahren Sie mehr über die Geschichte, die Traditionen und das heutige Leben in der Mongolei.'
             },
             advocacy: {
-              title: 'Interessenvertretung & Stimme',
-              desc: 'Bringen Sie Ihre Stimme in unsere gemeinsamen Bemühungen ein, die mongolische Diaspora zu unterstützen und eine gerechte, kulturell respektvolle Politik zu fördern.'
+              title: 'Eine gemeinsame Stimme',
+              desc: 'Gemeinsam setzen wir uns für die mongolische Gemeinschaft in Österreich ein.'
             },
             mentorship: {
-              title: 'Mentoring',
-              desc: 'Vernetzen Sie sich mit etablierten Fachleuten, um Beratung, Karriereentwicklung und Unterstützung bei der Integration in Mitteleuropa zu erhalten.'
+              title: 'Hilfe beim Ankommen in Österreich',
+              desc: 'In unseren News finden Sie einfache Anleitungen zu Anmeldung, Wohnen, öffentlichem Verkehr und Studium.'
             }
           }
         },
@@ -1028,10 +1023,10 @@ const resources = {
         vienna: 'Wien',
         defaultCategory: 'Veranstaltung',
         bespoke: {
-          title: 'Maßgeschneiderte',
-          titleItalic: 'Kulturerlebnisse',
-          desc: 'Wir bieten private Kulturberatung und maßgeschneiderte Veranstaltungsplanung für Organisationen und Einzelpersonen, die eine tiefere Verbindung zum mongolischen Erbe suchen.',
-          cta: 'Privat anfragen'
+          title: 'Ihre eigene',
+          titleItalic: 'Veranstaltung',
+          desc: 'Möchten Sie mongolische Musik, Kalligrafie oder Handwerk bei Ihrer eigenen Veranstaltung? Erzählen Sie uns, was Sie vorhaben, und wir schauen, was möglich ist.',
+          cta: 'Schreiben Sie uns'
         },
         details: {
           notFound: 'Veranstaltung nicht gefunden',
@@ -1068,7 +1063,7 @@ const resources = {
         newsletter: {
           title: 'Bleiben Sie',
           titleItalic: 'informiert',
-          desc: 'Abonnieren Sie unser vierteljährliches Journal für exklusive Einblicke in die kulturelle und wirtschaftliche Landschaft Österreichs und der Mongolei.',
+          desc: 'Erhalten Sie Neuigkeiten über unsere Veranstaltungen und die mongolische Kultur per E-Mail.',
           placeholder: 'E-Mail-Adresse',
           cta: 'Abonnieren',
           success: 'Danke! Sie haben unseren Newsletter abonniert.',
@@ -1099,10 +1094,10 @@ const resources = {
         viewArtwork: 'Kunstwerk ansehen',
         by: 'von',
         submission: {
-          title: 'Präsentieren Sie Ihre',
-          titleItalic: 'Vision',
-          desc: 'Wir suchen laufend talentierte Künstlerinnen und Künstler für unsere physischen und digitalen Ausstellungen. Teilen Sie Ihre Arbeit mit unserer internationalen Gemeinschaft.',
-          cta: 'Portfolio einreichen'
+          title: 'Zeigen Sie',
+          titleItalic: 'hier Ihre Arbeit',
+          desc: 'Malen oder fotografieren Sie, oder arbeiten Sie mit traditionellem Handwerk? Schicken Sie uns Ihre Arbeiten, wir möchten sie gern kennenlernen.',
+          cta: 'Schreiben Sie uns'
         },
         artworks: {
           spirit: { title: 'Geist der Steppe', artist: 'Bat-Erdene B.' },
@@ -1117,18 +1112,18 @@ const resources = {
         tag: 'Ihre Unterstützung',
         title: 'Machen Sie eine',
         titleItalic: 'Spende',
-        subtitle: 'Im Kern sind wir von Wirkung getrieben. Durch unsere Spendeninitiativen fördern wir einen Geist der Solidarität, des kulturellen Austauschs und der sozialen Verantwortung.',
+        subtitle: 'Helfen Sie uns, mongolische Sprache, Musik und Traditionen in Österreich lebendig zu halten.',
         totalImpact: 'Gesamtwirkung im Jahr 2026',
         initiatives: {
-          tag: 'Zentrale',
-          title: 'Initiativen',
-          desc: 'Unsere Arbeit konzentriert sich auf drei strategische Säulen, die nachhaltiges Wachstum und kulturelles Verständnis fördern.',
+          tag: 'Woran wir arbeiten',
+          title: 'Drei Bereiche, die uns am Herzen liegen',
+          desc: 'Das möchten wir voranbringen.',
           preservation: 'Kulturelle Bewahrung',
-          preservationDesc: 'Unterstützung traditioneller mongolischer Kunst-, Musik- und Sprachprogramme in ganz Europa.',
+          preservationDesc: 'Wir möchten mongolische Kunst, Musik und Sprache in Europa lebendig halten.',
           bridge: 'Wirtschaftliche Brücke',
-          bridgeDesc: 'Erleichterung von Handels- und Investitionsmöglichkeiten zwischen österreichischen und mongolischen Unternehmen.',
+          bridgeDesc: 'Wir möchten österreichische und mongolische Unternehmen miteinander in Kontakt bringen.',
           exchange: 'Bildungsaustausch',
-          exchangeDesc: 'Schaffung von Wegen für akademische Zusammenarbeit und Austauschprogramme für Studierende.'
+          exchangeDesc: 'Wir möchten, dass Studierende und Universitäten beider Länder mehr zusammenarbeiten.'
         },
         donate: 'Jetzt spenden',
         goal: 'Ziel',
@@ -1302,7 +1297,7 @@ const resources = {
           tag: 'Mitgliedschaft',
           titleNormal: 'Werden Sie ',
           titleItalic: 'Mitglied',
-          subtitle: 'Schließen Sie sich einer wachsenden Plattform an, die Österreich und die Mongolei durch Kultur, Bildung, Wirtschaft und internationale Zusammenarbeit verbindet.',
+          subtitle: 'Werden Sie Teil einer Gemeinschaft, die Österreich und die Mongolei durch Kultur, Bildung und Freundschaft verbindet.',
           btnIndividual: 'Einzelmitgliedschaft',
           btnInstitutional: 'Institutionelle Mitgliedschaft'
         },
@@ -1311,53 +1306,48 @@ const resources = {
           titleNormal: 'Werden Sie Mitglied und ',
           titleItalic: 'profitieren Sie',
           titleSuffix: ' von unseren Angeboten',
-          desc: 'Nutzen Sie exklusive Möglichkeiten und werden Sie Teil eines erstklassigen bilateralen Netzwerks, das Österreich und die Mongolei verbindet.',
+          desc: 'Als Mitglied unterstützen Sie unsere Arbeit und werden Teil der mongolisch-österreichischen Gemeinschaft.',
           btnPlans: 'Tarife ansehen',
           feature1: {
-            title: 'Netzwerkmöglichkeiten & Veranstaltungen',
-            desc: 'Vernetzen Sie sich mit Fachleuten, Diplomaten und Wirtschaftsführern bei unseren exklusiven Foren, Kulturabenden und Netzwerkempfängen.'
+            title: 'Treffen und Veranstaltungen',
+            desc: 'Lernen Sie bei unseren Kulturabenden, Workshops und Festen neue Menschen kennen.'
           },
           feature2: {
-            title: 'Zugang zu umfassenden Informationen',
-            desc: 'Bleiben Sie informiert mit detaillierten Einblicken in bilaterale Beziehungen, kulturelle Entwicklungen und wirtschaftliche Möglichkeiten.'
+            title: 'Neuigkeiten und Informationen',
+            desc: 'Bleiben Sie über unsere Veranstaltungen, die mongolische Kultur und das Leben in Österreich informiert.'
           },
           feature3: {
-            title: 'Kontakt zu Botschaft & Entscheidungsträgern',
-            desc: 'Direkte Kanäle zur mongolischen Botschaft in Wien und zu hochrangigen politischen Entscheidungsträgern in beiden Ländern.'
+            title: 'Neue Kontakte',
+            desc: 'Sagen Sie uns, wen Sie suchen. Wo wir können, stellen wir Sie Menschen und Organisationen vor, die wir kennen.'
           },
           feature4: {
-            title: 'Interessenvertretung & Lobbying',
-            desc: 'Eine gemeinsame Stimme, die die Interessen der mongolisch-österreichischen Gemeinschaft in Wirtschaft und Kultur vertritt.'
+            title: 'Eine gemeinsame Stimme',
+            desc: 'Gemeinsam setzen wir uns für die mongolische Gemeinschaft in Österreich ein.'
           },
-          feature5: {
-            title: 'Und vieles mehr...',
-            desc: 'Von Mentoring-Programmen bis hin zum bevorzugten Zugang zu gemeinsamen Initiativen und Gemeinschaftsprojekten.'
-          }
         },
         process: {
           titleNormal: 'So bewerben ',
           titleItalic: 'Sie sich',
-          desc: 'Der Beitritt zum Mongolischen Zentrum ist ein einfacher Prozess, der sicherstellt, dass unsere Gemeinschaft dynamisch und engagiert bleibt.',
+          desc: 'In drei einfachen Schritten sind Sie dabei.',
           step1: {
             title: 'Bewerbung einreichen',
-            desc: 'Füllen Sie unser Online-Mitgliedschaftsformular mit Ihren Angaben und Ihrem beruflichen Hintergrund aus.'
+            desc: 'Wählen Sie eine Mitgliedschaft, melden Sie sich mit Ihrem Google-Konto an und füllen Sie das kurze Formular aus.'
           },
           step2: {
             title: 'Prüfung durch den Vorstand',
-            desc: 'Unser Vorstand prüft die Bewerbungen monatlich, um die Übereinstimmung mit unseren Werten und Zielen sicherzustellen.'
+            desc: 'Unser Vorstand sieht sich jede Bewerbung persönlich an.'
           },
           step3: {
             title: 'Willkommen an Bord!',
-            desc: 'Nach der Genehmigung erhalten Sie Ihr Begrüßungspaket und Zugang zu unserem Netzwerk.'
+            desc: 'Sobald Sie aufgenommen sind, wird Ihre Mitgliedschaft in Ihrem Profil als aktiv angezeigt.'
           }
         },
         tiers: {
-          titleNormal: 'Mitgliedschafts',
-          titleItalic: 'stufen',
-          desc: 'Wählen Sie die Stufe des Engagements, die am besten zu Ihren Zielen und Ihrer Organisationsstruktur passt.',
-          annual: 'Jährlich',
+          titleNormal: 'Ihre ',
+          titleItalic: 'Mitgliedschaft',
+          desc: 'Für Studierende und Jugendliche unter 25 ist die Mitgliedschaft kostenlos.',
           free: 'Kostenlos',
-          custom: 'Individuell',
+          custom: 'Auf Anfrage',
           hours: '/ Jahr',
           payLater: 'Sie können sich jetzt bewerben, bitte zahlen Sie aber noch nichts. Wir schreiben Ihnen, sobald das eigene Bankkonto des Vereins eröffnet ist.',
           under25: '/ unter 25',
@@ -1400,8 +1390,8 @@ const resources = {
         },
         partners: {
           tag: 'Unsere Partner',
-          title: 'Unsere Unternehmens- & Institutionspartner',
-          desc: 'Schließen Sie sich einem bedeutenden Netzwerk von Organisationen an, das sich für bilaterale Beziehungen, Kulturaustausch und nachhaltiges Wachstum einsetzt.'
+          title: 'Organisationen, mit denen wir zusammenarbeiten',
+          desc: 'Ein Klick auf ein Logo führt Sie zur Website des Partners.'
         },
         directory: {
           titleNormal: 'Erkunden Sie unsere ',
@@ -1412,7 +1402,7 @@ const resources = {
         finalCta: {
           titleNormal: 'Treten Sie dem Österreich–Mongolei ',
           titleItalic: 'Netzwerk bei',
-          desc: 'Werden Sie Teil einer Plattform für kulturellen Austausch, berufliche Zusammenarbeit und internationale Verbindungen.',
+          desc: 'Haben Sie vor der Bewerbung noch eine Frage? Schreiben Sie uns, wir helfen gern.',
           cta: 'Mitgliedschaft beantragen'
         },
         form: {
@@ -1572,15 +1562,15 @@ const resources = {
         title: 'Стратегийн тулгуур',
         community: {
           title: 'Олон нийтийн хамтын ажиллагаа',
-          desc: 'Монголын мэргэжилтнүүд, оюутан залуус болон Австри улс дахь түншүүдийг холбосон дээд зэрэглэлийн сүлжээг бүтээн байгуулах.'
+          desc: 'Австри дахь монголчууд болон Монголд ойр дотно австри хүмүүсийг бид нэг дор цуглуулдаг.'
         },
         arts: {
           title: 'Соёлын дипломат харилцаа',
-          desc: 'Монголын уламжлалт болон орчин үеийн урлагийг Европ дахь өндөр зэрэглэлийн, олон улсын үзэсгэлэнгээр дамжуулан сурталчлах.'
+          desc: 'Монгол хөгжим, уран бичлэг, гар урлалыг арга хэмжээ, сургалтаараа дамжуулан танилцуулдаг.'
         },
         impact: {
           title: 'Тогтвортой нөлөөлөл',
-          desc: 'Австри болон Монгол улсад чиглэсэн зорилтот сайн үйлсийн санаачилгуудаар дамжуулан нийгмийн бодит өөрчлөлтийг хөтлөх.'
+          desc: 'Австри, Монголд сайн үйлсийг алхам алхмаар дэмжихийг бид хүсдэг.'
         }
       },
       careers: {
@@ -1662,27 +1652,27 @@ const resources = {
         tag: 'Албан ёсны гишүүнчлэл',
         titleNormal: 'Хамт олондоо ',
         titleItalic: 'нэгдээрэй',
-        desc: 'Австри, Монголыг холбосон энэхүү өргөжин тэлж буй платформд нэгдээрэй. Дээд зэрэглэлийн холбоо сүлжээ, соёлын арга хэмжээ болон хамтын ажиллагааны боломжуудыг аваарай.',
+        desc: 'Хүмүүстэй танилцаж, манай арга хэмжээнд оролцож, Австри дахь монгол соёлыг дэмжээрэй. Оюутан болон 25-аас доош насны залууст үнэгүй.',
         btnApply: 'Гишүүнээр элсэх',
         btnExplore: 'Боломжуудыг үзэх',
         slides: {
           professional: {
             title: 'Мэргэжлийн хамт олон',
-            benefit1: 'Олон улсын холбоо сүлжээ',
+            benefit1: 'Ажил мэргэжилтэй хүмүүс, уран бүтээлчдэд',
             benefit2: 'Тусгай арга хэмжээний урилга',
             benefit3: 'Форумд урьдчилан бүртгүүлэх',
             benefit4: 'Соёл болон мэргэжлийн солилцоо'
           },
           student: {
             title: 'Оюутны гишүүнчлэл',
-            benefit1: 'Залуучуудын сүлжээнд нэгдэх',
+            benefit1: '25-аас доош насанд үнэгүй',
             benefit2: 'Менторшип боломжууд',
             benefit3: 'Хямдралтай арга хэмжээний тасалбар',
             benefit4: 'Ажил мэргэжлийн хөгжлийн дэмжлэг'
           },
           institutional: {
             title: 'Байгууллагын түншлэл',
-            benefit1: 'Брэндийн танигдах байдал',
+            benefit1: 'Компани, байгууллагад',
             benefit2: 'Тусгайлан зохион байгуулсан B2B танилцуулга',
             benefit3: 'Хамтран зохион байгуулах боломж',
             benefit4: 'Стратегийн зөвлөгөө авах боломж'
@@ -1695,29 +1685,29 @@ const resources = {
         mission: 'Алсын хараа',
         bridging: 'Бидний',
         cultures: 'түүх',
-        founded: 'Австри дахь Монгол Төв нь хоёр орны соёлын солилцоо, дипломат харилцааг өргөжүүлэх, нийгэм-эдийн засгийн хамтын ажиллагааг хөгжүүлэх стратегийн алсын харааны үндсэн дээр Вена хотноо байгуулагдсан.',
-        heritage: 'Бидний стратеги',
-        hubTitle: 'Хоёр талт харилцааны төв',
-        hubDesc1: 'Европын зүрхэнд үйл ажиллагаа явуулдаг манай байгууллага Монголын өв соёлыг Европын шинэлэг санаатай холбодог. Бид холбоо сүлжээ тогтоох, соёлын танилцуулга, хамтарсан төсөл хөтөлбөрийг дэмждэг.',
-        hubDesc2: 'Бидний үйл ажиллагаа нь Австри болон Монгол улсын хооронд урт хугацааны түншлэлийг бий болгох зорилготой бизнес уулзалт, орчин үеийн соёлын арга хэмжээ болон академик сургалтуудаас бүрддэг.',
-        hubDesc3: 'Соёл бол харилцан итгэлцлийн хамгийн бат бөх суурь гэж бид үздэг. Монгол уламжлалыг Европын хэв маягтай уялдуулснаар бид эдийн засаг болон соёлын өсөлтийг авчрах стратегийн түншлэлийг байгуулахыг зорьдог.',
+        founded: 'Австри, Монголын хүмүүс уулзаж, бие биеэсээ суралцаж, хамтран ажиллах газартай болохын тулд бид 2026 онд Вена хотноо Монголын Төвийг байгуулсан.',
+        heritage: 'Бид яагаад байгуулагдсан бэ',
+        hubTitle: 'Австри, Монгол хоёр уулздаг газар',
+        hubDesc1: 'Бид бол Вена хот дахь ашгийн бус нийгэмлэг. Монгол соёлоо бусадтай хуваалцаж, хүмүүсийг хооронд нь холбож, Австри, Монголын хамтарсан төслүүдийг дэмждэг.',
+        hubDesc2: '2026 оны хөтөлбөрт маань танилцах өдөрлөг, спортын наадам, морин хуур болон монгол уран бичлэгийн сургалт багтсан.',
+        hubDesc3: 'Бие биенийхээ соёлыг мэддэг хүмүүс илүү амархан итгэлцдэг гэж бид үздэг. Тийм ч учраас бидний бүх ажлын эхэнд соёл байдаг.',
         vision: {
-          title: 'Бидний стратегийн алсын хараа',
-          desc: 'Австри, Монголын эрх ашгийг холбосон найдвартай гүүр болж, харилцан хүндэтгэл, соёлын олон талт байдал, бат бөх стратегийн түншлэл дээр суурилсан ирээдүйг цогцлоох.'
+          title: 'Бидний зорилго',
+          desc: 'Харилцан хүндэтгэл, нээлттэй байдал, бат бөх нөхөрлөл дээр тулгуурлан Австри, Монголыг холбосон найдвартай гүүр болохыг бид хүсдэг.'
         },
         values: {
           tag: 'Үндсэн зарчим',
           title: 'Үнэт зүйлс',
-          desc: 'Шударга байдал, соёлын дипломат харилцаа, нийгмийн хариуцлага болон мэргэжлийн өндөр түвшин нь бидний хэрэгжүүлэх санаачилга бүрийг чиглүүлдэг.'
+          desc: 'Шударга байдал, аливаа соёлыг хүндэтгэх сэтгэл, хариуцлага, урлагийн чанартай бүтээлийг эрхэмлэх нь бидний бүх ажлыг чиглүүлдэг.'
         },
         impact: {
-          title: 'Бидний нөлөө',
-          desc: 'Бид хандивын санаачилгаараа дамжуулан Вена хот болон Монгол орны өргөн уудам нутагт утга учиртай үйл хэргийг дэмждэг.'
+          title: 'Бид юунд туслахыг хүсдэг вэ',
+          desc: 'Хандивын тусламжтайгаар бид Вена хотод ч, Монголд ч сайн үйлсийг дэмжихийг хүсдэг.'
         },
         team: {
           tag: 'Удирдлага',
           title: 'Манай баг',
-          quote: '"Европ дахь Монгол өв соёлыг хадгалан хамгаалах, сурталчлах үйлсэд зүтгэж буй мэргэжлийн баг хамт олон."',
+          quote: 'Монголын Төвийн ажлыг авч явдаг хүмүүс.',
           roles: {
             director: 'Үүсгэн байгуулагч',
             manager: 'Үүсгэн байгуулагч',
@@ -1726,33 +1716,33 @@ const resources = {
           }
         },
         benefitsSection: {
-          tag: 'Зорилго ба давуу талууд',
-          title: 'Яагаад манай сүлжээнд нэгдэх вэ?',
-          desc: 'Олон улсын танхимуудын жишгээр Австри дахь Монгол Төв нь холбоо тогтоох, суралцах, хөгжих хосгүй боломжуудыг санал болгодог. Бидний зорилго бол Австри, Монголын хооронд хоёр талын бат бөх харилцааг хөгжүүлэхийн зэрэгцээ манай хамт олонд бодит үр өгөөжийг хүргэх явдал юм.',
+          tag: 'Бидний санал болгох зүйл',
+          title: 'Та биднээс юу хүлээж болох вэ',
+          desc: 'Та Монголоос ч бай, Австриас ч бай, эсвэл зүгээр л сонирхож байсан ч бид танд дараах зүйлсийг санал болгохыг хүсдэг.',
           items: {
             networking: {
-              title: 'Холбоо сүлжээ ба харилцаа',
-              desc: 'Монгол мэргэжилтнүүд, соёлын элч төлөөлөгчид болон Австрийн түншүүдтэй дээд түвшний сүлжээнд урт хугацааны бат бөх харилцаа бий болгох.'
+              title: 'Шинэ хүмүүстэй танилцах',
+              desc: 'Австрид амьдардаг монголчууд, Монголыг сонирхдог австричууд болон манай түнш байгууллагуудтай танилцаарай.'
             },
             events: {
-              title: 'Тусгай арга хэмжээнүүд',
-              desc: 'Манай соёлын наадам, хаалттай воркшоп, VIP уулзалтууд олон нийтэд зарлагдахаас өмнө урьдчилан оролцох давуу эрхтэй болох.'
+              title: 'Арга хэмжээ',
+              desc: 'Монгол хөгжим, гар урлал, ёс заншилтай холбоотой баяр наадам, сургалт, үдэшлэг.'
             },
             visibility: {
-              title: 'Танигдах байдал ба сурталчилгаа',
-              desc: 'Монгол өвтэй уялдсан төсөл, бизнесийн санаачилгаа манай дижитал платформ болон олон нийтийн арга хэмжээгээр дамжуулан танилцуулах.'
+              title: 'Таны төсөлд зориулсан тайз',
+              desc: 'Урлагийн бүтээл, төсөл, бизнесээ манай вэбсайт болон арга хэмжээн дээр танилцуулаарай.'
             },
             insights: {
-              title: 'Соёлын гүнзгий мэдээлэл',
-              desc: 'Монголын түүх, соёл, орчин үеийн хөгжил, бизнесийн харилцааны талаарх мэргэжлийн түвшний гүн гүнзгий мэдээлэл, судалгааг авах.'
+              title: 'Монголын тухай мэдлэг',
+              desc: 'Монголын түүх, ёс заншил, өнөөгийн амьдралын талаар илүү ихийг мэдэж аваарай.'
             },
             advocacy: {
-              title: 'Эрх ашгийг хамгаалах, дуу хоолой',
-              desc: 'Гадаад дахь монголчуудыг дэмжих, шударга, соёлыг хүндэтгэсэн бодлогыг сурталчлах нийтийн хүчин чармайлтад өөрийн дуу хоолойгоо нэмээрэй.'
+              title: 'Нэгдсэн дуу хоолой',
+              desc: 'Австри дахь монголчуудынхаа төлөө бид хамтдаа дуу хоолойгоо хүргэдэг.'
             },
             mentorship: {
-              title: 'Менторшип',
-              desc: 'Төв Европын орнуудад ажил мэргэжлээ хөгжүүлэх, дасан зохицоход туршлагатай мэргэжилтнүүдээс заавар, зөвлөгөө, дэмжлэг авах.'
+              title: 'Австрид амьдралаа эхлэхэд туслах',
+              desc: 'Бүртгэл, орон байр, нийтийн тээвэр, оюутны амьдралын талаарх энгийн заавруудыг манай мэдээнээс уншаарай.'
             }
           }
         },
@@ -1786,10 +1776,10 @@ const resources = {
         vienna: 'Вена',
         defaultCategory: 'Арга хэмжээ',
         bespoke: {
-          title: 'Тусгай',
-          titleItalic: 'Соёлын туршлага',
-          desc: 'Бид Монгол өв соёлтой илүү гүнзгий холбогдохыг хүссэн байгууллага, хувь хүмүүст зориулсан соёлын зөвлөгөө, тусгай арга хэмжээний төлөвлөлтийг санал болгож байна.',
-          cta: 'Хувиар холбогдох'
+          title: 'Таны өөрийн',
+          titleItalic: 'арга хэмжээ',
+          desc: 'Өөрийн арга хэмжээндээ монгол хөгжим, уран бичлэг, гар урлалыг оруулахыг хүсэж байна уу? Санаагаа бидэнд хэлээрэй, юу хийж болохыг хамтдаа харъя.',
+          cta: 'Бидэнд бичих'
         },
         details: {
           notFound: 'Арга хэмжээ олдсонгүй',
@@ -1826,7 +1816,7 @@ const resources = {
         newsletter: {
           title: 'Мэдээлэлтэй',
           titleItalic: 'байгаарай',
-          desc: 'Австри болон Монгол улсын соёл, эдийн засгийн талаарх онцгой мэдээлэл авахын тулд манай улирал тутмын сэтгүүлд бүртгүүлээрэй.',
+          desc: 'Манай арга хэмжээ, монгол соёлын тухай мэдээг и-мэйлээр аваарай.',
           placeholder: 'И-мэйл хаяг',
           cta: 'Бүртгүүлэх',
           success: 'Баярлалаа! Та манай мэдээллийн товхимолд бүртгүүллээ.',
@@ -1857,10 +1847,10 @@ const resources = {
         viewArtwork: 'Бүтээлийг үзэх',
         by: 'Зохиогч:',
         submission: {
-          title: 'Өөрийн',
-          titleItalic: 'төсөөллөө харуулаарай',
-          desc: 'Бид биет болон дижитал үзэсгэлэндээ оролцуулах авьяаслаг уран бүтээлчдийг үргэлж эрж байдаг. Өөрийн бүтээлээ манай олон улсын хамт олонтой хуваалцаарай.',
-          cta: 'Портфолио илгээх'
+          title: 'Бүтээлээ',
+          titleItalic: 'энд танилцуулаарай',
+          desc: 'Та зураг зурдаг, гэрэл зураг авдаг, эсвэл уламжлалт гар урлал хийдэг үү? Бүтээлээ бидэнд илгээгээрэй, бид танилцахыг хүсэж байна.',
+          cta: 'Бидэнд бичих'
         },
         artworks: {
           spirit: { title: 'Талын сүнс', artist: 'Бат-Эрдэнэ Б.' },
@@ -1875,18 +1865,18 @@ const resources = {
         tag: 'Таны дэмжлэг',
         title: 'Хандив',
         titleItalic: 'Өргөх',
-        subtitle: 'Бидний үйл ажиллагааны цөм нь нөлөөлөл юм. Сайн үйлсийн аянаараа дамжуулан бид эв нэгдэл, соёлын солилцоо, нийгмийн хариуцлагыг дэмждэг.',
+        subtitle: 'Монгол хэл, хөгжим, уламжлалаа Австрид амьд байлгахад бидэнд туслаарай.',
         totalImpact: '2026 оны нийт нөлөөлөл',
         initiatives: {
-          tag: 'Үндсэн',
-          title: 'Санаачилга',
-          desc: 'Бидний ажил тогтвортой өсөлт, соёлын ойлголтыг дэмжих гурван стратегийн тулгуур дээр төвлөрдөг.',
+          tag: 'Бидний ажил',
+          title: 'Бидний анхаардаг гурван чиглэл',
+          desc: 'Бидний урагшлуулахыг хүсдэг ажлууд.',
           preservation: 'Соёлын өвийг хадгалах',
-          preservationDesc: 'Европ даяар Монголын уламжлалт урлаг, хөгжим, хэлний хөтөлбөрүүдийг дэмжих.',
+          preservationDesc: 'Монгол урлаг, хөгжим, хэлээ Европт амьд байлгахыг бид хүсдэг.',
           bridge: 'Эдийн засгийн гүүр',
-          bridgeDesc: 'Австри болон Монголын аж ахуйн нэгжүүдийн хооронд худалдаа, хөрөнгө оруулалтын боломжийг хөнгөвчлөх.',
+          bridgeDesc: 'Австри, Монголын компаниудыг хооронд нь холбохыг бид хүсдэг.',
           exchange: 'Боловсролын солилцоо',
-          exchangeDesc: 'Академик хамтын ажиллагаа болон оюутан солилцооны хөтөлбөрүүдийн боломжийг бий болгох.'
+          exchangeDesc: 'Хоёр орны оюутнууд, их сургуулиуд илүү их хамтран ажиллаасай гэж бид хүсдэг.'
         },
         donate: 'Хандив өгөх',
         goal: 'Зорилго',
@@ -2060,7 +2050,7 @@ const resources = {
           tag: 'Гишүүнчлэл',
           titleNormal: 'Манай хамт олонд ',
           titleItalic: 'нэгдээрэй',
-          subtitle: 'Соёл, боловсрол, бизнес болон олон улсын хамтын ажиллагаагаар дамжуулан Австри, Монголын харилцааг хөгжүүлж буй, өргөжин тэлж буй платформд нэгдээрэй.',
+          subtitle: 'Соёл, боловсрол, нөхөрлөлөөр дамжуулан Австри, Монголыг холбодог хамт олны нэг хэсэг болоорой.',
           btnIndividual: 'Хувь хүний гишүүнчлэл',
           btnInstitutional: 'Байгууллагын гишүүнчлэл'
         },
@@ -2069,53 +2059,48 @@ const resources = {
           titleNormal: 'Гишүүн болж, манай ',
           titleItalic: 'боломжуудыг',
           titleSuffix: ' ашиглаарай',
-          desc: 'Хоёр орны хамтын ажиллагааны дээд түвшний сүлжээнд нэгдэж, зөвхөн манай гишүүдэд зориулсан давуу талуудыг мэдрээрэй.',
+          desc: 'Гишүүн болсноор та манай ажлыг дэмжиж, монгол-австрийн хамт олны нэг хэсэг болно.',
           btnPlans: 'Сонголтуудыг үзэх',
           feature1: {
-            title: 'Холбоо тогтоох боломж ба арга хэмжээ',
-            desc: 'Онцгой форум, соёлын үдэш, холбоо сүлжээний хүлээн авалтаар дамжуулан мэргэжилтнүүд, дипломатууд, бизнесийн удирдагчидтай танилцаж харилцаа тогтоох.'
+            title: 'Уулзалт, арга хэмжээ',
+            desc: 'Соёлын үдэшлэг, сургалт, баяр наадмын үеэр хүмүүстэй танилцаарай.'
           },
           feature2: {
-            title: 'Дэлгэрэнгүй мэдээлэлд хандах',
-            desc: 'Хоёр талын харилцаа, соёлын хөгжил болон эдийн засгийн боломжуудын талаарх дэлгэрэнгүй мэдээ мэдээллийг цаг алдалгүй хүлээн авах.'
+            title: 'Мэдээ, мэдээлэл',
+            desc: 'Манай арга хэмжээ, монгол соёл, Австри дахь амьдралын талаарх мэдээллийг авч байгаарай.'
           },
           feature3: {
-            title: 'Элчин сайдын яам болон шийдвэр гаргагчидтай холбогдох',
-            desc: 'Вена дахь Монгол Улсын Элчин сайдын яам болон хоёр орны өндөр түвшний улс төрийн шийдвэр гаргагчидтай шууд холбогдох боломж.'
+            title: 'Шинэ холбоо',
+            desc: 'Ямар хүн, байгууллага хайж байгаагаа бидэнд хэлээрэй. Боломжтой бол бид таныг таньдаг хүмүүс, байгууллагуудтайгаа танилцуулна.'
           },
           feature4: {
-            title: 'Эрх ашгийг хамгаалах ба төлөөлөх',
-            desc: 'Соёл ба бизнесийн талбарт монгол-австрийн хамт олны ашиг сонирхлыг төлөөлөн илэрхийлэх нэгдсэн дуу хоолой болох.'
+            title: 'Нэгдсэн дуу хоолой',
+            desc: 'Австри дахь монголчуудынхаа төлөө бид хамтдаа дуу хоолойгоо хүргэдэг.'
           },
-          feature5: {
-            title: 'Мөн бусад олон боломж...',
-            desc: 'Менторшип хөтөлбөрөөс эхлээд хамтарсан санаачилга, олон нийтийн төслүүдэд тэргүүлэн оролцох боломж хүртэл.'
-          }
         },
         process: {
           titleNormal: 'Хэрхэн ',
           titleItalic: 'өргөдөл гаргах вэ',
-          desc: 'Австри дахь Монголын Төвд элсэх үйл явц энгийн бөгөөд хамт олноо идэвхтэй, эв нэгдэлтэй байлгахад чиглэнэ.',
+          desc: 'Гуравхан энгийн алхмаар нэгдээрэй.',
           step1: {
             title: 'Өргөдөл гаргах',
-            desc: 'Онлайн гишүүнчлэлийн маягтыг өөрийн мэдээлэл болон мэргэжлийн туршлагаа бичиж бөглөнө үү.'
+            desc: 'Гишүүнчлэлийн төрлөө сонгоод, Google бүртгэлээрээ нэвтэрч, богино маягтыг бөглөнө үү.'
           },
           step2: {
             title: 'Удирдах зөвлөлийн хяналт',
-            desc: 'Манай удирдах зөвлөл өргөдлийг сар бүр хянаж, манай үнэт зүйл, зорилготой нийцэж буйг баталгаажуулдаг.'
+            desc: 'Манай удирдах зөвлөл өргөдөл бүртэй биечлэн танилцана.'
           },
           step3: {
             title: 'Тавтай морил!',
-            desc: 'Өргөдөл батлагдсаны дараа та угтах багц хүлээн авч, сүлжээнд нэвтрэх эрхтэй болно.'
+            desc: 'Өргөдөл тань батлагдмагц гишүүнчлэл тань профайл дээрээ идэвхтэй гэж харагдана.'
           }
         },
         tiers: {
           titleNormal: 'Гишүүнчлэлийн ',
-          titleItalic: 'Зэрэглэлүүд',
-          desc: 'Өөрийн идэвхтэй хамтын ажиллагааны түвшнээс хамааран танд болон танай байгууллагад хамгийн тохиромжтой зэрэглэлийг сонгоорой.',
-          annual: 'Жил бүр',
+          titleItalic: 'төрлүүд',
+          desc: 'Оюутан болон 25-аас доош насны залуучууд үнэгүй гишүүн болно.',
           free: 'Үнэгүй',
-          custom: 'Тохиролцох',
+          custom: 'Тохиролцоно',
           hours: '/ жил',
           payLater: 'Та одоо өргөдлөө өгч болно, гэхдээ төлбөрөө түр төлөх хэрэггүй. Холбооны өөрийн банкны данс нээгдмэгц бид танд бичнэ.',
           under25: '/ 25-аас доош насны',
@@ -2157,9 +2142,9 @@ const resources = {
           }
         },
         partners: {
-          tag: 'Бидэнд итгэдэг',
-          title: 'Манай компани, байгууллагын түншүүд',
-          desc: 'Хоёр орны харилцаа, соёлын солилцоо, тогтвортой өсөлтийг дэмжих зорилготой нэр хүндтэй байгууллагуудын сүлжээнд нэгдээрэй.'
+          tag: 'Манай түншүүд',
+          title: 'Бидний хамтран ажилладаг байгууллагууд',
+          desc: 'Лого дээр дарж түншийн вэбсайт руу орно уу.'
         },
         directory: {
           titleNormal: 'Манай хамт олонтой ',
@@ -2170,7 +2155,7 @@ const resources = {
         finalCta: {
           titleNormal: 'Австри-Монголын хамтын ажиллагааны ',
           titleItalic: 'сүлжээнд нэгдээрэй',
-          desc: 'Соёлын солилцоо, мэргэжлийн хамтын ажиллагаа, олон улсын харилцааны нэг хэсэг болоорой.',
+          desc: 'Өргөдөл гаргахаасаа өмнө асуух зүйл байна уу? Бидэнд бичээрэй, баяртайгаар туслана.',
           cta: 'Гишүүнчлэлд өргөдөл гаргах'
         },
         form: {
@@ -2330,15 +2315,15 @@ const resources = {
         title: 'Stratejik Sütunlar',
         community: {
           title: 'Topluluk Katılımı',
-          desc: 'Moğol profesyonellerin, öğrencilerin ve yerel Avusturyalı ortakların bağlantı kurup iş birliği yaptığı seçkin bir ağ geliştirmek.'
+          desc: 'Avusturya’daki Moğolları ve Moğolistan’ı seven Avusturyalıları bir araya getiriyoruz.'
         },
         arts: {
           title: 'Kültürel Diplomasi',
-          desc: 'Avrupa\'daki yüksek profilli, kültürler arası sergiler aracılığıyla hem geleneksel hem de çağdaş Moğol sanatını ön plana çıkarmak.'
+          desc: 'Moğol müziğini, kaligrafisini ve el sanatlarını etkinliklerde ve atölyelerde tanıtıyoruz.'
         },
         impact: {
           title: 'Sürdürülebilir Etki',
-          desc: 'Avusturya ve Moğolistan\'daki hedeflenen hayırseverlik girişimleri aracılığıyla anlamlı bir sosyal değişim ve sivil dayanışma sağlamak.'
+          desc: 'Avusturya’da ve Moğolistan’da iyi amaçları adım adım desteklemek istiyoruz.'
         }
       },
       careers: {
@@ -2420,27 +2405,27 @@ const resources = {
         tag: 'Resmi Üyelik',
         titleNormal: 'Topluluğumuza ',
         titleItalic: 'Üye Olun',
-        desc: 'Avusturya ve Moğolistan\'ı birbirine bağlayan, büyüyen bir platforma katılın. Seçkin bir ağa, özel kültürel etkinliklere ve üst düzey ikili fırsatlara erişim kazanın.',
+        desc: 'İnsanlarla tanışın, etkinliklerimize katılın ve Avusturya’daki Moğol kültürünü destekleyin. Öğrenciler ve 25 yaş altı gençler için üyelik ücretsizdir.',
         btnApply: 'Üye Ol',
         btnExplore: 'Avantajları Keşfet',
         slides: {
           professional: {
             title: 'Profesyonel Topluluk',
-            benefit1: 'Uluslararası ağ erişimi',
+            benefit1: 'Çalışanlar ve sanatçılar için',
             benefit2: 'Özel etkinlik davetiyeleri',
             benefit3: 'Öncelikli forum kaydı',
             benefit4: 'Kültürel ve profesyonel değişim'
           },
           student: {
             title: 'Öğrenci Üyeliği',
-            benefit1: 'Gençlik ağına erişim',
+            benefit1: '25 yaş altı ücretsiz',
             benefit2: 'Mentörlük fırsatları',
             benefit3: 'İndirimli etkinlik biletleri',
             benefit4: 'Kariyer geliştirme desteği'
           },
           institutional: {
             title: 'Kurumsal Ortak',
-            benefit1: 'Marka görünürlüğü',
+            benefit1: 'Şirketler ve kurumlar için',
             benefit2: 'Özel B2B tanıştırmaları',
             benefit3: 'Ortak etkinlik düzenleme fırsatları',
             benefit4: 'Stratejik danışmanlık erişimi'
@@ -2453,29 +2438,29 @@ const resources = {
         mission: 'Vizyonumuz',
         bridging: 'Bizim',
         cultures: 'Hikayemiz',
-        founded: 'Viyana\'da kurulan Avusturya Moğol Merkezi, ikili kültürel değişim, diplomatik ilişkiler ve sosyoekonomik dayanışma için seçkin bir platform oluşturma stratejik vizyonundan doğmuştur.',
-        heritage: 'Stratejimiz',
-        hubTitle: 'İkili Mükemmeliyet Merkezi',
-        hubDesc1: 'Avrupa\'nın kalbinden faaliyet gösteren STK\'mız, Moğol mirasını Avrupa inovasyonu ile birleştiren dinamik bir bağ görevi görmektedir. Etkili ağ oluşturma, kültürel gösterimler ve ortak girişimleri kolaylaştırıyoruz.',
-        hubDesc2: 'Portföyümüz; Avusturya ile Moğolistan arasında uzun vadeli ortaklıkları teşvik etmek için tasarlanmış yönetici düzeyinde ağ oluşturma sempozyumlarını, çağdaş kültürel diplomasi etkinliklerini ve akademik çalıştayları kapsamaktadır.',
-        hubDesc3: 'Kültürü, karşılıklı güvenin nihai temeli olarak görüyoruz. Moğol geleneklerini Avrupa bağlamlarıyla bütünleştirerek, hem kültürel zenginleşme hem de stratejik büyüme sağlayan ittifaklar tasarlıyoruz.',
+        founded: 'Avusturya ve Moğolistan’dan insanların buluşabileceği, birbirinden öğrenebileceği ve birlikte çalışabileceği bir yer olsun diye merkezi 2026’da Viyana’da kurduk.',
+        heritage: 'Neden varız',
+        hubTitle: 'Avusturya ile Moğolistan’ın buluştuğu yer',
+        hubDesc1: 'Viyana’da kâr amacı gütmeyen bir derneğiz. Moğol kültürünü paylaşıyor, insanları bir araya getiriyor ve Avusturya ile Moğolistan arasındaki projeleri destekliyoruz.',
+        hubDesc2: '2026 programımızda bir tanışma günü, bir spor şenliği ile morin khuur ve Moğol kaligrafisi atölyeleri yer aldı.',
+        hubDesc3: 'Birbirinin kültürünü tanıyan insanların birbirine daha kolay güvendiğine inanıyoruz. Bu yüzden yaptığımız her işte önce kültür gelir.',
         vision: {
-          title: 'Stratejik Vizyonumuz',
-          desc: 'Karşılıklı saygı, kültürel çeşitlilik ve sarsılmaz stratejik ortaklıklar üzerine kurulu bir geleceği ilerleterek Avusturya ve Moğol çıkarlarını birbirine bağlayan nihai köprü olmak.'
+          title: 'Neyi başarmak istiyoruz',
+          desc: 'Saygıya, açıklığa ve kalıcı dostluklara dayanan, Avusturya ile Moğolistan arasında güvenilir bir köprü olmak istiyoruz.'
         },
         values: {
           tag: 'Temel İlkeler',
           title: 'Değerlerimiz',
-          desc: 'Dürüstlük, kültürel diplomasi, kurumsal sorumluluk ve sanatsal mükemmeliyet, yönettiğimiz her stratejik girişimi şekillendirir.'
+          desc: 'Dürüstlük, her kültüre saygı, sorumluluk ve iyi sanatsal çalışmaya verdiğimiz önem yaptığımız her şeye yön verir.'
         },
         impact: {
-          title: 'Etkimiz',
-          desc: 'Bağış girişimlerimiz aracılığıyla, hem Viyana\'da yerel düzeyde hem de Moğolistan\'ın uçsuz bucaksız coğrafyasında anlamlı amaçları destekliyoruz.'
+          title: 'Nerede yardımcı olmak istiyoruz',
+          desc: 'Bağışlarla hem burada Viyana’da hem de Moğolistan’da iyi amaçları desteklemek istiyoruz.'
         },
         team: {
           tag: 'Liderlik',
           title: 'Ekibimiz',
-          quote: '"Avrupa\'daki Moğol mirasının korunması ve tanıtılmasına kendini adamış profesyoneller."',
+          quote: 'Moğol Merkezi’nin arkasındaki insanlar.',
           roles: {
             director: 'Kurucu Ortak',
             manager: 'Kurucu Ortak',
@@ -2484,33 +2469,33 @@ const resources = {
           }
         },
         benefitsSection: {
-          tag: 'Misyon ve Avantajlar',
-          title: 'Neden ağımıza katılmalısınız?',
-          desc: 'Küresel ticaret odalarının modelini izleyen Avusturya Moğol Merkezi; bağlantı kurmak, öğrenmek ve büyümek için benzersiz fırsatlar sunar. Misyonumuz, topluluğumuza somut faydalar sağlarken Avusturya ve Moğolistan arasında güçlü ikili ilişkiler geliştirmektir.',
+          tag: 'Neler sunuyoruz',
+          title: 'Bizden neler bekleyebilirsiniz',
+          desc: 'İster Moğolistan’dan ister Avusturya’dan olun, ister sadece meraklı olun: size şunları sunmak istiyoruz.',
           items: {
             networking: {
-              title: 'Ağ Oluşturma ve Bağlantılar',
-              desc: 'Üst düzey bir ağ oluşturma ortamında Moğol profesyoneller, kültürel elçiler ve Avusturyalı ortaklarla kalıcı ilişkiler kurun.'
+              title: 'Yeni insanlarla tanışmak',
+              desc: 'Avusturya’da yaşayan Moğollarla, Moğolistan’ı seven Avusturyalılarla ve ortak kuruluşlarımızla tanışın.'
             },
             events: {
-              title: 'Özel Etkinlikler',
-              desc: 'Kültür festivallerimize, kapalı kapılar ardındaki çalıştaylarımıza ve VIP toplantılarımıza halka açıklanmadan önce öncelikli erişim sağlayın.'
+              title: 'Etkinlikler',
+              desc: 'Moğol müziği, el sanatları ve gelenekleri etrafında şenlikler, atölyeler ve akşamlar.'
             },
             visibility: {
-              title: 'Görünürlük ve Tanıtım',
-              desc: 'Kültürel mirasla uyumlu projelerinizi veya ticari girişimlerinizi dijital platformlerimiz ve topluluk etkinliklerimiz aracılığıyla sergileyin.'
+              title: 'Projeniz için bir sahne',
+              desc: 'Sanatınızı, projenizi veya işinizi web sitemizde ve etkinliklerimizde tanıtın.'
             },
             insights: {
-              title: 'Kültürel Bilgiler',
-              desc: 'Moğol tarihi, modern gelişmeler ve ekonomik ilişkiler hakkında derin, uzman düzeyinde bilgiler edinin.'
+              title: 'Moğolistan hakkında bilgi',
+              desc: 'Moğolistan’ın tarihi, gelenekleri ve bugünkü yaşamı hakkında daha fazla bilgi edinin.'
             },
             advocacy: {
-              title: 'Hak Savunuculuğu ve Temsil',
-              desc: 'Moğol diasporasını desteklemek ve adil, kültürel açıdan saygılı politikaları teşvik etmek için sesinizi ortak çabamıza katın.'
+              title: 'Ortak bir ses',
+              desc: 'Avusturya’daki Moğol topluluğu için birlikte ses çıkarıyoruz.'
             },
             mentorship: {
-              title: 'Mentörlük',
-              desc: 'Orta Avrupa\'da rehberlik, kariyer gelişimi ve entegrasyon desteği için deneyimli profesyonellerle bağlantı kurun.'
+              title: 'Avusturya’ya yeni gelenlere destek',
+              desc: 'Haberlerimizde kayıt, konut, ulaşım ve öğrenci hayatı hakkında basit rehberler bulabilirsiniz.'
             }
           }
         },
@@ -2544,10 +2529,10 @@ const resources = {
         vienna: 'Viyana',
         defaultCategory: 'Etkinlik',
         bespoke: {
-          title: 'Özel',
-          titleItalic: 'Kültürel Deneyimler',
-          desc: 'Moğol mirasıyla daha derin bir bağ kurmak isteyen kuruluşlar ve bireyler için özel kültürel danışmanlık ve kişiye özel etkinlik planlaması sunuyoruz.',
-          cta: 'Özel Bilgi Alın'
+          title: 'Kendi',
+          titleItalic: 'etkinliğiniz',
+          desc: 'Kendi etkinliğinizde Moğol müziği, kaligrafisi veya el sanatları olsun ister misiniz? Ne düşündüğünüzü bize anlatın, neler yapabileceğimize bakalım.',
+          cta: 'Bize yazın'
         },
         details: {
           notFound: 'Etkinlik bulunamadı',
@@ -2584,7 +2569,7 @@ const resources = {
         newsletter: {
           title: 'Haberdar',
           titleItalic: 'Olun',
-          desc: 'Avusturya ve Moğolistan\'ın kültürel ve ekonomik ortamına dair özel bilgiler için üç aylık dergimize abone olun.',
+          desc: 'Etkinliklerimiz ve Moğol kültürü hakkındaki haberleri e-postayla alın.',
           placeholder: 'E-posta Adresi',
           cta: 'Abone Ol',
           success: 'Teşekkürler! Bültenimize abone oldunuz.',
@@ -2615,10 +2600,10 @@ const resources = {
         viewArtwork: 'Sanat Eserini Görüntüle',
         by: 'Sanatçı:',
         submission: {
-          title: 'Vizyonunuzu',
-          titleItalic: 'Sergileyin',
-          desc: 'Fiziksel ve dijital sergilerimizde yer alacak yetenekli sanatçılar arıyoruz. Çalışmalarınızı uluslararası topluluğumuzla paylaşın.',
-          cta: 'Portfolyo Gönder'
+          title: 'Çalışmalarınızı',
+          titleItalic: 'burada gösterin',
+          desc: 'Resim yapıyor, fotoğraf çekiyor ya da geleneksel el sanatlarıyla uğraşıyor musunuz? Çalışmalarınızı bize gönderin, tanımak isteriz.',
+          cta: 'Bize yazın'
         },
         artworks: {
           spirit: { title: 'Bozkırın Ruhu', artist: 'Bat-Erdene B.' },
@@ -2633,18 +2618,18 @@ const resources = {
         tag: 'Desteğiniz',
         title: 'Bağış',
         titleItalic: 'Yapın',
-        subtitle: 'Temelimizde etki odaklıyız. Bağış girişimlerimiz aracılığıyla dayanışma, kültürel değişim ve sosyal sorumluluk ruhunu teşvik ediyoruz.',
+        subtitle: 'Moğol dilini, müziğini ve geleneklerini Avusturya’da yaşatmamıza yardım edin.',
         totalImpact: '2026\'daki Toplam Etki',
         initiatives: {
-          tag: 'Temel',
-          title: 'Girişimler',
-          desc: 'Çalışmalarımız, sürdürülebilir büyümeyi ve kültürel anlayışı teşvik eden üç stratejik sütuna odaklanmaktadır.',
+          tag: 'Üzerinde çalıştıklarımız',
+          title: 'Önem verdiğimiz üç alan',
+          desc: 'İlerletmek istediğimiz konular.',
           preservation: 'Kültürel Koruma',
-          preservationDesc: 'Avrupa genelinde geleneksel Moğol sanatlarını, müziğini ve dil programlarını desteklemek.',
+          preservationDesc: 'Moğol sanatını, müziğini ve dilini Avrupa’da yaşatmak istiyoruz.',
           bridge: 'Ekonomik Köprü',
-          bridgeDesc: 'Avusturya ve Moğol işletmeleri arasındaki ticaret ve yatırım fırsatlarını kolaylaştırmak.',
+          bridgeDesc: 'Avusturyalı ve Moğol şirketleri birbiriyle buluşturmak istiyoruz.',
           exchange: 'Eğitim Değişimi',
-          exchangeDesc: 'Akademik iş birliği ve öğrenci değişim programları için yollar oluşturmak.'
+          exchangeDesc: 'İki ülkedeki öğrencilerin ve üniversitelerin daha çok birlikte çalışmasını istiyoruz.'
         },
         donate: 'Şimdi Bağış Yapın',
         goal: 'Hedef',
@@ -2721,7 +2706,7 @@ const resources = {
           tag: 'Üyelik',
           titleNormal: 'Topluluğumuza ',
           titleItalic: 'Üye Olun',
-          subtitle: 'Kültür, eğitim, iş dünyası ve uluslararası iş birliği yoluyla Avusturya ve Moğolistan\'ı birbirine bağlayan büyüyen bir platforma katılın.',
+          subtitle: 'Avusturya ile Moğolistan’ı kültür, eğitim ve dostlukla birbirine bağlayan bir topluluğun parçası olun.',
           btnIndividual: 'Bireysel Üyelik',
           btnInstitutional: 'Kurumsal Üyelik'
         },
@@ -2730,53 +2715,48 @@ const resources = {
           titleNormal: 'Üye olun ve sunulan ',
           titleItalic: 'avantajlardan',
           titleSuffix: ' yararlanın',
-          desc: 'Özel fırsatların kapısını açın ve Avusturya ile Moğolistan\'ı bağlayan seçkin bir ikili ağın parçası olun.',
+          desc: 'Üye olarak çalışmalarımızı destekler ve Moğol-Avusturya topluluğunun bir parçası olursunuz.',
           btnPlans: 'Üyelik Seviyelerini Gör',
           feature1: {
-            title: 'Ağ oluşturma fırsatları ve etkinlikler',
-            desc: 'Özel forumlarımız, kültürel gecelerimiz ve ağ oluşturma resepsiyonlarımız aracılığıyla profesyoneller, diplomatlar ve iş liderleriyle bağlantı kurun.'
+            title: 'Buluşmalar ve etkinlikler',
+            desc: 'Kültür akşamlarımızda, atölyelerimizde ve şenliklerimizde insanlarla tanışın.'
           },
           feature2: {
-            title: 'Kapsamlı bilgilere erişim',
-            desc: 'İkili ilişkiler, kültürel gelişmeler ve ekonomik fırsatlar hakkında ayrıntılı bilgilerle güncel kalın.'
+            title: 'Haberler ve bilgiler',
+            desc: 'Etkinliklerimiz, Moğol kültürü ve Avusturya’daki yaşam hakkında haberdar olun.'
           },
           feature3: {
-            title: 'Büyükelçiliğe ve karar vericilere erişim',
-            desc: 'Viyana\'daki Moğolistan Büyükelçiliği\'ne ve her iki ülkedeki üst düzey siyasi karar vericilere doğrudan kanallar.'
+            title: 'Yeni bağlantılar',
+            desc: 'Kimi aradığınızı bize söyleyin. Mümkün olduğunda sizi tanıdığımız kişi ve kuruluşlarla tanıştırırız.'
           },
           feature4: {
-            title: 'Savunuculuk ve Temsil',
-            desc: 'Moğol-Avusturya topluluğunun iş ve kültür alanlarındaki çıkarlarını temsil eden ortak bir ses.'
+            title: 'Ortak bir ses',
+            desc: 'Avusturya’daki Moğol topluluğu için birlikte ses çıkarıyoruz.'
           },
-          feature5: {
-            title: 'Ve çok daha fazlası...',
-            desc: 'Mentörlük programlarından ortak girişimlere ve topluluk projelerine öncelikli erişime kadar.'
-          }
         },
         process: {
           titleNormal: 'Nasıl ',
           titleItalic: 'Başvurulur',
-          desc: 'Avusturya Moğol Merkezi\'ne katılmak, topluluğumuzun canlı ve aktif kalmasını sağlamak için tasarlanmış basit bir süreçtir.',
+          desc: 'Üç basit adımda aramıza katılın.',
           step1: {
             title: 'Başvuruyu Gönderin',
-            desc: 'Çevrimiçi üyelik başvuru formunu bilgileriniz ve mesleki geçmişinizle doldurun.'
+            desc: 'Bir üyelik seçin, Google hesabınızla giriş yapın ve kısa formu doldurun.'
           },
           step2: {
             title: 'Yönetim Kurulu Değerlendirmesi',
-            desc: 'Yönetim kurulumuz, değerlerimiz ve hedeflerimizle uyumu sağlamak için başvuruları aylık olarak değerlendirir.'
+            desc: 'Yönetim kurulumuz her başvuruyu bizzat inceler.'
           },
           step3: {
             title: 'Aramıza hoş geldiniz!',
-            desc: 'Onaylandıktan sonra, üyelik karşılama paketinizi alacak ve ağa erişim kazanacaksınız.'
+            desc: 'Kabul edildiğinizde üyeliğiniz profilinizde etkin olarak görünür.'
           }
         },
         tiers: {
           titleNormal: 'Üyelik ',
-          titleItalic: 'Seviyeleri',
-          desc: 'Hedeflerinize ve kurumsal yapınıza en uygun katılım düzeyini seçin.',
-          annual: 'Yıllık',
+          titleItalic: 'seçenekleri',
+          desc: 'Öğrenciler ve 25 yaş altı gençler ücretsiz üye olur.',
           free: 'Ücretsiz',
-          custom: 'Özel',
+          custom: 'Talep üzerine',
           hours: '/ yıl',
           payLater: 'Şimdi başvurabilirsiniz, ancak lütfen henüz ödeme yapmayın. Derneğin kendi banka hesabı açıldığında size yazacağız.',
           under25: '/ 25 yaş altı',
@@ -2819,8 +2799,8 @@ const resources = {
         },
         partners: {
           tag: 'Ortaklarımız',
-          title: 'Şirket ve Kurum Ortaklarımız',
-          desc: 'İkili ilişkileri, kültürel değişimi ve sürdürülebilir büyümeyi teşvik etmeyi taahhüt eden seçkin bir kuruluşlar ağına katılın.'
+          title: 'Birlikte çalıştığımız kuruluşlar',
+          desc: 'Ortağın web sitesine gitmek için logoya tıklayın.'
         },
         directory: {
           titleNormal: 'Topluluğumuzu ',
@@ -2831,7 +2811,7 @@ const resources = {
         finalCta: {
           titleNormal: 'Avusturya–Moğolistan ',
           titleItalic: 'Ağına Katılın',
-          desc: 'Kültürel değişim, mesleki iş birliği ve uluslararası bağlantı platformunun bir parçası olun.',
+          desc: 'Başvurmadan önce sorunuz mu var? Bize yazın, seve seve yardımcı oluruz.',
           cta: 'Üyelik İçin Başvur'
         },
         form: {
