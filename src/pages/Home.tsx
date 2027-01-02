@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import HeroVideo from '../components/HeroVideo';
 import React, { lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { cn, plain } from '../lib/utils';
-import { ArrowRight, Heart, Users, Handshake, ChevronLeft, ChevronRight, Award, Landmark, Briefcase } from 'lucide-react';
+import { ArrowRight, Heart, Users, Handshake, ChevronLeft, ChevronRight, Award, Landmark, Briefcase, Maximize2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { UlziiSymbol, MongolianLine, SoyomboSymbol, ArcherSymbol, MongolianFormalFrame, MongolianKhasDivider, MeanderBand, EyebrowMark, CloudDrift, CloudSky } from '../components/MongolianDesign';
@@ -13,12 +13,15 @@ import amoxLogo from '../assets/media/amoxlogo.png';
 import delgerLogo from '../assets/media/delgerlogo.png';
 import mcaLogoWideLight from '../assets/media/mca-logo-wide-light.png';
 
-import BridgeMap, { BRIDGE_DISTANCE_KM } from '../components/BridgeMap';
+import LazyMount from '../components/LazyMount';
 
 import HeroScroll, { useHeroScrollSize } from '../components/HeroScroll';
 import GameBanner from '../components/GameBanner';
 import SectionHeading from '../components/heritage/SectionHeading';
 import EventCard from '../components/EventCard';
+
+// The 3D code is large, so it is not part of the first download
+const DioramaCanvas = lazy(() => import('../components/diorama/DioramaCanvas'));
 
 export default function Home() {
   const { t, i18n } = useTranslation();
@@ -241,36 +244,26 @@ export default function Home() {
         <MeanderBand className="absolute bottom-0 left-0 right-0 z-20" />
       </section>
 
-      {/* Bridge: Ulaanbaatar to Vienna */}
-      <section className="pt-6 pb-16 md:pb-24 bg-white relative overflow-hidden">
-        <CloudSky className="h-28 mb-8 md:mb-12 opacity-90" />
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-5"
-            >
-              <div className="flex items-center gap-4 mb-3">
-                <EyebrowMark />
-                <span className="text-xs uppercase tracking-[0.18em] font-semibold text-brand-gold-deep">{t('siteUi.home.bridge.tag')}</span>
-              </div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif leading-tight text-brand-ink mb-5">
-                {t('siteUi.home.bridge.titleNormal')}<span className="italic text-brand-gold-rich">{t('siteUi.home.bridge.titleItalic')}</span>
-              </h2>
-              <p className="text-base md:text-lg text-brand-ink/80 leading-relaxed mb-8">
-                {t('siteUi.home.bridge.desc')}
-              </p>
-              <div className="flex items-baseline gap-3 border-t border-slate-200 pt-6">
-                <span className="text-4xl font-serif text-brand-blue whitespace-nowrap">{'≈ ' + BRIDGE_DISTANCE_KM.toLocaleString('en')}</span>
-                <span className="text-sm text-slate-600">{t('siteUi.home.bridge.km')}</span>
-              </div>
-            </motion.div>
-            <div className="lg:col-span-7">
-              <BridgeMap viennaLabel={t('footer.vienna')} ulaanbaatarLabel={t('footer.ulaanbaatar')} />
-            </div>
+      {/* The 3D tour: a still picture first, the heavy 3D part loads once the visitor scrolls to it */}
+      <section id="tour" className="pt-6 pb-12 md:pb-24 bg-white relative overflow-hidden">
+        <CloudSky className="h-20 md:h-28 mb-6 md:mb-10 opacity-90" />
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-5 mb-7 md:mb-10">
+          <SectionHeading eyebrow={t('siteUi.home.tour3d.tag')} title={t('siteUi.home.tour3d.title')} intro={t('siteUi.home.tour3d.desc')} />
+          <Link to="/diorama" className="inline-flex items-center gap-2 min-h-11 shrink-0 self-start md:self-auto font-semibold text-brand-blue hover:text-brand-indigo transition-colors">
+            <Maximize2 size={17} aria-hidden="true" /> {t('siteUi.home.tour3d.full')}
+          </Link>
+        </div>
+        <div className="max-w-[88rem] mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
+          <div className="relative h-[560px] lg:h-[640px] overflow-hidden rounded-2xl md:rounded-3xl bg-[#e3b877] shadow-xl">
+            <picture>
+              <source media="(min-width: 640px)" srcSet="/media/tour-poster-wide.webp" />
+              <img src="/media/tour-poster-phone.webp" alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+            </picture>
+            <LazyMount className="absolute inset-0" rootMargin="0px">
+              <Suspense fallback={null}>
+                <DioramaCanvas overPicture />
+              </Suspense>
+            </LazyMount>
           </div>
         </div>
       </section>
